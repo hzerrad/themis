@@ -821,10 +821,20 @@ func (f found) logs(ctx context.Context, now time.Time) ([]Logs, error) {
 	containers := map[string][]string{}
 	for _, p := range pods {
 		names = append(names, p.Name)
+		var named []string
 		for _, s := range append(slices.Clone(p.Status.ContainerStatuses), p.Status.InitContainerStatuses...) {
-			containers[p.Name] = append(containers[p.Name], s.Name)
-			if !slices.Contains(containers[""], s.Name) {
-				containers[""] = append(containers[""], s.Name)
+			named = append(named, s.Name)
+		}
+		// A container with no status yet can be named too: it hasn't started.
+		for _, c := range append(slices.Clone(p.Spec.Containers), p.Spec.InitContainers...) {
+			named = append(named, c.Name)
+		}
+		for _, name := range named {
+			if !slices.Contains(containers[p.Name], name) {
+				containers[p.Name] = append(containers[p.Name], name)
+			}
+			if !slices.Contains(containers[""], name) {
+				containers[""] = append(containers[""], name)
 			}
 		}
 	}

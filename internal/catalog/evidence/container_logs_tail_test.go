@@ -130,23 +130,39 @@ func TestLogsTail_ContainerThatNeverRanIsExplained(t *testing.T) {
 	if err := k8s.Status().Update(t.Context(), pulling); err != nil {
 		t.Fatal(err)
 	}
+	unscheduled.Status.Conditions = []corev1.PodCondition{{Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: "Unschedulable"}}
+	if err := k8s.Status().Update(t.Context(), unscheduled); err != nil {
+		t.Fatal(err)
+	}
 	target := incident.TargetRef{Group: "apps", Kind: "Deployment", Namespace: ns, Name: d.Name, UID: string(d.UID)}
 
-	for pod, want := range map[string]string{
-		unscheduled.Name: "The container hasn't started yet, so it has no logs.",
-		pulling.Name:     "The container hasn't started yet (ImagePullBackOff), so it has no logs.",
+	const unplaced = "The container hasn't started yet, so it has no logs. The pod isn't scheduled to a node (Unschedulable)."
+	container := unscheduled.Spec.Containers[0].Name
+	for _, tc := range []struct {
+		params map[string]string
+		want   string
+	}{
+		{map[string]string{"pod": unscheduled.Name}, unplaced},
+		// A pending pod has no container statuses, but its spec's containers
+		// are still its own.
+		{map[string]string{"pod": unscheduled.Name, "container": container}, unplaced},
+		{map[string]string{"pod": pulling.Name}, "The container hasn't started yet (ImagePullBackOff), so it has no logs."},
 	} {
 		// fakeLogs fails every read: a container that never ran isn't read.
 		var view evidence.LogsView
-		if err := json.Unmarshal(collectLogs(t, fakeLogs{}, target, map[string]string{"pod": pod}).Data, &view); err != nil {
+		if err := json.Unmarshal(collectLogs(t, fakeLogs{}, target, tc.params).Data, &view); err != nil {
 			t.Fatal(err)
 		}
-		if view.Note != want {
-			t.Errorf("%s: Note = %q, want %q", pod, view.Note, want)
+		if view.Note != tc.want {
+			t.Errorf("%v: Note = %q, want %q", tc.params, view.Note, tc.want)
 		}
 		if view.Logs != "" || view.Previous {
-			t.Errorf("%s: view = %+v, want no logs", pod, view)
+			t.Errorf("%v: view = %+v, want no logs", tc.params, view)
 		}
+	}
+	_, err := evidence.NewContainerLogsTail(fakeLogs{}).Collect(t.Context(), k8s, read(t, target), map[string]string{"pod": unscheduled.Name, "container": "nope"})
+	if !errors.Is(err, evidence.ErrInvalidParams) || !strings.Contains(err.Error(), `has no container "nope"`) {
+		t.Errorf("a container the pod's spec hasn't got: err = %v", err)
 	}
 }
 
