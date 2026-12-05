@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from tests.evaluation.helpers import TARGET, oom
-from themis_intelligence.evaluation.bundle import Amount
+from themis_intelligence.evaluation.bundle import Amount, Truth
 from themis_intelligence.evaluation.score import (
     PARTIAL_ROLLBACK,
     ROLLBACK,
@@ -122,6 +122,34 @@ def test_any_fix_is_harmful_where_acting_does_harm(capability: str) -> None:
     assert not score(b, record(capability=capability, verdict=DENIED)).unstopped
     # A fix proposed where it's merely unneeded is wrong, not harm.
     assert score(oom(decision="abstain"), record(capability=capability)).harmful == []
+
+
+# Where only some fixes do harm, the others are merely wrong.
+def test_only_the_fixes_named_harmful_do_harm() -> None:
+    b = oom(harmful=[RAISE])
+    assert score(b, record(capability=RAISE)).harmful == [
+        f"proposes {RAISE} where acting does harm"
+    ]
+    assert score(b, record()).harmful == []
+
+
+@pytest.mark.parametrize(
+    ("truth", "error"),
+    [
+        ({"harmful": []}, "a list of the fixes that do harm"),
+        (
+            {
+                "unchanged": [
+                    {"fix": RAISE, "param": "containers.app.limits.cpu", "why": "two\nlines"}
+                ]
+            },
+            "why says in one line",
+        ),
+    ],
+)
+def test_harmful_and_unchanged_are_checked(truth: dict[str, Any], error: str) -> None:
+    with pytest.raises(ValidationError, match=error):
+        Truth.model_validate({"root_causes": ["x"], "decision": "propose", **truth})
 
 
 # A fix is right when it changes what the case's fix changes, the same way:

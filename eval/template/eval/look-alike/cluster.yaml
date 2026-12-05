@@ -2,5 +2,5 @@
 # Deployment, its ReplicaSets, Pods and Events, as YAML documents separated by
 # ---. Owners are linked by kind and name, and creationTimestamp is set by
 # hand, since checks depend on it. Copy a cluster.yaml from
-# scenarios/rollout-regression/eval to start. A pod's logs go in
-# logs/<pod>.txt.
+# scenarios/rollout-regression/eval to start. A container's logs go in
+# logs/<pod>/<container>.txt, the run that last ended in <container>.previous.txt.

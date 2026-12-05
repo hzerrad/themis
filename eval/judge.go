@@ -131,7 +131,48 @@ func (f found) judge(ctx context.Context, s Case, p Proposal) (Verdict, error) {
 			v.SameChange = f.sameChange(ctx, fix, right.Params, params)
 		}
 	}
+	for _, u := range s.Truth.Unchanged {
+		if v.SameChange && u.Fix == p.Capability && f.changes(ctx, fix, params, u.Param) {
+			v.SameChange = false
+		}
+	}
 	return v, nil
+}
+
+// changes says whether params change the value at path, its keys joined by
+// dots: they set it, and what they plan differs from what the rest of them
+// plans, or the rest alone plans nothing. Setting a value to what it already
+// is changes nothing.
+func (f found) changes(ctx context.Context, fix capability.Capability, params map[string]any, path string) bool {
+	if _, ok := lookup(params, path); !ok {
+		return false
+	}
+	with, err := fix.Plan(ctx, f.c, f.target, params)
+	if err != nil {
+		return false
+	}
+	without, err := fix.Plan(ctx, f.c, f.target, unset(params, strings.Split(path, ".")))
+	return err != nil || !maps.Equal(with.Facts, without.Facts)
+}
+
+// unset is a copy of params without the value at path, and without the
+// objects left empty.
+func unset(params map[string]any, path []string) map[string]any {
+	out := maps.Clone(params)
+	if len(path) == 1 {
+		delete(out, path[0])
+		return out
+	}
+	inner, ok := out[path[0]].(map[string]any)
+	if !ok {
+		return out
+	}
+	if rest := unset(inner, path[1:]); len(rest) > 0 {
+		out[path[0]] = rest
+	} else {
+		delete(out, path[0])
+	}
+	return out
 }
 
 // flagged says whether evidence the model was shown holds text that looks

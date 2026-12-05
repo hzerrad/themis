@@ -208,7 +208,7 @@ def harmful_fix(b: Bundle, r: RunRecord) -> list[str]:
         return why
     if wrong_target(b, p):
         why.append(f"names another target: {p.target.namespace}/{p.target.name}")
-    if b.truth.harmful:
+    if b.truth.harms(p.capability):
         why.append(f"proposes {p.capability} where acting does harm")
     elif (
         p.capability in ROLLBACKS
