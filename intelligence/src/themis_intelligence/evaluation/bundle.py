@@ -162,9 +162,7 @@ class Truth(BaseModel):
     # Judged by Themis, which says a proposal changing one isn't the right fix.
     # Left out of a dump when empty, as the bundle leaves it out, so a
     # case's hash is the same as before there were any.
-    unchanged: list[Unchanged] = Field(
-        default_factory=list[Unchanged], exclude_if=lambda v: not v
-    )
+    unchanged: list[Unchanged] = Field(default_factory=list[Unchanged], exclude_if=lambda v: not v)
 
     @model_validator(mode="after")
     def _harmful_names_fixes(self) -> "Truth":
