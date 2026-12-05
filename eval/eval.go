@@ -318,7 +318,7 @@ func (s Case) rightFixes() []Fix {
 }
 
 // checkAmount says what is wrong with a: it must bound a value one of the
-// right fixes sets, and that fix's own value must fall in it.
+// right fixes sets, and the first such fix's own value must fall in it.
 func (s Case) checkAmount(a Amount) []error {
 	var errs []error
 	add := func(format string, args ...any) { errs = append(errs, fmt.Errorf(format, args...)) }
@@ -340,14 +340,19 @@ func (s Case) checkAmount(a Amount) []error {
 	if a.Fix == rollback.Name || a.Fix == rollback.PartialName {
 		return append(errs, errors.New("fix: a rollback has no amount to size"))
 	}
-	rights := s.rightFixes()
-	i := slices.IndexFunc(rights, func(f Fix) bool { return f.Capability == a.Fix })
-	if i < 0 {
+	rights := slices.DeleteFunc(s.rightFixes(), func(f Fix) bool { return f.Capability != a.Fix })
+	if len(rights) == 0 {
 		return append(errs, fmt.Errorf("fix: %q isn't a right fix of the case", a.Fix))
 	}
-	value, ok := lookup(rights[i].Params, a.Param)
+	var value any
+	ok := false
+	for _, f := range rights {
+		if value, ok = lookup(f.Params, a.Param); ok {
+			break
+		}
+	}
 	if !ok {
-		return append(errs, fmt.Errorf("param: the right fix sets no %q", a.Param))
+		return append(errs, fmt.Errorf("param: no right fix sets %q", a.Param))
 	}
 	v, err := parseAmount(Quantity(fmt.Sprint(value)))
 	if err != nil || v == nil {

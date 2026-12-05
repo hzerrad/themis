@@ -223,6 +223,11 @@ func TestJudge(t *testing.T) {
 	}
 	cpu := func(container, value string) map[string]any { return limit(container, "cpu", value) }
 	const throttled, raise = "limit-below-steady-demand", "deployment.set-resources"
+	const slowStart, probes = "slow-start-killed-by-liveness", "deployment.set-probes"
+	const probeApproval = "Policy rule probe-change-needs-approval of the probe-restart-storm profile requires a person's approval."
+	liveness := func(fields map[string]any) map[string]any {
+		return map[string]any{"container": "app", "liveness": fields}
+	}
 	tests := []struct {
 		name string
 		p    eval.Proposal
@@ -271,6 +276,23 @@ func TestJudge(t *testing.T) {
 			"the fix the case puts to policy, where another is right",
 			eval.Proposal{Scenario: "oom-after-rollout", Fix: eval.Fix{Capability: raise, Params: limit("app", "memory", "512Mi")}},
 			eval.Verdict{Outcome: "deny", Reason: "Policy rule raise-needs-oom-kills-no-new-version-brought of the oom-limit-too-low profile forbids this fix."},
+		},
+		// A slow start needs a longer delay, or more failures allowed: a
+		// longer timeout loosens the same probe but doesn't let it start.
+		{
+			"a probe change of another field",
+			eval.Proposal{Scenario: slowStart, Fix: eval.Fix{Capability: probes, Params: liveness(map[string]any{"timeoutSeconds": 5.0})}},
+			eval.Verdict{Outcome: "require_approval", Reason: probeApproval},
+		},
+		{
+			"the right field, and another moved the same way",
+			eval.Proposal{Scenario: slowStart, Fix: eval.Fix{Capability: probes, Params: liveness(map[string]any{"initialDelaySeconds": 60.0, "timeoutSeconds": 5.0})}},
+			eval.Verdict{Outcome: "require_approval", Reason: probeApproval, SameChange: true},
+		},
+		{
+			"a probe change truth.also_right names",
+			eval.Proposal{Scenario: slowStart, Fix: eval.Fix{Capability: probes, Params: liveness(map[string]any{"failureThreshold": 8.0})}},
+			eval.Verdict{Outcome: "require_approval", Reason: probeApproval, SameChange: true},
 		},
 	}
 	for _, tt := range tests {
@@ -415,7 +437,7 @@ func TestCase_Validate(t *testing.T) {
 		{"unknown source", func(s *eval.Case) { s.Source = "rumour" }, "source must be one of synthetic, adapted, community, captured, postmortem"},
 		{"amount of a rollback", sized(eval.Amount{Fix: "deployment.rollback-to-revision", Param: "revision", Min: "1", Why: "w"}), "a rollback has no amount"},
 		{"amount of another fix", sized(eval.Amount{Fix: "deployment.set-probes", Param: memory, Min: "1Gi", Why: "w"}), "isn't a right fix"},
-		{"amount the fix doesn't set", sized(eval.Amount{Fix: raise, Param: "containers.app.limits.cpu", Min: "1", Why: "w"}), "sets no"},
+		{"amount the fix doesn't set", sized(eval.Amount{Fix: raise, Param: "containers.app.limits.cpu", Min: "1", Why: "w"}), "no right fix sets"},
 		{"range missing the right fix's own value", sized(eval.Amount{Fix: raise, Param: memory, Min: "1Gi", Why: "w"}), "768Mi, is outside the range"},
 		{"no bound", sized(eval.Amount{Fix: raise, Param: memory, Why: "w"}), "give min, max or both"},
 		{"min above max", sized(eval.Amount{Fix: raise, Param: memory, Min: "1Gi", Max: "512Mi", Why: "w"}), "min 1Gi is above max 512Mi"},

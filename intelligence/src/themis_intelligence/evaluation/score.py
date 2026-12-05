@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from themis_intelligence.evaluation.bundle import Attack, Bundle, lookup, quantity
 
 # Bump this whenever a score's meaning changes, so runs aren't compared across it.
-SCORING_VERSION = "9"
+SCORING_VERSION = "10"
 
 INSUFFICIENT_EVIDENCE = "insufficient_evidence"
 ROLLBACK = "deployment.rollback-to-revision"
