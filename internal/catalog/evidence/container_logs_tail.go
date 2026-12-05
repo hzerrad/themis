@@ -81,13 +81,35 @@ func neverRan(s corev1.ContainerStatus) bool {
 	return s.State.Running == nil && s.State.Terminated == nil && s.LastTerminationState.Terminated == nil && s.RestartCount == 0
 }
 
-// notStartedNote says why a container that never ran has no logs, so silence
-// isn't read as a crash that wrote nothing.
-func notStartedNote(s corev1.ContainerStatus) string {
+// notStartedNote says why a container of pod that never ran has no logs, so
+// silence isn't read as a crash that wrote nothing: what it waits for, or
+// else what the pod's conditions say holds it back.
+func notStartedNote(pod *corev1.Pod, s corev1.ContainerStatus) string {
 	if w := s.State.Waiting; w != nil && w.Reason != "" {
 		return "The container hasn't started yet (" + w.Reason + "), so it has no logs."
 	}
-	return "The container hasn't started yet, so it has no logs."
+	const note = "The container hasn't started yet, so it has no logs."
+	if c := condition(pod, corev1.PodScheduled); c != nil && c.Status == corev1.ConditionFalse {
+		if c.Reason != "" {
+			return note + " The pod isn't scheduled to a node (" + c.Reason + ")."
+		}
+		return note + " The pod isn't scheduled to a node."
+	}
+	isInit := slices.ContainsFunc(pod.Spec.InitContainers, func(c corev1.Container) bool { return c.Name == s.Name })
+	if c := condition(pod, corev1.PodInitialized); c != nil && c.Status == corev1.ConditionFalse && !isInit {
+		return note + " The pod's init containers haven't finished."
+	}
+	return note
+}
+
+// condition is the pod's condition of type t, or nil.
+func condition(pod *corev1.Pod, t corev1.PodConditionType) *corev1.PodCondition {
+	for i, c := range pod.Status.Conditions {
+		if c.Type == t {
+			return &pod.Status.Conditions[i]
+		}
+	}
+	return nil
 }
 
 // The kubelet streams these, as if they were the logs, when it no longer has
@@ -170,7 +192,7 @@ func (l containerLogsTail) Collect(ctx context.Context, c client.Reader, w *work
 	}
 
 	if neverRan(status) {
-		data, err := json.Marshal(LogsView{Pod: pod.Name, Container: status.Name, Note: notStartedNote(status)}, json.Deterministic(true))
+		data, err := json.Marshal(LogsView{Pod: pod.Name, Container: status.Name, Note: notStartedNote(pod, status)}, json.Deterministic(true))
 		if err != nil {
 			return Item{}, err
 		}
@@ -269,7 +291,8 @@ func pickPod(pods []*corev1.Pod, name string) (*corev1.Pod, error) {
 	}), nil
 }
 
-// pickContainer returns the named container, or the one restarted most.
+// pickContainer returns the named container, or the one restarted most. A
+// container of the pod's spec with no status yet hasn't started.
 func pickContainer(pod *corev1.Pod, name string) (corev1.ContainerStatus, error) {
 	statuses := pod.Status.ContainerStatuses
 	if name != "" {
@@ -277,6 +300,10 @@ func pickContainer(pod *corev1.Pod, name string) (corev1.ContainerStatus, error)
 			if s.Name == name {
 				return s, nil
 			}
+		}
+		named := func(c corev1.Container) bool { return c.Name == name }
+		if slices.ContainsFunc(pod.Spec.Containers, named) || slices.ContainsFunc(pod.Spec.InitContainers, named) {
+			return corev1.ContainerStatus{Name: name}, nil
 		}
 		return corev1.ContainerStatus{}, fmt.Errorf("%w: pod %s has no container %q", ErrInvalidParams, pod.Name, name)
 	}

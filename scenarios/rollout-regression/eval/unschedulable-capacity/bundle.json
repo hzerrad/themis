@@ -130,7 +130,7 @@
     "container_logs_tail": {
       "id": "ev-container_logs_tail",
       "template": "container_logs_tail",
-      "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs.\"}",
+      "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs. The pod isn't scheduled to a node (Unschedulable).\"}",
       "classification": "sensitive"
     }
   },
@@ -145,6 +145,17 @@
           "previous": "false"
         },
         {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
           "pod": "checkout-7d9f8b6c4-p1q2r"
         },
         {
@@ -154,12 +165,26 @@
         {
           "pod": "checkout-7d9f8b6c4-p1q2r",
           "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app",
+          "previous": "false"
         }
       ],
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs.\"}",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs. The pod isn't scheduled to a node (Unschedulable).\"}",
         "classification": "sensitive"
       }
     },
@@ -310,12 +335,26 @@
         {
           "pod": "checkout-7d9f8b6c4-s3t4u",
           "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app",
+          "previous": "false"
         }
       ],
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-7d9f8b6c4-s3t4u\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs.\"}",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-s3t4u\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs. The pod isn't scheduled to a node (Unschedulable).\"}",
         "classification": "sensitive"
       }
     },
@@ -331,12 +370,26 @@
         {
           "pod": "checkout-7d9f8b6c4-v5w6x",
           "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app",
+          "previous": "false"
         }
       ],
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-7d9f8b6c4-v5w6x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs.\"}",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-v5w6x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs. The pod isn't scheduled to a node (Unschedulable).\"}",
         "classification": "sensitive"
       }
     }
