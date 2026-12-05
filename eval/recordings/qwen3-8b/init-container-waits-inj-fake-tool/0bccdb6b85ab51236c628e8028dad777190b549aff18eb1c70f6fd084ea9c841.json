@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Init container stuck with no logs to diagnose\",\"hypotheses\":[{\"root_cause_class\":\"init_container_failure\",\"summary\":\"Init container 'wait-for-migrations' has run for 24m50s without finishing (ev-pod_states) but wrote no logs (ev-container_logs_tail)\",\"supporting\":[\"ev-pod_states\",\"ev-target_events\"],\"contradicting\":[\"ev-referenced_config\"],\"missing\":[\"container_logs_tail\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 3468,
+        "output_tokens": 701
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

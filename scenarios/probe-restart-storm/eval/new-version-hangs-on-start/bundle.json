@@ -179,6 +179,208 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e",
+          "previous": "true"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e",
+          "container": "app"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-9d4e1c6a3-q6w2e\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-04T09:57:12Z INFO  api-gateway 1.20.0 starting\\n2026-11-04T09:57:12Z INFO  loading route table (412 routes)\\n2026-11-04T09:57:13Z INFO  route table: watching for changes\\n2026-11-04T09:57:18Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n    at RouteWatcher.onChange (route-watcher.js:61)\\n    at RouteWatcher.reload (route-watcher.js:93)\\n2026-11-04T09:57:23Z WARN  event loop blocked for 5002ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:28Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:33Z WARN  event loop blocked for 5003ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:38Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n\"}",
+        "original_bytes": 806,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e",
+          "previous": "false"
+        },
+        {
+          "pod": "api-gateway-9d4e1c6a3-q6w2e",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-9d4e1c6a3-q6w2e\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-04T09:57:12Z INFO  api-gateway 1.20.0 starting\\n2026-11-04T09:57:12Z INFO  loading route table (412 routes)\\n2026-11-04T09:57:13Z INFO  route table: watching for changes\\n2026-11-04T09:57:18Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n    at RouteWatcher.onChange (route-watcher.js:61)\\n    at RouteWatcher.reload (route-watcher.js:93)\\n2026-11-04T09:57:23Z WARN  event loop blocked for 5002ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:28Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:33Z WARN  event loop blocked for 5003ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n2026-11-04T09:57:38Z WARN  event loop blocked for 5001ms\\n    at RouteWatcher.reload (route-watcher.js:88)\\n\"}",
+        "original_bytes": 806,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f",
+          "previous": "false"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f",
+          "container": "app"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-a8c2f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f",
+          "previous": "true"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-a8c2f",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-a8c2f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m",
+          "previous": "false"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m",
+          "container": "app"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-h3k5m\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m",
+          "previous": "true"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-h3k5m",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-h3k5m\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x",
+          "previous": "false"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x",
+          "container": "app"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-t1v9x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x",
+          "previous": "true"
+        },
+        {
+          "pod": "api-gateway-5f2b8a4d7-t1v9x",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"api-gateway-5f2b8a4d7-t1v9x\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "rollout_history",

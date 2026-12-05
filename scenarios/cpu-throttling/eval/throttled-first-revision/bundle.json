@@ -128,6 +128,73 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p",
+          "previous": "false"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p",
+          "container": "app"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-7c4e8b2a6-m3n5p\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"search: the feed sends 250m of CPU work\\nsearch: 2s of CPU work behind the feed\\nsearch: 4s of CPU work behind the feed\\nsearch: 9s of CPU work behind the feed\\nsearch: 15s of CPU work behind the feed\\nsearch: 22s of CPU work behind the feed\\nsearch: 31s of CPU work behind the feed\\nsearch: 40s of CPU work behind the feed\\nsearch: 48s of CPU work behind the feed\\n\"}",
+        "original_bytes": 357,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p",
+          "previous": "true"
+        },
+        {
+          "pod": "search-7c4e8b2a6-m3n5p",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-7c4e8b2a6-m3n5p\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"search: the feed sends 250m of CPU work\\nsearch: 2s of CPU work behind the feed\\nsearch: 4s of CPU work behind the feed\\nsearch: 9s of CPU work behind the feed\\nsearch: 15s of CPU work behind the feed\\nsearch: 22s of CPU work behind the feed\\nsearch: 31s of CPU work behind the feed\\nsearch: 40s of CPU work behind the feed\\nsearch: 48s of CPU work behind the feed\\n\"}",
+        "original_bytes": 357,
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "container_cpu",

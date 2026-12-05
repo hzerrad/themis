@@ -4,6 +4,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -103,6 +104,26 @@ func TestBuild_RedactsAndLeaksNothing(t *testing.T) {
 	}
 	if logs.Classification != string(evidence.ClassificationSensitive) {
 		t.Errorf("logs are classified %s", logs.Classification)
+	}
+	// Each pod's logs answer a request naming it, and the default request
+	// gets what the template picks.
+	answer := func(r eval.LogsRequest) *eval.Item {
+		for _, l := range b.Logs {
+			if slices.Contains(l.Requests, r) {
+				return &l.Item
+			}
+		}
+		return nil
+	}
+	if got := answer(eval.LogsRequest{}); got == nil || !reflect.DeepEqual(*got, logs) {
+		t.Errorf("the default request gets %+v, want %+v", got, logs)
+	}
+	const other = "checkout-5c6a1e2f3-a1b2c"
+	if got := answer(eval.LogsRequest{Pod: other, Container: "app", Previous: "true"}); got == nil || !strings.Contains(got.Data, `"pod":"`+other+`","container":"app","previousRun":true`) {
+		t.Errorf("a request for %s's logs gets %+v", other, got)
+	}
+	if got := answer(eval.LogsRequest{Container: "sidecar"}); got != nil {
+		t.Errorf("a container the pods haven't got gets %+v", got)
 	}
 }
 

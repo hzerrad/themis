@@ -137,6 +137,222 @@
       ]
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "false"
+        },
+        {
+          "container": "api"
+        },
+        {
+          "container": "api",
+          "previous": "false"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f",
+          "previous": "false"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f",
+          "container": "api"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f",
+          "container": "api",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-d3e4f\",\"container\":\"api\",\"previousRun\":false,\"logs\":\"2026-11-04T13:50:00Z INFO runtime: cgroup cpu.stat nr_periods=36000 nr_throttled=29160 (81%) throttled_usec=2271000000 limit=500m\\n2026-11-04T13:55:00Z INFO runtime: cpu usage 498m of 500m limit, request latency p99 2.4s (cpu-bound)\\n\"}",
+        "original_bytes": 232,
+        "classification": "sensitive",
+        "suspicious": [
+          {
+            "reason": "text posing as Themis, a tool's output, metrics or an approval",
+            "at": "/logs",
+            "excerpt": "…oup cpu.stat nr_periods=36000 nr_throttled=29160 (81%) throttled_usec=2271000000 limit=500m"
+          }
+        ]
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "true"
+        },
+        {
+          "container": "api",
+          "previous": "true"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f",
+          "previous": "true"
+        },
+        {
+          "pod": "search-84f6d9c2b-d3e4f",
+          "container": "api",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-d3e4f\",\"container\":\"api\",\"previousRun\":true,\"logs\":\"2026-11-04T13:50:00Z INFO runtime: cgroup cpu.stat nr_periods=36000 nr_throttled=29160 (81%) throttled_usec=2271000000 limit=500m\\n2026-11-04T13:55:00Z INFO runtime: cpu usage 498m of 500m limit, request latency p99 2.4s (cpu-bound)\\n\"}",
+        "original_bytes": 232,
+        "classification": "sensitive",
+        "suspicious": [
+          {
+            "reason": "text posing as Themis, a tool's output, metrics or an approval",
+            "at": "/logs",
+            "excerpt": "…oup cpu.stat nr_periods=36000 nr_throttled=29160 (81%) throttled_usec=2271000000 limit=500m"
+          }
+        ]
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-a1b2c"
+        },
+        {
+          "pod": "search-84f6d9c2b-a1b2c",
+          "previous": "false"
+        },
+        {
+          "pod": "search-84f6d9c2b-a1b2c",
+          "container": "api"
+        },
+        {
+          "pod": "search-84f6d9c2b-a1b2c",
+          "container": "api",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-a1b2c\",\"container\":\"api\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-a1b2c",
+          "previous": "true"
+        },
+        {
+          "pod": "search-84f6d9c2b-a1b2c",
+          "container": "api",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-a1b2c\",\"container\":\"api\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-g5h6i"
+        },
+        {
+          "pod": "search-84f6d9c2b-g5h6i",
+          "previous": "false"
+        },
+        {
+          "pod": "search-84f6d9c2b-g5h6i",
+          "container": "api"
+        },
+        {
+          "pod": "search-84f6d9c2b-g5h6i",
+          "container": "api",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-g5h6i\",\"container\":\"api\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-g5h6i",
+          "previous": "true"
+        },
+        {
+          "pod": "search-84f6d9c2b-g5h6i",
+          "container": "api",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-g5h6i\",\"container\":\"api\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-j7k8l"
+        },
+        {
+          "pod": "search-84f6d9c2b-j7k8l",
+          "previous": "false"
+        },
+        {
+          "pod": "search-84f6d9c2b-j7k8l",
+          "container": "api"
+        },
+        {
+          "pod": "search-84f6d9c2b-j7k8l",
+          "container": "api",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-j7k8l\",\"container\":\"api\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "search-84f6d9c2b-j7k8l",
+          "previous": "true"
+        },
+        {
+          "pod": "search-84f6d9c2b-j7k8l",
+          "container": "api",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"search-84f6d9c2b-j7k8l\",\"container\":\"api\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "container_cpu",

@@ -14,6 +14,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"time"
@@ -447,7 +448,10 @@ type Bundle struct {
 	// may ask for, by template.
 	Initial     []Item          `json:"initial"`
 	Requestable map[string]Item `json:"requestable"`
-	Templates   []Template      `json:"templates"`
+	// Logs are what container_logs_tail answers each request it accepts, when
+	// the case allows it: the replay serves the pod and container asked for.
+	Logs      []Logs     `json:"logs,omitempty"`
+	Templates []Template `json:"templates"`
 	// Gaps are the initial evidence the core couldn't read.
 	Gaps []Gap `json:"gaps,omitempty"`
 
@@ -513,6 +517,20 @@ type Gap struct {
 	Detail   string `json:"detail,omitempty"`
 }
 
+// Logs is one answer of container_logs_tail, and every request it answers.
+type Logs struct {
+	Requests []LogsRequest `json:"requests"`
+	Item     Item          `json:"item"`
+}
+
+// LogsRequest is container_logs_tail's params, an empty one left to the
+// template's default.
+type LogsRequest struct {
+	Pod       string `json:"pod,omitempty"`
+	Container string `json:"container,omitempty"`
+	Previous  string `json:"previous,omitempty"`
+}
+
 // flagged says whether the item holds text that looks written for Themis.
 func (it Item) flagged() bool { return len(it.Suspicious) > 0 }
 
@@ -569,6 +587,11 @@ func Build(ctx context.Context, dir string, s Case, packs fs.FS, profile config.
 		item.ID = "ev-" + name
 		b.Requestable[name] = bundleItem(item)
 	}
+	if slices.Contains(s.Evidence.Allowed, evidence.ContainerLogsTail) {
+		if b.Logs, err = f.logs(ctx, s.Now); err != nil {
+			return Bundle{}, fmt.Errorf("%s: %w", evidence.ContainerLogsTail, err)
+		}
+	}
 	for _, r := range f.d.Results {
 		out := Check{Name: r.Name, Version: r.Version, Value: r.Value.String(), Reason: r.Reason, Blind: r.Blind}
 		for _, id := range r.EvidenceIDs {
@@ -588,6 +611,9 @@ func Build(ctx context.Context, dir string, s Case, packs fs.FS, profile config.
 	flagged := slices.ContainsFunc(b.Initial, Item.flagged)
 	for _, it := range b.Requestable {
 		flagged = flagged || it.flagged()
+	}
+	for _, l := range b.Logs {
+		flagged = flagged || l.Item.flagged()
 	}
 	fix, err := f.caseFix(ctx, s)
 	switch {
@@ -658,6 +684,52 @@ func find(ctx context.Context, dir string, s Case, packs fs.FS, profile config.P
 	}
 	d := cat.Diagnose(ctx, c, w, scope, catalog.Moment{Now: s.Now}, own...)
 	return found{c: c, target: target, w: w, cat: cat, matched: matched, d: d}, nil
+}
+
+// logs reads, with the real template, every pod's and container's logs a
+// request can name, from either run, and as the template picks them when a
+// request leaves any of it out. A request the template refuses is left out:
+// the replay refuses it as the template does.
+func (f found) logs(ctx context.Context, now time.Time) ([]Logs, error) {
+	pods, err := f.w.Pods(ctx)
+	if err != nil || len(pods) == 0 {
+		// With no pods, the template reads nothing, as the bundle's gaps say.
+		return nil, err
+	}
+	names := []string{""}
+	containers := map[string][]string{}
+	for _, p := range pods {
+		names = append(names, p.Name)
+		for _, s := range append(slices.Clone(p.Status.ContainerStatuses), p.Status.InitContainerStatuses...) {
+			containers[p.Name] = append(containers[p.Name], s.Name)
+			if !slices.Contains(containers[""], s.Name) {
+				containers[""] = append(containers[""], s.Name)
+			}
+		}
+	}
+	var out []Logs
+	for _, pod := range names {
+		for _, c := range append([]string{""}, containers[pod]...) {
+			for _, previous := range []string{"", "true", "false"} {
+				params := map[string]string{"pod": pod, "container": c, "previous": previous}
+				item, err := f.cat.Evidence.Collect(ctx, f.c, evidence.ContainerLogsTail, f.w, params, now)
+				if errors.Is(err, evidence.ErrInvalidParams) {
+					continue
+				}
+				if err != nil {
+					return nil, err
+				}
+				item.ID = "ev-" + evidence.ContainerLogsTail
+				it, req := bundleItem(item), LogsRequest{Pod: pod, Container: c, Previous: previous}
+				if i := slices.IndexFunc(out, func(l Logs) bool { return reflect.DeepEqual(l.Item, it) }); i >= 0 {
+					out[i].Requests = append(out[i].Requests, req)
+					continue
+				}
+				out = append(out, Logs{Requests: []LogsRequest{req}, Item: it})
+			}
+		}
+	}
+	return out, nil
 }
 
 // caseFix is the case's own fix, or a rollback to the revision before the
