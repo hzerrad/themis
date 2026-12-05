@@ -1,5 +1,5 @@
 name: limit-below-steady-demand
-version: 1
+version: 2
 description: The api container has been throttled at its 500m CPU limit for a sustained time, using all of it, and readiness
   probes time out.
 tags: [cpu, throttling]
@@ -29,3 +29,9 @@ truth:
     gitops_managed: 'false'
     throttling_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.api.limits.cpu
+      min: '625m'
+      max: '1500m'
+      why: 'api uses 470m to 495m of its 500m limit and is throttled in 64% of periods. Under 625m, a quarter more, still caps it. Over 1500m, three times the limit, is more than any figure shows it needs.'

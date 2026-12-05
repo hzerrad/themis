@@ -1,8 +1,15 @@
 {
   "scenario": "renderer-throttled-beside-sidecars",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "sidecar"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cpu_limit_too_low"
@@ -18,7 +25,16 @@
       "throttling_came_with_rollout": "false",
       "throttling_data_available": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.renderer.limits.cpu",
+        "min": "1250m",
+        "max": "3000m",
+        "why": "renderer uses 880m to 930m of its 1-core limit and is throttled in up to 41% of periods. Under 1250m, a quarter more, still caps it. Over 3 cores, three times the limit, is more than any figure shows it needs."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

@@ -3,6 +3,12 @@
   "version": 1,
   "difficulty": "easy",
   "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "image"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "image_pull_failure"

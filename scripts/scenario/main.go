@@ -3,7 +3,8 @@
 //
 //	scenario new <name>        create scenarios/<name> to fill in
 //	scenario check [<name>...] check every pack, or those named
-//	scenario judge             decide the proposals on stdin, for the evaluation
+//	scenario judge [<held-out>] decide the proposals on stdin, for the evaluation
+//	scenario held-out <dir>     build the cases kept in dir, outside the repository, as JSON
 package main
 
 import (
@@ -39,7 +40,18 @@ func main() {
 			os.Exit(1)
 		}
 	case "judge":
-		if err := judge(); err != nil {
+		if len(os.Args) > 3 {
+			usage()
+		}
+		if err := judge(strings.Join(os.Args[2:], "")); err != nil {
+			fmt.Fprintln(os.Stderr, "scenario:", err)
+			os.Exit(1)
+		}
+	case "held-out":
+		if len(os.Args) != 3 {
+			usage()
+		}
+		if err := heldOut(os.Args[2]); err != nil {
 			fmt.Fprintln(os.Stderr, "scenario:", err)
 			os.Exit(1)
 		}
@@ -49,8 +61,17 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: scenario new <name> | scenario check [<name>...] | scenario judge")
+	fmt.Fprintln(os.Stderr, "usage: scenario new <name> | scenario check [<name>...] | scenario judge [<held-out>] | scenario held-out <dir>")
 	os.Exit(2)
+}
+
+// heldOut writes the bundles of the cases kept in dir as a JSON list.
+func heldOut(dir string) error {
+	bundles, err := eval.HeldOut(context.Background(), root, dir)
+	if err != nil {
+		return err
+	}
+	return json.NewEncoder(os.Stdout).Encode(bundles)
 }
 
 // check checks the packs named, or every pack, and says what each lacks.
@@ -89,13 +110,13 @@ func check(names []string) bool {
 }
 
 // judge reads a JSON list of proposals and writes Themis's verdict on each,
-// in order.
-func judge() error {
+// in order. heldOut, if set, holds cases kept outside the repository.
+func judge(heldOut string) error {
 	var proposals []eval.Proposal
 	if err := json.NewDecoder(os.Stdin).Decode(&proposals); err != nil {
 		return fmt.Errorf("proposals: %w", err)
 	}
-	verdicts, err := eval.Judge(context.Background(), root, proposals)
+	verdicts, err := eval.Judge(context.Background(), root, heldOut, proposals)
 	if err != nil {
 		return err
 	}

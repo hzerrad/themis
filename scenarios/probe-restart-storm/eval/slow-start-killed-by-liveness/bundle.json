@@ -1,8 +1,15 @@
 {
   "scenario": "slow-start-killed-by-liveness",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probe-restart-storm",
+    "act",
+    "startup"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "probe_too_strict_for_startup"
@@ -15,7 +22,16 @@
       "probe_kills": "true",
       "probe_timeouts": "false"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-probes",
+        "param": "liveness.initialDelaySeconds",
+        "min": "30",
+        "max": "120",
+        "why": "with a 10-second period and 3 failures allowed, the kill comes 20 seconds after the delay, and the start takes about 40. Under 30 kills it before it is up. Over 120, three times the start, leaves a hung start unchecked."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

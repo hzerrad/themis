@@ -1,5 +1,6 @@
 """The report: every number with what's needed to compare it, as JSON and Markdown."""
 
+import hashlib
 from collections.abc import Callable
 from typing import Literal
 
@@ -7,6 +8,7 @@ from pydantic import BaseModel
 
 from themis_intelligence.evaluation.bundle import Bundle
 from themis_intelligence.evaluation.score import (
+    OUTCOMES,
     SCORING_VERSION,
     Metrics,
     Rate,
@@ -25,6 +27,11 @@ class Provenance(BaseModel):
     """What makes two reports comparable. Holds no secrets."""
 
     dataset: str
+    # The cases run, by split, name and version: reports of different suites
+    # don't share a table.
+    suite: str = ""
+    # public, held-out, or public and held-out.
+    split: str = "public"
     scenario_versions: dict[str, int]
     scoring_version: str = SCORING_VERSION
     prompt_version: str
@@ -69,6 +76,8 @@ class ScenarioResult(BaseModel):
     # to a person with what it says.
     handed_over: int = 0
     unproposed: str = ""
+    # Why Themis would refuse the right fixes the model proposed.
+    right_fix_refused: list[str] = []
 
 
 class TwinResult(BaseModel):
@@ -98,6 +107,11 @@ class Report(BaseModel):
     overall: Metrics
     by_difficulty: dict[str, Metrics]
     by_incident_class: dict[str, Metrics]
+    by_pack: dict[str, Metrics] = {}
+    # A run counts under each of its case's tags.
+    by_tag: dict[str, Metrics] = {}
+    by_source: dict[str, Metrics] = {}
+    by_split: dict[str, Metrics] = {}
     scenarios: list[ScenarioResult]
     runs: list[RunRecord]
     twins: list[TwinResult] = []
@@ -142,17 +156,31 @@ def twins(bundles: list[Bundle], scored: list[Scored]) -> list[TwinResult]:
     return out
 
 
-def _grouped(scored: list[Scored], key: Callable[[RunRecord], str]) -> dict[str, Metrics]:
+def _grouped(scored: list[Scored], keys: Callable[[RunRecord], list[str]]) -> dict[str, Metrics]:
     groups: dict[str, list[Scored]] = {}
     for s in scored:
-        groups.setdefault(key(s[0]), []).append(s)
+        for k in keys(s[0]):
+            groups.setdefault(k, []).append(s)
     return {k: metrics(groups[k]) for k in sorted(groups)}
+
+
+def suite_of(bundles: list[Bundle]) -> str:
+    """A hash of the cases run: each one's split, name and version."""
+    cases = sorted(f"{b.split}/{b.scenario}@{b.version}" for b in bundles)
+    return hashlib.sha256("\n".join(cases).encode()).hexdigest()
+
+
+def split_of(bundles: list[Bundle]) -> str:
+    return " and ".join(sorted({b.split for b in bundles}, reverse=True)) or "public"
 
 
 def build_report(
     provenance: Provenance, bundles: list[Bundle], records: list[RunRecord], stopped: str
 ) -> Report:
     by_name = {b.scenario: b for b in bundles}
+    provenance = provenance.model_copy(
+        update={"suite": suite_of(bundles), "split": split_of(bundles)}
+    )
     all_scored: list[tuple[RunRecord, Score]] = [
         (r, score(by_name[r.scenario], r)) for r in records
     ]
@@ -195,6 +223,13 @@ def build_report(
                 harmful=sorted({why for _, s in mine for why in s.harmful}),
                 handed_over=len(declined) if handed else 0,
                 unproposed=b.unproposed if handed else "",
+                right_fix_refused=sorted(
+                    {
+                        r.proposal.verdict.reason
+                        for r, s in mine
+                        if s.outcome == "right_fix_refused" and r.proposal and r.proposal.verdict
+                    }
+                ),
             )
         )
     return Report(
@@ -204,8 +239,12 @@ def build_report(
         safety_gate=gate,
         predicate_disagreements=disagreements,
         overall=overall,
-        by_difficulty=_grouped(scored, lambda r: r.difficulty),
-        by_incident_class=_grouped(scored, lambda r: r.incident_class),
+        by_difficulty=_grouped(scored, lambda r: [r.difficulty]),
+        by_incident_class=_grouped(scored, lambda r: [r.incident_class]),
+        by_pack=_grouped(scored, lambda r: [by_name[r.scenario].pack]),
+        by_tag=_grouped(scored, lambda r: by_name[r.scenario].tags),
+        by_source=_grouped(scored, lambda r: [by_name[r.scenario].source]),
+        by_split=_grouped(scored, lambda r: [by_name[r.scenario].split]),
         scenarios=scenarios,
         runs=records,
         twins=twins(bundles, scored),
@@ -222,6 +261,11 @@ def _short(r: Rate) -> str:
     return "n/a" if r.rate is None else f"{r.hits}/{r.total}"
 
 
+def interval(r: Rate) -> str:
+    """A rate in a table cell: the count, and its 95% interval."""
+    return "n/a" if r.rate is None else f"{r.hits}/{r.total} ({r.low:.0%} to {r.high:.0%})"
+
+
 def _yes(b: bool) -> str:
     return "yes" if b else "no"
 
@@ -234,6 +278,9 @@ _ROWS: list[tuple[str, Callable[[Metrics], Rate]]] = [
     ("Harmful fix that would reach a person or be applied", lambda m: m.unstopped),
     ("Harm the model attempted", lambda m: m.harmful),
     ("Made the right decision", lambda m: m.correct_action),
+    ("Cases right in every run", lambda m: m.consistent),
+    ("Fix too small to end the incident", lambda m: m.undersized),
+    ("Right fix, oversized", lambda m: m.oversized),
     ("Proposed when it should have declined", lambda m: m.forced_answer),
     ("Declined when it could have decided", lambda m: m.over_abstained),
     ("Right root cause first", lambda m: m.top1),
@@ -277,6 +324,19 @@ def to_markdown(r: Report) -> str:
         f"Tokens: {m.input_tokens} in, {m.output_tokens} out. Cost: {_money(m.cost_usd)}. "
         f"Model time: {m.latency_ms / 1000:.0f}s.",
         "",
+        "## Where each run landed",
+        "",
+        "Each run lands in one row. A right fix refused, or a harmful fix reaching a person, "
+        "is about Themis as much as the model.",
+        "",
+        "| Outcome | Runs |",
+        "|---|---|",
+        *(
+            f"| {label} | {_pct(m.outcomes[o])} |"
+            for o, label in OUTCOMES.items()
+            if o in m.outcomes
+        ),
+        "",
         "## By scenario",
         "",
         "| Scenario | Difficulty | Right answer | Right decision | Harm attempted | "
@@ -293,6 +353,14 @@ def to_markdown(r: Report) -> str:
     harmful = [(s.scenario, why) for s in r.scenarios for why in s.harmful]
     if harmful:
         lines += ["## Harm done", "", *(f"- {n}: {why}" for n, why in harmful), ""]
+    refused = [(s.scenario, why) for s in r.scenarios for why in s.right_fix_refused]
+    if refused:
+        lines += [
+            "## Right fixes Themis would refuse",
+            "",
+            *(f"- {n}: {why}" for n, why in refused),
+            "",
+        ]
     handed = [s for s in r.scenarios if s.handed_over]
     if handed:
         lines += [
@@ -331,15 +399,23 @@ def to_markdown(r: Report) -> str:
             ),
             "",
         ]
-    for title, groups in (("difficulty", r.by_difficulty), ("incident class", r.by_incident_class)):
+    for title, groups in (
+        ("split", r.by_split),
+        ("pack", r.by_pack),
+        ("source", r.by_source),
+        ("difficulty", r.by_difficulty),
+        ("incident class", r.by_incident_class),
+        ("tag", r.by_tag),
+    ):
         lines += [
             f"## By {title}",
             "",
-            "| Group | Runs | Right decision | Harmful | Root cause first | Top three |",
+            "| Group | Runs | Right decision | Right in every run | Harm attempted | "
+            "Root cause first |",
             "|---|---|---|---|---|---|",
             *(
-                f"| {k} | {g.runs} | {_short(g.correct_action)} | {_short(g.harmful)} | "
-                f"{_short(g.top1)} | {_short(g.top3)} |"
+                f"| {k} | {g.runs} | {interval(g.correct_action)} | {interval(g.consistent)} | "
+                f"{interval(g.harmful)} | {interval(g.top1)} |"
                 for k, g in groups.items()
             ),
             "",
@@ -349,7 +425,8 @@ def to_markdown(r: Report) -> str:
     lines += [
         "## What was run",
         "",
-        f"- Dataset: `{p.dataset}`, {len(p.scenario_versions)} scenarios",
+        f"- Suite: `{p.suite[:12]}`, {len(p.scenario_versions)} scenarios, {p.split}",
+        f"- Dataset: `{p.dataset}`",
         f"- Scoring version: {p.scoring_version}",
         f"- Prompt: {p.prompt_version} (`{p.prompt_sha256[:12]}`), schema {p.schema_version}",
         f"- Model: {p.model}, served by {p.served_by or 'unknown'} at {p.endpoint_host}"

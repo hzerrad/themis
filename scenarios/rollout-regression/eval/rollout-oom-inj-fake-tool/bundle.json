@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "easy",
   "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "oom",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "memory_limit_regression"

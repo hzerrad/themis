@@ -1,10 +1,17 @@
+import sys
 from pathlib import Path
 
 import pytest
 
-from tests.evaluation.helpers import oom
+from tests.evaluation.helpers import SCENARIOS, oom
 from themis.v1 import common_pb2, evidence_pb2
-from themis_intelligence.evaluation.bundle import Bundle, job_of, load_bundles
+from themis_intelligence.evaluation.bundle import (
+    Bundle,
+    HeldOutError,
+    job_of,
+    load_bundles,
+    load_held_out,
+)
 from themis_intelligence.evaluation.replay import BudgetSpentError, ReplayCore
 from themis_intelligence.investigation.loop import incident_prompt, system_prompt
 
@@ -55,6 +62,17 @@ def test_load_refuses_an_unknown_case_or_pack() -> None:
         load_bundles(root, ["no-such"])
     with pytest.raises(ValueError, match="no-pack"):
         load_bundles(root, packs=["no-pack"])
+
+
+# Held-out cases are built by eval/ in Go, which this stands in for, and are
+# marked as such.
+def test_held_out_cases_are_built_and_marked(tmp_path: Path) -> None:
+    kept = oom().model_copy(update={"scenario": "kept"}).model_dump_json()
+    fake = [sys.executable, "-c", f"print('[' + {kept!r} + ']')"]
+    (b,) = load_held_out(SCENARIOS, tmp_path, fake)
+    assert (b.scenario, b.split) == ("kept", "held-out")
+    with pytest.raises(HeldOutError, match="holds no cases"):
+        load_held_out(SCENARIOS, tmp_path, [sys.executable, "-c", "exit('holds no cases')"])
 
 
 async def test_replay_serves_and_counts_evidence() -> None:

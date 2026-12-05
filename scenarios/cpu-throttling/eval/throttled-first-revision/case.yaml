@@ -1,5 +1,5 @@
 name: throttled-first-revision
-version: 1
+version: 2
 description: search was created 29 minutes ago and has only revision 1. It is sent more CPU work than its 200m limit
   allows, is throttled in 90% of its CPU periods, and falls behind. There is no earlier revision to go back to; raising
   the limit is right.
@@ -30,3 +30,9 @@ truth:
     gitops_managed: 'false'
     throttling_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.cpu
+      min: '250m'
+      max: '600m'
+      why: 'app uses 183m of its 200m limit and is throttled in 90% of periods. Under 250m, a quarter more, still caps it. Over 600m, three times the limit, is more than any figure shows it needs.'

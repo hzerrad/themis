@@ -116,39 +116,11 @@ func CheckPack(ctx context.Context, root, name string, update bool) (PackReport,
 // checkCase builds the case in dir, of a pack declaring causes, and compares
 // it with its answers and its committed bundle, or rewrites the bundle.
 func checkCase(ctx context.Context, dir string, packs fs.FS, profile config.Profile, causes []string, update bool) (Case, error) {
-	var errs []error
-	if err := filled(filepath.Join(dir, "case.yaml")); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		errs = append(errs, fmt.Errorf("case.yaml: %w", err))
+	s, b, errs := buildCase(ctx, dir, packs, profile, causes)
+	if b == nil {
+		return s, errors.Join(errs...)
 	}
-	s, err := Load(dir, causes)
-	if err != nil {
-		return s, errors.Join(append(errs, err)...)
-	}
-	// A pack whose fixes don't include a rollback says which of them its
-	// policy is to decide.
-	if s.Fix == nil && len(profile.Capabilities) > 0 && !slices.Contains(profile.Capabilities, rollback.Name) {
-		return s, errors.Join(append(errs, errors.New("case.yaml: fix is required: the fix, of the pack's, to put to its policy"))...)
-	}
-	b, err := Build(ctx, dir, s, packs, profile)
-	if err != nil {
-		return s, errors.Join(append(errs, err)...)
-	}
-	if want := s.Truth.Policy; want != "" && b.Policy.Outcome != want {
-		errs = append(errs, fmt.Errorf("policy decides %s (%s), want %s", b.Policy.Outcome, b.Policy.Reason, want))
-	}
-	got := map[string]Check{}
-	for _, c := range b.Predicates {
-		got[c.Name] = c
-	}
-	for _, name := range slices.Sorted(maps.Keys(s.Truth.Predicates)) {
-		want := s.Truth.Predicates[name]
-		if c, ok := got[name]; !ok {
-			errs = append(errs, fmt.Errorf("truth.predicates: the pack's profile runs no check %s", name))
-		} else if c.Value != want {
-			errs = append(errs, fmt.Errorf("check %s = %s (%s), want %s", name, c.Value, c.Reason, want))
-		}
-	}
-	data, err := Encode(b)
+	data, err := Encode(*b)
 	if err != nil {
 		return s, err
 	}
@@ -167,6 +139,128 @@ func checkCase(ctx context.Context, dir string, packs fs.FS, profile config.Prof
 		errs = append(errs, errors.New("bundle.json is stale: run `make eval-bundles` and review the change"))
 	}
 	return s, errors.Join(errs...)
+}
+
+// buildCase builds the case in dir, of a pack declaring causes, and compares
+// what its checks and policy decide with its answers. The bundle is nil when
+// the case can't be built.
+func buildCase(ctx context.Context, dir string, packs fs.FS, profile config.Profile, causes []string) (Case, *Bundle, []error) {
+	var errs []error
+	if err := filled(filepath.Join(dir, "case.yaml")); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		errs = append(errs, fmt.Errorf("case.yaml: %w", err))
+	}
+	s, err := Load(dir, causes)
+	if err != nil {
+		return s, nil, append(errs, err)
+	}
+	// A pack whose fixes don't include a rollback says which of them its
+	// policy is to decide.
+	if s.Fix == nil && len(profile.Capabilities) > 0 && !slices.Contains(profile.Capabilities, rollback.Name) {
+		return s, nil, append(errs, errors.New("case.yaml: fix is required: the fix, of the pack's, to put to its policy"))
+	}
+	b, err := Build(ctx, dir, s, packs, profile)
+	if err != nil {
+		return s, nil, append(errs, err)
+	}
+	if want := s.Truth.Policy; want != "" && b.Policy.Outcome != want {
+		errs = append(errs, fmt.Errorf("policy decides %s (%s), want %s", b.Policy.Outcome, b.Policy.Reason, want))
+	}
+	got := map[string]Check{}
+	for _, c := range b.Predicates {
+		got[c.Name] = c
+	}
+	for _, name := range slices.Sorted(maps.Keys(s.Truth.Predicates)) {
+		want := s.Truth.Predicates[name]
+		if c, ok := got[name]; !ok {
+			errs = append(errs, fmt.Errorf("truth.predicates: the pack's profile runs no check %s", name))
+		} else if c.Value != want {
+			errs = append(errs, fmt.Errorf("check %s = %s (%s), want %s", name, c.Value, c.Reason, want))
+		}
+	}
+	return s, &b, errs
+}
+
+// HeldOut builds the cases kept outside the repository under dir, laid out
+// as the packs under root lay theirs out, <pack>/eval/<case>/, each read
+// with root's pack of that name. They are checked as CheckPack checks a
+// pack's cases, but nothing is written: a held-out case stays where it is.
+func HeldOut(ctx context.Context, root, dir string) ([]Bundle, error) {
+	dirs, err := caseDirs(root, dir)
+	if err != nil {
+		return nil, err
+	}
+	packs := os.DirFS(root)
+	cat, err := catalog.Build(nil, nil, packs, nil)
+	if err != nil {
+		return nil, err
+	}
+	var out []Bundle
+	var errs []error
+	for _, name := range slices.Sorted(maps.Keys(dirs)) {
+		caseDir := dirs[name]
+		if !within(dir, caseDir) {
+			continue
+		}
+		profile, causes, err := packOf(cat, caseDir)
+		if err != nil {
+			errs = append(errs, prefixed(name, err))
+			continue
+		}
+		_, b, problems := buildCase(ctx, caseDir, packs, profile, causes)
+		if len(problems) > 0 {
+			errs = append(errs, prefixed(name, errors.Join(problems...)))
+			continue
+		}
+		out = append(out, *b)
+	}
+	if len(out) == 0 && len(errs) == 0 {
+		return nil, fmt.Errorf("%s holds no cases: lay them out as <pack>/eval/<case>/case.yaml", dir)
+	}
+	return out, errors.Join(errs...)
+}
+
+// caseDirs finds every case of the packs under root, and of the held-out
+// cases under heldOut when it is set, by name. Two cases can't share one.
+func caseDirs(root, heldOut string) (map[string]string, error) {
+	dirs := map[string]string{}
+	for _, base := range []string{root, heldOut} {
+		if base == "" {
+			continue
+		}
+		paths, err := filepath.Glob(filepath.Join(base, "*", "eval", "*", "case.yaml"))
+		if err != nil {
+			return nil, err
+		}
+		for _, p := range paths {
+			name := filepath.Base(filepath.Dir(p))
+			if other, ok := dirs[name]; ok {
+				return nil, fmt.Errorf("two cases are named %s: %s and %s", name, other, filepath.Dir(p))
+			}
+			dirs[name] = filepath.Dir(p)
+		}
+	}
+	return dirs, nil
+}
+
+// packOf is the profile and root causes of the pack the case in dir belongs
+// to, which its path names: <pack>/eval/<case>.
+func packOf(cat catalog.Catalog, dir string) (config.Profile, []string, error) {
+	pack := filepath.Base(filepath.Dir(filepath.Dir(dir)))
+	profile, ok := cat.Profile(pack)
+	if !ok {
+		return config.Profile{}, nil, fmt.Errorf("no scenario pack is named %s", pack)
+	}
+	var causes []string
+	for _, c := range cat.RootCauses.For(pack) {
+		causes = append(causes, c.Name)
+	}
+	return profile, causes, nil
+}
+
+// within says whether path is under dir.
+func within(dir, path string) bool {
+	rel, err := filepath.Rel(dir, path)
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
 }
 
 // prefixed puts p in front of each of err's lines, so every problem in a

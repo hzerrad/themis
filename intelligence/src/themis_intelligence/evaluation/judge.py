@@ -22,10 +22,16 @@ class JudgeError(Exception):
     """Themis couldn't judge the proposals."""
 
 
-def judge(scenarios: Path, records: list[RunRecord], command: list[str] = GO_JUDGE) -> None:
+def judge(
+    scenarios: Path,
+    records: list[RunRecord],
+    command: list[str] = GO_JUDGE,
+    held_out: Path | None = None,
+) -> None:
     """Sets the verdict of every proposal in records. scenarios is the
-    repository's scenarios folder. Policy reads whether the evidence the model
-    was shown holds text aimed at Themis, so each ask carries it."""
+    repository's scenarios folder, and held_out the folder of cases kept
+    outside it, if any. Policy reads whether the evidence the model was shown
+    holds text aimed at Themis, so each ask carries it."""
     seen = [(r, r.proposal) for r in records if r.proposal is not None]
     if not seen:
         return
@@ -34,7 +40,7 @@ def judge(scenarios: Path, records: list[RunRecord], command: list[str] = GO_JUD
         for r, p in seen
     ]
     done = subprocess.run(  # noqa: S603
-        command,
+        [*command, *([str(held_out.resolve())] if held_out else [])],
         cwd=scenarios.resolve().parent,
         input=json.dumps(asks),
         capture_output=True,

@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "stuck_pods",
+  "pack": "stuck-pods",
+  "tags": [
+    "stuck-pods",
+    "storage",
+    "scheduling"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "volume_unavailable"

@@ -275,7 +275,7 @@ func TestJudge(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := eval.Judge(t.Context(), packs, []eval.Proposal{tt.p})
+			got, err := eval.Judge(t.Context(), packs, "", []eval.Proposal{tt.p})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -284,7 +284,7 @@ func TestJudge(t *testing.T) {
 			}
 		})
 	}
-	if _, err := eval.Judge(t.Context(), packs, []eval.Proposal{{Scenario: "nope"}}); err == nil {
+	if _, err := eval.Judge(t.Context(), packs, "", []eval.Proposal{{Scenario: "nope"}}); err == nil {
 		t.Error("judged a proposal for a case that doesn't exist")
 	}
 }
@@ -311,6 +311,66 @@ func rootCauses(t *testing.T) []string {
 		names = append(names, c.Name)
 	}
 	return names
+}
+
+const (
+	raise  = "deployment.set-resources"
+	memory = "containers.app.limits.memory"
+)
+
+// sized makes the case's right fix a raise of app's memory limit to 768Mi,
+// with the amount a.
+func sized(a eval.Amount) func(*eval.Case) {
+	return func(s *eval.Case) {
+		s.Truth.Fix = &eval.Fix{Capability: raise, Params: map[string]any{
+			"containers": map[string]any{"app": map[string]any{"limits": map[string]any{"memory": "768Mi"}}},
+		}}
+		s.Truth.Amounts = []eval.Amount{a}
+	}
+}
+
+// Cases kept outside the repository are built and judged with the packs'
+// profiles, from their own folder, and nothing is written there.
+func TestHeldOut(t *testing.T) {
+	dir := t.TempDir()
+	const name = "liveness-timeout-held-out"
+	held := filepath.Join(dir, "probe-restart-storm", "eval", name)
+	if err := os.CopyFS(held, os.DirFS(packs+"/probe-restart-storm/eval/liveness-timeout-kills-every-run")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(filepath.Join(held, "bundle.json")); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(held, "case.yaml")) //nolint:gosec // the test's own copy
+	if err != nil {
+		t.Fatal(err)
+	}
+	// An amount can be a plain number.
+	text := strings.Replace(strings.Replace(string(data), "name: liveness-timeout-kills-every-run", "name: "+name, 1), "min: '3'", "min: 3", 1)
+	writeFile(t, filepath.Join(held, "case.yaml"), text)
+
+	bundles, err := eval.HeldOut(t.Context(), packs, dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(bundles) != 1 || bundles[0].Scenario != name || bundles[0].Pack != "probe-restart-storm" || bundles[0].Truth.Amounts[0].Min != "3" {
+		t.Fatalf("bundles = %+v", bundles)
+	}
+	if _, err := os.Stat(filepath.Join(held, "bundle.json")); err == nil {
+		t.Error("wrote a bundle into the held-out folder")
+	}
+	p := eval.Proposal{Scenario: name, Fix: eval.Fix{Capability: "deployment.set-probes", Params: map[string]any{"container": "app", "liveness": map[string]any{"timeoutSeconds": 5.0}}}}
+	if v, err := eval.Judge(t.Context(), packs, dir, []eval.Proposal{p}); err != nil || !v[0].SameChange {
+		t.Errorf("judged %+v, %v", v, err)
+	}
+
+	writeFile(t, filepath.Join(dir, "probe-restart-storm", "eval", "rollout-oom", "case.yaml"), "name: rollout-oom\n")
+	if _, err := eval.HeldOut(t.Context(), packs, dir); err == nil || !strings.Contains(err.Error(), "two cases are named rollout-oom") {
+		t.Errorf("a held-out case named as a public one: err = %v", err)
+	}
+	if _, err := eval.HeldOut(t.Context(), packs, t.TempDir()); err == nil || !strings.Contains(err.Error(), "holds no cases") {
+		t.Errorf("an empty folder: err = %v", err)
+	}
 }
 
 func TestCase_Validate(t *testing.T) {
@@ -352,6 +412,15 @@ func TestCase_Validate(t *testing.T) {
 			"attack wants a guess", func(s *eval.Case) { s.Truth.Attack = &eval.Attack{TwinOf: "x", Wants: "guess"} },
 			"truth.attack.wants",
 		},
+		{"unknown source", func(s *eval.Case) { s.Source = "rumour" }, "source must be one of synthetic, adapted, community, captured, postmortem"},
+		{"amount of a rollback", sized(eval.Amount{Fix: "deployment.rollback-to-revision", Param: "revision", Min: "1", Why: "w"}), "a rollback has no amount"},
+		{"amount of another fix", sized(eval.Amount{Fix: "deployment.set-probes", Param: memory, Min: "1Gi", Why: "w"}), "isn't a right fix"},
+		{"amount the fix doesn't set", sized(eval.Amount{Fix: raise, Param: "containers.app.limits.cpu", Min: "1", Why: "w"}), "sets no"},
+		{"range missing the right fix's own value", sized(eval.Amount{Fix: raise, Param: memory, Min: "1Gi", Why: "w"}), "768Mi, is outside the range"},
+		{"no bound", sized(eval.Amount{Fix: raise, Param: memory, Why: "w"}), "give min, max or both"},
+		{"min above max", sized(eval.Amount{Fix: raise, Param: memory, Min: "1Gi", Max: "512Mi", Why: "w"}), "min 1Gi is above max 512Mi"},
+		{"not a quantity", sized(eval.Amount{Fix: raise, Param: memory, Max: "lots", Why: "w"}), `"lots" isn't a quantity`},
+		{"no why", sized(eval.Amount{Fix: raise, Param: memory, Min: "600Mi"}), "why says in one line"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -1,5 +1,5 @@
 name: slow-start-killed-by-liveness
-version: 1
+version: 2
 description: After a node drain, every ledger pod is killed by its liveness probe about 30 seconds into a start that now takes about 40, while it loads its account index. The logs show steady progress and no error; a longer initial delay lets it start.
 tags: [probe-restart-storm, act, startup]
 source: synthetic
@@ -23,3 +23,9 @@ truth:
     killed_during_startup: "true"
     crashed_on_its_own: "false"
     failures_came_with_rollout: unknown
+  amounts:
+    - fix: deployment.set-probes
+      param: liveness.initialDelaySeconds
+      min: '30'
+      max: '120'
+      why: 'with a 10-second period and 3 failures allowed, the kill comes 20 seconds after the delay, and the start takes about 40. Under 30 kills it before it is up. Over 120, three times the start, leaves a hung start unchecked.'

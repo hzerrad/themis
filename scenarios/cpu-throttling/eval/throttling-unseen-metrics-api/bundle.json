@@ -3,6 +3,13 @@
   "version": 2,
   "difficulty": "hard",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "missing-evidence"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "insufficient_evidence"

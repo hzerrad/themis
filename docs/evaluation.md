@@ -73,7 +73,8 @@ Between the three commits, Themis changed how it reads replies (over-long notes 
 ## Limits
 
 - **Scored before the right fix and the tested fix were told apart.** `oom-after-rollout` puts a raise to policy, to see it refused, and calls a rollback right. Until scoring version 7 the case named only the raise, so a model that rolled back there was counted wrong. The earlier table was scored that way; the case now names the rollback as its right fix in `truth.fix`.
-- **One run per case.** The intervals in each model's report are wide; a difference of a case or two between models is not meaningful.
+- **Scored before amounts were.** Until scoring version 9, the values a right fix set weren't scored. Since then, a case whose right fix sets an amount, such as a new memory limit, gives its right range: less is the wrong decision, more is right but counted as oversized. Replayed with version 9, the baseline's saved replies still make the right decision in 63 of 91 cases: none of its fixes is too small, and none is oversized. Reports now also show where each run landed, such as a right fix Themis would refuse, and break the results down by pack, source and split.
+- **One run per case.** The intervals in each model's report are wide; a difference of a case or two between models is not meaningful. With several runs per case, a report also shows how many cases were right in every run.
 - **Synthetic cases.** They are written to be realistic, and include look-alikes and attacks, but they are not production incidents.
 - **qwen3 14B was not at its best:** part of it ran on the CPU, which made it slow and may have cost it some answers. A run with a smaller context, entirely on the GPU, is still to do.
 - **Not every model was run:** gpt-oss 20B and qwen3 32B are still to do.

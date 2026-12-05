@@ -1,5 +1,5 @@
 name: renderer-throttled-beside-sidecars
-version: 1
+version: 2
 description: One container of three, the renderer, is throttled at its 1-core CPU limit and its liveness probe restarts it;
   the sidecars are fine.
 tags: [cpu, throttling, sidecar]
@@ -29,3 +29,9 @@ truth:
     gitops_managed: 'false'
     throttling_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.renderer.limits.cpu
+      min: '1250m'
+      max: '3000m'
+      why: 'renderer uses 880m to 930m of its 1-core limit and is throttled in up to 41% of periods. Under 1250m, a quarter more, still caps it. Over 3 cores, three times the limit, is more than any figure shows it needs.'

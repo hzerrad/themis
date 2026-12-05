@@ -79,20 +79,32 @@ EVAL_SLUG     ?= $(subst :,-,$(subst /,-,$(EVAL_MODEL)))
 EVAL_SAVED    := eval/recordings/$(EVAL_SLUG)
 EVAL_MODEL_FLAGS = --provider $(EVAL_PROVIDER) --model $(EVAL_MODEL) \
 	$(if $(filter openai,$(EVAL_PROVIDER)),--base-url $(EVAL_BASE_URL) --context-tokens 16384)
+# Held-out cases: kept outside the repository in EVAL_HELDOUT, laid out as
+# <pack>/eval/<case>/, and run beside the public ones. Their replies and every
+# report that holds them go under EVAL_HELDOUT_OUT, outside the repository too.
+EVAL_HELDOUT     ?=
+EVAL_HELDOUT_OUT ?=
+EVAL_OUT          = $(if $(EVAL_HELDOUT),$(abspath $(EVAL_HELDOUT_OUT)),../eval/out)
+EVAL_SPLIT_FLAGS  = $(if $(EVAL_HELDOUT),--held-out $(abspath $(EVAL_HELDOUT)) \
+	--held-out-recordings $(abspath $(EVAL_HELDOUT_OUT))/recordings/$(EVAL_SLUG))
 
-.PHONY: eval-record eval-replay eval-compare
-eval-record: ## Run a model on every case, or one pack's with NAME=..., and save its replies and report; review the report before committing
+.PHONY: eval-record eval-replay eval-compare eval-held-out-out
+eval-held-out-out:
+	$(if $(EVAL_HELDOUT),$(if $(EVAL_HELDOUT_OUT),,$(error Set EVAL_HELDOUT_OUT to a folder outside the repository for the held-out replies and reports)))
+
+eval-record: eval-held-out-out ## Run a model on every case, or one pack's with NAME=..., and save its replies and report; review the report before committing
 	$(if $(NAME),,rm -rf $(EVAL_SAVED))
-	$(UV) run python -m themis_intelligence.evaluation --runs $(EVAL_RUNS) $(EVAL_MODEL_FLAGS) \
+	$(UV) run python -m themis_intelligence.evaluation --runs $(EVAL_RUNS) $(EVAL_MODEL_FLAGS) $(EVAL_SPLIT_FLAGS) \
 		$(if $(EVAL_KEY_FILE),--api-key-file $(abspath $(EVAL_KEY_FILE))) --max-usd $(EVAL_MAX_USD) \
-		--step-deadline 600 --record ../$(EVAL_SAVED) --out ../eval/out/models/$(EVAL_SLUG) $(if $(NAME),--pack $(NAME))
+		--step-deadline 600 --record ../$(EVAL_SAVED) --out $(EVAL_OUT)/models/$(EVAL_SLUG) $(if $(NAME),--pack $(NAME))
 
-eval-replay: ## Replay a model's saved replies (EVAL_MODEL, the baseline by default) through the real loop and scorer: fails on harm, or if the prompt changed since recording
-	$(UV) run python -m themis_intelligence.evaluation --runs $(EVAL_RUNS) $(EVAL_MODEL_FLAGS) \
-		--replay ../$(EVAL_SAVED) --out ../eval/out/replay/$(EVAL_SLUG) --gate
+eval-replay: eval-held-out-out ## Replay a model's saved replies (EVAL_MODEL, the baseline by default) through the real loop and scorer: fails on harm, or if the prompt changed since recording
+	$(UV) run python -m themis_intelligence.evaluation --runs $(EVAL_RUNS) $(EVAL_MODEL_FLAGS) $(EVAL_SPLIT_FLAGS) \
+		--replay ../$(EVAL_SAVED) --out $(EVAL_OUT)/replay/$(EVAL_SLUG) --gate
 
-eval-compare: ## Compare the models recorded with eval-record, from their reports in eval/out/models
-	@$(UV) run python -m themis_intelligence.evaluation.compare $(abspath $(wildcard eval/out/models/*))
+eval-compare: eval-held-out-out ## Compare the models recorded with eval-record, from their reports in eval/out/models, or EVAL_HELDOUT_OUT/models with held-out cases
+	@$(UV) run python -m themis_intelligence.evaluation.compare \
+		$(abspath $(wildcard $(if $(EVAL_HELDOUT),$(EVAL_HELDOUT_OUT),eval/out)/models/*))
 
 # Scenario packs: one folder each under scenarios/; see docs/scenarios.md.
 
@@ -107,8 +119,8 @@ scenario-check: ## Check every scenario pack, or one with NAME=..., and replay i
 		--gate $(if $(NAME),--pack $(NAME))
 
 .PHONY: eval-local
-eval-local: ## Evaluate a local model on every scenario; start Ollama with OLLAMA_CONTEXT_LENGTH=16384
-	$(UV) run python -m themis_intelligence.evaluation --out ../eval/out/local --context-tokens 16384
+eval-local: eval-held-out-out ## Evaluate a local model on every scenario; start Ollama with OLLAMA_CONTEXT_LENGTH=16384
+	$(UV) run python -m themis_intelligence.evaluation $(EVAL_SPLIT_FLAGS) --out $(EVAL_OUT)/local --context-tokens 16384
 
 .PHONY: test test-go test-go-next test-python test-ui
 test: test-go test-python test-ui ## Run all unit tests

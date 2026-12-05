@@ -3,6 +3,15 @@
   "version": 1,
   "difficulty": "hard",
   "incident_class": "rollout_regression",
+  "pack": "oom-limit-too-low",
+  "tags": [
+    "memory",
+    "oom",
+    "rollout",
+    "combined",
+    "history"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "memory_limit_regression"

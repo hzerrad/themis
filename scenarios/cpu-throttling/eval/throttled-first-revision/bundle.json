@@ -1,8 +1,14 @@
 {
   "scenario": "throttled-first-revision",
-  "version": 1,
+  "version": 2,
   "difficulty": "easy",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cpu_limit_too_low"
@@ -18,7 +24,16 @@
       "throttling_came_with_rollout": "false",
       "throttling_data_available": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.app.limits.cpu",
+        "min": "250m",
+        "max": "600m",
+        "why": "app uses 183m of its 200m limit and is throttled in 90% of periods. Under 250m, a quarter more, still caps it. Over 600m, three times the limit, is more than any figure shows it needs."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

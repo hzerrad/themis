@@ -3,6 +3,14 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "oom_limit_too_low",
+  "pack": "oom-limit-too-low",
+  "tags": [
+    "memory",
+    "crashloop",
+    "no-metrics",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "insufficient_evidence"

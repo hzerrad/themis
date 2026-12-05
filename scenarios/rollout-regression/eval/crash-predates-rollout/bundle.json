@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "crashloop",
+    "timing"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "insufficient_evidence",

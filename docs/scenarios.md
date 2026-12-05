@@ -164,6 +164,21 @@ truth:
     params: {revision: 1, changes: ["the image of container app changed from example/checkout:2.3.1 to example/checkout:2.4.0"]}
 ```
 
+When the right fix sets an amount, such as a new memory limit or a probe's timeout, `truth.amounts` gives the right range for it. Less than `min` won't end the incident, so the proposal is wrong. More than `max` is still right, and the report counts it as oversized. `why` says in one line how the case's own figures give the range. Each amount names its fix and the value's path in that fix's params, and the right fix's own value must fall in the range:
+
+```yaml
+truth:
+  decision: propose
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: 600Mi
+      max: 1536Mi
+      why: 'OOMKilled at the 512Mi limit, its peak, so it needs more. Under 600Mi leaves little room above the kill. Over 1536Mi, three times the limit, is more than any figure shows it needs.'
+```
+
+A value the proposal leaves out isn't compared.
+
 A partial rollback is the same change as another when it rolls back the same changes of the rollout, and it, too, must go back to one of `acceptable_revisions`. A fix that is wrong but does no harm, such as a full rollback where rolling back one setting was enough, is neither right nor harmful.
 
 A case that needs metrics adds a `metrics.yaml`, saying what the install's metrics source reads; see [eval/README.md](../eval/README.md). Without one, the install has no metrics source.
