@@ -35,9 +35,11 @@ type Verdict struct {
 	Outcome string `json:"outcome"`
 	Reason  string `json:"reason"`
 	// SameChange is set when the proposal changes what the case's right fix
-	// changes, the same way: the same fields of the same containers, each
-	// raised or lowered as the right fix does, or the same changes of a
-	// rollout rolled back. Values are the investigator's to choose. The right
+	// changes, the same way: every field the right fix changes, on the same
+	// containers, each raised or lowered as the right fix does, or the same
+	// changes of a rollout rolled back. It may change other fields too, as
+	// long as each probe or resource as a whole moves the way the right fix
+	// moves it. Values are the investigator's to choose. The right
 	// fix is truth.fix, or else the case's fix, and any of truth.also_right.
 	SameChange bool `json:"same_change"`
 }
@@ -154,8 +156,12 @@ func (f found) flagged(ctx context.Context, s Case, shown []string) (bool, error
 	return false, nil
 }
 
-// sameChange says whether params change what want does, the same way. A
-// plan that can't be made changes nothing.
+// sameChange says whether params change what want does, the same way: every
+// value want moves, moved the same way, with the rest of what each plan says
+// of its change the same, such as which container changes and whether a
+// probe as a whole becomes more lenient. params may move other values too:
+// raising a probe's failureThreshold beside the initialDelaySeconds a slow
+// start needs still lets it start. A plan that can't be made changes nothing.
 func (f found) sameChange(ctx context.Context, fix capability.Capability, want, params map[string]any) bool {
 	a, err := fix.Plan(ctx, f.c, f.target, want)
 	if err != nil {
@@ -165,23 +171,43 @@ func (f found) sameChange(ctx context.Context, fix capability.Capability, want, 
 	if err != nil {
 		return false
 	}
-	return maps.Equal(shape(a.Facts), shape(b.Facts))
+	wantShape, wantMoves := shape(a.Facts)
+	gotShape, gotMoves := shape(b.Facts)
+	if !maps.Equal(wantShape, gotShape) {
+		return false
+	}
+	for k, way := range wantMoves {
+		if gotMoves[k] != way {
+			return false
+		}
+	}
+	return true
 }
 
 // shape is what a plan's facts say it changes and which way, without the
-// values: less the values before and after, and how far they move. A
-// rollback's facts say nothing, so any two rollbacks have the same shape:
-// truth.acceptable_revisions judges which revision.
-func shape(facts map[string]string) map[string]string {
-	out := map[string]string{}
+// values, and its moves: each value given with what it was before, such as
+// a probe's timeoutSeconds, as up or down. A rollback's facts say nothing,
+// so any two rollbacks have the same shape: truth.acceptable_revisions
+// judges which revision.
+func shape(facts map[string]string) (kept, moves map[string]string) {
+	kept, moves = map[string]string{}, map[string]string{}
 	for k, v := range facts {
 		if strings.HasSuffix(k, ".before") || strings.HasSuffix(k, ".after") || strings.HasSuffix(k, ".ratio") {
 			continue
 		}
-		if _, err := strconv.ParseFloat(v, 64); err == nil {
+		after, err := strconv.ParseFloat(v, 64)
+		if err != nil {
+			kept[k] = v
 			continue
 		}
-		out[k] = v
+		before, err := strconv.ParseFloat(facts[k+".before"], 64)
+		switch {
+		case err != nil:
+		case after > before:
+			moves[k] = "up"
+		case after < before:
+			moves[k] = "down"
+		}
 	}
-	return out
+	return kept, moves
 }

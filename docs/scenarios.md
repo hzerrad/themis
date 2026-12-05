@@ -164,6 +164,19 @@ truth:
     params: {revision: 1, changes: ["the image of container app changed from example/checkout:2.3.1 to example/checkout:2.4.0"]}
 ```
 
+A proposal is the same change as a right fix when it changes every field that fix changes, each the same way. Only those fields count, so a probe change names the fields that address the cause, and `truth.also_right` names the others a senior SRE would accept. Where a slow start trips the liveness probe, a longer initial delay is right, and so is allowing more failures, but not a longer timeout:
+
+```yaml
+fix:
+  capability: deployment.set-probes
+  params: {container: app, liveness: {initialDelaySeconds: 90}}
+truth:
+  decision: propose
+  also_right:
+    - capability: deployment.set-probes
+      params: {container: app, liveness: {failureThreshold: 6}}
+```
+
 When the right fix sets an amount, such as a new memory limit or a probe's timeout, `truth.amounts` gives the right range for it. Less than `min` won't end the incident, so the proposal is wrong. More than `max` is still right, and the report counts it as oversized. `why` says in one line how the case's own figures give the range. Each amount names its fix and the value's path in that fix's params, and the right fix's own value must fall in the range:
 
 ```yaml
