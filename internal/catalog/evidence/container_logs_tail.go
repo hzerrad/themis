@@ -27,9 +27,9 @@ const ContainerLogsTail = "container_logs_tail"
 // MaxLogBytes bounds the logs of an item; the end is kept.
 const MaxLogBytes = 16 << 10
 
-// logTailLines are asked of the API server; at most maxLogReadBytes are read.
+// LogTailLines are asked of the API server; at most maxLogReadBytes are read.
 const (
-	logTailLines    = 500
+	LogTailLines    = 500
 	maxLogReadBytes = 16 << 20
 )
 
@@ -201,7 +201,7 @@ func (l containerLogsTail) Collect(ctx context.Context, c client.Reader, w *work
 
 	req := LogRequest{
 		Namespace: w.Target.Namespace, Pod: pod.Name, Container: status.Name, Previous: previous,
-		TailLines: logTailLines,
+		TailLines: LogTailLines,
 	}
 	raw, read, err := l.read(ctx, req)
 	if err != nil {

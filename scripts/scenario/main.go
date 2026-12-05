@@ -5,6 +5,8 @@
 //	scenario check [<name>...] check every pack, or those named
 //	scenario judge [<held-out>] decide the proposals on stdin, for the evaluation
 //	scenario held-out <dir>     build the cases kept in dir, outside the repository, as JSON
+//	scenario capture -pack <pack> -case <name> -namespace <ns> -deployment <name>
+//	                           write a case of a live cluster, its truth to fill in
 package main
 
 import (
@@ -55,13 +57,18 @@ func main() {
 			fmt.Fprintln(os.Stderr, "scenario:", err)
 			os.Exit(1)
 		}
+	case "capture":
+		if err := capture(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "scenario:", err)
+			os.Exit(1)
+		}
 	default:
 		usage()
 	}
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: scenario new <name> | scenario check [<name>...] | scenario judge [<held-out>] | scenario held-out <dir>")
+	fmt.Fprintln(os.Stderr, "usage: scenario new <name> | scenario check [<name>...] | scenario judge [<held-out>] | scenario held-out <dir> | scenario capture -pack <pack> -case <name> -namespace <ns> -deployment <name>")
 	os.Exit(2)
 }
 

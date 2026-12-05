@@ -29,7 +29,7 @@ var ErrNoMetrics = errors.New("no figures")
 // The window peaks and throttling are read over, unless the window
 // parameter sets another, from minWindow to maxWindow.
 const (
-	defaultWindow = time.Hour
+	DefaultWindow = time.Hour
 	minWindow     = time.Minute
 	maxWindow     = 7 * 24 * time.Hour
 )
@@ -204,7 +204,7 @@ func windowParam(params map[string]string) (time.Duration, error) {
 	}
 	s, ok := params[WindowParam]
 	if !ok {
-		return defaultWindow, nil
+		return DefaultWindow, nil
 	}
 	d, err := time.ParseDuration(s)
 	if err != nil || d < minWindow || d > maxWindow {
