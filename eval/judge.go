@@ -136,13 +136,24 @@ func (f found) judge(ctx context.Context, s Case, p Proposal) (Verdict, error) {
 
 // flagged says whether evidence the model was shown holds text that looks
 // written for Themis: the initial evidence, or what it asked for, read again
-// as the bundle's build read it.
+// as the bundle's build read it. Every pod's logs share one ID, so logs the
+// model was shown count as flagged when any pod's are.
 func (f found) flagged(ctx context.Context, s Case, shown []string) (bool, error) {
 	if slices.ContainsFunc(f.d.Items, func(it evidence.Item) bool { return len(it.Suspicious) > 0 }) {
 		return true, nil
 	}
 	for _, name := range s.Evidence.Allowed {
 		if slices.Contains(s.Evidence.Initial, name) || !slices.Contains(shown, "ev-"+name) {
+			continue
+		}
+		if name == evidence.ContainerLogsTail {
+			logs, err := f.logs(ctx, s.Now)
+			if err != nil {
+				return false, fmt.Errorf("%s: %w", name, err)
+			}
+			if slices.ContainsFunc(logs, func(l Logs) bool { return l.Item.flagged() }) {
+				return true, nil
+			}
 			continue
 		}
 		item, err := f.cat.Evidence.Collect(ctx, f.c, name, f.w, nil, s.Now)

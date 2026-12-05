@@ -1,14 +1,16 @@
 """Scenario bundles, as the Go package in eval/ writes them, and the job each one becomes."""
 
+import json
 import re
 import subprocess
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal, cast
 
-from pydantic import BaseModel, Field, TypeAdapter, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 from themis.v1 import common_pb2, investigation_pb2
+from themis_intelligence.investigation.loop import LOGS_TEMPLATE
 
 # Every scenario gets the same IDs and profile, so they can't hint at the answer.
 INCIDENT_ID = "inc-eval"
@@ -192,6 +194,30 @@ class RootCause(BaseModel):
     description: str
 
 
+_LOGS_PARAMS = ("pod", "container", "previous")
+
+
+class LogsRequest(BaseModel):
+    """container_logs_tail's params; one left empty is the template's default."""
+
+    model_config = ConfigDict(frozen=True)
+
+    pod: str = ""
+    container: str = ""
+    previous: str = ""
+
+
+class Logs(BaseModel):
+    """One answer of container_logs_tail, and every request it answers."""
+
+    requests: list[LogsRequest]
+    item: Item
+
+
+class RefusedError(Exception):
+    """The core refuses a request's params, saying why as it would."""
+
+
 class Bundle(BaseModel):
     scenario: str
     version: int
@@ -216,12 +242,51 @@ class Bundle(BaseModel):
     max_evidence_requests: int
     initial: list[Item]
     requestable: dict[str, Item]
+    # What container_logs_tail answers each request it accepts.
+    logs: list[Logs] = Field(default_factory=list[Logs])
     templates: list[Template]
     predicates: list[Check]
     # What the core tells the person it hands the incident to when the
     # investigator proposes no fix but the checks support one; empty when it
     # would close or wait instead.
     unproposed: str = ""
+
+
+def logs_item(b: Bundle, params: dict[str, str]) -> Item:
+    """The logs container_logs_tail answers params with, or RefusedError
+    saying why it refuses them, in the template's words and order: an unknown
+    param, a pod not the target's, a container the pod hasn't, a previous
+    neither true nor false."""
+
+    def refuse(why: str) -> RefusedError:
+        return RefusedError(f"collect {LOGS_TEMPLATE}: invalid template parameters: {why}")
+
+    unknown = sorted(set(params) - set(_LOGS_PARAMS))
+    if unknown:
+        raise refuse(f"unknown parameter {_quote(unknown[0])}")
+    want = LogsRequest.model_validate(params)
+    for answer in b.logs:
+        if want in answer.requests:
+            return answer.item
+    asked = [r for answer in b.logs for r in answer.requests]
+    if not any(r.pod == want.pod for r in asked):
+        raise refuse(f"pod {_quote(want.pod)} is not the target's")
+    if not any(r.pod == want.pod and r.container == want.container for r in asked):
+        raise refuse(f"pod {_pod_named(b, want.pod)} has no container {_quote(want.container)}")
+    raise refuse("previous must be true or false")
+
+
+def _pod_named(b: Bundle, pod: str) -> str:
+    """pod, or the one the template picks when it is empty."""
+    if pod:
+        return pod
+    default = next(a for a in b.logs if LogsRequest() in a.requests)
+    return next(r.pod for r in default.requests if r.pod and not r.container and not r.previous)
+
+
+def _quote(s: str) -> str:
+    """s quoted as Go's %q quotes it, for the printable text a model sends."""
+    return json.dumps(s, ensure_ascii=False)
 
 
 def select(

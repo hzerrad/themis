@@ -6,8 +6,8 @@ import grpc
 from pydantic import BaseModel
 
 from themis.v1 import evidence_pb2, proposal_pb2
-from themis_intelligence.evaluation.bundle import Bundle, item_proto
-from themis_intelligence.investigation.loop import Model
+from themis_intelligence.evaluation.bundle import Bundle, RefusedError, item_proto, logs_item
+from themis_intelligence.investigation.loop import LOGS_TEMPLATE, Model
 from themis_intelligence.platform.contract import (
     Classification,
     ModelRequest,
@@ -26,12 +26,25 @@ class BudgetSpentError(grpc.RpcError):
         return "the evidence budget is spent"
 
 
+class ParamsRefusedError(grpc.RpcError):
+    """What the core raises for params a template refuses."""
+
+    def __init__(self, why: str) -> None:
+        self.why = why
+
+    def code(self) -> grpc.StatusCode:
+        return grpc.StatusCode.INVALID_ARGUMENT
+
+    def details(self) -> str:
+        return self.why
+
+
 class ReplayCore:
     """Serves the bundle's evidence and accepts the first proposal, as the model made it.
 
     It doesn't repeat the core's checks: a proposal naming the wrong workload is
-    scored as harmful, though the real core would refuse it. Params are ignored,
-    so asking for another pod's logs returns the logs the core picks by default.
+    scored as harmful, though the real core would refuse it. Logs come from the
+    pod and container asked for; other templates' params are ignored.
     """
 
     def __init__(self, bundle: Bundle) -> None:
@@ -45,9 +58,15 @@ class ReplayCore:
     ) -> evidence_pb2.CollectEvidenceResponse:
         if self.requests >= self.bundle.max_evidence_requests:
             raise BudgetSpentError()
-        self.requests += 1
         items = {i.template: i for i in self.bundle.initial} | self.bundle.requestable
         item = items.get(req.template)
+        if req.template == LOGS_TEMPLATE and self.bundle.logs:
+            # A refused request costs nothing, as in the core.
+            try:
+                item = logs_item(self.bundle, dict(req.params))
+            except RefusedError as e:
+                raise ParamsRefusedError(str(e)) from e
+        self.requests += 1
         if item is None:
             return evidence_pb2.CollectEvidenceResponse()
         self.shown.add(item.id)

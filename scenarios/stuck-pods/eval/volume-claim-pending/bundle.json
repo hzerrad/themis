@@ -110,6 +110,36 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "previous": "false"
+        },
+        {
+          "pod": "ledger-84d6c9f7b-h2j3k"
+        },
+        {
+          "pod": "ledger-84d6c9f7b-h2j3k",
+          "previous": "true"
+        },
+        {
+          "pod": "ledger-84d6c9f7b-h2j3k",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"ledger-84d6c9f7b-h2j3k\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet, so it has no logs.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "pod_states",

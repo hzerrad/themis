@@ -146,6 +146,163 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g",
+          "previous": "false"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g",
+          "container": "app"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-d2f4g\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-04T11:01:58Z INFO  POST /orders 201 48ms\\n2026-11-04T11:02:01Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused\\n2026-11-04T11:02:01Z ERROR POST /orders 500 3ms: database unavailable\\n2026-11-04T11:02:05Z WARN  readiness: database unreachable, answering 503\\n2026-11-04T11:02:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 6)\\n2026-11-04T11:05:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 42)\\n2026-11-04T11:10:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 102)\\n2026-11-04T11:15:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 162)\\n2026-11-04T11:20:01Z WARN  readiness: database unreachable, answering 503\\n\"}",
+        "original_bytes": 732,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g",
+          "previous": "true"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-d2f4g",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-d2f4g\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-04T11:01:58Z INFO  POST /orders 201 48ms\\n2026-11-04T11:02:01Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused\\n2026-11-04T11:02:01Z ERROR POST /orders 500 3ms: database unavailable\\n2026-11-04T11:02:05Z WARN  readiness: database unreachable, answering 503\\n2026-11-04T11:02:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 6)\\n2026-11-04T11:05:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 42)\\n2026-11-04T11:10:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 102)\\n2026-11-04T11:15:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 162)\\n2026-11-04T11:20:01Z WARN  readiness: database unreachable, answering 503\\n\"}",
+        "original_bytes": 732,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n",
+          "previous": "false"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n",
+          "container": "app"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n",
+          "previous": "true"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-j6l8n",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s",
+          "previous": "false"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s",
+          "container": "app"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s",
+          "previous": "true"
+        },
+        {
+          "pod": "orders-8a6c2e4f1-p0r3s",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "rollout_history",

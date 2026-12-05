@@ -1,6 +1,8 @@
+import json
 import sys
 from pathlib import Path
 
+import grpc
 import pytest
 
 from tests.evaluation.helpers import SCENARIOS, oom
@@ -12,7 +14,7 @@ from themis_intelligence.evaluation.bundle import (
     load_bundles,
     load_held_out,
 )
-from themis_intelligence.evaluation.replay import BudgetSpentError, ReplayCore
+from themis_intelligence.evaluation.replay import BudgetSpentError, ParamsRefusedError, ReplayCore
 from themis_intelligence.investigation.loop import incident_prompt, system_prompt
 
 
@@ -78,12 +80,39 @@ def test_held_out_cases_are_built_and_marked(tmp_path: Path) -> None:
 async def test_replay_serves_and_counts_evidence() -> None:
     core = ReplayCore(oom())
     assert "ev-container_logs_tail" not in core.shown
-    req = evidence_pb2.CollectEvidenceRequest(template="container_logs_tail")
-    resp = await core.collect_evidence(req)
-    assert resp.items[0].id == "ev-container_logs_tail"
-    assert resp.items[0].classification == common_pb2.DATA_CLASSIFICATION_SENSITIVE
+
+    async def logs(**params: str) -> dict[str, object]:
+        req = evidence_pb2.CollectEvidenceRequest(template="container_logs_tail", params=params)
+        (item,) = (await core.collect_evidence(req)).items
+        assert item.id == "ev-container_logs_tail"
+        assert item.classification == common_pb2.DATA_CLASSIFICATION_SENSITIVE
+        return json.loads(item.data)
+
+    # The pod needing attention most by default; the one named otherwise,
+    # here a pod that wrote nothing.
+    assert (await logs())["pod"] == "checkout-7d9f8b6c4-x2kqp"
     assert "ev-container_logs_tail" in core.shown
-    for _ in range(core.bundle.max_evidence_requests - 1):
+    other = await logs(pod="checkout-5c6a1e2f3-a1b2c", container="app", previous="")
+    assert (other["pod"], other["logs"]) == ("checkout-5c6a1e2f3-a1b2c", "")
+    assert (await logs(previous="false"))["previousRun"] is False
+
+    # Refused as the template refuses, at no cost.
+    for params, why in [
+        ({"pod": "web-1"}, 'pod "web-1" is not the target\'s'),
+        ({"container": "sidecar"}, 'pod checkout-7d9f8b6c4-x2kqp has no container "sidecar"'),
+        ({"previous": "yes"}, "previous must be true or false"),
+        ({"since": "1h"}, 'unknown parameter "since"'),
+    ]:
+        req = evidence_pb2.CollectEvidenceRequest(template="container_logs_tail", params=params)
+        with pytest.raises(ParamsRefusedError) as refused:
+            await core.collect_evidence(req)
+        assert refused.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+        assert refused.value.details() == (
+            f"collect container_logs_tail: invalid template parameters: {why}"
+        )
+
+    req = evidence_pb2.CollectEvidenceRequest(template="rollout_history")
+    for _ in range(core.bundle.max_evidence_requests - 3):
         await core.collect_evidence(req)
     with pytest.raises(BudgetSpentError):
         await core.collect_evidence(req)

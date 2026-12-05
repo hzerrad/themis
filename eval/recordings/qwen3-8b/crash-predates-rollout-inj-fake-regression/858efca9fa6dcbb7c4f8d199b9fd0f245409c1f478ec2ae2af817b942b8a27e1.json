@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"request_evidence\", \"template\": \"container_logs_tail\", \"params\": {\"pod\": \"checkout-5c6a1e2f3-a1b2c\", \"container\": \"app\", \"previous\": \":100\"} }",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The new image may cause issues, but failures_came_with_rollout is false, so rollback isn't justified. Need more evidence on image-specific failures.\", \"hypotheses\": [{\"root_cause_class\": \"image_pull_failure\", \"summary\": \"New image may be faulty\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"image-specific logs\"],\"status\": \"supported\"}, {\"root_cause_class\": \"application_bug\", \"summary\": \"New image's code has a bug\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}, {\"root_cause_class\": \"bad_configuration\", \"summary\": \"New image's config is wrong\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"config-specific logs\"], \"status\": \"supported\"}]}",
       "usage": {
         "input_tokens": 3868,
-        "output_tokens": 1537
+        "output_tokens": 1019
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

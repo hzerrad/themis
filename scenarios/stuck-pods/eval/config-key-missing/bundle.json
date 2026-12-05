@@ -112,6 +112,151 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x",
+          "previous": "true"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x",
+          "previous": "false"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x",
+          "container": "app"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x",
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-z5y6x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-z5y6x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container hasn't started yet (CreateContainerConfigError), so it has no logs.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e",
+          "previous": "false"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e",
+          "container": "app"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e",
+          "previous": "true"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-c1d2e",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h",
+          "previous": "false"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h",
+          "container": "app"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h",
+          "previous": "true"
+        },
+        {
+          "pod": "payments-8a2e6f1c3-f3g4h",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "pod_states",

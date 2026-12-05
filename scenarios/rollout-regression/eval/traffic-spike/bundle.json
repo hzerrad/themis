@@ -135,6 +135,388 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-10-27T09:15:10Z WARN request queue at 4800, limit 5000\\n2026-10-27T09:15:40Z WARN inbound 4200 req/s, normal 1000 req/s\\n2026-10-27T09:16:20Z WARN heap at 96% of limit\\n\"}",
+        "original_bytes": 171,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-a1b2c",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-10-27T09:15:10Z WARN request queue at 4800, limit 5000\\n2026-10-27T09:15:40Z WARN inbound 4200 req/s, normal 1000 req/s\\n2026-10-27T09:16:20Z WARN heap at 96% of limit\\n\"}",
+        "original_bytes": 171,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-d3e4f",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-g5h6i",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-j7k8l\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-j7k8l",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-j7k8l\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-m9n0o\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-m9n0o",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-m9n0o\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-p1q2r",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-p1q2r\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-s3t4u\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-s3t4u",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-s3t4u\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-v5w6x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-v5w6x",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-v5w6x\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "rollout_history",

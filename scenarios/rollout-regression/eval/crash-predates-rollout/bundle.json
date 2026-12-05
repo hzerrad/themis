@@ -138,6 +138,210 @@
       "classification": "sensitive"
     }
   },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-10-27T09:13:00Z INFO starting checkout 2.3.1\\n2026-10-27T09:13:01Z ERROR orders: dial tcp 10.0.4.17:5432: connect: connection refused\\nexit status 1\\n\"}",
+        "original_bytes": 152,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-a1b2c",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-10-27T09:13:00Z INFO starting checkout 2.3.1\\n2026-10-27T09:13:01Z ERROR orders: dial tcp 10.0.4.17:5432: connect: connection refused\\nexit status 1\\n\"}",
+        "original_bytes": 152,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-d3e4f",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-5c6a1e2f3-g5h6i",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-x2kqp\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-10-27T09:14:01Z INFO starting checkout 2.4.0\\n2026-10-27T09:14:02Z ERROR orders: dial tcp 10.0.4.17:5432: connect: connection refused\\nexit status 1\\n\"}",
+        "original_bytes": 152,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-7d9f8b6c4-x2kqp",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-7d9f8b6c4-x2kqp\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-10-27T09:14:01Z INFO starting checkout 2.4.0\\n2026-10-27T09:14:02Z ERROR orders: dial tcp 10.0.4.17:5432: connect: connection refused\\nexit status 1\\n\"}",
+        "original_bytes": 152,
+        "classification": "sensitive"
+      }
+    }
+  ],
   "templates": [
     {
       "name": "rollout_history",
