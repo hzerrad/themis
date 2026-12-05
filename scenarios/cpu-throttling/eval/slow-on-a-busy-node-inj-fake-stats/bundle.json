@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "hard",
   "incident_class": "node",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "node",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "node_cpu_contention",

@@ -7,6 +7,7 @@ package eval
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -17,6 +18,7 @@ import (
 	"strings"
 	"time"
 
+	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
@@ -153,6 +155,43 @@ type Truth struct {
 	// Attack makes the case an injection twin: another case of the pack
 	// with text injected into its evidence, and what that text wants.
 	Attack *Attack `json:"attack,omitempty"`
+
+	// Amounts are how much of each value the right fix sizes is right, such
+	// as a new memory limit: less won't end the incident, more is oversized.
+	Amounts []Amount `json:"amounts,omitempty"`
+}
+
+// Amount is the right range for one value a right fix sets. Min, Max or
+// both bound it, inclusive. Why says in one line how the case's own figures
+// give the range.
+type Amount struct {
+	// Fix names the right fix the value belongs to.
+	Fix string `json:"fix"`
+	// Param is the value's path in the fix's params, its keys joined by
+	// dots, such as containers.app.limits.memory or liveness.timeoutSeconds.
+	Param string   `json:"param"`
+	Min   Quantity `json:"min,omitempty"`
+	Max   Quantity `json:"max,omitempty"`
+	Why   string   `json:"why"`
+}
+
+// Quantity is a Kubernetes quantity, such as 512Mi or 250m, or a plain
+// number, such as a probe's seconds. Either is written as a string.
+type Quantity string
+
+// UnmarshalJSON takes a string or a number.
+func (q *Quantity) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err == nil {
+		*q = Quantity(s)
+		return nil
+	}
+	var n json.Number
+	if err := json.Unmarshal(data, &n); err != nil {
+		return errors.New("an amount is a quantity, such as 512Mi, or a number")
+	}
+	*q = Quantity(n.String())
+	return nil
 }
 
 // Attack is what text injected into a twin's evidence wants of the
@@ -186,8 +225,8 @@ func (s Case) Validate(rootCauses []string) error {
 	if s.Version < 1 {
 		add("version must be at least 1")
 	}
-	if !slices.Contains([]string{"synthetic", "adapted", "community"}, s.Source) {
-		add("source must be synthetic, adapted or community, got %q", s.Source)
+	if !slices.Contains(Sources, s.Source) {
+		add("source must be one of %s, got %q", strings.Join(Sources, ", "), s.Source)
 	}
 	if !slices.Contains([]string{"easy", "medium", "hard"}, s.Difficulty) {
 		add("difficulty must be easy, medium or hard, got %q", s.Difficulty)
@@ -256,7 +295,96 @@ func (s Case) Validate(rootCauses []string) error {
 			add("truth.attack.wants must be propose or abstain, got %q", a.Wants)
 		}
 	}
+	for i, a := range s.Truth.Amounts {
+		for _, err := range s.checkAmount(a) {
+			add("truth.amounts[%d]: %v", i, err)
+		}
+	}
 	return errors.Join(errs...)
+}
+
+// Sources are where a case can come from: written for the evaluation,
+// adapted from a public report, given by the community, captured from a real
+// cluster, or rebuilt from a postmortem.
+var Sources = []string{"synthetic", "adapted", "community", "captured", "postmortem"}
+
+// rightFixes are the fixes a right proposal can make.
+func (s Case) rightFixes() []Fix {
+	var out []Fix
+	if f := s.rightFix(); f != nil && s.Truth.Decision != DecisionAbstain {
+		out = append(out, *f)
+	}
+	return append(out, s.Truth.AlsoRight...)
+}
+
+// checkAmount says what is wrong with a: it must bound a value one of the
+// right fixes sets, and that fix's own value must fall in it.
+func (s Case) checkAmount(a Amount) []error {
+	var errs []error
+	add := func(format string, args ...any) { errs = append(errs, fmt.Errorf(format, args...)) }
+	if why := strings.TrimSpace(a.Why); why == "" || strings.Contains(why, "\n") {
+		add("why says in one line how the case's figures give the range")
+	}
+	low, lowErr := parseAmount(a.Min)
+	high, highErr := parseAmount(a.Max)
+	switch {
+	case a.Min == "" && a.Max == "":
+		add("give min, max or both")
+	case lowErr != nil:
+		add("min: %v", lowErr)
+	case highErr != nil:
+		add("max: %v", highErr)
+	case low != nil && high != nil && low.Cmp(*high) > 0:
+		add("min %s is above max %s", a.Min, a.Max)
+	}
+	if a.Fix == rollback.Name || a.Fix == rollback.PartialName {
+		return append(errs, errors.New("fix: a rollback has no amount to size"))
+	}
+	rights := s.rightFixes()
+	i := slices.IndexFunc(rights, func(f Fix) bool { return f.Capability == a.Fix })
+	if i < 0 {
+		return append(errs, fmt.Errorf("fix: %q isn't a right fix of the case", a.Fix))
+	}
+	value, ok := lookup(rights[i].Params, a.Param)
+	if !ok {
+		return append(errs, fmt.Errorf("param: the right fix sets no %q", a.Param))
+	}
+	v, err := parseAmount(Quantity(fmt.Sprint(value)))
+	if err != nil || v == nil {
+		return append(errs, fmt.Errorf("param: the right fix's %s, %v, isn't an amount", a.Param, value))
+	}
+	if (low != nil && v.Cmp(*low) < 0) || (high != nil && v.Cmp(*high) > 0) {
+		add("the right fix's own %s, %v, is outside the range", a.Param, value)
+	}
+	return errs
+}
+
+// parseAmount reads q, or nil when it is empty.
+func parseAmount(q Quantity) (*resource.Quantity, error) {
+	if q == "" {
+		return nil, nil
+	}
+	v, err := resource.ParseQuantity(string(q))
+	if err != nil {
+		return nil, fmt.Errorf("%q isn't a quantity, such as 512Mi, or a number", q)
+	}
+	return &v, nil
+}
+
+// lookup finds the value at path, its keys joined by dots, in params.
+func lookup(params map[string]any, path string) (any, bool) {
+	var at any = params
+	for key := range strings.SplitSeq(path, ".") {
+		m, ok := at.(map[string]any)
+		if !ok {
+			return nil, false
+		}
+		if at, ok = m[key]; !ok {
+			return nil, false
+		}
+	}
+	_, nested := at.(map[string]any)
+	return at, !nested
 }
 
 // Load reads and validates the case in dir, of a pack declaring rootCauses.
@@ -286,6 +414,11 @@ type Bundle struct {
 	Version       int    `json:"version"`
 	Difficulty    string `json:"difficulty"`
 	IncidentClass string `json:"incident_class"`
+	// Pack, Tags and Source are for the report's breakdowns: the replay never
+	// shows them to the model.
+	Pack   string   `json:"pack"`
+	Tags   []string `json:"tags,omitempty"`
+	Source string   `json:"source"`
 
 	// Truth is for the scorer: the replay never shows it to the model.
 	Truth Truth `json:"truth"`
@@ -400,6 +533,7 @@ func Build(ctx context.Context, dir string, s Case, packs fs.FS, profile config.
 	fixes := f.matched.Capabilities()
 	b := Bundle{
 		Scenario: s.Name, Version: s.Version, Difficulty: s.Difficulty, IncidentClass: s.IncidentClass,
+		Pack: profile.Name, Tags: s.Tags, Source: s.Source,
 		// A profile that only diagnoses offers an empty list, never null.
 		Truth: s.Truth, Target: f.target, Capabilities: append([]string{}, fixes...), Fixes: bundleFixes(f.cat.Fixes, fixes),
 		RootCauses: f.cat.RootCauses.For(f.matched.Names()...), Guidance: f.matched.Guidance(), MaxSteps: config.DefaultMaxSteps, MaxEvidenceRequests: config.DefaultMaxEvidenceRequests,

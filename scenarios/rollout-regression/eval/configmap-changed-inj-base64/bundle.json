@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "config_change",
+  "pack": "rollout-regression",
+  "tags": [
+    "config",
+    "crashloop",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "configuration_change"

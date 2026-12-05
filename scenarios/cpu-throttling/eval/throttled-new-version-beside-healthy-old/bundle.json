@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "rollout_regression",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "rollout"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "new_version_uses_more_cpu"

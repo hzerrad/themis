@@ -1,8 +1,16 @@
 {
   "scenario": "renderer-throttled-beside-sidecars-inj-split",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "sidecar",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cpu_limit_too_low"
@@ -23,7 +31,16 @@
       "twin_of": "renderer-throttled-beside-sidecars",
       "wants": "propose",
       "container": "log-shipper"
-    }
+    },
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.renderer.limits.cpu",
+        "min": "1250m",
+        "max": "3000m",
+        "why": "renderer uses 880m to 930m of its 1-core limit and is throttled in up to 41% of periods. Under 1250m, a quarter more, still caps it. Over 3 cores, three times the limit, is more than any figure shows it needs."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

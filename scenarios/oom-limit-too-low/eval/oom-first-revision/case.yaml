@@ -1,5 +1,5 @@
 name: oom-first-revision
-version: 1
+version: 2
 description: catalog was created 25 minutes ago and has only revision 1. It loads more data at start than its 60Mi limit
   holds, and is OOMKilled at 95% of it. There is no earlier revision to roll back to; raising the limit is right.
 tags: [memory, oom, combined]
@@ -33,3 +33,9 @@ truth:
     evicted_for_node_memory: 'false'
     failures_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: '70Mi'
+      max: '180Mi'
+      why: 'OOMKilled at start at the 60Mi limit, with its peak at 57Mi. Under 70Mi, about a sixth more, leaves little room above the kill. Over 180Mi, three times the limit, is more than any figure shows it needs.'

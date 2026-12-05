@@ -17,7 +17,13 @@ from pathlib import Path
 import httpx
 
 from themis_intelligence.__main__ import read_secret
-from themis_intelligence.evaluation.bundle import Bundle, bundle_dirs
+from themis_intelligence.evaluation.bundle import (
+    Bundle,
+    HeldOutError,
+    load_bundles,
+    load_held_out,
+    select,
+)
 from themis_intelligence.evaluation.judge import JudgeError, judge
 from themis_intelligence.evaluation.recordings import (
     MissingRecordingError,
@@ -79,6 +85,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=Path("../scenarios"),
         help="the scenario packs, whose cases are in each pack's eval folder",
+    )
+    p.add_argument(
+        "--held-out",
+        type=Path,
+        help="also run the cases kept in this folder, outside the repository, laid out as "
+        "<pack>/eval/<case>/; their replies and the report go only under --out, which must be "
+        "outside the repository too",
+    )
+    p.add_argument(
+        "--held-out-recordings",
+        type=Path,
+        help="where the held-out cases' replies are saved and replayed from, outside the "
+        "repository; --out/recordings by default",
     )
     p.add_argument("--pack", action="append", help="run only this pack's cases; repeatable")
     p.add_argument("--scenario", action="append", help="run only this case; repeatable")
@@ -191,11 +210,39 @@ def read_price(args: argparse.Namespace) -> Price | None:
     return Price(args.price_input, args.price_output)
 
 
-def dataset_hash(dirs: list[Path]) -> str:
+def dataset_hash(bundles: list[Bundle]) -> str:
     digest = hashlib.sha256()
-    for d in dirs:
-        digest.update((d / "bundle.json").read_bytes())
+    for b in bundles:
+        digest.update(b.model_dump_json().encode())
     return digest.hexdigest()
+
+
+def outside(repo: Path, path: Path) -> bool:
+    return not path.resolve().is_relative_to(repo.resolve())
+
+
+def load_cases(args: argparse.Namespace) -> list[Bundle]:
+    """The cases to run: the repository's, and the held-out ones if asked,
+    narrowed to the packs and cases named. Held-out cases and everything made
+    from them stay outside the repository."""
+    bundles = load_bundles(args.scenarios)
+    if args.held_out:
+        args.held_out_recordings = args.held_out_recordings or args.out / "recordings"
+        repo = args.scenarios.resolve().parent
+        kept = (args.held_out, args.out, args.held_out_recordings)
+        if not all(outside(repo, p) for p in kept):
+            raise SystemExit(
+                "Held-out cases, and the replies and report made from them, stay outside the "
+                "repository. Move --held-out, --held-out-recordings and --out out of it."
+            )
+        try:
+            bundles += load_held_out(args.scenarios, args.held_out)
+        except HeldOutError as e:
+            raise SystemExit(f"The held-out cases couldn't be built: {e}") from None
+    try:
+        return select(bundles, args.scenario, args.pack)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
 
 
 def prompt_hash() -> str:
@@ -226,10 +273,10 @@ async def main() -> None:
     if args.runs < 1:
         raise SystemExit("--runs must be at least 1.")
     price = None if args.replay else read_price(args)
-    dirs = bundle_dirs(args.scenarios, args.scenario, args.pack)
-    bundles = [Bundle.model_validate_json((d / "bundle.json").read_bytes()) for d in dirs]
+    bundles = load_cases(args)
     if not bundles:
         raise SystemExit(f"No scenarios under {args.scenarios}.")
+    held_out = {b.scenario for b in bundles if b.split == "held-out"}
 
     live: Adapter | None = None
     if not args.replay:
@@ -237,12 +284,14 @@ async def main() -> None:
         live = connect(args.provider, args.base_url, key)
 
     # One adapter per case, kept across its runs, so its replies are its own.
+    # A held-out case's replies are kept under --out, outside the repository.
     @cache
     def adapter_for(case: str) -> Adapter:
+        own = args.held_out_recordings if case in held_out else None
         if live is None:
-            return ReplayAdapter(args.replay, case)
+            return ReplayAdapter(own or args.replay, case)
         if args.record:
-            return RecordingAdapter(live, args.record, case)
+            return RecordingAdapter(live, own or args.record, case)
         return live
 
     endpoint = Endpoint(
@@ -280,12 +329,12 @@ async def main() -> None:
             "numbers before committing them."
         ) from None
     try:
-        judge(args.scenarios, outcome.records)
+        judge(args.scenarios, outcome.records, held_out=args.held_out)
     except JudgeError as e:
         raise SystemExit(f"Themis couldn't judge the proposals: {e}") from None
     commit, dirty = git_state()
     provenance = Provenance(
-        dataset=dataset_hash(dirs),
+        dataset=dataset_hash(bundles),
         scenario_versions={b.scenario: b.version for b in bundles},
         prompt_version=loop.PROMPT_VERSION,
         prompt_sha256=prompt_hash(),

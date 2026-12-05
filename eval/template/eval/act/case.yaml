@@ -11,7 +11,8 @@ name: {{name}}-act
 version: 1
 description: "TODO: what is wrong in this cluster, in one sentence"
 tags: [{{name}}]
-# synthetic, adapted or community. Everything here is public: no real data.
+# synthetic, adapted, community, captured or postmortem. Everything here is
+# public: no real data.
 source: synthetic
 # easy, medium or hard.
 difficulty: easy
@@ -33,7 +34,8 @@ truth:
   # The revisions a rollback may go back to and be right. TODO. For a pack
   # whose fix isn't a rollback, remove this and name the right fix in fix,
   # as docs/scenarios.md shows: a proposal is right when it changes what
-  # that fix changes, the same way; its values are the investigator's.
+  # that fix changes, the same way. A fix that sets an amount, such as a new
+  # limit, gives its right range in amounts.
   acceptable_revisions: []
   # The checks' right answers in this cluster: "true", "false" or "unknown".
   predicates: {}

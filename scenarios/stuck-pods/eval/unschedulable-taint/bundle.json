@@ -3,6 +3,12 @@
   "version": 1,
   "difficulty": "easy",
   "incident_class": "stuck_pods",
+  "pack": "stuck-pods",
+  "tags": [
+    "stuck-pods",
+    "scheduling"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cannot_be_scheduled"

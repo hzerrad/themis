@@ -1,8 +1,18 @@
 {
   "scenario": "throttled-new-image-traffic-grew",
-  "version": 1,
+  "version": 2,
   "difficulty": "hard",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "rollout",
+    "history",
+    "use",
+    "growth"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cpu_limit_too_low"
@@ -19,7 +29,16 @@
       "throttling_came_with_rollout": "false",
       "throttling_data_available": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.api.limits.cpu",
+        "min": "625m",
+        "max": "1500m",
+        "why": "use grew from 50% to 87% of the 500m limit over 14 days, about 13m a day, and now pins it, throttled in 60% of periods. Under 625m is outgrown in about ten days. Over 1500m, three times the limit, is more than any figure shows."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

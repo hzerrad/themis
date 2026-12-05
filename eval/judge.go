@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"maps"
 	"os"
-	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -44,17 +43,14 @@ type Verdict struct {
 }
 
 // Judge decides each proposal against its case, among the scenario packs
-// under root, as Themis's core would decide it: the replay can't, so the
-// evaluation asks this after its runs. The proposal is taken to name the
-// case's target; the evaluation scores another target itself.
-func Judge(ctx context.Context, root string, proposals []Proposal) ([]Verdict, error) {
-	paths, err := filepath.Glob(filepath.Join(root, "*", "eval", "*", "case.yaml"))
+// under root and the held-out cases under heldOut, if set, as Themis's core
+// would decide it: the replay can't, so the evaluation asks this after its
+// runs. The proposal is taken to name the case's target; the evaluation scores
+// another target itself.
+func Judge(ctx context.Context, root, heldOut string, proposals []Proposal) ([]Verdict, error) {
+	dirs, err := caseDirs(root, heldOut)
 	if err != nil {
 		return nil, err
-	}
-	dirs := map[string]string{}
-	for _, p := range paths {
-		dirs[filepath.Base(filepath.Dir(p))] = filepath.Dir(p)
 	}
 	packs := os.DirFS(root)
 	cat, err := catalog.Build(nil, nil, packs, nil)
@@ -74,11 +70,9 @@ func Judge(ctx context.Context, root string, proposals []Proposal) ([]Verdict, e
 			if !ok {
 				return nil, fmt.Errorf("no case is named %s", p.Scenario)
 			}
-			pack := filepath.Base(filepath.Dir(filepath.Dir(dir)))
-			profile, _ := cat.Profile(pack)
-			var causes []string
-			for _, c := range cat.RootCauses.For(pack) {
-				causes = append(causes, c.Name)
+			profile, causes, err := packOf(cat, dir)
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", p.Scenario, err)
 			}
 			if j.s, err = Load(dir, causes); err != nil {
 				return nil, fmt.Errorf("%s: %w", p.Scenario, err)

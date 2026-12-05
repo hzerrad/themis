@@ -1,5 +1,5 @@
 name: peak-at-limit-after-growth
-version: 1
+version: 2
 description: Revision 2 has run for ten days; since a larger catalog loaded this morning, its containers are OOMKilled
   minutes after starting, at the 512Mi limit Prometheus shows them peak at.
 tags: [memory, oom]
@@ -32,3 +32,9 @@ truth:
     evicted_for_node_memory: 'false'
     failures_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: '600Mi'
+      max: '1536Mi'
+      why: 'OOMKilled at the 512Mi limit, its peak, so it needs more. Under 600Mi, about a sixth more, leaves little room above the kill. Over 1536Mi, three times the limit, is more than any figure shows it needs.'

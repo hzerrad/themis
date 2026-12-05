@@ -3,6 +3,13 @@
   "version": 2,
   "difficulty": "easy",
   "incident_class": "rollout_regression",
+  "pack": "stuck-pods",
+  "tags": [
+    "stuck-pods",
+    "rollout",
+    "image"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "image_pull_failure"

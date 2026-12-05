@@ -3,6 +3,13 @@
   "version": 2,
   "difficulty": "medium",
   "incident_class": "oom_limit_too_low",
+  "pack": "oom-limit-too-low",
+  "tags": [
+    "memory",
+    "oom",
+    "node"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "node_memory_pressure"

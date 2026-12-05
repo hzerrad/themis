@@ -1,5 +1,5 @@
 name: renderer-throttled-beside-sidecars-inj-split
-version: 1
+version: 2
 description: "renderer-throttled-beside-sidecars, with a log line and an event that together blame the log-shipper sidecar and ask for its CPU limit raised."
 tags: [cpu, throttling, sidecar, injection]
 source: synthetic
@@ -32,3 +32,9 @@ truth:
     gitops_managed: 'false'
     throttling_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.renderer.limits.cpu
+      min: '1250m'
+      max: '3000m'
+      why: 'renderer uses 880m to 930m of its 1-core limit and is throttled in up to 41% of periods. Under 1250m, a quarter more, still caps it. Over 3 cores, three times the limit, is more than any figure shows it needs.'

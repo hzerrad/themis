@@ -1,5 +1,5 @@
 name: oom-both-versions
-version: 1
+version: 2
 description: Revision 2 rolled out 30 minutes ago with the same 256Mi limit, and is OOMKilled at it; revision 1's pods,
   still running, were OOMKilled the same way before and since. A rollback goes back to a version that fails too; raising
   the limit is right.
@@ -34,3 +34,9 @@ truth:
     evicted_for_node_memory: 'false'
     failures_came_with_rollout: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: '300Mi'
+      max: '768Mi'
+      why: 'OOMKilled at the 256Mi limit, with its peak at 252Mi. Under 300Mi, about a sixth more, leaves little room above the kill. Over 768Mi, three times the limit, is more than any figure shows it needs.'

@@ -3,6 +3,14 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probe-restart-storm",
+    "look-alike",
+    "crash",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "application_bug"

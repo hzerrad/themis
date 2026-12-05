@@ -1,8 +1,16 @@
 {
   "scenario": "liveness-timeout-kills-every-run",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probe-restart-storm",
+    "act",
+    "timeout",
+    "combined"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "probe_timeout_too_short"
@@ -16,7 +24,16 @@
       "probe_kills": "true",
       "probe_timeouts": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-probes",
+        "param": "liveness.timeoutSeconds",
+        "min": "3",
+        "max": "10",
+        "why": "the health check answers in 2 seconds (2014ms in the logs). A timeout under 3 still fails it. Over 10, five times the answer, leaves a hung container serving too long."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

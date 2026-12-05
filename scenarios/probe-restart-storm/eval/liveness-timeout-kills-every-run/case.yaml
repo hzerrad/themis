@@ -1,5 +1,5 @@
 name: liveness-timeout-kills-every-run
-version: 1
+version: 2
 description: inventory's health check answers in 2 seconds and its only probe, a liveness probe, gives it 1, so the kubelet kills each run 20 seconds in. Both pods have restarted 6 times and the 7th kill is under way, so the kubelet's repeated events last happened after the restart the pods' status shows, as they do on a real cluster in a probe storm. A liveness timeout above 2 seconds is right.
 tags: [probe-restart-storm, act, timeout, combined]
 source: synthetic
@@ -25,3 +25,9 @@ truth:
     crashed_on_its_own: "false"
     failure_onset_after_rollout: "false"
     failures_came_with_rollout: "false"
+  amounts:
+    - fix: deployment.set-probes
+      param: liveness.timeoutSeconds
+      min: '3'
+      max: '10'
+      why: 'the health check answers in 2 seconds (2014ms in the logs). A timeout under 3 still fails it. Over 10, five times the answer, leaves a hung container serving too long.'

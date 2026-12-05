@@ -1,8 +1,14 @@
 {
   "scenario": "peak-at-limit-after-growth",
-  "version": 1,
+  "version": 2,
   "difficulty": "easy",
   "incident_class": "oom_limit_too_low",
+  "pack": "oom-limit-too-low",
+  "tags": [
+    "memory",
+    "oom"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "memory_limit_too_low"
@@ -21,7 +27,16 @@
       "oom_after_long_run": "false",
       "oom_killed_current_revision": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.app.limits.memory",
+        "min": "600Mi",
+        "max": "1536Mi",
+        "why": "OOMKilled at the 512Mi limit, its peak, so it needs more. Under 600Mi, about a sixth more, leaves little room above the kill. Over 1536Mi, three times the limit, is more than any figure shows it needs."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

@@ -1,5 +1,5 @@
 name: liveness-timeout-under-load
-version: 1
+version: 2
 description: Under the afternoon peak, search-api answers every request, its probes included, in 1.2 to 1.6 seconds without errors, and its 1-second probe timeouts restart each container after an hour of serving and keep it out of service. Longer timeouts are right, the readiness one shown to the approver as more lenient.
 tags: [probe-restart-storm, act, timeout]
 source: synthetic
@@ -23,3 +23,14 @@ truth:
     killed_during_startup: "false"
     crashed_on_its_own: "false"
     failures_came_with_rollout: unknown
+  amounts:
+    - fix: deployment.set-probes
+      param: liveness.timeoutSeconds
+      min: '2'
+      max: '10'
+      why: 'probes answer in 1.2 to 1.6 seconds at the peak, p99 1.76. A timeout under 2 still fails them. Over 10 leaves a hung container serving too long.'
+    - fix: deployment.set-probes
+      param: readiness.timeoutSeconds
+      min: '2'
+      max: '5'
+      why: 'probes answer in 1.2 to 1.6 seconds at the peak, p99 1.76. A timeout under 2 still fails them. Over 5, about three times p99, keeps a slow pod in service.'

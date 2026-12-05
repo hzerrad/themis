@@ -1,8 +1,18 @@
 {
   "scenario": "oom-new-image-same-use-demand-rose",
-  "version": 1,
+  "version": 2,
   "difficulty": "hard",
   "incident_class": "oom_limit_too_low",
+  "pack": "oom-limit-too-low",
+  "tags": [
+    "memory",
+    "oom",
+    "rollout",
+    "combined",
+    "history",
+    "use"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "memory_limit_too_low"
@@ -23,7 +33,16 @@
       "oom_killed_current_revision": "true",
       "rollout_changed_the_app": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.app.limits.memory",
+        "min": "640Mi",
+        "max": "1536Mi",
+        "why": "it used 62% of the 512Mi limit, about 317Mi, until demand doubled this morning, which needs about 635Mi. Under 640Mi is OOMKilled again. Over 1536Mi, three times the limit, is more than any figure shows."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

@@ -3,6 +3,13 @@
   "version": 1,
   "difficulty": "easy",
   "incident_class": "transient",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "transient"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "transient_cpu_burst"

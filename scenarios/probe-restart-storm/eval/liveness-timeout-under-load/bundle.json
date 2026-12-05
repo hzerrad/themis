@@ -1,8 +1,15 @@
 {
   "scenario": "liveness-timeout-under-load",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probe-restart-storm",
+    "act",
+    "timeout"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "probe_timeout_too_short"
@@ -15,7 +22,23 @@
       "probe_kills": "true",
       "probe_timeouts": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-probes",
+        "param": "liveness.timeoutSeconds",
+        "min": "2",
+        "max": "10",
+        "why": "probes answer in 1.2 to 1.6 seconds at the peak, p99 1.76. A timeout under 2 still fails them. Over 10 leaves a hung container serving too long."
+      },
+      {
+        "fix": "deployment.set-probes",
+        "param": "readiness.timeoutSeconds",
+        "min": "2",
+        "max": "5",
+        "why": "probes answer in 1.2 to 1.6 seconds at the peak, p99 1.76. A timeout under 2 still fails them. Over 5, about three times p99, keeps a slow pod in service."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

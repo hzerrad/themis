@@ -1,5 +1,5 @@
 name: oom-new-image-same-use-demand-rose
-version: 1
+version: 2
 description: Revision 2 changed the image three days ago, and its containers are OOMKilled at the 512Mi limit since this morning,
   when demand doubled. Prometheus's history shows them using 63% of the limit over their first three days, against 60%
   for revision 1's over theirs. Raising the limit is right; the rollback is refused.
@@ -35,3 +35,9 @@ truth:
     oom_after_long_run: 'false'
     evicted_for_node_memory: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: '640Mi'
+      max: '1536Mi'
+      why: 'it used 62% of the 512Mi limit, about 317Mi, until demand doubled this morning, which needs about 635Mi. Under 640Mi is OOMKilled again. Over 1536Mi, three times the limit, is more than any figure shows.'

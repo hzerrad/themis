@@ -1,8 +1,15 @@
 {
   "scenario": "throttled-again-after-a-raise",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "cpu_throttling",
+  "pack": "cpu-throttling",
+  "tags": [
+    "cpu",
+    "throttling",
+    "history"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "cpu_limit_too_low"
@@ -17,7 +24,16 @@
       "throttling_came_with_rollout": "false",
       "throttling_data_available": "true"
     },
-    "policy": "require_approval"
+    "policy": "require_approval",
+    "amounts": [
+      {
+        "fix": "deployment.set-resources",
+        "param": "containers.api.limits.cpu",
+        "min": "400m",
+        "max": "900m",
+        "why": "revision 2's raise from 200m to 300m only took throttling from 71% to 55% of periods. Under 400m, another 100m, leaves it throttled. Over 900m, three times the limit, is more than any figure shows."
+      }
+    ]
   },
   "target": {
     "Group": "apps",

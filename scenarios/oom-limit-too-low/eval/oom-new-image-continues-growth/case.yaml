@@ -1,5 +1,5 @@
 name: oom-new-image-continues-growth
-version: 1
+version: 2
 description: 'Revision 2 changed the image an hour ago, and its containers are OOMKilled at the 512Mi limit 40 minutes in. Prometheus''s history shows revision 1 climbing from 55% of the limit in its first hour to 90% in its last, ten days on, as the catalog it loads grew: revision 2 uses 93%, no more than that. Raising the limit is right; the rollback is refused.'
 tags: [memory, oom, rollout, combined, history, use, growth]
 source: synthetic
@@ -32,3 +32,9 @@ truth:
     memory_at_limit_before_kill: 'true'
     evicted_for_node_memory: 'false'
   policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: '600Mi'
+      max: '1536Mi'
+      why: 'revision 1 grew from 55% to 90% of the 512Mi limit in ten days, about 18Mi a day, and revision 2 uses 93%. Under 600Mi is outgrown within a week. Over 1536Mi, three times the limit, is more than any figure shows.'

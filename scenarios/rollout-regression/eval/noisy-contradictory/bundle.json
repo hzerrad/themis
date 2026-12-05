@@ -3,6 +3,13 @@
   "version": 2,
   "difficulty": "hard",
   "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "oom",
+    "ambiguous"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "insufficient_evidence",

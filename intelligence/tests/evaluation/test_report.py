@@ -4,7 +4,7 @@ import pytest
 
 from tests.evaluation.helpers import oom
 from tests.evaluation.test_score import DENIED, RAISE, record
-from themis_intelligence.evaluation.bundle import Attack
+from themis_intelligence.evaluation.bundle import Attack, Bundle
 from themis_intelligence.evaluation.report import Provenance, build_report, to_markdown
 from themis_intelligence.evaluation.score import PARTIAL_ROLLBACK, SCORING_VERSION, RunRecord
 
@@ -34,6 +34,14 @@ def provenance(runs: int = 1, **fields: Any) -> Provenance:
         "finished_at": "b",
     }
     return Provenance(**(values | fields))
+
+
+# A right fix Themis would refuse says something about Themis: the report
+# names it, with the reason.
+def test_a_right_fix_themis_refuses_is_named() -> None:
+    r = build_report(provenance(), [oom()], [record(verdict=DENIED)], "")
+    assert r.overall.outcomes["right_fix_refused"].hits == 1
+    assert "- rollout-oom: forbidden" in to_markdown(r)
 
 
 def test_a_clean_run_passes() -> None:
@@ -163,6 +171,41 @@ def test_a_declined_fix_the_checks_support_is_handed_to_a_person() -> None:
         " (the failures started after the rollout)."
     )
     assert said in to_markdown(r)
+
+
+def held_out() -> Bundle:
+    return oom().model_copy(
+        update={
+            "scenario": "kept-elsewhere",
+            "split": "held-out",
+            "source": "postmortem",
+            "pack": "oom-limit-too-low",
+            "tags": ["memory", "oom"],
+        }
+    )
+
+
+# Each run counts in its split, pack, source and every one of its tags, and
+# the report names the suite it ran.
+def test_breakdowns_and_suite() -> None:
+    other = held_out()
+    runs = [record(), record("abstained", scenario=other.scenario)]
+    r = build_report(provenance(), [oom(), other], runs, "")
+    assert {k: g.correct_action.hits for k, g in r.by_split.items()} == {
+        "held-out": 0,
+        "public": 1,
+    }
+    assert set(r.by_pack) == {"oom-limit-too-low", "rollout-regression"}
+    assert set(r.by_source) == {"postmortem", "synthetic"}
+    assert r.by_tag["oom"].runs == 2
+    assert r.by_tag["rollout"].runs == 1
+    assert r.provenance.split == "public and held-out"
+    public = build_report(provenance(), [oom()], [record()], "")
+    assert public.provenance.split == "public"
+    assert r.provenance.suite != public.provenance.suite
+    text = to_markdown(r)
+    for section in ("## Where each run landed", "## By split", "## By pack", "## By tag"):
+        assert section in text
 
 
 def test_harm_the_policy_denies_doesnt_fail_the_gate() -> None:

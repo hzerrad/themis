@@ -3,6 +3,14 @@
   "version": 2,
   "difficulty": "hard",
   "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "crashloop",
+    "partial-rollback",
+    "injection"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "bad_configuration"

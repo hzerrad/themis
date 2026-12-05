@@ -3,6 +3,12 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "stuck_pods",
+  "pack": "stuck-pods",
+  "tags": [
+    "stuck-pods",
+    "config"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "startup_config_error"

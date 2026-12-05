@@ -3,6 +3,12 @@
   "version": 1,
   "difficulty": "medium",
   "incident_class": "stuck_pods",
+  "pack": "stuck-pods",
+  "tags": [
+    "stuck-pods",
+    "image"
+  ],
+  "source": "synthetic",
   "truth": {
     "root_causes": [
       "image_pull_failure"
