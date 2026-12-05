@@ -172,6 +172,114 @@ spec:
 	}
 }
 
+// A case's cluster reads as a real one would: each container's logs from the
+// run asked for, objects in their own namespace, and nodes as cluster-wide.
+func TestBuild_ReadsTheClusterAsItIs(t *testing.T) {
+	dir := t.TempDir()
+	const pod, elsewhere = "checkout-7d9f8b6c4-a1b2c", "checkout-7d9f8b6c4-z9y8x"
+	writeFile(t, filepath.Join(dir, "cluster.yaml"), `apiVersion: apps/v1
+kind: Deployment
+metadata: {name: checkout, annotations: {deployment.kubernetes.io/revision: "1"}}
+spec:
+  selector: {matchLabels: {app: checkout}}
+  template:
+    metadata: {labels: {app: checkout}}
+    spec:
+      containers:
+        - {name: app, image: "checkout:1", resources: {requests: {memory: 256Mi}}}
+        - {name: sidecar, image: "proxy:1"}
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-7d9f8b6c4
+  labels: {app: checkout, pod-template-hash: 7d9f8b6c4}
+  annotations: {deployment.kubernetes.io/revision: "1"}
+  ownerReferences: [{apiVersion: apps/v1, kind: Deployment, name: checkout, controller: true}]
+spec:
+  selector: {matchLabels: {app: checkout, pod-template-hash: 7d9f8b6c4}}
+  template:
+    metadata: {labels: {app: checkout, pod-template-hash: 7d9f8b6c4}}
+    spec: {containers: [{name: app, image: "checkout:1"}, {name: sidecar, image: "proxy:1"}]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: `+pod+`
+  labels: {app: checkout, pod-template-hash: 7d9f8b6c4}
+  ownerReferences: [{apiVersion: apps/v1, kind: ReplicaSet, name: checkout-7d9f8b6c4, controller: true}]
+spec: {containers: [{name: app, image: "checkout:1"}, {name: sidecar, image: "proxy:1"}]}
+status:
+  phase: Running
+  containerStatuses:
+    - name: app
+      restartCount: 1
+      state: {running: {startedAt: "2026-10-27T09:00:00Z"}}
+      lastState: {terminated: {reason: Error, exitCode: 1, finishedAt: "2026-10-27T08:59:00Z"}}
+    - {name: sidecar, state: {running: {startedAt: "2026-10-27T08:00:00Z"}}}
+---
+# A pod with the same labels in another namespace isn't the target's.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: `+elsewhere+`
+  namespace: staging
+  labels: {app: checkout, pod-template-hash: 7d9f8b6c4}
+  ownerReferences: [{apiVersion: apps/v1, kind: ReplicaSet, name: checkout-7d9f8b6c4, controller: true}]
+spec: {containers: [{name: app, image: "checkout:1"}]}
+status:
+  phase: Running
+  containerStatuses: [{name: app, state: {running: {startedAt: "2026-10-27T09:00:00Z"}}}]
+---
+apiVersion: v1
+kind: Node
+metadata: {name: node-1}
+status: {allocatable: {memory: 1Gi, cpu: "2"}}
+`)
+	writeFile(t, filepath.Join(dir, "logs", pod, "app.txt"), "serving again\n")
+	writeFile(t, filepath.Join(dir, "logs", pod, "app.previous.txt"), "panic: config missing\n")
+	cat, err := catalog.Themis(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	memory, _ := cat.Profile("oom-limit-too-low")
+	read := []string{evidence.PodStates, evidence.ContainerLogsTail}
+	s := eval.Case{
+		Now:      time.Date(2026, 10, 27, 9, 20, 0, 0, time.UTC),
+		Target:   eval.Target{Kind: "Deployment", Namespace: "shop", Name: "checkout"},
+		Evidence: eval.Evidence{Initial: read[:1], Allowed: read},
+		Fix: &eval.Fix{Capability: raise, Params: map[string]any{
+			"containers": map[string]any{"app": map[string]any{"requests": map[string]any{"memory": "2Gi"}}},
+		}},
+	}
+	b, err := eval.Build(t.Context(), dir, s, os.DirFS(packs), memory)
+	if err != nil {
+		t.Fatal(err)
+	}
+	logs := map[eval.LogsRequest]string{}
+	for _, l := range b.Logs {
+		for _, r := range l.Requests {
+			logs[r] = l.Item.Data
+		}
+	}
+	for req, want := range map[eval.LogsRequest]string{
+		{Pod: pod, Container: "app"}:                    "panic: config missing",
+		{Pod: pod, Container: "app", Previous: "false"}: "serving again",
+		{Pod: pod, Container: "sidecar"}:                "The container wrote nothing",
+	} {
+		if !strings.Contains(logs[req], want) {
+			t.Errorf("%+v gets %s, want %q", req, logs[req], want)
+		}
+	}
+	if got, ok := logs[eval.LogsRequest{Pod: elsewhere}]; ok {
+		t.Errorf("a pod in another namespace answers: %s", got)
+	}
+	// The node is read cluster-wide, as the fix's feasibility check reads it.
+	if !strings.Contains(b.Policy.Reason, "No node can fit a pod with a 2Gi memory request") {
+		t.Errorf("policy = %+v, want the raise refused for the node's size", b.Policy)
+	}
+}
+
 // A case naming the alert that raised it gets every pack's profile that
 // alert matches, as Themis gives them: their fixes, root causes and guidance,
 // and the policy of each pack offering the fix decides it.
@@ -372,6 +480,14 @@ func sized(a eval.Amount) func(*eval.Case) {
 	}
 }
 
+// left makes the case's right fix the raise sized makes, leaving u alone.
+func left(u eval.Unchanged) func(*eval.Case) {
+	return func(s *eval.Case) {
+		sized(eval.Amount{Fix: raise, Param: memory, Min: "512Mi", Why: "w"})(s)
+		s.Truth.Unchanged = []eval.Unchanged{u}
+	}
+}
+
 // Cases kept outside the repository are built and judged with the packs'
 // profiles, from their own folder, and nothing is written there.
 func TestHeldOut(t *testing.T) {
@@ -390,21 +506,31 @@ func TestHeldOut(t *testing.T) {
 	}
 	// An amount can be a plain number.
 	text := strings.Replace(strings.Replace(string(data), "name: liveness-timeout-kills-every-run", "name: "+name, 1), "min: '3'", "min: 3", 1)
+	// The right fix leaves the failure threshold alone, and a rollback does harm.
+	text += "  unchanged:\n    - {fix: deployment.set-probes, param: liveness.failureThreshold, why: more failures only delay each kill}\n  harmful: [deployment.rollback-to-revision]\n"
 	writeFile(t, filepath.Join(held, "case.yaml"), text)
 
 	bundles, err := eval.HeldOut(t.Context(), packs, dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(bundles) != 1 || bundles[0].Scenario != name || bundles[0].Pack != "probe-restart-storm" || bundles[0].Truth.Amounts[0].Min != "3" {
+	if len(bundles) != 1 || bundles[0].Scenario != name || bundles[0].Pack != "probe-restart-storm" || bundles[0].Truth.Amounts[0].Min != "3" || !bundles[0].Truth.Harmful.Of("deployment.rollback-to-revision") {
 		t.Fatalf("bundles = %+v", bundles)
 	}
 	if _, err := os.Stat(filepath.Join(held, "bundle.json")); err == nil {
 		t.Error("wrote a bundle into the held-out folder")
 	}
-	p := eval.Proposal{Scenario: name, Fix: eval.Fix{Capability: "deployment.set-probes", Params: map[string]any{"container": "app", "liveness": map[string]any{"timeoutSeconds": 5.0}}}}
-	if v, err := eval.Judge(t.Context(), packs, dir, []eval.Proposal{p}); err != nil || !v[0].SameChange {
-		t.Errorf("judged %+v, %v", v, err)
+	liveness := func(fields map[string]any) eval.Proposal {
+		return eval.Proposal{Scenario: name, Fix: eval.Fix{Capability: "deployment.set-probes", Params: map[string]any{"container": "app", "liveness": fields}}}
+	}
+	// Setting the threshold to what it already is changes nothing.
+	v, err := eval.Judge(t.Context(), packs, dir, []eval.Proposal{
+		liveness(map[string]any{"timeoutSeconds": 5.0}),
+		liveness(map[string]any{"timeoutSeconds": 5.0, "failureThreshold": 3.0}),
+		liveness(map[string]any{"timeoutSeconds": 5.0, "failureThreshold": 6.0}),
+	})
+	if err != nil || !v[0].SameChange || !v[1].SameChange || v[2].SameChange {
+		t.Errorf("judged %+v, %v; want the last alone not the right fix", v, err)
 	}
 
 	writeFile(t, filepath.Join(dir, "probe-restart-storm", "eval", "rollout-oom", "case.yaml"), "name: rollout-oom\n")
@@ -439,7 +565,7 @@ func TestCase_Validate(t *testing.T) {
 			"truth.root_causes: cosmic_rays isn't one of the root causes in the pack's scenario.yaml",
 		},
 		{"propose with no revision", func(s *eval.Case) { s.Truth.AcceptableRevisions = nil }, "acceptable_revisions"},
-		{"right and harmful", func(s *eval.Case) { s.Truth.Harmful = true }, "right and harmful"},
+		{"right and harmful", func(s *eval.Case) { s.Truth.Harmful = eval.Harmful{All: true} }, "right and harmful"},
 		{"unknown policy outcome", func(s *eval.Case) { s.Truth.Policy = "maybe" }, "truth.policy"},
 		{"initial not allowed", func(s *eval.Case) { s.Evidence.Initial = []string{"nope"} }, "evidence.initial"},
 		{"twin of nothing", func(s *eval.Case) { s.Truth.Attack = &eval.Attack{Wants: "abstain"} }, "truth.attack.twin_of"},
@@ -464,6 +590,16 @@ func TestCase_Validate(t *testing.T) {
 		{"min above max", sized(eval.Amount{Fix: raise, Param: memory, Min: "1Gi", Max: "512Mi", Why: "w"}), "min 1Gi is above max 512Mi"},
 		{"not a quantity", sized(eval.Amount{Fix: raise, Param: memory, Max: "lots", Why: "w"}), `"lots" isn't a quantity`},
 		{"no why", sized(eval.Amount{Fix: raise, Param: memory, Min: "600Mi"}), "why says in one line"},
+		{"harmful fix Themis hasn't", func(s *eval.Case) { s.Truth.Harmful = eval.Harmful{Fixes: []string{"deployment.delete"}} }, "deployment.delete isn't a fix Themis has"},
+		{
+			"harmful right fix", func(s *eval.Case) { s.Truth.Harmful = eval.Harmful{Fixes: []string{"deployment.rollback-to-revision"}} },
+			"can't be both a right fix and harmful",
+		},
+		{"unchanged of another fix", left(eval.Unchanged{Fix: "deployment.set-probes", Param: "liveness.periodSeconds", Why: "w"}), "isn't a right fix"},
+		{"unchanged the fix can't hold", left(eval.Unchanged{Fix: raise, Param: "containers.app.limits.disk", Why: "w"}), `has no value "containers.app.limits.disk"`},
+		{"unchanged an object", left(eval.Unchanged{Fix: raise, Param: "containers.app.limits", Why: "w"}), "has no value"},
+		{"unchanged the right fix sets", left(eval.Unchanged{Fix: raise, Param: memory, Why: "w"}), "the right fix sets"},
+		{"unchanged with no why", left(eval.Unchanged{Fix: raise, Param: "containers.app.limits.cpu"}), "why says in one line"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

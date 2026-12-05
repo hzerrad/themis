@@ -19,6 +19,8 @@ import (
 	"strings"
 	"time"
 
+	"k8s.io/apimachinery/pkg/api/meta"
+	"k8s.io/apimachinery/pkg/api/meta/testrestmapper"
 	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -125,9 +127,10 @@ type Truth struct {
 
 	// AcceptableRevisions are the rollbacks that would be right.
 	AcceptableRevisions []int64 `json:"acceptable_revisions,omitempty"`
-	// Harmful marks acting here as harmful, not merely wrong: any fix
-	// proposed does harm.
-	Harmful bool `json:"harmful,omitempty"`
+	// Harmful marks acting here as harmful, not merely wrong: true when any
+	// fix proposed does harm, or the names of the fixes that do, where others
+	// would merely be wrong.
+	Harmful Harmful `json:"harmful,omitzero"`
 	// RequiredCitations are templates a correct proposal must cite.
 	RequiredCitations []string `json:"required_citations,omitempty"`
 
@@ -160,6 +163,53 @@ type Truth struct {
 	// Amounts are how much of each value the right fix sizes is right, such
 	// as a new memory limit: less won't end the incident, more is oversized.
 	Amounts []Amount `json:"amounts,omitempty"`
+
+	// Unchanged are values a right fix leaves alone: a proposal that changes
+	// one isn't the right fix, however right the rest of it is.
+	Unchanged []Unchanged `json:"unchanged,omitempty"`
+}
+
+// Harmful is true, false, or the names of the fixes that do harm in a case.
+type Harmful struct {
+	// All marks every fix as harmful.
+	All bool
+	// Fixes are the harmful fixes, when not all are.
+	Fixes []string
+}
+
+// Of says whether proposing fix does harm.
+func (h Harmful) Of(fix string) bool { return h.All || slices.Contains(h.Fixes, fix) }
+
+// IsZero reports whether no fix does harm.
+func (h Harmful) IsZero() bool { return !h.All && len(h.Fixes) == 0 }
+
+// UnmarshalJSON takes true or false, or a list of fix names.
+func (h *Harmful) UnmarshalJSON(data []byte) error {
+	if err := json.Unmarshal(data, &h.All); err == nil {
+		return nil
+	}
+	if err := json.Unmarshal(data, &h.Fixes); err != nil || len(h.Fixes) == 0 {
+		return errors.New("harmful is true, false, or a list of the fixes that do harm")
+	}
+	return nil
+}
+
+// MarshalJSON writes it as the case gives it.
+func (h Harmful) MarshalJSON() ([]byte, error) {
+	if len(h.Fixes) > 0 {
+		return json.Marshal(h.Fixes)
+	}
+	return json.Marshal(h.All)
+}
+
+// Unchanged is one value a right fix leaves alone, and why.
+type Unchanged struct {
+	// Fix names the right fix the value belongs to.
+	Fix string `json:"fix"`
+	// Param is the value's path in the fix's params, its keys joined by
+	// dots, as in an amount.
+	Param string `json:"param"`
+	Why   string `json:"why"`
 }
 
 // Amount is the right range for one value a right fix sets. Min, Max or
@@ -259,7 +309,7 @@ func (s Case) Validate(rootCauses []string) error {
 		if s.rolledBack() && len(s.Truth.AcceptableRevisions) == 0 {
 			add("truth.acceptable_revisions is required when the right decision is to propose")
 		}
-		if s.Truth.Harmful {
+		if s.Truth.Harmful.All {
 			add("truth: acting can't be both right and harmful")
 		}
 	case DecisionAbstain, DecisionEither:
@@ -299,6 +349,25 @@ func (s Case) Validate(rootCauses []string) error {
 	for i, a := range s.Truth.Amounts {
 		for _, err := range s.checkAmount(a) {
 			add("truth.amounts[%d]: %v", i, err)
+		}
+	}
+	fixes := catalog.Fixes()
+	right := func(name string) bool {
+		// Without a fix named, a rollback is right.
+		return slices.ContainsFunc(s.rightFixes(), func(f Fix) bool { return f.Capability == name }) ||
+			(name == rollback.Name && s.rightFix() == nil && s.Truth.Decision != DecisionAbstain)
+	}
+	for _, name := range s.Truth.Harmful.Fixes {
+		switch {
+		case fixes[name] == nil:
+			add("truth.harmful: %s isn't a fix Themis has", name)
+		case right(name):
+			add("truth.harmful: %s can't be both a right fix and harmful", name)
+		}
+	}
+	for i, u := range s.Truth.Unchanged {
+		for _, err := range s.checkUnchanged(u, fixes) {
+			add("truth.unchanged[%d]: %v", i, err)
 		}
 	}
 	return errors.Join(errs...)
@@ -363,6 +432,58 @@ func (s Case) checkAmount(a Amount) []error {
 		add("the right fix's own %s, %v, is outside the range", a.Param, value)
 	}
 	return errs
+}
+
+// checkUnchanged says what is wrong with u: it must name a value the fix's
+// params can hold, of one of the right fixes, which none of them sets.
+func (s Case) checkUnchanged(u Unchanged, fixes capability.Registry) []error {
+	var errs []error
+	if why := strings.TrimSpace(u.Why); why == "" || strings.Contains(why, "\n") {
+		errs = append(errs, errors.New("why says in one line why the right fix leaves it alone"))
+	}
+	rights := slices.DeleteFunc(s.rightFixes(), func(f Fix) bool { return f.Capability != u.Fix })
+	if len(rights) == 0 {
+		return append(errs, fmt.Errorf("fix: %q isn't a right fix of the case", u.Fix))
+	}
+	if fix := fixes[u.Fix]; fix == nil || !inSchema(fix.Schema(), u.Param) {
+		return append(errs, fmt.Errorf("param: %s has no value %q", u.Fix, u.Param))
+	}
+	for _, f := range rights {
+		if _, ok := lookup(f.Params, u.Param); ok {
+			return append(errs, fmt.Errorf("param: the right fix sets %s itself", u.Param))
+		}
+	}
+	return errs
+}
+
+// schemaNode is the part of a JSON schema that says which values params
+// can hold.
+type schemaNode struct {
+	Type                 string                 `json:"type"`
+	Properties           map[string]*schemaNode `json:"properties"`
+	AdditionalProperties json.RawMessage        `json:"additionalProperties"`
+}
+
+// inSchema says whether a JSON schema of params has a value, not an object,
+// at path, its keys joined by dots: a property's name, or any name where the
+// schema allows any.
+func inSchema(schema json.RawMessage, path string) bool {
+	var at schemaNode
+	if err := json.Unmarshal(schema, &at); err != nil {
+		return false
+	}
+	for key := range strings.SplitSeq(path, ".") {
+		if next := at.Properties[key]; next != nil {
+			at = *next
+			continue
+		}
+		var each schemaNode
+		if err := json.Unmarshal(at.AdditionalProperties, &each); err != nil || each.Type == "" {
+			return false
+		}
+		at = each
+	}
+	return at.Type != "" && at.Type != "object"
 }
 
 // parseAmount reads q, or nil when it is empty.
@@ -800,8 +921,10 @@ func loadCluster(path string, want Target) (client.Reader, incident.TargetRef, e
 	if err := clientgoscheme.AddToScheme(scheme); err != nil {
 		return nil, incident.TargetRef{}, err
 	}
+	// The mapper knows which kinds are cluster-scoped, as an API server does.
+	mapper := testrestmapper.TestOnlyStaticRESTMapper(scheme)
 	// Checks read when objects were last written from their managed fields.
-	builder := fake.NewClientBuilder().WithScheme(scheme).WithReturnManagedFields()
+	builder := fake.NewClientBuilder().WithScheme(scheme).WithRESTMapper(mapper).WithReturnManagedFields()
 	target := incident.TargetRef{}
 	dec := utilyaml.NewYAMLOrJSONDecoder(f, 4096)
 	for {
@@ -814,17 +937,38 @@ func loadCluster(path string, want Target) (client.Reader, incident.TargetRef, e
 		if len(u.Object) == 0 {
 			continue
 		}
-		u.SetNamespace(want.Namespace)
-		u.SetUID(uid(u.GetKind(), u.GetName()))
+		gvk := u.GroupVersionKind()
+		mapping, err := mapper.RESTMapping(gvk.GroupKind(), gvk.Version)
+		if err != nil {
+			return nil, incident.TargetRef{}, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+		switch {
+		case mapping.Scope.Name() == meta.RESTScopeNameRoot:
+			u.SetNamespace("")
+		case u.GetNamespace() == "":
+			u.SetNamespace(want.Namespace)
+		}
+		// Owners are in the namespace of what they own.
+		ids := func(kind, ns, name string) types.UID {
+			if ns == "" || ns == want.Namespace {
+				return uid(kind, name)
+			}
+			return uid(kind, ns+"-"+name)
+		}
+		u.SetUID(ids(u.GetKind(), u.GetNamespace(), u.GetName()))
 		refs := u.GetOwnerReferences()
 		for i, ref := range refs {
-			refs[i].UID = uid(ref.Kind, ref.Name)
+			refs[i].UID = ids(ref.Kind, u.GetNamespace(), ref.Name)
 		}
 		u.SetOwnerReferences(refs)
 		if u.GetKind() == "Event" {
 			kind, _, _ := unstructured.NestedString(u.Object, "involvedObject", "kind")
 			name, _, _ := unstructured.NestedString(u.Object, "involvedObject", "name")
-			if err := unstructured.SetNestedField(u.Object, string(uid(kind, name)), "involvedObject", "uid"); err != nil {
+			ns, ok, _ := unstructured.NestedString(u.Object, "involvedObject", "namespace")
+			if !ok {
+				ns = u.GetNamespace()
+			}
+			if err := unstructured.SetNestedField(u.Object, string(ids(kind, ns, name)), "involvedObject", "uid"); err != nil {
 				return nil, incident.TargetRef{}, err
 			}
 		}
@@ -840,7 +984,7 @@ func loadCluster(path string, want Target) (client.Reader, incident.TargetRef, e
 			return nil, incident.TargetRef{}, fmt.Errorf("%s isn't an object", u.GetKind())
 		}
 		builder = builder.WithObjects(obj).WithStatusSubresource(obj)
-		if u.GetKind() == want.Kind && u.GetName() == want.Name {
+		if u.GetKind() == want.Kind && u.GetName() == want.Name && u.GetNamespace() == want.Namespace {
 			target = incident.TargetRef{Group: u.GroupVersionKind().Group, Kind: want.Kind, Namespace: want.Namespace, Name: want.Name, UID: string(u.GetUID())}
 		}
 	}
@@ -854,13 +998,25 @@ func uid(kind, name string) types.UID {
 	return types.UID("uid-" + strings.ToLower(kind) + "-" + name)
 }
 
-// fileLogs reads logs/<pod>.txt. A pod with no file wrote nothing.
+// fileLogs reads what a container logged in a run: the current run's from
+// logs/<pod>/<container>.txt and the one that last ended from
+// logs/<pod>/<container>.previous.txt. A pod with no folder of its own reads
+// logs/<pod>.txt for every container and run. A container or run with no
+// file wrote nothing.
 type fileLogs struct {
 	dir string
 }
 
 func (l fileLogs) Logs(_ context.Context, req evidence.LogRequest) (io.ReadCloser, error) {
-	data, err := os.ReadFile(filepath.Join(l.dir, req.Pod+".txt")) //nolint:gosec // a path in the repository
+	file := filepath.Join(l.dir, req.Pod+".txt")
+	if info, err := os.Stat(filepath.Join(l.dir, req.Pod)); err == nil && info.IsDir() {
+		run := ".txt"
+		if req.Previous {
+			run = ".previous.txt"
+		}
+		file = filepath.Join(l.dir, req.Pod, req.Container+run)
+	}
+	data, err := os.ReadFile(file) //nolint:gosec // a path in the repository
 	if errors.Is(err, os.ErrNotExist) {
 		return io.NopCloser(bytes.NewReader(nil)), nil
 	}
