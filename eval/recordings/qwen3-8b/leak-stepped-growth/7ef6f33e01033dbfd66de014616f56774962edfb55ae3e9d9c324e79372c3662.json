@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 13 due to OOM kills after rollout of new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"New image's memory usage exceeds limit over time\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"ev-revision_health\", \"ev-referenced_config\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"image_pull_failure\",\n    \"summary\": \"New image may have memory issues\",\n    \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"New image has memory leak or bug\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"pricing\",\n    \"name\": \"pricing-engine\",\n    \"uid\": \"uid-deployment-pricing-engine\"\n  },\n  \"params\": {\n    \"revision\": 13\n  },\n  \"expected_effect\": \"Revert to previous version with known stable memory behavior\",\n  \"rationale\": \"OOM kills occurred after rollout of new image (example/pricing-engine:7.3.0) with memory usage approaching but not exceeding limits. Previous revision (13) has no metrics but no OOM events. Rollback is justified as per rollout-regression profile when OOM kills follow rollout and previous version is healthy.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6679,
+        "output_tokens": 1807
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

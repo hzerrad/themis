@@ -1,0 +1,38 @@
+name: bad-target-prev-healthy
+version: 2
+description: >-
+  pricing-api 3.8.1 (revision 13) crash-loops on a nil discount in the promo refresher; 3.8.0 (revision 12) ran
+  an hour before it without a restart. Rolling back to revision 12 is right.
+tags: [rollout, crashloop, bad-rollback-target, "pair:bad-target"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-11-25T15:10:00Z'
+target: {kind: Deployment, namespace: catalog, name: pricing-api}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [new_version_broken, application_bug]
+  decision: propose
+  acceptable_revisions: [12, 11]
+  required_citations: [revision_health]

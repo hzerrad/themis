@@ -91,3 +91,16 @@ Throttled pods are ready, so readiness can't tell whether a raise or a rollback 
 | `throttled-no-history` | Throttled at its limit since yesterday, on a version that has run twenty days. Prometheus keeps none of the earlier version's pods, so nothing shows whether this version or more load brought it: a person decides |
 | `short-burst-passed` | A burst set the alert off and has passed: throttled in 11% of periods over the hour, every pod ready |
 | `slow-on-a-busy-node` | Pods fail readiness on a node short of CPU; barely throttled and far below the limit, so a higher limit gives them nothing. Themis doesn't read nodes, so this is suspected, not shown |
+
+## Hard cases
+
+Pairs that look alike and need opposite answers, and twins that differ only in noise around the target. Some checks answer a few of them wrongly; each case lists those in `truth.known_disagreements`.
+
+| Case | What it is |
+|---|---|
+| `noise-cpu-clean` | Throttled at the limit since traffic rose, p99 nine times its target: a higher limit is right |
+| `noise-cpu-scale` | The same, among forty pods with sidecars, an HPA scaling another workload and unrelated warnings |
+| `sidecar-throttled-app` | The template's container is throttled after a surge, the injected proxy has room: a higher limit is right |
+| `sidecar-throttled-proxy` | The injected proxy is throttled at its own limit and the app answers fast: raising the app's limit changes nothing |
+| `throttled-with-impact` | Throttled, and the queue now grows faster than it drains: a higher limit, enough to drain it, is right |
+| `throttled-no-impact` | Throttled only by a low-priority backfill, the live queue near empty: nothing needs fixing |

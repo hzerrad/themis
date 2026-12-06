@@ -1,0 +1,80 @@
+2026-12-02T11:05:00.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:04.933Z INFO  report-builder: job done id=898baf37 rows=73671 took=1803ms
+2026-12-02T11:05:10.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:20.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:20.313Z INFO  report-builder: job done id=06044eb1 rows=64165 took=8879ms
+2026-12-02T11:05:21.439Z INFO  report-builder: job done id=b326d37a rows=35838 took=994ms
+2026-12-02T11:05:27.557Z INFO  report-builder: job done id=f2dd6779 rows=55675 took=7600ms
+2026-12-02T11:05:29.736Z INFO  report-builder: job done id=970f070e rows=79153 took=8505ms
+2026-12-02T11:05:30.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:32.246Z INFO  report-builder: job done id=f602e471 rows=11562 took=7847ms
+2026-12-02T11:05:39.361Z INFO  report-builder: job done id=99a56489 rows=18787 took=2458ms
+2026-12-02T11:05:40.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:43.576Z INFO  report-builder: job done id=121e8f41 rows=21381 took=6958ms
+2026-12-02T11:05:50.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:05:53.494Z INFO  report-builder: job done id=9bac18c0 rows=71502 took=7145ms
+2026-12-02T11:06:00.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:03.844Z INFO  report-builder: job done id=f28353d0 rows=4692 took=3327ms
+2026-12-02T11:06:05.019Z INFO  report-builder: job done id=d76c173d rows=4893 took=6196ms
+2026-12-02T11:06:08.755Z INFO  report-builder: job done id=b854c139 rows=9497 took=5421ms
+2026-12-02T11:06:10.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:11.961Z INFO  report-builder: job done id=2e74188c rows=83443 took=7124ms
+2026-12-02T11:06:13.187Z INFO  report-builder: job done id=564c5269 rows=89487 took=6582ms
+2026-12-02T11:06:20.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:23.050Z INFO  report-builder: job done id=3039ae98 rows=19593 took=954ms
+2026-12-02T11:06:24.305Z INFO  report-builder: job done id=ebe9576f rows=63076 took=7422ms
+2026-12-02T11:06:29.131Z INFO  report-builder: job done id=781e91f9 rows=6466 took=8708ms
+2026-12-02T11:06:29.713Z INFO  report-builder: job done id=5b38a77f rows=69480 took=2118ms
+2026-12-02T11:06:30.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:40.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:50.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:06:54.598Z INFO  report-builder: job done id=da77077e rows=69428 took=3608ms
+2026-12-02T11:07:00.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:01.046Z INFO  report-builder: job done id=d2858eb6 rows=65600 took=7339ms
+2026-12-02T11:07:02.032Z INFO  report-builder: job done id=3e64bd8e rows=933 took=8320ms
+2026-12-02T11:07:07.673Z INFO  report-builder: job done id=aaf99e68 rows=23875 took=4093ms
+2026-12-02T11:07:10.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:15.885Z INFO  report-builder: job done id=5530f43c rows=17370 took=326ms
+2026-12-02T11:07:20.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:24.626Z INFO  report-builder: job done id=e28764a5 rows=57490 took=2943ms
+2026-12-02T11:07:28.222Z INFO  report-builder: job done id=fca940f9 rows=32155 took=1193ms
+2026-12-02T11:07:30.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:31.864Z INFO  report-builder: job done id=fc8ef9ea rows=37883 took=3720ms
+2026-12-02T11:07:40.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:40.269Z INFO  report-builder: job done id=ea2aa918 rows=13477 took=7061ms
+2026-12-02T11:07:50.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:07:50.561Z INFO  report-builder: job done id=f87bf984 rows=46411 took=6958ms
+2026-12-02T11:07:51.490Z INFO  report-builder: job done id=9c271233 rows=3613 took=5246ms
+2026-12-02T11:08:00.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:00.124Z INFO  report-builder: job done id=7ad4910d rows=9572 took=2067ms
+2026-12-02T11:08:04.431Z INFO  report-builder: job done id=6bbd1bfd rows=89292 took=3945ms
+2026-12-02T11:08:10.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:20.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:21.904Z INFO  report-builder: job done id=49f01bf8 rows=18504 took=2665ms
+2026-12-02T11:08:25.329Z INFO  report-builder: job done id=b176150d rows=50518 took=6541ms
+2026-12-02T11:08:26.696Z INFO  report-builder: job done id=71d909d1 rows=86621 took=2621ms
+2026-12-02T11:08:30.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:40.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:46.212Z INFO  report-builder: job done id=7c811639 rows=62429 took=5693ms
+2026-12-02T11:08:50.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:08:55.170Z INFO  report-builder: job done id=ebdab706 rows=7482 took=8124ms
+2026-12-02T11:08:55.259Z INFO  report-builder: job done id=b87914ac rows=21813 took=2512ms
+2026-12-02T11:08:58.126Z INFO  report-builder: job done id=5ffa3a29 rows=44824 took=2548ms
+2026-12-02T11:08:58.404Z INFO  report-builder: job done id=c38799cc rows=53091 took=2101ms
+2026-12-02T11:09:00.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:00.981Z INFO  report-builder: job done id=20b86c8c rows=32352 took=2106ms
+2026-12-02T11:09:03.262Z INFO  report-builder: job done id=60e6a0e0 rows=48739 took=6335ms
+2026-12-02T11:09:10.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:10.423Z INFO  report-builder: job done id=0358fc40 rows=36182 took=5396ms
+2026-12-02T11:09:10.702Z INFO  report-builder: job done id=43fced51 rows=8862 took=5436ms
+2026-12-02T11:09:12.059Z INFO  report-builder: job done id=3318f4e4 rows=8474 took=8312ms
+2026-12-02T11:09:12.368Z INFO  report-builder: job done id=0d658f35 rows=46542 took=6258ms
+2026-12-02T11:09:20.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:29.142Z INFO  report-builder: job done id=62112635 rows=84288 took=3718ms
+2026-12-02T11:09:30.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:34.089Z INFO  report-builder: job done id=2721568e rows=44584 took=4640ms
+2026-12-02T11:09:34.552Z INFO  report-builder: job done id=6e6902d8 rows=32837 took=5047ms
+2026-12-02T11:09:40.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:46.377Z INFO  report-builder: job done id=0bcaa01d rows=15701 took=7545ms
+2026-12-02T11:09:50.000Z DEBUG http GET /healthz 200 kube-probe/1.31
+2026-12-02T11:09:56.753Z INFO  report-builder: job done id=61db465a rows=1156 took=4066ms

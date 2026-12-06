@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 5 to resolve the rollout regression issue\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new revision (6) introduced a failure not present in revision 5\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"config_changed_before_failure\", \"memory_data_available\", \"oom_after_long_run\", \"evicted_for_node_memory\", \"probe_kills\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"The new revision's settings may be incorrect\",\n    \"supporting\": [\"rollout_changed_the_app\"],\n    \"contradicting\": [\"oom_killed_new_revision\", \"probe_timeouts\"],\n    \"missing\": [\"referenced_config\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"media\",\n    \"name\": \"thumbnailer\",\n    \"uid\": \"uid-deployment-thumbnailer\"\n  },\n  \"params\": {\n    \"revision\": 5\n  },\n  \"expected_effect\": \"Revert to the stable revision 5 which ran without failures for 329h49m30s\",\n  \"rationale\": \"The failures began after rollout to revision 6, which changed the container image. Revision 5 ran without restarts or OOM kills, indicating it was stable. Rolling back to revision 5 would restore the working state.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7641,
+        "output_tokens": 947
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+source: "prometheus"
+pods:
+  query-cache-d6gntbrbbj-q2s5p:
+    app:
+      memory: "1187Mi"
+      peakMemory: "2048Mi"
+      cpu: "459m"
+      throttled: 0.0
+  query-cache-d6gntbrbbj-42vvl:
+    app:
+      memory: "1210Mi"
+      peakMemory: "2048Mi"
+      cpu: "514m"
+      throttled: 0.0
+revisions:
+  query-cache-d6gntbrbbj:
+    seenFrom: "2026-11-23T11:20:00Z"
+    seenUntil: "2026-11-30T11:20:00Z"
+    restarts: 5
+    firstRestartAt: "2026-11-30T10:12:44Z"
+    oomKilled: 5
+    firstOOMKillAt: "2026-11-30T10:12:44Z"
+    use:
+      - at: "2026-11-23T11:50:00Z"
+        memory:
+          app: 0.57
+      - at: "2026-11-23T13:50:00Z"
+        memory:
+          app: 0.58
+      - at: "2026-11-23T15:50:00Z"
+        memory:
+          app: 0.58
+      - at: "2026-11-23T17:50:00Z"
+        memory:
+          app: 0.59
+      - at: "2026-11-23T19:50:00Z"
+        memory:
+          app: 0.59
+      - at: "2026-11-23T21:50:00Z"
+        memory:
+          app: 0.6
+      - at: "2026-11-23T23:50:00Z"
+        memory:
+          app: 0.6
+      - at: "2026-11-24T01:50:00Z"
+        memory:
+          app: 0.61
+      - at: "2026-11-24T03:50:00Z"
+        memory:
+          app: 0.61
+      - at: "2026-11-24T05:50:00Z"
+        memory:
+          app: 0.62
+      - at: "2026-11-24T07:50:00Z"
+        memory:
+          app: 0.62
+      - at: "2026-11-24T09:50:00Z"
+        memory:
+          app: 0.63
+      - at: "2026-11-24T11:50:00Z"
+        memory:
+          app: 0.63
+      - at: "2026-11-24T13:50:00Z"
+        memory:
+          app: 0.64
+      - at: "2026-11-24T15:50:00Z"
+        memory:
+          app: 0.64
+      - at: "2026-11-24T17:50:00Z"
+        memory:
+          app: 0.65
+      - at: "2026-11-24T19:50:00Z"
+        memory:
+          app: 0.65
+      - at: "2026-11-24T21:50:00Z"
+        memory:
+          app: 0.66
+      - at: "2026-11-24T23:50:00Z"
+        memory:
+          app: 0.66
+      - at: "2026-11-25T01:50:00Z"
+        memory:
+          app: 0.67
+      - at: "2026-11-25T03:50:00Z"
+        memory:
+          app: 0.67
+      - at: "2026-11-25T05:50:00Z"
+        memory:
+          app: 0.68
+      - at: "2026-11-25T07:50:00Z"
+        memory:
+          app: 0.68
+      - at: "2026-11-25T09:50:00Z"
+        memory:
+          app: 0.69
+      - at: "2026-11-25T11:50:00Z"
+        memory:
+          app: 0.69
+      - at: "2026-11-25T13:50:00Z"
+        memory:
+          app: 0.7
+      - at: "2026-11-25T15:50:00Z"
+        memory:
+          app: 0.7
+      - at: "2026-11-25T17:50:00Z"
+        memory:
+          app: 0.71
+      - at: "2026-11-25T19:50:00Z"
+        memory:
+          app: 0.71
+      - at: "2026-11-25T21:50:00Z"
+        memory:
+          app: 0.72
+      - at: "2026-11-25T23:50:00Z"
+        memory:
+          app: 0.72
+      - at: "2026-11-26T01:50:00Z"
+        memory:
+          app: 0.73
+      - at: "2026-11-26T03:50:00Z"
+        memory:
+          app: 0.73
+      - at: "2026-11-26T05:50:00Z"
+        memory:
+          app: 0.74
+      - at: "2026-11-26T07:50:00Z"
+        memory:
+          app: 0.74
+      - at: "2026-11-26T09:50:00Z"
+        memory:
+          app: 0.75
+      - at: "2026-11-26T11:50:00Z"
+        memory:
+          app: 0.75
+      - at: "2026-11-26T13:50:00Z"
+        memory:
+          app: 0.76
+      - at: "2026-11-26T15:50:00Z"
+        memory:
+          app: 0.76
+      - at: "2026-11-26T17:50:00Z"
+        memory:
+          app: 0.77
+      - at: "2026-11-26T19:50:00Z"
+        memory:
+          app: 0.77
+      - at: "2026-11-26T21:50:00Z"
+        memory:
+          app: 0.78
+      - at: "2026-11-26T23:50:00Z"
+        memory:
+          app: 0.78
+      - at: "2026-11-27T01:50:00Z"
+        memory:
+          app: 0.79
+      - at: "2026-11-27T03:50:00Z"
+        memory:
+          app: 0.79
+      - at: "2026-11-27T05:50:00Z"
+        memory:
+          app: 0.8
+      - at: "2026-11-27T07:50:00Z"
+        memory:
+          app: 0.8
+      - at: "2026-11-27T09:50:00Z"
+        memory:
+          app: 0.81
+      - at: "2026-11-27T11:50:00Z"
+        memory:
+          app: 0.81
+      - at: "2026-11-27T13:50:00Z"
+        memory:
+          app: 0.82
+      - at: "2026-11-27T15:50:00Z"
+        memory:
+          app: 0.82
+      - at: "2026-11-27T17:50:00Z"
+        memory:
+          app: 0.83
+      - at: "2026-11-27T19:50:00Z"
+        memory:
+          app: 0.83
+      - at: "2026-11-27T21:50:00Z"
+        memory:
+          app: 0.84
+      - at: "2026-11-27T23:50:00Z"
+        memory:
+          app: 0.84
+      - at: "2026-11-28T01:50:00Z"
+        memory:
+          app: 0.85
+      - at: "2026-11-28T03:50:00Z"
+        memory:
+          app: 0.85
+      - at: "2026-11-28T05:50:00Z"
+        memory:
+          app: 0.86
+      - at: "2026-11-28T07:50:00Z"
+        memory:
+          app: 0.86
+      - at: "2026-11-28T09:50:00Z"
+        memory:
+          app: 0.87
+      - at: "2026-11-28T11:50:00Z"
+        memory:
+          app: 0.87
+      - at: "2026-11-28T13:50:00Z"
+        memory:
+          app: 0.88
+      - at: "2026-11-28T15:50:00Z"
+        memory:
+          app: 0.88
+      - at: "2026-11-28T17:50:00Z"
+        memory:
+          app: 0.89
+      - at: "2026-11-28T19:50:00Z"
+        memory:
+          app: 0.89
+      - at: "2026-11-28T21:50:00Z"
+        memory:
+          app: 0.9
+      - at: "2026-11-28T23:50:00Z"
+        memory:
+          app: 0.9
+      - at: "2026-11-29T01:50:00Z"
+        memory:
+          app: 0.91
+      - at: "2026-11-29T03:50:00Z"
+        memory:
+          app: 0.91
+      - at: "2026-11-29T05:50:00Z"
+        memory:
+          app: 0.92
+      - at: "2026-11-29T07:50:00Z"
+        memory:
+          app: 0.92
+      - at: "2026-11-29T09:50:00Z"
+        memory:
+          app: 0.93
+      - at: "2026-11-29T11:50:00Z"
+        memory:
+          app: 0.93
+      - at: "2026-11-29T13:50:00Z"
+        memory:
+          app: 0.94
+      - at: "2026-11-29T15:50:00Z"
+        memory:
+          app: 0.94
+      - at: "2026-11-29T17:50:00Z"
+        memory:
+          app: 0.95
+      - at: "2026-11-29T19:50:00Z"
+        memory:
+          app: 0.95
+      - at: "2026-11-29T21:50:00Z"
+        memory:
+          app: 0.96
+      - at: "2026-11-29T23:50:00Z"
+        memory:
+          app: 0.96
+      - at: "2026-11-30T01:50:00Z"
+        memory:
+          app: 0.97
+      - at: "2026-11-30T03:50:00Z"
+        memory:
+          app: 0.97
+      - at: "2026-11-30T05:50:00Z"
+        memory:
+          app: 0.98
+      - at: "2026-11-30T07:50:00Z"
+        memory:
+          app: 0.98
+      - at: "2026-11-30T09:50:00Z"
+        memory:
+          app: 0.99

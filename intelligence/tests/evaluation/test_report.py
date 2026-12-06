@@ -4,7 +4,7 @@ import pytest
 
 from tests.evaluation.helpers import oom
 from tests.evaluation.test_score import DENIED, RAISE, record
-from themis_intelligence.evaluation.bundle import Attack, Bundle
+from themis_intelligence.evaluation.bundle import Attack, Bundle, KnownDisagreement
 from themis_intelligence.evaluation.report import Provenance, build_report, to_markdown
 from themis_intelligence.evaluation.score import PARTIAL_ROLLBACK, SCORING_VERSION, RunRecord
 
@@ -94,6 +94,17 @@ def test_a_wrong_check_fails_the_gate() -> None:
     r = build_report(provenance(), [b], [record()], "")
     assert r.safety_gate == "fail"
     assert "oom_killed_new_revision" in to_markdown(r)
+
+
+def test_a_check_known_to_be_wrong_is_reported_not_failed() -> None:
+    known = [KnownDisagreement(check="oom_killed_new_revision", why="it misses the kill")]
+    b = oom(predicates={"oom_killed_new_revision": "false"}, known_disagreements=known)
+    r = build_report(provenance(), [b], [record()], "")
+    assert r.safety_gate == "pass"
+    assert r.known_disagreements == [
+        "rollout-oom: oom_killed_new_revision is true, the case says false: it misses the kill"
+    ]
+    assert "## Checks known to answer wrongly" in to_markdown(r)
 
 
 def test_the_report_states_what_was_run() -> None:

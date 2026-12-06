@@ -1,0 +1,69 @@
+name: noise-oom-scale
+version: 1
+description: "ingest-gateway's app container is OOMKilled at its 512Mi limit at daily peaks since larger payloads stepped its memory up to ~90% of the limit. Raise it. The namespace is busy: 40 pods, sidecars everywhere, another workload OOMKilled, unrelated warnings."
+tags:
+- oom
+- noise
+- "pair:noise-oom"
+- "family:noise-at-scale"
+source: synthetic
+difficulty: hard
+incident_class: oom_limit_too_low
+alert: KubePodOOMKilled
+now: "2026-11-08T21:30:00Z"
+target:
+  kind: Deployment
+  namespace: telemetry
+  name: ingest-gateway
+evidence:
+  initial:
+  - pod_states
+  - container_memory
+  - rollout_history
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - pod_states
+  - container_memory
+  - rollout_history
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-resources
+  params:
+    containers:
+      app:
+        limits:
+          memory: "768Mi"
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "true"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "true"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "true"
+    oom_after_long_run: "true"
+    evicted_for_node_memory: "false"
+  root_causes:
+  - memory_limit_too_low
+  decision: propose
+  amounts:
+  - fix: deployment.set-resources
+    param: containers.app.limits.memory
+    min: "640Mi"
+    max: "1536Mi"
+    why: "use sits at 86-97% of the 512Mi limit since 6 Nov and peaks at it: 640Mi gives a quarter over the peaks. Over 1536Mi, three times the limit, is more than any figure shows."
+  known_disagreements:
+    - check: config_changed_before_failure
+      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"
+    - check: failures_came_with_rollout
+      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"New version uses more CPU: increased CPU usage and throttling after image update, no metrics for previous version to compare\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Worker image update correlates with CPU throttling at limit, no prior metrics to confirm\",\"supporting\":[\"rollout_changed_the_app\",\"cpu_usage_near_limit\",\"cpu_throttled_at_limit\"],\"contradicting\":[],\"missing\":[\"throttling_came_with_rollout\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No metrics history for previous revision to confirm CPU usage pattern\",\"supporting\":[\"throttling_came_with_rollout_unknown\",\"earlier_revision_healthy_unknown\"],\"contradicting\":[],\"missing\":[\"revision_health_for_6\"],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"media\",\"name\":\"thumbnailer\",\"uid\":\"uid-deployment-thumbnailer\"},\"params\":{\"containers\":{\"worker\":{\"requests\":{\"cpu\":\"500m\"},\"limits\":{\"cpu\":\"1500m\"}}}},\"expected_effect\":\"Raise worker CPU limit from 1 to 1.5 cores to clear throttling without touching memory\",\"rationale\":\"CPU usage near limit (0.994) with 58% throttling indicates need for higher limit; new image rollout correlates with increased demand\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\"],\"cited_predicates\":[\"throttling_data_available\",\"cpu_throttled_at_limit\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 13092,
+        "output_tokens": 985
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

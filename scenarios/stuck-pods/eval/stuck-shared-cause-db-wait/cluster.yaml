@@ -1,0 +1,1694 @@
+# ledger namespace. ledger-exporter exports ledger metrics; it shares the PostgreSQL cluster with other services. Synthetic data.
+# The target: ledger-exporter.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "ledger-exporter"
+  creationTimestamp: "2026-11-24T14:00:00Z"
+  generation: 4
+  labels:
+    app: "ledger-exporter"
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "ledger-exporter"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "ledger-exporter"
+    spec:
+      initContainers:
+        - name: "wait-for-db"
+          image: "registry.example.internal/platform/toolbox:2.3"
+          args:
+            - "wait-for"
+            - "ledger-pg-primary.ledger.svc:5432"
+            - "--timeout=0"
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/ledger-exporter:1.7.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_HOST"
+              value: "ledger-pg-primary.ledger.svc"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 1
+  readyReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "False"
+      reason: "MinimumReplicasUnavailable"
+      message: "Deployment does not have minimum availability."
+      lastUpdateTime: "2026-12-03T09:27:50Z"
+      lastTransitionTime: "2026-12-03T09:27:50Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "ReplicaSetUpdated"
+      message: "ReplicaSet \"ledger-exporter-5wjl72x67j\" is progressing."
+      lastUpdateTime: "2026-12-03T09:33:00Z"
+      lastTransitionTime: "2026-12-03T09:33:00Z"
+  observedGeneration: 4
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "ledger-exporter-sb4bnbfcnx"
+  creationTimestamp: "2026-11-24T14:00:00Z"
+  labels:
+    app: "ledger-exporter"
+    pod-template-hash: "sb4bnbfcnx"
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "ledger-exporter"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "ledger-exporter"
+      pod-template-hash: "sb4bnbfcnx"
+  template:
+    metadata:
+      labels:
+        app: "ledger-exporter"
+        pod-template-hash: "sb4bnbfcnx"
+    spec:
+      initContainers:
+        - name: "wait-for-db"
+          image: "registry.example.internal/platform/toolbox:2.3"
+          args:
+            - "wait-for"
+            - "ledger-pg-primary.ledger.svc:5432"
+            - "--timeout=0"
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/ledger-exporter:1.6.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_HOST"
+              value: "ledger-pg-primary.ledger.svc"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "ledger-exporter-5wjl72x67j"
+  creationTimestamp: "2026-12-03T09:33:00Z"
+  labels:
+    app: "ledger-exporter"
+    pod-template-hash: "5wjl72x67j"
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "ledger-exporter"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "ledger-exporter"
+      pod-template-hash: "5wjl72x67j"
+  template:
+    metadata:
+      labels:
+        app: "ledger-exporter"
+        pod-template-hash: "5wjl72x67j"
+    spec:
+      initContainers:
+        - name: "wait-for-db"
+          image: "registry.example.internal/platform/toolbox:2.3"
+          args:
+            - "wait-for"
+            - "ledger-pg-primary.ledger.svc:5432"
+            - "--timeout=0"
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/ledger-exporter:1.7.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_HOST"
+              value: "ledger-pg-primary.ledger.svc"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  fullyLabeledReplicas: 1
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+# Revision 3 (1.6.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-exporter-sb4bnbfcnx-574x4"
+  creationTimestamp: "2026-11-24T14:00:00Z"
+  labels:
+    app: "ledger-exporter"
+    pod-template-hash: "sb4bnbfcnx"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-exporter-sb4bnbfcnx"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  initContainers:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      args:
+        - "wait-for"
+        - "ledger-pg-primary.ledger.svc:5432"
+        - "--timeout=0"
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.6.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_HOST"
+          value: "ledger-pg-primary.ledger.svc"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          memory: "256Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-3a7k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-24T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-24T14:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:42Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:42Z"
+  hostIP: "10.30.54.8"
+  podIP: "10.42.226.140"
+  startTime: "2026-11-24T14:00:00Z"
+  initContainerStatuses:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      imageID: "registry.example.internal/platform/toolbox@sha256:3850640bbc8b81fa6200cfc574ed7bd3d2d659315c0cff8390ea9c5e5459ea39"
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          reason: "Completed"
+          exitCode: 0
+          startedAt: "2026-11-24T14:00:02Z"
+          finishedAt: "2026-11-24T14:00:03Z"
+          containerID: "containerd://345f079ce0b1e5d9701a2497ef62c6482be93ee705cfae4e4911ae2761dacbb9"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.6.0"
+      imageID: "registry.example.internal/ledger/ledger-exporter@sha256:814ec9a6d7adbe89f9234478b038aa37359a215a79bafdc59709d0e441d17c5b"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://3ba8ef0d373179d2f6355bb3c37c57bde9c71ae76f351bc1b668f29d5836261d"
+      state:
+        running:
+          startedAt: "2026-11-24T14:00:04Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-exporter-sb4bnbfcnx-h5mxd"
+  creationTimestamp: "2026-11-24T14:00:20Z"
+  labels:
+    app: "ledger-exporter"
+    pod-template-hash: "sb4bnbfcnx"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-exporter-sb4bnbfcnx"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  initContainers:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      args:
+        - "wait-for"
+        - "ledger-pg-primary.ledger.svc:5432"
+        - "--timeout=0"
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.6.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_HOST"
+          value: "ledger-pg-primary.ledger.svc"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          memory: "256Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-6p2d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-24T14:00:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-24T14:00:22Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:43Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:43Z"
+  hostIP: "10.30.11.74"
+  podIP: "10.42.10.20"
+  startTime: "2026-11-24T14:00:20Z"
+  initContainerStatuses:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      imageID: "registry.example.internal/platform/toolbox@sha256:3850640bbc8b81fa6200cfc574ed7bd3d2d659315c0cff8390ea9c5e5459ea39"
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          reason: "Completed"
+          exitCode: 0
+          startedAt: "2026-11-24T14:00:22Z"
+          finishedAt: "2026-11-24T14:00:23Z"
+          containerID: "containerd://28f3ea8de91099a284b930ad2ad8c0c7e02aa23675a83b1dd0021e864bcf7cc9"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.6.0"
+      imageID: "registry.example.internal/ledger/ledger-exporter@sha256:814ec9a6d7adbe89f9234478b038aa37359a215a79bafdc59709d0e441d17c5b"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://432213c0b0a026b4035bd21b37c675fd7ee9f71b53577e1680f67d45d7e3cc26"
+      state:
+        running:
+          startedAt: "2026-11-24T14:00:24Z"
+---
+# Revision 4 (1.7.0), still initialising.
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-exporter-5wjl72x67j-bbjnc"
+  creationTimestamp: "2026-12-03T09:33:00Z"
+  labels:
+    app: "ledger-exporter"
+    pod-template-hash: "5wjl72x67j"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-exporter-5wjl72x67j"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  initContainers:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      args:
+        - "wait-for"
+        - "ledger-pg-primary.ledger.svc:5432"
+        - "--timeout=0"
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.7.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_HOST"
+          value: "ledger-pg-primary.ledger.svc"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          memory: "256Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-9w5m"
+status:
+  phase: "Pending"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:33:00Z"
+    - type: "Initialized"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:33:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:33:00Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:33:00Z"
+  hostIP: "10.30.80.159"
+  podIP: "10.42.214.137"
+  startTime: "2026-12-03T09:33:00Z"
+  initContainerStatuses:
+    - name: "wait-for-db"
+      image: "registry.example.internal/platform/toolbox:2.3"
+      imageID: "registry.example.internal/platform/toolbox@sha256:3850640bbc8b81fa6200cfc574ed7bd3d2d659315c0cff8390ea9c5e5459ea39"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://fd42e59e61b42290eab456ba4fb74fdd9ce8e8bb167dbb2f77cf79a450dbf40f"
+      state:
+        running:
+          startedAt: "2026-12-03T09:33:03Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/ledger-exporter:1.7.0"
+      imageID: ""
+      ready: false
+      started: false
+      restartCount: 0
+      state:
+        waiting:
+          reason: "PodInitializing"
+---
+# The shared database, its primary restarting, and others that use it.
+apiVersion: "apps/v1"
+kind: "StatefulSet"
+metadata:
+  name: "ledger-pg"
+  creationTimestamp: "2026-02-01T00:00:00Z"
+  labels:
+    app: "ledger-pg"
+spec:
+  replicas: 2
+  serviceName: "ledger-pg"
+  selector:
+    matchLabels:
+      app: "ledger-pg"
+  template:
+    metadata:
+      labels:
+        app: "ledger-pg"
+    spec:
+      containers:
+        - name: "postgres"
+          image: "registry.example.internal/platform/postgres:16.4"
+          ports:
+            - name: "http"
+              containerPort: 5432
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "2"
+              memory: "8Gi"
+            limits:
+              memory: "8Gi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  readyReplicas: 1
+  currentReplicas: 2
+  updatedReplicas: 2
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-pg-0"
+  creationTimestamp: "2026-11-14T03:00:00Z"
+  labels:
+    app: "ledger-pg"
+    role: "primary"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "StatefulSet"
+      name: "ledger-pg"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "postgres"
+      image: "registry.example.internal/platform/postgres:16.4"
+      ports:
+        - name: "http"
+          containerPort: 5432
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "2"
+          memory: "8Gi"
+        limits:
+          memory: "8Gi"
+  nodeName: "led-pool-3a7k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-14T03:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-14T03:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:05Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-03T09:27:05Z"
+  hostIP: "10.30.54.8"
+  podIP: "10.42.177.52"
+  startTime: "2026-11-14T03:00:00Z"
+  containerStatuses:
+    - name: "postgres"
+      image: "registry.example.internal/platform/postgres:16.4"
+      imageID: "registry.example.internal/platform/postgres@sha256:a4f388f4b935f7dcbf856dbd5db018df3cafad3dc092726be44d7d6dc3ec2d1a"
+      ready: false
+      started: true
+      restartCount: 1
+      containerID: "containerd://50209970a3ab5d1d836c601661f2c04062ca5a319d7000573e20176ad60a6172"
+      state:
+        running:
+          startedAt: "2026-12-03T09:27:30Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-14T03:00:09Z"
+          finishedAt: "2026-12-03T09:27:05Z"
+          containerID: "containerd://908177f66844d55a5ed5f100b18b462e34693121b3b8130c4faca826d0cf822d"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "payments-reconciler"
+  creationTimestamp: "2026-11-28T10:00:00Z"
+  generation: 1
+  labels:
+    app: "payments-reconciler"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "payments-reconciler"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "payments-reconciler"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-28T10:01:00Z"
+      lastTransitionTime: "2026-11-28T10:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"payments-reconciler-98rhrqj9v5\" has successfully progressed."
+      lastUpdateTime: "2026-11-28T10:01:00Z"
+      lastTransitionTime: "2026-11-28T10:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "payments-reconciler-98rhrqj9v5"
+  creationTimestamp: "2026-11-28T10:00:00Z"
+  labels:
+    app: "payments-reconciler"
+    pod-template-hash: "98rhrqj9v5"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "payments-reconciler"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "payments-reconciler"
+      pod-template-hash: "98rhrqj9v5"
+  template:
+    metadata:
+      labels:
+        app: "payments-reconciler"
+        pod-template-hash: "98rhrqj9v5"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "payments-reconciler-98rhrqj9v5-pdtbx"
+  creationTimestamp: "2026-11-28T10:00:00Z"
+  labels:
+    app: "payments-reconciler"
+    pod-template-hash: "98rhrqj9v5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "payments-reconciler-98rhrqj9v5"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-3a7k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T07:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T07:45:12Z"
+  hostIP: "10.30.54.8"
+  podIP: "10.42.173.180"
+  startTime: "2026-11-28T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+      imageID: "registry.example.internal/ledger/payments-reconciler@sha256:2c82f0d9bcaeae4190747957ccb7d899245d8b10f15e969421b6e1a065a2e9d6"
+      ready: true
+      started: true
+      restartCount: 6
+      containerID: "containerd://bfa0bf76c0eb5a7863f50347e62b94b054d6d42051280344dde3a825143ce0ee"
+      state:
+        running:
+          startedAt: "2026-12-03T07:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-28T10:00:05Z"
+          finishedAt: "2026-12-03T07:44:45Z"
+          containerID: "containerd://66f051e8aeb2106f671e1efa0d165c33122265fbbb9df516397ca90f2717dc24"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "payments-reconciler-98rhrqj9v5-98rhr"
+  creationTimestamp: "2026-11-28T10:00:00Z"
+  labels:
+    app: "payments-reconciler"
+    pod-template-hash: "98rhrqj9v5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "payments-reconciler-98rhrqj9v5"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-6p2d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T06:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T06:45:12Z"
+  hostIP: "10.30.11.74"
+  podIP: "10.42.3.169"
+  startTime: "2026-11-28T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/payments-reconciler:2.2.1"
+      imageID: "registry.example.internal/ledger/payments-reconciler@sha256:2c82f0d9bcaeae4190747957ccb7d899245d8b10f15e969421b6e1a065a2e9d6"
+      ready: true
+      started: true
+      restartCount: 5
+      containerID: "containerd://4f5238edeceb5030148b2642d5a445a4b96f0be2b8f7d9858eb52255a3cd8a31"
+      state:
+        running:
+          startedAt: "2026-12-03T06:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-28T10:00:05Z"
+          finishedAt: "2026-12-03T06:44:45Z"
+          containerID: "containerd://2648752c044e83d48a68e25f1806ff0c73464f6ca697bc6f9c55abc2a7c0dac6"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "invoice-api"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  generation: 1
+  labels:
+    app: "invoice-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: "invoice-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "invoice-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/invoice-api:7.4.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 6
+  updatedReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-12-03T09:06:00Z"
+      lastTransitionTime: "2026-12-03T09:06:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"invoice-api-cnq2fvzxtl\" has successfully progressed."
+      lastUpdateTime: "2026-12-03T09:06:00Z"
+      lastTransitionTime: "2026-12-03T09:06:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "invoice-api-cnq2fvzxtl"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "6"
+    deployment.kubernetes.io/max-replicas: "7"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "invoice-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: "invoice-api"
+      pod-template-hash: "cnq2fvzxtl"
+  template:
+    metadata:
+      labels:
+        app: "invoice-api"
+        pod-template-hash: "cnq2fvzxtl"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/ledger/invoice-api:7.4.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 6
+  fullyLabeledReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-kchmc"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-3a7k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T07:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T07:45:12Z"
+  hostIP: "10.30.54.8"
+  podIP: "10.42.19.194"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://6140d6424946aae077e34e41a413c4650f92e82b57a969e657e53fd8493813bf"
+      state:
+        running:
+          startedAt: "2026-12-03T07:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T07:44:45Z"
+          containerID: "containerd://8fc9b47b02072bd0e5ff607dbac3021089068e1bd3649f514dc4b60ab76fe578"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-cnq2f"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-6p2d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T06:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T06:45:12Z"
+  hostIP: "10.30.11.74"
+  podIP: "10.42.132.12"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://97a3c8b5b967faae5c5aa80f7c6a36ec753293b1b991471c777b5ee2752dd8ad"
+      state:
+        running:
+          startedAt: "2026-12-03T06:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T06:44:45Z"
+          containerID: "containerd://e7d85172776e262f1cd33ec605295604ef670c93e8d93060e03e929125029d07"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-4nv2d"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-9w5m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T05:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T05:45:12Z"
+  hostIP: "10.30.80.159"
+  podIP: "10.42.88.156"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://316b181776d8925f2941690304f0a1e3e8b648b45a81977f3613dd232946ec38"
+      state:
+        running:
+          startedAt: "2026-12-03T05:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T05:44:45Z"
+          containerID: "containerd://821db5b86ecf6a45b50c6548cbdf849876d44f33f0e738c241a5237fed3ce291"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-c5j4g"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-3a7k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T04:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T04:45:12Z"
+  hostIP: "10.30.54.8"
+  podIP: "10.42.87.9"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://99f5a020b849f6e8bade2339244c1e0d3bc400b613fdea5afda39771c72106be"
+      state:
+        running:
+          startedAt: "2026-12-03T04:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T04:44:45Z"
+          containerID: "containerd://23db04fa483c4db7c49ad61979425c23d8c921ce1fbb62065293e78f797b79cc"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-lz5qn"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-6p2d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T03:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T03:45:12Z"
+  hostIP: "10.30.11.74"
+  podIP: "10.42.19.105"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://6d92d2dafd89698e6700026610ca897a71b42b21f88d925a15200148b8296e10"
+      state:
+        running:
+          startedAt: "2026-12-03T03:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T03:44:45Z"
+          containerID: "containerd://d024178473e9ff0ae378a1788cc2d18ac7877997ce46960d8797243a083193e7"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "invoice-api-cnq2fvzxtl-xzwmq"
+  creationTimestamp: "2026-12-03T09:05:00Z"
+  labels:
+    app: "invoice-api"
+    pod-template-hash: "cnq2fvzxtl"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "invoice-api-cnq2fvzxtl"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "led-pool-9w5m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-03T09:05:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-03T02:45:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-03T02:45:12Z"
+  hostIP: "10.30.80.159"
+  podIP: "10.42.132.161"
+  startTime: "2026-12-03T09:05:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/ledger/invoice-api:7.4.0"
+      imageID: "registry.example.internal/ledger/invoice-api@sha256:a07a99a2f224f8789e5d4f648044caed679c4b6683820e4f395a07c99394bbf4"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://6dfd8b84a7aeb7a778cacccf8d85fd240df0c80cb5117e114befbd042a0de92a"
+      state:
+        running:
+          startedAt: "2026-12-03T02:45:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-03T09:05:05Z"
+          finishedAt: "2026-12-03T02:44:45Z"
+          containerID: "containerd://8cfd2f3a6c2c71b23137079b62df6d6517ad574321edc7b186479f5817aa1b17"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter.490e48dbbbe4f5fa"
+  creationTimestamp: "2026-12-03T09:33:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "ledger-exporter"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set ledger-exporter-5wjl72x67j from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-03T09:33:00Z"
+lastTimestamp: "2026-12-03T09:33:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-5wjl72x67j-bbjnc.b82542a08039d718"
+  creationTimestamp: "2026-12-03T09:33:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-5wjl72x67j-bbjnc"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned ledger/ledger-exporter-5wjl72x67j-bbjnc to led-pool-9w5m"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-03T09:33:00Z"
+lastTimestamp: "2026-12-03T09:33:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-5wjl72x67j-bbjnc.439638b6a4acd3fc"
+  creationTimestamp: "2026-12-03T09:33:02Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-5wjl72x67j-bbjnc"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/toolbox:2.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-03T09:33:02Z"
+lastTimestamp: "2026-12-03T09:33:02Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-5wjl72x67j-bbjnc.85f9be4b5b9ed430"
+  creationTimestamp: "2026-12-03T09:33:03Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-5wjl72x67j-bbjnc"
+type: "Normal"
+reason: "Created"
+message: "Created container wait-for-db"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-03T09:33:03Z"
+lastTimestamp: "2026-12-03T09:33:03Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-5wjl72x67j-bbjnc.a328608a8e2a99bd"
+  creationTimestamp: "2026-12-03T09:33:03Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-5wjl72x67j-bbjnc"
+type: "Normal"
+reason: "Started"
+message: "Started container wait-for-db"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-03T09:33:03Z"
+lastTimestamp: "2026-12-03T09:33:03Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-sb4bnbfcnx-574x4.4c62efdd25e78ddd"
+  creationTimestamp: "2026-12-03T09:27:22Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-sb4bnbfcnx-574x4"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 104
+firstTimestamp: "2026-12-03T09:27:22Z"
+lastTimestamp: "2026-12-03T09:44:55Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-exporter-sb4bnbfcnx-h5mxd.20f19acce467a4f9"
+  creationTimestamp: "2026-12-03T09:27:23Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-exporter-sb4bnbfcnx-h5mxd"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 104
+firstTimestamp: "2026-12-03T09:27:23Z"
+lastTimestamp: "2026-12-03T09:44:54Z"

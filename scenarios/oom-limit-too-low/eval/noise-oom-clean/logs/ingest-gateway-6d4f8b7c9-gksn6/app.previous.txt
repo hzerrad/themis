@@ -1,0 +1,301 @@
+{"ts": "2026-11-07T11:00:12.000Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 22.2, "items": 199, "dur_ms": 6.8}
+{"ts": "2026-11-07T11:00:41.468Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1419, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:01:10.496Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 20.9, "items": 188, "dur_ms": 12.6}
+{"ts": "2026-11-07T11:01:40.001Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 21.8, "items": 196, "dur_ms": 2.9}
+{"ts": "2026-11-07T11:02:10.152Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 25.5, "items": 229, "dur_ms": 7.8}
+{"ts": "2026-11-07T11:02:39.627Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:03:10.228Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 345, "rss_mb": 406, "batches_in_flight": 35, "queue_mb": 182.4}
+{"ts": "2026-11-07T11:03:40.960Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 352, "rss_mb": 415, "batches_in_flight": 49, "queue_mb": 182.8}
+{"ts": "2026-11-07T11:04:11.048Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 22.1, "items": 198, "dur_ms": 7.8}
+{"ts": "2026-11-07T11:04:42.012Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 29.3, "items": 263, "dur_ms": 4.4}
+{"ts": "2026-11-07T11:05:11.199Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 357, "rss_mb": 421, "batches_in_flight": 51, "queue_mb": 184.0}
+{"ts": "2026-11-07T11:05:40.247Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 134.6, "items": 1211, "dur_ms": 10.8}
+{"ts": "2026-11-07T11:06:11.232Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 350, "rss_mb": 412, "batches_in_flight": 37, "queue_mb": 184.8}
+{"ts": "2026-11-07T11:06:41.485Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 19.7, "items": 177, "dur_ms": 17.1}
+{"ts": "2026-11-07T11:07:11.004Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 97.8, "items": 880, "dur_ms": 5.3}
+{"ts": "2026-11-07T11:07:41.733Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 25.9, "items": 232, "dur_ms": 24.6}
+{"ts": "2026-11-07T11:08:11.267Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 234.7, "items": 2112, "dur_ms": 5.1}
+{"ts": "2026-11-07T11:08:41.025Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 50.9, "items": 458, "dur_ms": 12.3}
+{"ts": "2026-11-07T11:09:10.447Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 39.8, "items": 358, "dur_ms": 8.6}
+{"ts": "2026-11-07T11:09:40.013Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 89.7, "items": 807, "dur_ms": 19.6}
+{"ts": "2026-11-07T11:10:10.607Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 17.7, "items": 159, "dur_ms": 8.8}
+{"ts": "2026-11-07T11:10:40.498Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 4.6, "items": 41, "dur_ms": 8.0}
+{"ts": "2026-11-07T11:11:10.569Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 71.0, "items": 639, "dur_ms": 5.0}
+{"ts": "2026-11-07T11:11:39.812Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:12:08.979Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 133.1, "items": 1197, "dur_ms": 11.3}
+{"ts": "2026-11-07T11:12:38.751Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 109.2, "items": 982, "dur_ms": 5.5}
+{"ts": "2026-11-07T11:13:09.301Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:13:40.005Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 29.4, "items": 264, "dur_ms": 3.7}
+{"ts": "2026-11-07T11:14:09.242Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 77.5, "items": 697, "dur_ms": 9.6}
+{"ts": "2026-11-07T11:14:39.572Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 113.8, "items": 1023, "dur_ms": 5.0}
+{"ts": "2026-11-07T11:15:09.158Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4879, "dur_ms": 254}
+{"ts": "2026-11-07T11:15:38.736Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 23.6, "items": 212, "dur_ms": 2.9}
+{"ts": "2026-11-07T11:16:09.009Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4973, "dur_ms": 177}
+{"ts": "2026-11-07T11:16:38.681Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:17:08.375Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 356, "rss_mb": 419, "batches_in_flight": 32, "queue_mb": 193.6}
+{"ts": "2026-11-07T11:17:38.761Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 16.6, "items": 149, "dur_ms": 2.8}
+{"ts": "2026-11-07T11:18:09.615Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:18:38.846Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 28.6, "items": 257, "dur_ms": 6.9}
+{"ts": "2026-11-07T11:19:08.501Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 438.7, "items": 3947, "dur_ms": 8.5}
+{"ts": "2026-11-07T11:19:38.490Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 292.7, "items": 2634, "dur_ms": 6.0}
+{"ts": "2026-11-07T11:20:08.747Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4027, "dur_ms": 221}
+{"ts": "2026-11-07T11:20:39.628Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 38.3, "items": 344, "dur_ms": 19.5}
+{"ts": "2026-11-07T11:21:09.849Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 195.5, "items": 1759, "dur_ms": 8.7}
+{"ts": "2026-11-07T11:21:39.774Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 28.3, "items": 254, "dur_ms": 6.9}
+{"ts": "2026-11-07T11:22:10.296Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1557, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:22:40.650Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 93.1, "items": 837, "dur_ms": 5.0}
+{"ts": "2026-11-07T11:23:11.263Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 21.1, "items": 189, "dur_ms": 4.2}
+{"ts": "2026-11-07T11:23:40.808Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 357, "rss_mb": 421, "batches_in_flight": 43, "queue_mb": 198.8}
+{"ts": "2026-11-07T11:24:11.039Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 71.0, "items": 638, "dur_ms": 10.5}
+{"ts": "2026-11-07T11:24:41.001Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:25:10.640Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 32.5, "items": 292, "dur_ms": 8.6}
+{"ts": "2026-11-07T11:25:40.745Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:26:11.442Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 430, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:26:41.399Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 41.0, "items": 368, "dur_ms": 3.1}
+{"ts": "2026-11-07T11:27:11.314Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 91.0, "items": 819, "dur_ms": 14.5}
+{"ts": "2026-11-07T11:27:41.833Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 23.3, "items": 210, "dur_ms": 3.3}
+{"ts": "2026-11-07T11:28:11.509Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1228, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:28:41.286Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:29:10.465Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 38.0, "items": 341, "dur_ms": 3.4}
+{"ts": "2026-11-07T11:29:39.811Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 361, "rss_mb": 425, "batches_in_flight": 50, "queue_mb": 203.6}
+{"ts": "2026-11-07T11:30:09.268Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 19.0, "items": 171, "dur_ms": 5.7}
+{"ts": "2026-11-07T11:30:40.137Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5807, "dur_ms": 217}
+{"ts": "2026-11-07T11:31:10.378Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 352, "rss_mb": 414, "batches_in_flight": 44, "queue_mb": 204.8}
+{"ts": "2026-11-07T11:31:40.796Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 38.9, "items": 350, "dur_ms": 16.5}
+{"ts": "2026-11-07T11:32:11.724Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 41.2, "items": 370, "dur_ms": 6.8}
+{"ts": "2026-11-07T11:32:42.553Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:33:12.735Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 181.0, "items": 1628, "dur_ms": 3.4}
+{"ts": "2026-11-07T11:33:41.936Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 38.8, "items": 348, "dur_ms": 11.3}
+{"ts": "2026-11-07T11:34:12.429Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 76.8, "items": 691, "dur_ms": 5.1}
+{"ts": "2026-11-07T11:34:42.173Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 23.3, "items": 210, "dur_ms": 5.7}
+{"ts": "2026-11-07T11:35:11.402Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 21.0, "items": 188, "dur_ms": 5.9}
+{"ts": "2026-11-07T11:35:42.205Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:36:11.287Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 46.1, "items": 415, "dur_ms": 15.5}
+{"ts": "2026-11-07T11:36:41.559Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 52.9, "items": 476, "dur_ms": 4.2}
+{"ts": "2026-11-07T11:37:10.562Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 477, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:37:39.688Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 18.3, "items": 164, "dur_ms": 4.7}
+{"ts": "2026-11-07T11:38:09.877Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1824, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:38:40.352Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 22.5, "items": 202, "dur_ms": 6.3}
+{"ts": "2026-11-07T11:39:10.056Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 549, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:39:39.937Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:40:10.736Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 15.0, "items": 135, "dur_ms": 6.3}
+{"ts": "2026-11-07T11:40:40.417Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 39.1, "items": 352, "dur_ms": 9.1}
+{"ts": "2026-11-07T11:41:09.706Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 369, "rss_mb": 434, "batches_in_flight": 52, "queue_mb": 212.8}
+{"ts": "2026-11-07T11:41:38.808Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 62.9, "items": 566, "dur_ms": 9.1}
+{"ts": "2026-11-07T11:42:08.101Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 24.1, "items": 217, "dur_ms": 6.0}
+{"ts": "2026-11-07T11:42:37.488Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 26.9, "items": 241, "dur_ms": 6.1}
+{"ts": "2026-11-07T11:43:08.086Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 359, "rss_mb": 422, "batches_in_flight": 35, "queue_mb": 214.3}
+{"ts": "2026-11-07T11:43:37.286Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 68.6, "items": 617, "dur_ms": 15.0}
+{"ts": "2026-11-07T11:44:07.497Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 910, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T11:44:36.805Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 372, "rss_mb": 437, "batches_in_flight": 38, "queue_mb": 215.5}
+{"ts": "2026-11-07T11:45:07.800Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 22.0, "items": 197, "dur_ms": 14.1}
+{"ts": "2026-11-07T11:45:37.709Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 13.7, "items": 123, "dur_ms": 4.0}
+{"ts": "2026-11-07T11:46:07.955Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 9.0, "items": 81, "dur_ms": 4.1}
+{"ts": "2026-11-07T11:46:37.314Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 50.5, "items": 454, "dur_ms": 15.9}
+{"ts": "2026-11-07T11:47:07.657Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 21.2, "items": 190, "dur_ms": 23.4}
+{"ts": "2026-11-07T11:47:36.991Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 27.6, "items": 248, "dur_ms": 3.2}
+{"ts": "2026-11-07T11:48:06.532Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 364, "rss_mb": 428, "batches_in_flight": 59, "queue_mb": 218.3}
+{"ts": "2026-11-07T11:48:36.427Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 19.1, "items": 171, "dur_ms": 3.4}
+{"ts": "2026-11-07T11:49:06.638Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 58.6, "items": 527, "dur_ms": 2.6}
+{"ts": "2026-11-07T11:49:36.842Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 365, "rss_mb": 430, "batches_in_flight": 34, "queue_mb": 219.5}
+{"ts": "2026-11-07T11:50:06.091Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 64.7, "items": 581, "dur_ms": 8.6}
+{"ts": "2026-11-07T11:50:36.740Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 19.5, "items": 175, "dur_ms": 15.1}
+{"ts": "2026-11-07T11:51:07.445Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 45.2, "items": 406, "dur_ms": 2.3}
+{"ts": "2026-11-07T11:51:37.748Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T11:52:07.507Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 55.5, "items": 499, "dur_ms": 8.6}
+{"ts": "2026-11-07T11:52:36.936Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5115, "dur_ms": 300}
+{"ts": "2026-11-07T11:53:06.503Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 15.9, "items": 143, "dur_ms": 25.5}
+{"ts": "2026-11-07T11:53:36.972Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 358, "rss_mb": 421, "batches_in_flight": 36, "queue_mb": 222.7}
+{"ts": "2026-11-07T11:54:06.066Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 35.7, "items": 321, "dur_ms": 18.5}
+{"ts": "2026-11-07T11:54:36.809Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 9.4, "items": 84, "dur_ms": 10.5}
+{"ts": "2026-11-07T11:55:05.865Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 24.6, "items": 221, "dur_ms": 6.5}
+{"ts": "2026-11-07T11:55:36.526Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 24.2, "items": 218, "dur_ms": 6.9}
+{"ts": "2026-11-07T11:56:07.406Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 61.3, "items": 551, "dur_ms": 3.6}
+{"ts": "2026-11-07T11:56:37.542Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8521, "dur_ms": 250}
+{"ts": "2026-11-07T11:57:08.124Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 367, "rss_mb": 432, "batches_in_flight": 56, "queue_mb": 225.5}
+{"ts": "2026-11-07T11:57:38.658Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 56.4, "items": 507, "dur_ms": 9.2}
+{"ts": "2026-11-07T11:58:07.989Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 34.4, "items": 309, "dur_ms": 7.5}
+{"ts": "2026-11-07T11:58:37.821Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 37.6, "items": 338, "dur_ms": 5.5}
+{"ts": "2026-11-07T11:59:07.601Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 377, "rss_mb": 443, "batches_in_flight": 44, "queue_mb": 227.1}
+{"ts": "2026-11-07T11:59:36.906Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 69.2, "items": 622, "dur_ms": 15.1}
+{"ts": "2026-11-07T12:00:06.025Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 376, "rss_mb": 443, "batches_in_flight": 40, "queue_mb": 227.9}
+{"ts": "2026-11-07T12:00:36.382Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 369, "rss_mb": 434, "batches_in_flight": 53, "queue_mb": 228.3}
+{"ts": "2026-11-07T12:01:05.979Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 11.2, "items": 100, "dur_ms": 4.4}
+{"ts": "2026-11-07T12:01:36.454Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:02:06.802Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 12.3, "items": 110, "dur_ms": 7.9}
+{"ts": "2026-11-07T12:02:36.386Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 9.5, "items": 85, "dur_ms": 5.2}
+{"ts": "2026-11-07T12:03:06.548Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 54.5, "items": 490, "dur_ms": 4.4}
+{"ts": "2026-11-07T12:03:37.016Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 20.5, "items": 184, "dur_ms": 10.2}
+{"ts": "2026-11-07T12:04:07.205Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 366, "rss_mb": 431, "batches_in_flight": 38, "queue_mb": 231.1}
+{"ts": "2026-11-07T12:04:36.995Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7128, "dur_ms": 104}
+{"ts": "2026-11-07T12:05:07.777Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:05:37.224Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 26.6, "items": 238, "dur_ms": 3.7}
+{"ts": "2026-11-07T12:06:07.505Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 367, "rss_mb": 432, "batches_in_flight": 48, "queue_mb": 232.7}
+{"ts": "2026-11-07T12:06:38.276Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 28.1, "items": 253, "dur_ms": 10.2}
+{"ts": "2026-11-07T12:07:09.018Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:07:38.876Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 32.4, "items": 291, "dur_ms": 4.3}
+{"ts": "2026-11-07T12:08:08.650Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 98.1, "items": 883, "dur_ms": 6.8}
+{"ts": "2026-11-07T12:08:38.875Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 126.9, "items": 1142, "dur_ms": 16.6}
+{"ts": "2026-11-07T12:09:09.347Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 23.3, "items": 209, "dur_ms": 5.0}
+{"ts": "2026-11-07T12:09:38.679Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 8.5, "items": 76, "dur_ms": 9.2}
+{"ts": "2026-11-07T12:10:09.172Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 246.4, "items": 2217, "dur_ms": 2.9}
+{"ts": "2026-11-07T12:10:39.352Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 11.0, "items": 98, "dur_ms": 7.1}
+{"ts": "2026-11-07T12:11:09.494Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 11.4, "items": 102, "dur_ms": 9.2}
+{"ts": "2026-11-07T12:11:38.843Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1570, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:12:09.163Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 370, "rss_mb": 436, "batches_in_flight": 35, "queue_mb": 237.6}
+{"ts": "2026-11-07T12:12:40.037Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:13:10.591Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 130.2, "items": 1171, "dur_ms": 3.8}
+{"ts": "2026-11-07T12:13:39.593Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 371, "rss_mb": 437, "batches_in_flight": 47, "queue_mb": 238.8}
+{"ts": "2026-11-07T12:14:10.265Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 44.1, "items": 397, "dur_ms": 5.3}
+{"ts": "2026-11-07T12:14:39.807Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:15:09.908Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 12.0, "items": 107, "dur_ms": 6.2}
+{"ts": "2026-11-07T12:15:40.698Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:16:10.768Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 149.7, "items": 1347, "dur_ms": 6.0}
+{"ts": "2026-11-07T12:16:41.721Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 62.5, "items": 562, "dur_ms": 7.7}
+{"ts": "2026-11-07T12:17:10.889Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 61.7, "items": 555, "dur_ms": 6.7}
+{"ts": "2026-11-07T12:17:41.663Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 6433, "dur_ms": 190}
+{"ts": "2026-11-07T12:18:10.757Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 6.9, "items": 62, "dur_ms": 9.7}
+{"ts": "2026-11-07T12:18:40.272Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 24.0, "items": 215, "dur_ms": 3.2}
+{"ts": "2026-11-07T12:19:09.768Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 20.5, "items": 184, "dur_ms": 4.2}
+{"ts": "2026-11-07T12:19:39.884Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 415.5, "items": 3739, "dur_ms": 7.7}
+{"ts": "2026-11-07T12:20:10.409Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 20.7, "items": 186, "dur_ms": 5.0}
+{"ts": "2026-11-07T12:20:40.229Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 22.4, "items": 201, "dur_ms": 6.9}
+{"ts": "2026-11-07T12:21:09.483Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4958, "dur_ms": 272}
+{"ts": "2026-11-07T12:21:38.633Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:22:07.655Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 384, "rss_mb": 451, "batches_in_flight": 43, "queue_mb": 245.5}
+{"ts": "2026-11-07T12:22:38.216Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 21.4, "items": 192, "dur_ms": 14.7}
+{"ts": "2026-11-07T12:23:08.192Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 19.7, "items": 177, "dur_ms": 2.5}
+{"ts": "2026-11-07T12:23:37.776Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 41.8, "items": 376, "dur_ms": 7.7}
+{"ts": "2026-11-07T12:24:07.269Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5954, "dur_ms": 288}
+{"ts": "2026-11-07T12:24:37.505Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:25:07.108Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 50.8, "items": 457, "dur_ms": 7.9}
+{"ts": "2026-11-07T12:25:37.265Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1416, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:26:06.485Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:26:37.253Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 35.1, "items": 315, "dur_ms": 7.7}
+{"ts": "2026-11-07T12:27:08.044Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 16.2, "items": 146, "dur_ms": 11.7}
+{"ts": "2026-11-07T12:27:37.103Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 31.7, "items": 285, "dur_ms": 5.1}
+{"ts": "2026-11-07T12:28:07.809Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 16.6, "items": 149, "dur_ms": 4.6}
+{"ts": "2026-11-07T12:28:37.869Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1129, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:29:07.379Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 372, "rss_mb": 438, "batches_in_flight": 57, "queue_mb": 251.1}
+{"ts": "2026-11-07T12:29:37.529Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 12.8, "items": 115, "dur_ms": 9.0}
+{"ts": "2026-11-07T12:30:08.166Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 41.1, "items": 370, "dur_ms": 4.7}
+{"ts": "2026-11-07T12:30:37.169Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:31:06.944Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 374, "rss_mb": 440, "batches_in_flight": 41, "queue_mb": 252.7}
+{"ts": "2026-11-07T12:31:37.825Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 24.8, "items": 223, "dur_ms": 14.9}
+{"ts": "2026-11-07T12:32:08.075Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 25.9, "items": 232, "dur_ms": 4.9}
+{"ts": "2026-11-07T12:32:37.503Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 197.2, "items": 1774, "dur_ms": 5.2}
+{"ts": "2026-11-07T12:33:08.007Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 18.7, "items": 168, "dur_ms": 13.4}
+{"ts": "2026-11-07T12:33:37.049Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 19.8, "items": 177, "dur_ms": 6.3}
+{"ts": "2026-11-07T12:34:06.325Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 100.3, "items": 902, "dur_ms": 7.0}
+{"ts": "2026-11-07T12:34:35.837Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 30.1, "items": 271, "dur_ms": 8.0}
+{"ts": "2026-11-07T12:35:06.766Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 28.7, "items": 258, "dur_ms": 8.9}
+{"ts": "2026-11-07T12:35:36.910Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 387, "rss_mb": 455, "batches_in_flight": 38, "queue_mb": 256.3}
+{"ts": "2026-11-07T12:36:07.595Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 96.5, "items": 868, "dur_ms": 5.0}
+{"ts": "2026-11-07T12:36:38.218Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 11.6, "items": 104, "dur_ms": 4.2}
+{"ts": "2026-11-07T12:37:08.241Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 8.5, "items": 76, "dur_ms": 4.5}
+{"ts": "2026-11-07T12:37:38.417Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 18.6, "items": 167, "dur_ms": 4.7}
+{"ts": "2026-11-07T12:38:08.097Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 15.9, "items": 143, "dur_ms": 4.9}
+{"ts": "2026-11-07T12:38:37.388Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 35.9, "items": 323, "dur_ms": 3.4}
+{"ts": "2026-11-07T12:39:07.963Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 379, "rss_mb": 445, "batches_in_flight": 51, "queue_mb": 259.1}
+{"ts": "2026-11-07T12:39:38.447Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 378, "rss_mb": 445, "batches_in_flight": 50, "queue_mb": 259.6}
+{"ts": "2026-11-07T12:40:09.246Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 64.9, "items": 583, "dur_ms": 5.4}
+{"ts": "2026-11-07T12:40:38.874Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5868, "dur_ms": 147}
+{"ts": "2026-11-07T12:41:09.379Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8389, "dur_ms": 61}
+{"ts": "2026-11-07T12:41:40.267Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 23.8, "items": 214, "dur_ms": 5.7}
+{"ts": "2026-11-07T12:42:10.674Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 100.8, "items": 907, "dur_ms": 6.5}
+{"ts": "2026-11-07T12:42:40.340Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 214.1, "items": 1927, "dur_ms": 5.4}
+{"ts": "2026-11-07T12:43:11.258Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1300, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:43:40.622Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:44:10.129Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 30.2, "items": 272, "dur_ms": 10.2}
+{"ts": "2026-11-07T12:44:40.494Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 53.4, "items": 480, "dur_ms": 4.8}
+{"ts": "2026-11-07T12:45:09.781Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 215.5, "items": 1939, "dur_ms": 13.4}
+{"ts": "2026-11-07T12:45:40.131Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 116.5, "items": 1048, "dur_ms": 6.1}
+{"ts": "2026-11-07T12:46:09.958Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 22.7, "items": 203, "dur_ms": 13.9}
+{"ts": "2026-11-07T12:46:40.191Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 18.9, "items": 169, "dur_ms": 7.1}
+{"ts": "2026-11-07T12:47:09.581Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 393, "rss_mb": 463, "batches_in_flight": 43, "queue_mb": 265.6}
+{"ts": "2026-11-07T12:47:40.327Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1303, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:48:09.826Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 11.0, "items": 99, "dur_ms": 9.9}
+{"ts": "2026-11-07T12:48:40.639Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 4.6, "items": 41, "dur_ms": 8.4}
+{"ts": "2026-11-07T12:49:11.030Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:49:41.153Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 393, "rss_mb": 462, "batches_in_flight": 35, "queue_mb": 267.6}
+{"ts": "2026-11-07T12:50:11.144Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 394, "rss_mb": 464, "batches_in_flight": 30, "queue_mb": 268.0}
+{"ts": "2026-11-07T12:50:41.687Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 380, "rss_mb": 447, "batches_in_flight": 51, "queue_mb": 268.4}
+{"ts": "2026-11-07T12:51:10.726Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 141.2, "items": 1270, "dur_ms": 9.3}
+{"ts": "2026-11-07T12:51:41.613Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:52:11.170Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 34.9, "items": 314, "dur_ms": 7.8}
+{"ts": "2026-11-07T12:52:40.378Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 12.3, "items": 110, "dur_ms": 13.8}
+{"ts": "2026-11-07T12:53:11.123Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:53:40.736Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T12:54:10.174Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 19.9, "items": 178, "dur_ms": 5.6}
+{"ts": "2026-11-07T12:54:41.041Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 66.4, "items": 597, "dur_ms": 21.6}
+{"ts": "2026-11-07T12:55:10.533Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 466, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:55:40.115Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1124, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:56:10.417Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 53.2, "items": 479, "dur_ms": 5.6}
+{"ts": "2026-11-07T12:56:39.624Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 115.0, "items": 1035, "dur_ms": 6.3}
+{"ts": "2026-11-07T12:57:08.964Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 47.7, "items": 429, "dur_ms": 22.0}
+{"ts": "2026-11-07T12:57:39.088Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1274, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T12:58:10.085Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 79.0, "items": 711, "dur_ms": 16.2}
+{"ts": "2026-11-07T12:58:39.337Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 388, "rss_mb": 456, "batches_in_flight": 43, "queue_mb": 274.8}
+{"ts": "2026-11-07T12:59:09.317Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 19.4, "items": 174, "dur_ms": 4.7}
+{"ts": "2026-11-07T12:59:40.132Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7774, "dur_ms": 224}
+{"ts": "2026-11-07T13:00:09.553Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 398, "rss_mb": 468, "batches_in_flight": 32, "queue_mb": 276.0}
+{"ts": "2026-11-07T13:00:40.280Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 18.4, "items": 165, "dur_ms": 9.4}
+{"ts": "2026-11-07T13:01:10.735Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 113.3, "items": 1020, "dur_ms": 3.8}
+{"ts": "2026-11-07T13:01:41.343Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 64.3, "items": 578, "dur_ms": 14.1}
+{"ts": "2026-11-07T13:02:10.346Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 25.1, "items": 226, "dur_ms": 12.8}
+{"ts": "2026-11-07T13:02:39.722Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 13.4, "items": 120, "dur_ms": 16.6}
+{"ts": "2026-11-07T13:03:10.605Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 54.7, "items": 492, "dur_ms": 4.6}
+{"ts": "2026-11-07T13:03:40.504Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 115.4, "items": 1038, "dur_ms": 4.5}
+{"ts": "2026-11-07T13:04:10.811Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1160, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:04:40.552Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 840, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:05:09.765Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 42.9, "items": 386, "dur_ms": 4.7}
+{"ts": "2026-11-07T13:05:40.470Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T13:06:10.801Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 233.9, "items": 2104, "dur_ms": 4.7}
+{"ts": "2026-11-07T13:06:39.858Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 385, "rss_mb": 453, "batches_in_flight": 46, "queue_mb": 281.2}
+{"ts": "2026-11-07T13:07:09.801Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 391, "rss_mb": 460, "batches_in_flight": 54, "queue_mb": 281.6}
+{"ts": "2026-11-07T13:07:40.634Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 83.6, "items": 752, "dur_ms": 5.1}
+{"ts": "2026-11-07T13:08:11.504Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 392, "rss_mb": 461, "batches_in_flight": 45, "queue_mb": 282.4}
+{"ts": "2026-11-07T13:08:40.892Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 26.1, "items": 235, "dur_ms": 14.5}
+{"ts": "2026-11-07T13:09:10.681Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1578, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:09:41.237Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 222.6, "items": 2003, "dur_ms": 6.9}
+{"ts": "2026-11-07T13:10:11.156Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 385, "rss_mb": 453, "batches_in_flight": 48, "queue_mb": 284.0}
+{"ts": "2026-11-07T13:10:40.849Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T13:11:10.630Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 13.4, "items": 120, "dur_ms": 3.0}
+{"ts": "2026-11-07T13:11:40.802Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 390, "rss_mb": 459, "batches_in_flight": 59, "queue_mb": 285.2}
+{"ts": "2026-11-07T13:12:11.733Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 402, "rss_mb": 473, "batches_in_flight": 51, "queue_mb": 285.6}
+{"ts": "2026-11-07T13:12:41.995Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 129.7, "items": 1167, "dur_ms": 8.1}
+{"ts": "2026-11-07T13:13:11.326Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T13:13:41.258Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 989, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:14:11.066Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 138.4, "items": 1245, "dur_ms": 8.6}
+{"ts": "2026-11-07T13:14:40.205Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5245, "dur_ms": 276}
+{"ts": "2026-11-07T13:15:09.912Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 39.7, "items": 357, "dur_ms": 10.9}
+{"ts": "2026-11-07T13:15:38.976Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 131.4, "items": 1182, "dur_ms": 6.2}
+{"ts": "2026-11-07T13:16:09.518Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 52.5, "items": 472, "dur_ms": 6.8}
+{"ts": "2026-11-07T13:16:40.319Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-07T13:17:10.578Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 396, "rss_mb": 466, "batches_in_flight": 49, "queue_mb": 289.6}
+{"ts": "2026-11-07T13:17:41.015Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 20.7, "items": 186, "dur_ms": 12.3}
+{"ts": "2026-11-07T13:18:10.566Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 107.3, "items": 965, "dur_ms": 4.8}
+{"ts": "2026-11-07T13:18:40.929Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 393, "rss_mb": 462, "batches_in_flight": 59, "queue_mb": 290.8}
+{"ts": "2026-11-07T13:19:10.667Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 10.6, "items": 95, "dur_ms": 11.4}
+{"ts": "2026-11-07T13:19:41.255Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 392, "rss_mb": 462, "batches_in_flight": 37, "queue_mb": 291.6}
+{"ts": "2026-11-07T13:20:10.289Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 31.6, "items": 284, "dur_ms": 7.9}
+{"ts": "2026-11-07T13:20:39.702Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 160.5, "items": 1444, "dur_ms": 5.3}
+{"ts": "2026-11-07T13:21:09.292Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1464, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:21:40.171Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 344.1, "items": 3097, "dur_ms": 12.4}
+{"ts": "2026-11-07T13:22:10.369Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 10.5, "items": 94, "dur_ms": 5.4}
+{"ts": "2026-11-07T13:22:39.607Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 34.1, "items": 306, "dur_ms": 7.1}
+{"ts": "2026-11-07T13:23:09.599Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 20.0, "items": 180, "dur_ms": 5.2}
+{"ts": "2026-11-07T13:23:39.786Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5605, "dur_ms": 206}
+{"ts": "2026-11-07T13:24:08.976Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 20.5, "items": 184, "dur_ms": 12.6}
+{"ts": "2026-11-07T13:24:39.051Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 39.2, "items": 352, "dur_ms": 11.4}
+{"ts": "2026-11-07T13:25:09.599Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 70.3, "items": 633, "dur_ms": 7.2}
+{"ts": "2026-11-07T13:25:39.171Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 403, "rss_mb": 474, "batches_in_flight": 37, "queue_mb": 296.4}
+{"ts": "2026-11-07T13:26:08.353Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 29.3, "items": 264, "dur_ms": 5.1}
+{"ts": "2026-11-07T13:26:39.172Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 57.9, "items": 520, "dur_ms": 8.0}
+{"ts": "2026-11-07T13:27:09.779Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 147.6, "items": 1328, "dur_ms": 5.8}
+{"ts": "2026-11-07T13:27:39.391Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7637, "dur_ms": 40}
+{"ts": "2026-11-07T13:28:09.445Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 80.3, "items": 722, "dur_ms": 6.0}
+{"ts": "2026-11-07T13:28:39.957Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7685, "dur_ms": 89}
+{"ts": "2026-11-07T13:29:09.666Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 397, "rss_mb": 467, "batches_in_flight": 42, "queue_mb": 299.2}
+{"ts": "2026-11-07T13:29:40.078Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1371, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-07T13:30:10.137Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4986, "dur_ms": 48}

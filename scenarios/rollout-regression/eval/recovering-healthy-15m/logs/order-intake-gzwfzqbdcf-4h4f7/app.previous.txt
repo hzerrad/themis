@@ -1,0 +1,4 @@
+{"ts": "2026-12-01T16:18:15.000Z", "level": "info", "svc": "order-intake", "msg": "order-intake starting", "version": "4.2.0", "commit": "7aa0c3e"}
+{"ts": "2026-12-01T16:18:15.050Z", "level": "info", "svc": "order-intake", "msg": "loading configuration", "sources": ["env", "/etc/order-intake/defaults.yaml"]}
+{"ts": "2026-12-01T16:18:15.100Z", "level": "error", "svc": "order-intake", "msg": "config: required setting ORDER_TAX_REGION is not set", "hint": "new in 4.2.0: tax is computed per region; set ORDER_TAX_REGION"}
+{"ts": "2026-12-01T16:18:15.150Z", "level": "info", "svc": "order-intake", "msg": "exiting", "code": 78}

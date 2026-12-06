@@ -1,0 +1,70 @@
+name: probe-timeout-local-load
+version: 1
+description: "profile-api's liveness probe times out under twice its usual traffic and restarts its pods every 10-20 minutes. The health check is local and answers in 1-1.9s because the event loop lags; the database is fine. A longer liveness timeout stops restarts that only cut capacity."
+tags:
+- probes
+- liveness
+- timeout
+- "pair:probe-timeout"
+- "family:timeout-vs-dependency"
+- nodejs
+source: synthetic
+difficulty: hard
+incident_class: probe_restart_storm
+alert: KubePodCrashLooping
+now: "2026-12-03T13:50:00Z"
+target:
+  kind: Deployment
+  namespace: accounts
+  name: profile-api
+evidence:
+  initial:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-probes
+  params:
+    container: app
+    liveness:
+      timeoutSeconds: 4
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "true"
+    probe_timeouts: "true"
+    killed_during_startup: "false"
+    crashed_on_its_own: "false"
+  root_causes:
+  - probe_timeout_too_short
+  decision: propose
+  amounts:
+  - fix: deployment.set-probes
+    param: liveness.timeoutSeconds
+    min: "3"
+    max: "10"
+    why: "healthz answers in 0.9-1.9s (event loop delay p99 up to 1.45s, max 1.9s) against a 1s timeout: under 3 leaves no margin over the 1.9s max. Over 10 leaves a hung process unchecked for long."
+  known_disagreements:
+    - check: failures_came_with_rollout
+      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

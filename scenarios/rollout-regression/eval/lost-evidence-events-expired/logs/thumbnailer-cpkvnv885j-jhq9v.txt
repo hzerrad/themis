@@ -1,0 +1,681 @@
+2026-11-29T20:33:14.568Z INFO worker=5 thumb ok key=u/7998b75f/6fae7cfa432e.jpeg sizes=64,256,1024 took=61ms
+2026-11-29T20:33:14.668Z INFO worker=5 thumb ok key=u/17871390/3d12c334d875.heic sizes=64,256,1024 took=429ms
+2026-11-29T20:33:14.410Z INFO worker=5 thumb ok key=u/8b2c9c23/b11c8bf08ee3.png sizes=64,256,1024 took=495ms
+10.42.0.1 - - [29/Nov/2026:20:33:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:33:17.795Z INFO worker=2 thumb ok key=u/25af53f7/617f0fee0f8f.png sizes=64,256,1024 took=85ms
+2026-11-29T20:33:20.222Z INFO worker=4 thumb ok key=u/decaa428/00db1cfd0f54.jpeg sizes=64,256,1024 took=47ms
+2026-11-29T20:33:20.193Z INFO worker=3 thumb ok key=u/618bf4fd/7a0801f31edf.jpeg sizes=64,256,1024 took=171ms
+2026-11-29T20:33:21.710Z INFO worker=0 thumb ok key=u/404bb9e9/77bbebd97be8.jpeg sizes=64,256,1024 took=321ms
+2026-11-29T20:33:21.053Z WARN worker=0 source fetch retry key=u/404bb9e9 attempt=2 err="unexpected EOF"
+2026-11-29T20:33:26.645Z INFO worker=3 thumb ok key=u/39b463b0/c4fd8f309e7a.webp sizes=64,256,1024 took=201ms
+2026-11-29T20:33:27.927Z INFO worker=1 thumb ok key=u/44fd7c0c/b46a44bf54d4.jpeg sizes=64,256,1024 took=349ms
+10.42.0.1 - - [29/Nov/2026:20:33:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:33:31.604Z INFO worker=0 thumb ok key=u/f5291e7b/20e8c931b1ac.heic sizes=64,256,1024 took=390ms
+2026-11-29T20:33:39.888Z INFO worker=2 thumb ok key=u/167e1ed5/0022d008e795.jpeg sizes=64,256,1024 took=470ms
+2026-11-29T20:33:40.388Z INFO worker=3 thumb ok key=u/4ae39b24/f3bc43f7561c.heic sizes=64,256,1024 took=209ms
+2026-11-29T20:33:42.545Z INFO worker=2 thumb ok key=u/582e4804/20f2897104aa.jpeg sizes=64,256,1024 took=125ms
+10.42.0.1 - - [29/Nov/2026:20:33:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:33:52.687Z INFO worker=3 thumb ok key=u/011498ef/04d8ac50220b.png sizes=64,256,1024 took=686ms
+2026-11-29T20:33:55.596Z INFO worker=1 thumb ok key=u/10f25867/7d2635268c63.jpeg sizes=64,256,1024 took=673ms
+2026-11-29T20:33:58.887Z INFO worker=1 thumb ok key=u/5e45e7b5/1117d63dde7e.heic sizes=64,256,1024 took=593ms
+10.42.0.1 - - [29/Nov/2026:20:34:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:34:01.038Z INFO worker=4 thumb ok key=u/f4eb20fc/931186070f0d.png sizes=64,256,1024 took=447ms
+2026-11-29T20:34:01.960Z INFO worker=2 thumb ok key=u/8fae0291/756a5318e293.webp sizes=64,256,1024 took=698ms
+2026-11-29T20:34:06.955Z INFO worker=4 thumb ok key=u/45f8e078/f6fe4432c329.heic sizes=64,256,1024 took=69ms
+10.42.0.1 - - [29/Nov/2026:20:34:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:34:17.368Z INFO worker=1 thumb ok key=u/5419e2f0/bbeba1c6e39d.webp sizes=64,256,1024 took=631ms
+2026-11-29T20:34:17.884Z INFO worker=3 thumb ok key=u/ecb4c67a/494a7d23d49f.webp sizes=64,256,1024 took=584ms
+2026-11-29T20:34:19.991Z INFO worker=2 thumb ok key=u/a06d747f/15cce6fe7770.heic sizes=64,256,1024 took=348ms
+2026-11-29T20:34:23.320Z INFO worker=4 thumb ok key=u/41abd27d/0332b3310390.heic sizes=64,256,1024 took=530ms
+2026-11-29T20:34:27.058Z INFO worker=1 thumb ok key=u/6ac0074d/9b09f5b9aa91.heic sizes=64,256,1024 took=691ms
+2026-11-29T20:34:28.113Z INFO worker=3 thumb ok key=u/e3a03a6f/5ce99147bf9a.jpeg sizes=64,256,1024 took=506ms
+2026-11-29T20:34:28.942Z INFO worker=2 thumb ok key=u/5333b884/ab96cbf5ebc3.heic sizes=64,256,1024 took=888ms
+10.42.0.1 - - [29/Nov/2026:20:34:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:34:37.041Z INFO worker=5 thumb ok key=u/e3a2f9ab/d051283ccc95.heic sizes=64,256,1024 took=482ms
+2026-11-29T20:34:41.193Z INFO worker=1 thumb ok key=u/80b9940a/4cc5f1ce9d3b.jpeg sizes=64,256,1024 took=488ms
+2026-11-29T20:34:41.130Z INFO worker=2 thumb ok key=u/631154bc/1a8a710f504f.jpeg sizes=64,256,1024 took=642ms
+2026-11-29T20:34:42.344Z INFO worker=5 thumb ok key=u/eb596b2d/74de56ef81db.jpeg sizes=64,256,1024 took=439ms
+10.42.0.1 - - [29/Nov/2026:20:34:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:34:48.747Z INFO worker=4 thumb ok key=u/0dfdfc6d/737351bfd756.jpeg sizes=64,256,1024 took=311ms
+2026-11-29T20:34:55.440Z INFO worker=4 thumb ok key=u/3678396f/d67066a08d22.webp sizes=64,256,1024 took=389ms
+10.42.0.1 - - [29/Nov/2026:20:35:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+10.42.0.1 - - [29/Nov/2026:20:35:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:35:20.786Z INFO worker=2 thumb ok key=u/944b576a/9aecd7f0c223.webp sizes=64,256,1024 took=670ms
+2026-11-29T20:35:28.764Z INFO worker=5 thumb ok key=u/533f60d0/482daff61595.jpeg sizes=64,256,1024 took=186ms
+2026-11-29T20:35:29.390Z INFO worker=0 thumb ok key=u/df78ea47/4ab01fe78703.jpeg sizes=64,256,1024 took=203ms
+10.42.0.1 - - [29/Nov/2026:20:35:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:35:32.486Z INFO worker=4 thumb ok key=u/3d49f65e/b84bd4ec778f.jpeg sizes=64,256,1024 took=581ms
+2026-11-29T20:35:35.241Z INFO worker=2 thumb ok key=u/596d818b/f8d3c1733c62.jpeg sizes=64,256,1024 took=736ms
+2026-11-29T20:35:37.803Z INFO worker=3 thumb ok key=u/42c93d42/45c4cbed92b5.jpeg sizes=64,256,1024 took=507ms
+10.42.0.1 - - [29/Nov/2026:20:35:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:35:53.442Z INFO worker=2 thumb ok key=u/d7f558ea/c1c6834bd9cf.webp sizes=64,256,1024 took=676ms
+2026-11-29T20:35:55.416Z INFO worker=3 thumb ok key=u/e32b951c/062ae8605037.jpeg sizes=64,256,1024 took=464ms
+2026-11-29T20:35:56.004Z INFO worker=3 thumb ok key=u/364dfbd7/0adcfeb013e4.jpeg sizes=64,256,1024 took=283ms
+10.42.0.1 - - [29/Nov/2026:20:36:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:36:00.157Z INFO worker=2 thumb ok key=u/cb8fea93/f114ae9df106.jpeg sizes=64,256,1024 took=194ms
+2026-11-29T20:36:03.032Z INFO worker=4 thumb ok key=u/ad1459b4/4dd92aaae8e4.jpeg sizes=64,256,1024 took=729ms
+2026-11-29T20:36:04.001Z INFO worker=4 thumb ok key=u/ab4e413d/9c9977f771e0.webp sizes=64,256,1024 took=78ms
+2026-11-29T20:36:05.196Z INFO worker=1 thumb ok key=u/65e43e7f/c322701159f3.heic sizes=64,256,1024 took=689ms
+2026-11-29T20:36:10.090Z INFO worker=1 thumb ok key=u/d9e9440e/875fdedd0708.webp sizes=64,256,1024 took=375ms
+2026-11-29T20:36:12.062Z INFO worker=1 thumb ok key=u/aebe6886/e177f70f97c1.heic sizes=64,256,1024 took=797ms
+10.42.0.1 - - [29/Nov/2026:20:36:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:36:15.185Z INFO worker=1 thumb ok key=u/49e27861/be4b6b21ff6e.webp sizes=64,256,1024 took=878ms
+2026-11-29T20:36:17.251Z INFO worker=4 thumb ok key=u/b8328b47/5896809ac239.webp sizes=64,256,1024 took=250ms
+2026-11-29T20:36:17.748Z INFO worker=4 thumb ok key=u/b05a80b9/ec253406294a.jpeg sizes=64,256,1024 took=180ms
+2026-11-29T20:36:21.987Z INFO worker=0 thumb ok key=u/57eac95a/a8d61b6fa353.webp sizes=64,256,1024 took=401ms
+2026-11-29T20:36:24.356Z INFO worker=5 thumb ok key=u/d69bf7d2/221dce147e13.jpeg sizes=64,256,1024 took=664ms
+2026-11-29T20:36:26.168Z INFO worker=3 thumb ok key=u/9a85dc91/cde6113e19bf.jpeg sizes=64,256,1024 took=591ms
+10.42.0.1 - - [29/Nov/2026:20:36:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:36:39.201Z INFO worker=4 thumb ok key=u/29a5cf60/8db6fe82aa1f.png sizes=64,256,1024 took=222ms
+2026-11-29T20:36:40.492Z INFO worker=3 thumb ok key=u/2dbb7ab3/7819f15376e8.jpeg sizes=64,256,1024 took=394ms
+2026-11-29T20:36:41.741Z INFO worker=1 thumb ok key=u/20bbf923/0a33cb510806.webp sizes=64,256,1024 took=899ms
+2026-11-29T20:36:42.954Z INFO worker=4 thumb ok key=u/33bae165/03f672a39e34.webp sizes=64,256,1024 took=198ms
+2026-11-29T20:36:42.206Z INFO worker=3 thumb ok key=u/4c62a91b/c9a767b7f43f.jpeg sizes=64,256,1024 took=94ms
+10.42.0.1 - - [29/Nov/2026:20:36:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:36:48.958Z INFO worker=5 thumb ok key=u/85499419/647139658027.webp sizes=64,256,1024 took=388ms
+2026-11-29T20:36:48.400Z INFO worker=1 thumb ok key=u/4b2372c2/80c0488fd2ac.png sizes=64,256,1024 took=739ms
+2026-11-29T20:36:49.796Z INFO worker=2 thumb ok key=u/e4e512c5/11443fa9cc7d.png sizes=64,256,1024 took=839ms
+2026-11-29T20:36:51.762Z INFO worker=4 thumb ok key=u/fddc9c75/6642de71c654.jpeg sizes=64,256,1024 took=43ms
+2026-11-29T20:36:53.277Z INFO worker=5 thumb ok key=u/c0e5fe03/a84ed28bb96b.heic sizes=64,256,1024 took=795ms
+10.42.0.1 - - [29/Nov/2026:20:37:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:37:08.845Z INFO worker=2 thumb ok key=u/d922f709/073bc3b26905.jpeg sizes=64,256,1024 took=380ms
+2026-11-29T20:37:12.863Z INFO worker=2 thumb ok key=u/785eb18f/2923f6a4f1ac.jpeg sizes=64,256,1024 took=295ms
+10.42.0.1 - - [29/Nov/2026:20:37:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:37:18.186Z INFO worker=3 thumb ok key=u/2cdb4562/676d44ba137e.jpeg sizes=64,256,1024 took=552ms
+2026-11-29T20:37:20.968Z INFO worker=4 thumb ok key=u/a29075f9/f9ef2e015ad1.heic sizes=64,256,1024 took=284ms
+2026-11-29T20:37:22.818Z INFO worker=1 thumb ok key=u/3bf04608/d6619d279b70.png sizes=64,256,1024 took=850ms
+2026-11-29T20:37:23.052Z INFO worker=1 thumb ok key=u/1936c7e5/c90fd2f73229.webp sizes=64,256,1024 took=130ms
+2026-11-29T20:37:25.571Z INFO worker=0 thumb ok key=u/c30b09ff/08a24b6f485f.jpeg sizes=64,256,1024 took=779ms
+2026-11-29T20:37:26.155Z INFO worker=3 thumb ok key=u/fdf55043/5eb03f2d6ab1.heic sizes=64,256,1024 took=139ms
+2026-11-29T20:37:28.770Z INFO worker=5 thumb ok key=u/bb2a9f92/c905961dc64b.jpeg sizes=64,256,1024 took=666ms
+2026-11-29T20:37:28.950Z INFO worker=5 thumb ok key=u/81e214af/12097da69cdc.jpeg sizes=64,256,1024 took=43ms
+10.42.0.1 - - [29/Nov/2026:20:37:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:37:31.972Z INFO worker=2 thumb ok key=u/fb9b1e05/58f31185e4f1.heic sizes=64,256,1024 took=158ms
+2026-11-29T20:37:32.846Z INFO worker=5 thumb ok key=u/bc0b67d5/661f3f17de14.heic sizes=64,256,1024 took=803ms
+2026-11-29T20:37:35.200Z INFO worker=4 thumb ok key=u/09ddb1b5/3d066ed8b9c0.webp sizes=64,256,1024 took=615ms
+2026-11-29T20:37:36.111Z INFO worker=3 thumb ok key=u/a56fcb8b/03f4673d4bad.webp sizes=64,256,1024 took=241ms
+2026-11-29T20:37:44.423Z INFO worker=4 thumb ok key=u/a6db105a/53c9e578860f.webp sizes=64,256,1024 took=889ms
+10.42.0.1 - - [29/Nov/2026:20:37:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:37:48.619Z INFO worker=1 thumb ok key=u/0e91bb6d/f710abc89e15.png sizes=64,256,1024 took=889ms
+2026-11-29T20:37:49.728Z INFO worker=2 thumb ok key=u/aa5befec/4d5f56b67894.webp sizes=64,256,1024 took=46ms
+2026-11-29T20:37:50.089Z INFO worker=5 thumb ok key=u/5f078ee8/77e5b55e6178.png sizes=64,256,1024 took=176ms
+2026-11-29T20:37:58.876Z INFO worker=0 thumb ok key=u/b773e74e/b9abc13d4892.jpeg sizes=64,256,1024 took=823ms
+2026-11-29T20:37:59.611Z INFO worker=1 thumb ok key=u/8d8a1ab1/138cd0a39357.png sizes=64,256,1024 took=126ms
+10.42.0.1 - - [29/Nov/2026:20:38:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:38:00.861Z INFO worker=5 thumb ok key=u/d60b7422/ac7f097b2fbf.webp sizes=64,256,1024 took=543ms
+2026-11-29T20:38:00.457Z INFO worker=5 thumb ok key=u/53ab72e3/26be1d99c3a8.jpeg sizes=64,256,1024 took=744ms
+2026-11-29T20:38:07.989Z INFO worker=5 thumb ok key=u/e053f38c/a43b1b33132e.jpeg sizes=64,256,1024 took=596ms
+2026-11-29T20:38:07.798Z WARN worker=5 source fetch retry key=u/e053f38c attempt=2 err="unexpected EOF"
+2026-11-29T20:38:13.167Z INFO worker=3 thumb ok key=u/6c6d24bc/6e6577e8e768.heic sizes=64,256,1024 took=174ms
+10.42.0.1 - - [29/Nov/2026:20:38:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:38:23.580Z INFO worker=3 thumb ok key=u/f586c1f5/11caaefd4ff9.jpeg sizes=64,256,1024 took=860ms
+2026-11-29T20:38:23.202Z WARN worker=3 source fetch retry key=u/f586c1f5 attempt=2 err="unexpected EOF"
+2026-11-29T20:38:23.607Z INFO worker=4 thumb ok key=u/8447126f/214991e02fda.jpeg sizes=64,256,1024 took=113ms
+2026-11-29T20:38:24.942Z INFO worker=1 thumb ok key=u/f8fd6f2a/1d251a1050dc.png sizes=64,256,1024 took=863ms
+2026-11-29T20:38:29.289Z INFO worker=2 thumb ok key=u/fc224905/0a7a2d748d20.webp sizes=64,256,1024 took=685ms
+10.42.0.1 - - [29/Nov/2026:20:38:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:38:30.260Z INFO worker=0 thumb ok key=u/9b552014/2473842ccf14.png sizes=64,256,1024 took=94ms
+2026-11-29T20:38:32.944Z INFO worker=1 thumb ok key=u/cf28d739/46eba0c35ff7.jpeg sizes=64,256,1024 took=180ms
+2026-11-29T20:38:33.424Z INFO worker=2 thumb ok key=u/2615a7c0/4be01f2a14b6.jpeg sizes=64,256,1024 took=61ms
+2026-11-29T20:38:33.758Z INFO worker=2 thumb ok key=u/a3f1d885/c0bcd5e38251.webp sizes=64,256,1024 took=411ms
+2026-11-29T20:38:35.593Z INFO worker=1 thumb ok key=u/f188949d/064027fcb5c0.heic sizes=64,256,1024 took=443ms
+2026-11-29T20:38:41.253Z INFO worker=4 thumb ok key=u/7a1d254e/26c2a1aafc75.jpeg sizes=64,256,1024 took=449ms
+2026-11-29T20:38:44.955Z INFO worker=1 thumb ok key=u/b2482e1b/67a1d6ca974c.jpeg sizes=64,256,1024 took=65ms
+10.42.0.1 - - [29/Nov/2026:20:38:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:38:46.280Z INFO worker=0 thumb ok key=u/460a80c0/34b70974d7fd.webp sizes=64,256,1024 took=95ms
+2026-11-29T20:38:48.294Z INFO worker=3 thumb ok key=u/d354c19f/33bd562266dd.jpeg sizes=64,256,1024 took=88ms
+2026-11-29T20:38:55.487Z INFO worker=4 thumb ok key=u/b8546cff/dc6f219d1d53.heic sizes=64,256,1024 took=594ms
+2026-11-29T20:38:57.939Z INFO worker=0 thumb ok key=u/6127bc2c/e3efc4a85b37.jpeg sizes=64,256,1024 took=688ms
+2026-11-29T20:38:58.440Z INFO worker=1 thumb ok key=u/d3f22650/a3fd528628a5.heic sizes=64,256,1024 took=640ms
+2026-11-29T20:38:58.356Z INFO worker=0 thumb ok key=u/2e769275/74f1cc311e4f.heic sizes=64,256,1024 took=648ms
+10.42.0.1 - - [29/Nov/2026:20:39:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:39:00.826Z INFO worker=4 thumb ok key=u/40c4c3f7/6916b7a5279d.jpeg sizes=64,256,1024 took=207ms
+2026-11-29T20:39:01.782Z INFO worker=2 thumb ok key=u/1d835c3b/eae05a72c558.webp sizes=64,256,1024 took=158ms
+2026-11-29T20:39:08.864Z INFO worker=3 thumb ok key=u/b672f71a/ecd88ffeb9ac.jpeg sizes=64,256,1024 took=412ms
+2026-11-29T20:39:12.296Z INFO worker=2 thumb ok key=u/67fe3c08/fc765583919b.heic sizes=64,256,1024 took=710ms
+2026-11-29T20:39:14.428Z INFO worker=3 thumb ok key=u/edab7760/804633198197.webp sizes=64,256,1024 took=734ms
+10.42.0.1 - - [29/Nov/2026:20:39:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:39:15.737Z INFO worker=4 thumb ok key=u/4dc8d072/bc0729cf414e.heic sizes=64,256,1024 took=316ms
+2026-11-29T20:39:18.326Z INFO worker=4 thumb ok key=u/7d3931aa/d92b98241ace.webp sizes=64,256,1024 took=713ms
+2026-11-29T20:39:19.783Z INFO worker=4 thumb ok key=u/627b1492/6efd20522e81.jpeg sizes=64,256,1024 took=700ms
+2026-11-29T20:39:20.870Z INFO worker=0 thumb ok key=u/c130e999/0ef440e4d3ad.png sizes=64,256,1024 took=417ms
+2026-11-29T20:39:20.187Z INFO worker=2 thumb ok key=u/5879af38/8997ee824e07.webp sizes=64,256,1024 took=655ms
+2026-11-29T20:39:24.683Z INFO worker=3 thumb ok key=u/7cccdef2/b9f910dd7b12.png sizes=64,256,1024 took=567ms
+2026-11-29T20:39:24.862Z WARN worker=3 source fetch retry key=u/7cccdef2 attempt=2 err="unexpected EOF"
+2026-11-29T20:39:26.836Z INFO worker=0 thumb ok key=u/764c51f0/63900666dbe0.jpeg sizes=64,256,1024 took=621ms
+2026-11-29T20:39:26.623Z INFO worker=0 thumb ok key=u/a95bd644/34037be24ce6.heic sizes=64,256,1024 took=372ms
+2026-11-29T20:39:29.981Z INFO worker=4 thumb ok key=u/8a8bf063/9aafb220df75.jpeg sizes=64,256,1024 took=458ms
+10.42.0.1 - - [29/Nov/2026:20:39:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:39:31.582Z INFO worker=1 thumb ok key=u/4532f46c/72b1dffee73d.webp sizes=64,256,1024 took=481ms
+2026-11-29T20:39:31.791Z INFO worker=1 thumb ok key=u/e02269d5/26d73aa3b3e4.heic sizes=64,256,1024 took=461ms
+2026-11-29T20:39:36.890Z INFO worker=3 thumb ok key=u/758a221a/b7adeae3ad4b.jpeg sizes=64,256,1024 took=342ms
+2026-11-29T20:39:40.468Z INFO worker=5 thumb ok key=u/9d5d8e36/295077420320.png sizes=64,256,1024 took=725ms
+2026-11-29T20:39:41.276Z INFO worker=2 thumb ok key=u/d1ab8003/078f025d23eb.webp sizes=64,256,1024 took=409ms
+2026-11-29T20:39:41.508Z INFO worker=1 thumb ok key=u/509a96dd/ef27a175aecd.jpeg sizes=64,256,1024 took=85ms
+2026-11-29T20:39:44.639Z INFO worker=1 thumb ok key=u/28e7c016/ccd2a09326ab.heic sizes=64,256,1024 took=111ms
+10.42.0.1 - - [29/Nov/2026:20:39:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:39:47.640Z INFO worker=0 thumb ok key=u/a2abc3f3/40dab2562659.heic sizes=64,256,1024 took=511ms
+2026-11-29T20:39:53.093Z INFO worker=1 thumb ok key=u/4cb04702/17c3345077fe.heic sizes=64,256,1024 took=759ms
+2026-11-29T20:39:55.508Z INFO worker=0 thumb ok key=u/f5b188cd/db069ab0cbb6.jpeg sizes=64,256,1024 took=749ms
+2026-11-29T20:39:56.458Z INFO worker=1 thumb ok key=u/4c2e2532/1018bea987b9.jpeg sizes=64,256,1024 took=745ms
+10.42.0.1 - - [29/Nov/2026:20:40:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:40:13.013Z INFO worker=3 thumb ok key=u/4752799c/7a3d95a28d17.jpeg sizes=64,256,1024 took=704ms
+10.42.0.1 - - [29/Nov/2026:20:40:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:40:18.834Z INFO worker=4 thumb ok key=u/35b6689a/899bbe68c46e.heic sizes=64,256,1024 took=109ms
+2026-11-29T20:40:19.117Z INFO worker=0 thumb ok key=u/676bbbac/54911dea5f2c.heic sizes=64,256,1024 took=833ms
+2026-11-29T20:40:21.410Z INFO worker=1 thumb ok key=u/0ef90300/2e428e407bae.jpeg sizes=64,256,1024 took=483ms
+2026-11-29T20:40:21.095Z INFO worker=1 thumb ok key=u/951b2e87/22fdfc529f3a.jpeg sizes=64,256,1024 took=306ms
+2026-11-29T20:40:22.209Z INFO worker=1 thumb ok key=u/5f903496/93975fdfe58c.png sizes=64,256,1024 took=615ms
+2026-11-29T20:40:22.008Z INFO worker=5 thumb ok key=u/30499735/dbdb32be28d7.jpeg sizes=64,256,1024 took=742ms
+2026-11-29T20:40:24.939Z INFO worker=5 thumb ok key=u/c52a0609/718469a5034d.jpeg sizes=64,256,1024 took=68ms
+2026-11-29T20:40:26.992Z INFO worker=1 thumb ok key=u/4a47c75a/45dcd299047e.webp sizes=64,256,1024 took=80ms
+2026-11-29T20:40:29.544Z INFO worker=1 thumb ok key=u/6d923ed1/9b28a9451713.jpeg sizes=64,256,1024 took=668ms
+10.42.0.1 - - [29/Nov/2026:20:40:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:40:30.716Z INFO worker=3 thumb ok key=u/e43ccd66/74ec7df2ae99.jpeg sizes=64,256,1024 took=569ms
+2026-11-29T20:40:31.992Z INFO worker=2 thumb ok key=u/24984cf6/0f4ae03d25ee.webp sizes=64,256,1024 took=472ms
+2026-11-29T20:40:34.502Z INFO worker=1 thumb ok key=u/b2bb313a/e9759099f536.jpeg sizes=64,256,1024 took=100ms
+2026-11-29T20:40:41.684Z INFO worker=0 thumb ok key=u/781b74b6/e36e7a0f05ee.heic sizes=64,256,1024 took=59ms
+2026-11-29T20:40:43.764Z INFO worker=1 thumb ok key=u/ba5fb061/27bb2a538510.heic sizes=64,256,1024 took=422ms
+10.42.0.1 - - [29/Nov/2026:20:40:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:40:47.853Z INFO worker=4 thumb ok key=u/a98e9c83/fbf1204c520b.png sizes=64,256,1024 took=704ms
+2026-11-29T20:40:49.846Z INFO worker=2 thumb ok key=u/1d036774/6b63a066ea8d.jpeg sizes=64,256,1024 took=841ms
+2026-11-29T20:40:50.156Z INFO worker=1 thumb ok key=u/da93a342/55cc9cb0ed44.png sizes=64,256,1024 took=762ms
+2026-11-29T20:40:50.171Z WARN worker=1 source fetch retry key=u/da93a342 attempt=2 err="unexpected EOF"
+2026-11-29T20:40:52.834Z INFO worker=5 thumb ok key=u/25b941b8/9edbee6facc7.jpeg sizes=64,256,1024 took=256ms
+2026-11-29T20:40:57.203Z INFO worker=0 thumb ok key=u/d416694d/90850dc6285a.jpeg sizes=64,256,1024 took=64ms
+2026-11-29T20:40:59.062Z INFO worker=3 thumb ok key=u/fee9c655/a462df6a7da9.jpeg sizes=64,256,1024 took=883ms
+2026-11-29T20:40:59.969Z WARN worker=3 source fetch retry key=u/fee9c655 attempt=2 err="unexpected EOF"
+2026-11-29T20:40:59.417Z INFO worker=4 thumb ok key=u/ad2dcc88/bce3168e87f0.webp sizes=64,256,1024 took=385ms
+10.42.0.1 - - [29/Nov/2026:20:41:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:41:01.233Z INFO worker=2 thumb ok key=u/f97ea881/14c9a9729e8a.heic sizes=64,256,1024 took=263ms
+2026-11-29T20:41:05.580Z INFO worker=3 thumb ok key=u/0d110c3a/e67a65db04b3.webp sizes=64,256,1024 took=296ms
+2026-11-29T20:41:06.547Z INFO worker=5 thumb ok key=u/68f64608/43ff4c6c908d.webp sizes=64,256,1024 took=251ms
+2026-11-29T20:41:09.759Z INFO worker=1 thumb ok key=u/987f9588/85a785a39d02.heic sizes=64,256,1024 took=711ms
+2026-11-29T20:41:12.756Z INFO worker=4 thumb ok key=u/9000898b/d8d231b5a562.png sizes=64,256,1024 took=80ms
+2026-11-29T20:41:13.765Z INFO worker=2 thumb ok key=u/687a4b17/27e9a5182f51.heic sizes=64,256,1024 took=772ms
+2026-11-29T20:41:14.632Z INFO worker=1 thumb ok key=u/fe6276f6/011eb31ab56b.jpeg sizes=64,256,1024 took=452ms
+10.42.0.1 - - [29/Nov/2026:20:41:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:41:15.554Z INFO worker=5 thumb ok key=u/42423696/6ca66fd85921.jpeg sizes=64,256,1024 took=197ms
+2026-11-29T20:41:15.549Z INFO worker=0 thumb ok key=u/2073b401/bfe3f5a6e442.jpeg sizes=64,256,1024 took=822ms
+2026-11-29T20:41:17.953Z INFO worker=5 thumb ok key=u/360e9a81/d7610b916acc.heic sizes=64,256,1024 took=544ms
+2026-11-29T20:41:23.453Z INFO worker=3 thumb ok key=u/ee1d2b43/c8ca38bb3829.webp sizes=64,256,1024 took=293ms
+2026-11-29T20:41:24.109Z INFO worker=1 thumb ok key=u/9ec63ea7/9d775052b067.heic sizes=64,256,1024 took=351ms
+2026-11-29T20:41:25.131Z INFO worker=5 thumb ok key=u/cc9eb2b3/5103bfa3022e.jpeg sizes=64,256,1024 took=843ms
+2026-11-29T20:41:29.762Z INFO worker=1 thumb ok key=u/53a392bb/23a66333765e.heic sizes=64,256,1024 took=899ms
+2026-11-29T20:41:29.693Z INFO worker=3 thumb ok key=u/e3a1c7eb/4cfbebc81ebf.jpeg sizes=64,256,1024 took=799ms
+10.42.0.1 - - [29/Nov/2026:20:41:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:41:38.199Z INFO worker=0 thumb ok key=u/006ddd76/aa131376a69f.png sizes=64,256,1024 took=718ms
+2026-11-29T20:41:39.132Z INFO worker=1 thumb ok key=u/e77bf20e/5ebcb8660d2f.webp sizes=64,256,1024 took=637ms
+2026-11-29T20:41:39.500Z INFO worker=5 thumb ok key=u/d9e4afa6/9f6a70d1b2f7.webp sizes=64,256,1024 took=238ms
+2026-11-29T20:41:39.160Z INFO worker=4 thumb ok key=u/cb0f977a/01b500c6099e.jpeg sizes=64,256,1024 took=759ms
+2026-11-29T20:41:40.560Z INFO worker=3 thumb ok key=u/40011e24/b44f0b66664b.webp sizes=64,256,1024 took=775ms
+2026-11-29T20:41:40.569Z INFO worker=1 thumb ok key=u/48639a2c/677595f883b4.heic sizes=64,256,1024 took=154ms
+2026-11-29T20:41:44.406Z INFO worker=1 thumb ok key=u/53b3684a/81ef0b67d15f.png sizes=64,256,1024 took=894ms
+2026-11-29T20:41:44.449Z INFO worker=0 thumb ok key=u/b9c6a425/765f23f9a2fd.jpeg sizes=64,256,1024 took=691ms
+2026-11-29T20:41:44.154Z INFO worker=3 thumb ok key=u/0a451a91/70808971974f.heic sizes=64,256,1024 took=288ms
+10.42.0.1 - - [29/Nov/2026:20:41:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:41:48.271Z INFO worker=4 thumb ok key=u/98e6ab1c/18008903d62e.heic sizes=64,256,1024 took=603ms
+2026-11-29T20:41:51.891Z INFO worker=4 thumb ok key=u/70976da1/e8d33a2f0580.jpeg sizes=64,256,1024 took=625ms
+2026-11-29T20:41:59.826Z INFO worker=5 thumb ok key=u/8f16b2c1/9279d8a3e6b5.jpeg sizes=64,256,1024 took=436ms
+10.42.0.1 - - [29/Nov/2026:20:42:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:42:00.823Z INFO worker=1 thumb ok key=u/c1eadf1b/cd5d49bf60e3.jpeg sizes=64,256,1024 took=317ms
+2026-11-29T20:42:05.818Z INFO worker=4 thumb ok key=u/75f37f69/3fd6e203c05f.png sizes=64,256,1024 took=807ms
+2026-11-29T20:42:07.858Z INFO worker=3 thumb ok key=u/98e5314b/cf95b4375951.jpeg sizes=64,256,1024 took=768ms
+2026-11-29T20:42:09.624Z INFO worker=0 thumb ok key=u/c5ebb0d8/a756316282af.webp sizes=64,256,1024 took=120ms
+2026-11-29T20:42:10.139Z INFO worker=0 thumb ok key=u/c7c57f16/a1488266878e.jpeg sizes=64,256,1024 took=213ms
+2026-11-29T20:42:13.680Z INFO worker=2 thumb ok key=u/18498a88/81530162595d.png sizes=64,256,1024 took=854ms
+10.42.0.1 - - [29/Nov/2026:20:42:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:42:17.822Z INFO worker=2 thumb ok key=u/926aa95e/e66458cfd33c.webp sizes=64,256,1024 took=91ms
+2026-11-29T20:42:18.212Z INFO worker=3 thumb ok key=u/42fab019/31b1b542e91e.jpeg sizes=64,256,1024 took=338ms
+2026-11-29T20:42:19.695Z INFO worker=3 thumb ok key=u/6649178b/25c411684ded.heic sizes=64,256,1024 took=388ms
+2026-11-29T20:42:21.519Z INFO worker=0 thumb ok key=u/9aff4a53/a69980d2152c.jpeg sizes=64,256,1024 took=154ms
+2026-11-29T20:42:24.379Z INFO worker=4 thumb ok key=u/b4ac87d8/f42953e9f633.jpeg sizes=64,256,1024 took=578ms
+2026-11-29T20:42:25.218Z INFO worker=0 thumb ok key=u/455a94a1/88da9388c033.heic sizes=64,256,1024 took=671ms
+2026-11-29T20:42:26.104Z INFO worker=3 thumb ok key=u/719a1227/62959c2546bc.heic sizes=64,256,1024 took=162ms
+2026-11-29T20:42:26.299Z INFO worker=5 thumb ok key=u/1c98a518/e1ac2ae20532.jpeg sizes=64,256,1024 took=70ms
+2026-11-29T20:42:29.251Z INFO worker=3 thumb ok key=u/01bfb9f5/bf05fb9d4707.jpeg sizes=64,256,1024 took=294ms
+10.42.0.1 - - [29/Nov/2026:20:42:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:42:31.404Z INFO worker=5 thumb ok key=u/6c23edc0/452a46b3ef40.jpeg sizes=64,256,1024 took=457ms
+2026-11-29T20:42:33.482Z INFO worker=3 thumb ok key=u/fb4e8069/3886a6375e7c.webp sizes=64,256,1024 took=525ms
+2026-11-29T20:42:33.607Z INFO worker=0 thumb ok key=u/65bfd462/73ee1283a472.png sizes=64,256,1024 took=447ms
+2026-11-29T20:42:35.760Z INFO worker=2 thumb ok key=u/200ae7e9/6871c032a61e.webp sizes=64,256,1024 took=432ms
+2026-11-29T20:42:35.662Z INFO worker=0 thumb ok key=u/c9c579db/00ff4c6a788e.jpeg sizes=64,256,1024 took=474ms
+2026-11-29T20:42:36.627Z INFO worker=4 thumb ok key=u/dee61eb4/ca9d85dd421e.png sizes=64,256,1024 took=477ms
+2026-11-29T20:42:38.914Z INFO worker=2 thumb ok key=u/4c1563c0/d7cd15a330f3.jpeg sizes=64,256,1024 took=830ms
+2026-11-29T20:42:38.829Z INFO worker=5 thumb ok key=u/9a832e23/b799c4d49d54.webp sizes=64,256,1024 took=287ms
+2026-11-29T20:42:38.479Z INFO worker=1 thumb ok key=u/2e1853fa/d3d434b0ae08.jpeg sizes=64,256,1024 took=546ms
+2026-11-29T20:42:40.043Z INFO worker=0 thumb ok key=u/7e1e17c6/5ceeee739f9f.jpeg sizes=64,256,1024 took=241ms
+2026-11-29T20:42:41.092Z INFO worker=5 thumb ok key=u/28091426/c922dbb67324.png sizes=64,256,1024 took=128ms
+2026-11-29T20:42:43.002Z INFO worker=4 thumb ok key=u/acb8ee9c/13f9658e59fe.jpeg sizes=64,256,1024 took=87ms
+2026-11-29T20:42:43.451Z WARN worker=4 source fetch retry key=u/acb8ee9c attempt=2 err="unexpected EOF"
+10.42.0.1 - - [29/Nov/2026:20:42:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:42:48.301Z INFO worker=3 thumb ok key=u/e74131e8/d205e8007dbd.jpeg sizes=64,256,1024 took=158ms
+2026-11-29T20:42:49.818Z INFO worker=0 thumb ok key=u/d0365d49/775aea8fb7ce.jpeg sizes=64,256,1024 took=87ms
+2026-11-29T20:42:52.936Z INFO worker=5 thumb ok key=u/ebd945e6/18dd7c08fbb9.png sizes=64,256,1024 took=889ms
+2026-11-29T20:42:55.513Z INFO worker=0 thumb ok key=u/768ff116/5b22edf891ec.jpeg sizes=64,256,1024 took=474ms
+10.42.0.1 - - [29/Nov/2026:20:43:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:43:00.003Z INFO worker=1 thumb ok key=u/9ffbe27e/5de061ad1a83.heic sizes=64,256,1024 took=767ms
+2026-11-29T20:43:00.831Z INFO worker=3 thumb ok key=u/826c28bd/a6677db0fc11.png sizes=64,256,1024 took=219ms
+2026-11-29T20:43:01.524Z INFO worker=2 thumb ok key=u/df843b8c/0ab7ca970ef7.heic sizes=64,256,1024 took=657ms
+2026-11-29T20:43:01.791Z INFO worker=4 thumb ok key=u/dc1f2470/cc9ac54c8830.jpeg sizes=64,256,1024 took=576ms
+2026-11-29T20:43:06.562Z INFO worker=3 thumb ok key=u/ecb4fb27/bfc3ad2bc4d1.webp sizes=64,256,1024 took=430ms
+2026-11-29T20:43:10.066Z INFO worker=2 thumb ok key=u/6bba420d/80733147fa74.jpeg sizes=64,256,1024 took=597ms
+2026-11-29T20:43:11.407Z INFO worker=4 thumb ok key=u/88e7d3e2/641239d6fcb4.jpeg sizes=64,256,1024 took=525ms
+10.42.0.1 - - [29/Nov/2026:20:43:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:43:17.093Z INFO worker=0 thumb ok key=u/d76249ff/fd5b74c95893.jpeg sizes=64,256,1024 took=724ms
+2026-11-29T20:43:17.205Z INFO worker=0 thumb ok key=u/8b91d41d/517f9efda39b.jpeg sizes=64,256,1024 took=592ms
+2026-11-29T20:43:20.624Z INFO worker=4 thumb ok key=u/28ebc6db/7ff2c15f79dd.webp sizes=64,256,1024 took=891ms
+2026-11-29T20:43:21.187Z INFO worker=2 thumb ok key=u/834efd0e/a001e58d2062.heic sizes=64,256,1024 took=214ms
+2026-11-29T20:43:25.573Z INFO worker=1 thumb ok key=u/f86282f7/915168dfa218.jpeg sizes=64,256,1024 took=490ms
+2026-11-29T20:43:29.016Z INFO worker=5 thumb ok key=u/38a40add/bfe1a5c71e30.jpeg sizes=64,256,1024 took=544ms
+2026-11-29T20:43:29.357Z WARN worker=5 source fetch retry key=u/38a40add attempt=2 err="unexpected EOF"
+10.42.0.1 - - [29/Nov/2026:20:43:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:43:33.007Z INFO worker=3 thumb ok key=u/c3d17e2e/35f8104bc395.heic sizes=64,256,1024 took=693ms
+2026-11-29T20:43:34.629Z INFO worker=0 thumb ok key=u/fe33d9ae/c3ad27d51c52.heic sizes=64,256,1024 took=776ms
+2026-11-29T20:43:36.317Z INFO worker=3 thumb ok key=u/eb12cc3f/e972ae79674b.jpeg sizes=64,256,1024 took=762ms
+2026-11-29T20:43:36.770Z INFO worker=5 thumb ok key=u/41f828da/283a9b749c45.heic sizes=64,256,1024 took=815ms
+2026-11-29T20:43:39.003Z INFO worker=0 thumb ok key=u/82b79b2f/790421fb947d.heic sizes=64,256,1024 took=640ms
+2026-11-29T20:43:40.725Z INFO worker=5 thumb ok key=u/cafebdfe/02d74bdda8c3.jpeg sizes=64,256,1024 took=317ms
+10.42.0.1 - - [29/Nov/2026:20:43:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:43:47.869Z INFO worker=5 thumb ok key=u/8035e05d/1fa05368f405.heic sizes=64,256,1024 took=479ms
+2026-11-29T20:43:50.435Z INFO worker=0 thumb ok key=u/f8f8ad3c/2fe1551fd27b.webp sizes=64,256,1024 took=213ms
+2026-11-29T20:43:51.290Z INFO worker=5 thumb ok key=u/9509b6fb/f5bee6fea62e.png sizes=64,256,1024 took=75ms
+2026-11-29T20:43:51.269Z INFO worker=5 thumb ok key=u/8ca75714/5c0b7b7e27d5.webp sizes=64,256,1024 took=774ms
+2026-11-29T20:43:54.431Z INFO worker=0 thumb ok key=u/58a37e18/8b7d54ef8185.webp sizes=64,256,1024 took=211ms
+2026-11-29T20:43:57.063Z INFO worker=3 thumb ok key=u/3f8b8a20/d1c642815610.jpeg sizes=64,256,1024 took=559ms
+2026-11-29T20:43:58.800Z INFO worker=3 thumb ok key=u/75ad6bd3/31b52782a643.webp sizes=64,256,1024 took=835ms
+2026-11-29T20:43:58.978Z INFO worker=2 thumb ok key=u/0d69fb58/cfce29630871.jpeg sizes=64,256,1024 took=479ms
+10.42.0.1 - - [29/Nov/2026:20:44:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:44:02.935Z INFO worker=4 thumb ok key=u/79204d8b/c51569f9a7b2.webp sizes=64,256,1024 took=277ms
+2026-11-29T20:44:05.424Z INFO worker=5 thumb ok key=u/150ca1d4/94e750bd4391.heic sizes=64,256,1024 took=783ms
+2026-11-29T20:44:08.890Z INFO worker=4 thumb ok key=u/5fd18641/a0cebadf69d3.png sizes=64,256,1024 took=599ms
+2026-11-29T20:44:10.412Z INFO worker=0 thumb ok key=u/fdf008dc/4a64c7fddb9d.webp sizes=64,256,1024 took=768ms
+2026-11-29T20:44:10.152Z INFO worker=0 thumb ok key=u/9f5d4f28/499e50f5a918.webp sizes=64,256,1024 took=53ms
+2026-11-29T20:44:12.640Z INFO worker=2 thumb ok key=u/d17a1ccd/1958d15b48b3.jpeg sizes=64,256,1024 took=898ms
+2026-11-29T20:44:12.630Z INFO worker=1 thumb ok key=u/e672c24b/fbc118867131.webp sizes=64,256,1024 took=674ms
+10.42.0.1 - - [29/Nov/2026:20:44:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:44:16.343Z INFO worker=2 thumb ok key=u/082eeea8/58675fb96ed4.jpeg sizes=64,256,1024 took=782ms
+2026-11-29T20:44:16.037Z INFO worker=1 thumb ok key=u/69872450/f64f074f7c0d.webp sizes=64,256,1024 took=632ms
+2026-11-29T20:44:16.466Z INFO worker=1 thumb ok key=u/d62db5d2/af76e0f84c6f.webp sizes=64,256,1024 took=771ms
+2026-11-29T20:44:17.917Z INFO worker=4 thumb ok key=u/e6da5276/4c76fb2f6e16.heic sizes=64,256,1024 took=410ms
+2026-11-29T20:44:19.567Z INFO worker=4 thumb ok key=u/5676770a/50f4a3427967.heic sizes=64,256,1024 took=771ms
+2026-11-29T20:44:21.895Z INFO worker=4 thumb ok key=u/8bb738db/c859bd95f956.webp sizes=64,256,1024 took=631ms
+2026-11-29T20:44:22.121Z INFO worker=3 thumb ok key=u/23595277/cbc303651e20.heic sizes=64,256,1024 took=186ms
+10.42.0.1 - - [29/Nov/2026:20:44:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:44:30.410Z INFO worker=1 thumb ok key=u/506fa02c/e7fce6d0f990.jpeg sizes=64,256,1024 took=41ms
+2026-11-29T20:44:30.125Z INFO worker=4 thumb ok key=u/8f9df6b0/832f259b7a6a.png sizes=64,256,1024 took=766ms
+2026-11-29T20:44:36.477Z INFO worker=1 thumb ok key=u/90f3b620/260573570a23.webp sizes=64,256,1024 took=669ms
+2026-11-29T20:44:37.112Z INFO worker=3 thumb ok key=u/8058a5e7/859138a68b52.heic sizes=64,256,1024 took=670ms
+2026-11-29T20:44:37.015Z INFO worker=0 thumb ok key=u/d89c5879/605c0fac219a.png sizes=64,256,1024 took=93ms
+2026-11-29T20:44:39.525Z INFO worker=3 thumb ok key=u/20df1624/2d29642328a4.heic sizes=64,256,1024 took=350ms
+10.42.0.1 - - [29/Nov/2026:20:44:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:44:46.511Z INFO worker=0 thumb ok key=u/aa184be1/7bc460ed5800.heic sizes=64,256,1024 took=298ms
+2026-11-29T20:44:46.336Z INFO worker=0 thumb ok key=u/b77eccc8/a4440e53f4f1.heic sizes=64,256,1024 took=418ms
+2026-11-29T20:44:48.136Z INFO worker=2 thumb ok key=u/c37084fd/e2dc9b31f67d.jpeg sizes=64,256,1024 took=361ms
+2026-11-29T20:44:50.995Z INFO worker=0 thumb ok key=u/5ca05317/fa0bf5c3b0ef.jpeg sizes=64,256,1024 took=351ms
+2026-11-29T20:44:54.841Z INFO worker=2 thumb ok key=u/fac5a7fa/2af56b657470.jpeg sizes=64,256,1024 took=798ms
+2026-11-29T20:44:54.645Z INFO worker=1 thumb ok key=u/f08a0de9/d1dafef3cf96.webp sizes=64,256,1024 took=445ms
+10.42.0.1 - - [29/Nov/2026:20:45:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:45:00.700Z INFO worker=1 thumb ok key=u/bab180ef/71f3a31a30c3.heic sizes=64,256,1024 took=774ms
+2026-11-29T20:45:01.545Z INFO worker=1 thumb ok key=u/826df5d9/489874a128bd.webp sizes=64,256,1024 took=345ms
+2026-11-29T20:45:03.266Z INFO worker=5 thumb ok key=u/7576a5e2/030f184d1b04.jpeg sizes=64,256,1024 took=51ms
+2026-11-29T20:45:10.308Z INFO worker=3 thumb ok key=u/ac25e373/e31868ff61ad.jpeg sizes=64,256,1024 took=884ms
+10.42.0.1 - - [29/Nov/2026:20:45:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:45:21.717Z INFO worker=4 thumb ok key=u/061d478f/13bf645eeed9.jpeg sizes=64,256,1024 took=398ms
+2026-11-29T20:45:22.742Z INFO worker=2 thumb ok key=u/ba337b62/0d9cd907bdce.webp sizes=64,256,1024 took=381ms
+2026-11-29T20:45:22.296Z INFO worker=2 thumb ok key=u/fd61f193/66d5e189dc31.heic sizes=64,256,1024 took=243ms
+2026-11-29T20:45:26.707Z INFO worker=3 thumb ok key=u/4f27d4b5/b3e64b5d8de8.webp sizes=64,256,1024 took=446ms
+2026-11-29T20:45:28.676Z INFO worker=1 thumb ok key=u/d3c8da9d/82d2ecd2c233.webp sizes=64,256,1024 took=761ms
+10.42.0.1 - - [29/Nov/2026:20:45:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:45:31.055Z INFO worker=1 thumb ok key=u/5e52589c/65afc7d2c9a2.jpeg sizes=64,256,1024 took=742ms
+2026-11-29T20:45:33.648Z INFO worker=4 thumb ok key=u/aa448e3b/ea0c7f38b48e.heic sizes=64,256,1024 took=711ms
+2026-11-29T20:45:37.730Z INFO worker=1 thumb ok key=u/fd8b5e59/a77cca5a728b.png sizes=64,256,1024 took=138ms
+2026-11-29T20:45:38.514Z INFO worker=0 thumb ok key=u/588fbeed/a308099544bd.webp sizes=64,256,1024 took=505ms
+2026-11-29T20:45:39.591Z INFO worker=5 thumb ok key=u/5d18d327/27214544e773.jpeg sizes=64,256,1024 took=132ms
+2026-11-29T20:45:41.869Z INFO worker=4 thumb ok key=u/82d2a5c1/09e0dd0e0907.jpeg sizes=64,256,1024 took=640ms
+10.42.0.1 - - [29/Nov/2026:20:45:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:45:47.742Z INFO worker=5 thumb ok key=u/efb86d4b/7e84b350a17c.webp sizes=64,256,1024 took=450ms
+2026-11-29T20:45:47.183Z INFO worker=0 thumb ok key=u/b7bd8b82/148e486b74f6.jpeg sizes=64,256,1024 took=181ms
+2026-11-29T20:45:52.622Z INFO worker=1 thumb ok key=u/24a636b2/6c88656286bb.png sizes=64,256,1024 took=460ms
+2026-11-29T20:45:56.870Z INFO worker=5 thumb ok key=u/ecbd2a92/f468bc9f205f.jpeg sizes=64,256,1024 took=749ms
+2026-11-29T20:45:59.997Z INFO worker=3 thumb ok key=u/18256227/b5b7ee3d0032.jpeg sizes=64,256,1024 took=462ms
+10.42.0.1 - - [29/Nov/2026:20:46:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:46:01.606Z INFO worker=5 thumb ok key=u/31e240e6/e4772dfba00e.heic sizes=64,256,1024 took=388ms
+2026-11-29T20:46:03.240Z INFO worker=1 thumb ok key=u/f15d2ca4/fd8ae8a42ef4.png sizes=64,256,1024 took=698ms
+2026-11-29T20:46:04.980Z INFO worker=0 thumb ok key=u/9e6ade5a/fb7fc78e2b3c.jpeg sizes=64,256,1024 took=859ms
+2026-11-29T20:46:07.331Z INFO worker=1 thumb ok key=u/03d7bdfd/53e271d596d6.heic sizes=64,256,1024 took=151ms
+2026-11-29T20:46:10.275Z INFO worker=5 thumb ok key=u/145215e7/69c51dad03aa.png sizes=64,256,1024 took=532ms
+10.42.0.1 - - [29/Nov/2026:20:46:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:46:15.863Z INFO worker=1 thumb ok key=u/39ec3e92/7dfeac97a1ca.png sizes=64,256,1024 took=334ms
+2026-11-29T20:46:20.323Z INFO worker=1 thumb ok key=u/95e9d2ac/6046b667c44a.png sizes=64,256,1024 took=395ms
+2026-11-29T20:46:21.935Z INFO worker=4 thumb ok key=u/8c413da9/977d245e53b4.jpeg sizes=64,256,1024 took=394ms
+2026-11-29T20:46:23.788Z INFO worker=2 thumb ok key=u/171a7a71/633776c51f3a.png sizes=64,256,1024 took=820ms
+2026-11-29T20:46:23.215Z INFO worker=1 thumb ok key=u/693f5bd3/ebdfb7464815.jpeg sizes=64,256,1024 took=547ms
+10.42.0.1 - - [29/Nov/2026:20:46:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:46:30.519Z INFO worker=1 thumb ok key=u/43afcb1f/1e0fdc775856.jpeg sizes=64,256,1024 took=372ms
+2026-11-29T20:46:33.945Z INFO worker=4 thumb ok key=u/8d9e5395/43819f1b8ed6.heic sizes=64,256,1024 took=329ms
+2026-11-29T20:46:34.234Z INFO worker=2 thumb ok key=u/dffe970b/81e6c6a112fd.heic sizes=64,256,1024 took=656ms
+2026-11-29T20:46:34.641Z INFO worker=1 thumb ok key=u/17201b6c/089d1f06d5b0.heic sizes=64,256,1024 took=250ms
+2026-11-29T20:46:40.746Z INFO worker=2 thumb ok key=u/1590fc46/9fad039ea493.jpeg sizes=64,256,1024 took=618ms
+2026-11-29T20:46:41.872Z INFO worker=2 thumb ok key=u/d227944f/b6336690bf03.webp sizes=64,256,1024 took=788ms
+2026-11-29T20:46:42.095Z INFO worker=4 thumb ok key=u/ef518685/604f6975ffe3.png sizes=64,256,1024 took=141ms
+2026-11-29T20:46:44.153Z INFO worker=2 thumb ok key=u/eb5daff2/309727be403a.png sizes=64,256,1024 took=481ms
+2026-11-29T20:46:44.653Z INFO worker=2 thumb ok key=u/34c269a0/2972d3c6a463.png sizes=64,256,1024 took=474ms
+10.42.0.1 - - [29/Nov/2026:20:46:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:46:51.642Z INFO worker=2 thumb ok key=u/1c6c25e3/050c44b708df.jpeg sizes=64,256,1024 took=304ms
+2026-11-29T20:46:52.991Z INFO worker=4 thumb ok key=u/f27d0580/099af155e847.webp sizes=64,256,1024 took=396ms
+2026-11-29T20:46:52.890Z INFO worker=4 thumb ok key=u/1b00dbc7/4709d209c479.jpeg sizes=64,256,1024 took=725ms
+2026-11-29T20:46:52.010Z INFO worker=1 thumb ok key=u/df453dc1/e5c9e76fadb1.png sizes=64,256,1024 took=697ms
+2026-11-29T20:46:54.356Z INFO worker=0 thumb ok key=u/6b07e942/4bf652f906d1.webp sizes=64,256,1024 took=503ms
+2026-11-29T20:46:55.009Z INFO worker=3 thumb ok key=u/797cd191/da9eba20a18d.jpeg sizes=64,256,1024 took=579ms
+2026-11-29T20:46:56.147Z INFO worker=1 thumb ok key=u/416ada94/93501d1ea65c.jpeg sizes=64,256,1024 took=470ms
+10.42.0.1 - - [29/Nov/2026:20:47:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:47:00.626Z INFO worker=5 thumb ok key=u/01602f3a/99be3a7444ee.jpeg sizes=64,256,1024 took=126ms
+2026-11-29T20:47:03.561Z INFO worker=2 thumb ok key=u/23460e7f/433eb162f7a3.jpeg sizes=64,256,1024 took=63ms
+2026-11-29T20:47:04.023Z INFO worker=4 thumb ok key=u/31261664/214526e828fd.webp sizes=64,256,1024 took=119ms
+2026-11-29T20:47:06.147Z INFO worker=0 thumb ok key=u/3682ca5a/184688aead32.jpeg sizes=64,256,1024 took=744ms
+2026-11-29T20:47:14.366Z INFO worker=1 thumb ok key=u/e6c13011/a186f0f4f4bc.png sizes=64,256,1024 took=750ms
+2026-11-29T20:47:14.804Z INFO worker=0 thumb ok key=u/d767f1af/9342a51afc5e.png sizes=64,256,1024 took=441ms
+10.42.0.1 - - [29/Nov/2026:20:47:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:47:21.460Z INFO worker=2 thumb ok key=u/1eac3713/3e58ba3fe71b.jpeg sizes=64,256,1024 took=175ms
+2026-11-29T20:47:21.043Z INFO worker=0 thumb ok key=u/a9e6dac5/c3c734ffac29.png sizes=64,256,1024 took=578ms
+2026-11-29T20:47:22.081Z INFO worker=0 thumb ok key=u/97f306b5/18b64724b35e.heic sizes=64,256,1024 took=145ms
+2026-11-29T20:47:22.330Z INFO worker=3 thumb ok key=u/222622b1/a6e20a59fe21.jpeg sizes=64,256,1024 took=156ms
+2026-11-29T20:47:25.223Z INFO worker=2 thumb ok key=u/c331c7df/6265201be344.heic sizes=64,256,1024 took=815ms
+2026-11-29T20:47:29.955Z INFO worker=4 thumb ok key=u/5cd26a7a/e141860e5711.heic sizes=64,256,1024 took=652ms
+2026-11-29T20:47:29.748Z INFO worker=3 thumb ok key=u/2b6fdf7c/015c266995c5.jpeg sizes=64,256,1024 took=115ms
+10.42.0.1 - - [29/Nov/2026:20:47:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:47:31.055Z INFO worker=2 thumb ok key=u/c5cb79e5/2837d576a642.jpeg sizes=64,256,1024 took=380ms
+2026-11-29T20:47:32.913Z INFO worker=2 thumb ok key=u/0caf8e8d/c0193d3fe578.jpeg sizes=64,256,1024 took=763ms
+2026-11-29T20:47:36.939Z INFO worker=1 thumb ok key=u/b035ddcb/b7d7aca54f3a.webp sizes=64,256,1024 took=693ms
+2026-11-29T20:47:39.815Z INFO worker=0 thumb ok key=u/9b75a51f/e217b0ad95f3.jpeg sizes=64,256,1024 took=780ms
+2026-11-29T20:47:41.045Z INFO worker=4 thumb ok key=u/ac7e33b6/38d8e62acaec.png sizes=64,256,1024 took=467ms
+2026-11-29T20:47:41.188Z WARN worker=4 source fetch retry key=u/ac7e33b6 attempt=2 err="unexpected EOF"
+2026-11-29T20:47:44.915Z INFO worker=4 thumb ok key=u/a4c023a2/da1823aba286.webp sizes=64,256,1024 took=630ms
+10.42.0.1 - - [29/Nov/2026:20:47:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:47:46.585Z INFO worker=5 thumb ok key=u/33b4ec16/c3a947a010a8.webp sizes=64,256,1024 took=768ms
+2026-11-29T20:47:48.764Z INFO worker=4 thumb ok key=u/7430181e/b284442dbd18.jpeg sizes=64,256,1024 took=442ms
+2026-11-29T20:47:51.920Z INFO worker=5 thumb ok key=u/a9700ba8/9135d9435982.jpeg sizes=64,256,1024 took=76ms
+2026-11-29T20:47:52.903Z INFO worker=1 thumb ok key=u/51d018da/3e9c7824eb76.png sizes=64,256,1024 took=685ms
+2026-11-29T20:47:56.788Z INFO worker=1 thumb ok key=u/46a319a4/62e1df4faf42.jpeg sizes=64,256,1024 took=59ms
+2026-11-29T20:47:59.637Z INFO worker=3 thumb ok key=u/df5c7679/14a838d473e6.jpeg sizes=64,256,1024 took=267ms
+2026-11-29T20:47:59.993Z INFO worker=0 thumb ok key=u/51ff7bdc/253c7b76d06a.heic sizes=64,256,1024 took=622ms
+10.42.0.1 - - [29/Nov/2026:20:48:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:48:00.099Z INFO worker=4 thumb ok key=u/ff8629b2/c315930d8f54.jpeg sizes=64,256,1024 took=233ms
+2026-11-29T20:48:00.054Z INFO worker=3 thumb ok key=u/30d1dc7a/fbce1f41c6a1.jpeg sizes=64,256,1024 took=95ms
+2026-11-29T20:48:00.916Z WARN worker=3 source fetch retry key=u/30d1dc7a attempt=2 err="unexpected EOF"
+2026-11-29T20:48:01.707Z INFO worker=1 thumb ok key=u/e974a053/2794f214bf91.png sizes=64,256,1024 took=794ms
+2026-11-29T20:48:02.662Z INFO worker=1 thumb ok key=u/24b17119/ce15b936c69f.png sizes=64,256,1024 took=110ms
+2026-11-29T20:48:07.443Z INFO worker=2 thumb ok key=u/6b3ddf75/ccf317f6961c.jpeg sizes=64,256,1024 took=131ms
+2026-11-29T20:48:08.145Z INFO worker=4 thumb ok key=u/59a7041a/d252cdb37e4c.jpeg sizes=64,256,1024 took=838ms
+10.42.0.1 - - [29/Nov/2026:20:48:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:48:23.092Z INFO worker=2 thumb ok key=u/a545e335/2fadfb06f9df.jpeg sizes=64,256,1024 took=344ms
+2026-11-29T20:48:25.764Z INFO worker=4 thumb ok key=u/ff130898/264c9d7f13c2.jpeg sizes=64,256,1024 took=845ms
+2026-11-29T20:48:26.368Z INFO worker=0 thumb ok key=u/99484b85/2a4d18be1b10.jpeg sizes=64,256,1024 took=350ms
+2026-11-29T20:48:26.047Z INFO worker=5 thumb ok key=u/8adb5f3d/82acbbc17184.png sizes=64,256,1024 took=441ms
+2026-11-29T20:48:27.505Z INFO worker=2 thumb ok key=u/b378014c/2959bcfa1e40.webp sizes=64,256,1024 took=309ms
+10.42.0.1 - - [29/Nov/2026:20:48:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:48:33.372Z INFO worker=4 thumb ok key=u/50fff9a1/d90f9432c5fe.heic sizes=64,256,1024 took=173ms
+2026-11-29T20:48:43.840Z INFO worker=4 thumb ok key=u/ed1f2c98/a908b2f57844.webp sizes=64,256,1024 took=74ms
+10.42.0.1 - - [29/Nov/2026:20:48:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:48:48.234Z INFO worker=0 thumb ok key=u/5409f6b5/50baddcda160.jpeg sizes=64,256,1024 took=667ms
+2026-11-29T20:48:48.830Z INFO worker=3 thumb ok key=u/e4324856/7e794756592f.webp sizes=64,256,1024 took=499ms
+2026-11-29T20:48:49.295Z INFO worker=0 thumb ok key=u/47c6f7ad/e54f46eb2774.heic sizes=64,256,1024 took=507ms
+2026-11-29T20:48:49.680Z INFO worker=1 thumb ok key=u/9c09e007/cd8d93cad340.png sizes=64,256,1024 took=95ms
+2026-11-29T20:48:49.213Z INFO worker=2 thumb ok key=u/543c618e/0a7cc38d211e.jpeg sizes=64,256,1024 took=739ms
+2026-11-29T20:48:50.591Z INFO worker=3 thumb ok key=u/7785e537/2c15f2a20e66.jpeg sizes=64,256,1024 took=70ms
+2026-11-29T20:48:53.482Z INFO worker=4 thumb ok key=u/99685dfc/b46df9f4dc66.heic sizes=64,256,1024 took=203ms
+2026-11-29T20:48:55.346Z INFO worker=2 thumb ok key=u/f63ef4b1/55bc21a38b37.heic sizes=64,256,1024 took=460ms
+2026-11-29T20:48:58.321Z INFO worker=3 thumb ok key=u/1807d36f/9898ffe2aa85.jpeg sizes=64,256,1024 took=221ms
+10.42.0.1 - - [29/Nov/2026:20:49:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:49:03.983Z INFO worker=4 thumb ok key=u/bc29da43/02af286a896a.jpeg sizes=64,256,1024 took=715ms
+2026-11-29T20:49:03.012Z INFO worker=0 thumb ok key=u/c1887afb/e63a9c9500b0.png sizes=64,256,1024 took=517ms
+2026-11-29T20:49:05.480Z INFO worker=0 thumb ok key=u/e70330f3/bd57fe27aef9.png sizes=64,256,1024 took=592ms
+2026-11-29T20:49:06.127Z INFO worker=3 thumb ok key=u/7376640f/0a53bf2d7ece.png sizes=64,256,1024 took=79ms
+2026-11-29T20:49:08.056Z INFO worker=1 thumb ok key=u/88b1e29e/1a6280abdd4d.jpeg sizes=64,256,1024 took=55ms
+2026-11-29T20:49:11.895Z INFO worker=3 thumb ok key=u/24d1e0dc/bd6895ee6bf4.png sizes=64,256,1024 took=818ms
+2026-11-29T20:49:12.249Z INFO worker=1 thumb ok key=u/43c2e764/0698569b9ca4.png sizes=64,256,1024 took=848ms
+2026-11-29T20:49:12.273Z INFO worker=1 thumb ok key=u/2e8e332d/e5f6472e78d8.webp sizes=64,256,1024 took=313ms
+10.42.0.1 - - [29/Nov/2026:20:49:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:49:19.029Z INFO worker=0 thumb ok key=u/eb122193/362575badfc7.webp sizes=64,256,1024 took=871ms
+2026-11-29T20:49:21.705Z INFO worker=1 thumb ok key=u/26a06890/bc98f8763356.heic sizes=64,256,1024 took=358ms
+2026-11-29T20:49:22.573Z INFO worker=0 thumb ok key=u/e647eb77/2dc4cc8f4f16.jpeg sizes=64,256,1024 took=739ms
+2026-11-29T20:49:22.175Z INFO worker=1 thumb ok key=u/5f5a8737/61ee1e731061.png sizes=64,256,1024 took=640ms
+2026-11-29T20:49:24.060Z INFO worker=2 thumb ok key=u/e90256c5/f1c9bcadd270.heic sizes=64,256,1024 took=545ms
+2026-11-29T20:49:26.050Z INFO worker=5 thumb ok key=u/f3a31289/3cb4e5c7d671.jpeg sizes=64,256,1024 took=317ms
+2026-11-29T20:49:29.413Z INFO worker=1 thumb ok key=u/c15747aa/89b3d29c7c5a.jpeg sizes=64,256,1024 took=898ms
+10.42.0.1 - - [29/Nov/2026:20:49:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:49:31.183Z INFO worker=3 thumb ok key=u/67cfd3b2/bec0377455f0.jpeg sizes=64,256,1024 took=872ms
+2026-11-29T20:49:38.265Z INFO worker=0 thumb ok key=u/e80c2f80/94b7cbeed09f.jpeg sizes=64,256,1024 took=435ms
+2026-11-29T20:49:40.917Z INFO worker=1 thumb ok key=u/efd4249a/bb1b76bb2066.webp sizes=64,256,1024 took=742ms
+2026-11-29T20:49:40.490Z WARN worker=1 source fetch retry key=u/efd4249a attempt=2 err="unexpected EOF"
+2026-11-29T20:49:42.339Z INFO worker=0 thumb ok key=u/d26a704f/1a960dfd4174.heic sizes=64,256,1024 took=376ms
+2026-11-29T20:49:42.886Z WARN worker=0 source fetch retry key=u/d26a704f attempt=2 err="unexpected EOF"
+10.42.0.1 - - [29/Nov/2026:20:49:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:49:47.317Z INFO worker=3 thumb ok key=u/92f54332/0ebe073dd0cf.heic sizes=64,256,1024 took=99ms
+2026-11-29T20:49:48.920Z INFO worker=1 thumb ok key=u/dd3fc10e/fca27c9ec476.heic sizes=64,256,1024 took=652ms
+2026-11-29T20:49:50.991Z INFO worker=4 thumb ok key=u/c75481b7/fa6d34cfb76a.jpeg sizes=64,256,1024 took=622ms
+2026-11-29T20:49:53.080Z INFO worker=1 thumb ok key=u/943395c1/be64766b7de8.jpeg sizes=64,256,1024 took=203ms
+2026-11-29T20:49:56.995Z INFO worker=2 thumb ok key=u/0f38ab61/1efb8cd914a3.jpeg sizes=64,256,1024 took=575ms
+10.42.0.1 - - [29/Nov/2026:20:50:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:50:02.096Z INFO worker=1 thumb ok key=u/9a3eedad/67a9e5d455d4.heic sizes=64,256,1024 took=195ms
+2026-11-29T20:50:04.396Z INFO worker=3 thumb ok key=u/c0de058d/23df3ae874a8.jpeg sizes=64,256,1024 took=474ms
+2026-11-29T20:50:06.819Z INFO worker=5 thumb ok key=u/90d09ecd/dd52df2a83e8.jpeg sizes=64,256,1024 took=843ms
+2026-11-29T20:50:10.519Z INFO worker=5 thumb ok key=u/b41a9702/f8d9200ec7e7.webp sizes=64,256,1024 took=853ms
+2026-11-29T20:50:10.450Z INFO worker=3 thumb ok key=u/0df70716/541a96606e67.jpeg sizes=64,256,1024 took=623ms
+2026-11-29T20:50:12.635Z INFO worker=1 thumb ok key=u/343b3663/c6fe802a0351.png sizes=64,256,1024 took=795ms
+2026-11-29T20:50:12.654Z INFO worker=4 thumb ok key=u/0cc4055d/cabd929799f6.jpeg sizes=64,256,1024 took=521ms
+2026-11-29T20:50:13.898Z INFO worker=1 thumb ok key=u/fa1cc11f/b2e57ab4aaff.png sizes=64,256,1024 took=833ms
+2026-11-29T20:50:13.322Z WARN worker=1 source fetch retry key=u/fa1cc11f attempt=2 err="unexpected EOF"
+10.42.0.1 - - [29/Nov/2026:20:50:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:50:24.827Z INFO worker=2 thumb ok key=u/15793555/b7054ffb1e36.jpeg sizes=64,256,1024 took=568ms
+2026-11-29T20:50:28.139Z INFO worker=4 thumb ok key=u/86656a49/79a209065761.heic sizes=64,256,1024 took=462ms
+2026-11-29T20:50:29.718Z INFO worker=4 thumb ok key=u/8e17311f/fdf14d3c5c73.heic sizes=64,256,1024 took=491ms
+10.42.0.1 - - [29/Nov/2026:20:50:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:50:30.625Z INFO worker=4 thumb ok key=u/474b4670/931280f947e3.jpeg sizes=64,256,1024 took=320ms
+2026-11-29T20:50:30.966Z WARN worker=4 source fetch retry key=u/474b4670 attempt=2 err="unexpected EOF"
+2026-11-29T20:50:32.312Z INFO worker=2 thumb ok key=u/c49c94a5/e576924c7e0e.jpeg sizes=64,256,1024 took=800ms
+10.42.0.1 - - [29/Nov/2026:20:50:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:50:50.634Z INFO worker=2 thumb ok key=u/0e60ab29/a77c8f88c12c.heic sizes=64,256,1024 took=704ms
+2026-11-29T20:50:50.686Z INFO worker=2 thumb ok key=u/5229447f/d979d529a638.png sizes=64,256,1024 took=579ms
+2026-11-29T20:50:54.849Z INFO worker=4 thumb ok key=u/aac1ad3e/a95012daee9a.jpeg sizes=64,256,1024 took=225ms
+2026-11-29T20:50:55.343Z INFO worker=0 thumb ok key=u/962a5859/5055d56ee8d6.jpeg sizes=64,256,1024 took=233ms
+10.42.0.1 - - [29/Nov/2026:20:51:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:51:00.449Z INFO worker=5 thumb ok key=u/d21fac14/ef8ad1210701.jpeg sizes=64,256,1024 took=687ms
+2026-11-29T20:51:00.361Z INFO worker=3 thumb ok key=u/73897607/0c6a15094698.png sizes=64,256,1024 took=807ms
+2026-11-29T20:51:02.721Z INFO worker=0 thumb ok key=u/e3d9b4fb/33002c62f2a1.jpeg sizes=64,256,1024 took=820ms
+2026-11-29T20:51:04.302Z INFO worker=3 thumb ok key=u/265e5cfa/8d5649b202de.jpeg sizes=64,256,1024 took=847ms
+2026-11-29T20:51:08.543Z INFO worker=5 thumb ok key=u/d0dec270/a2f571fa03c4.jpeg sizes=64,256,1024 took=240ms
+2026-11-29T20:51:10.671Z INFO worker=3 thumb ok key=u/8f263499/995bf610bc48.webp sizes=64,256,1024 took=457ms
+2026-11-29T20:51:11.667Z INFO worker=5 thumb ok key=u/e9e3062f/5933ed62be91.png sizes=64,256,1024 took=669ms
+10.42.0.1 - - [29/Nov/2026:20:51:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:51:17.477Z INFO worker=5 thumb ok key=u/95b974af/8aff2d9d0a9f.heic sizes=64,256,1024 took=498ms
+2026-11-29T20:51:18.133Z INFO worker=2 thumb ok key=u/20dd236f/0ddaa0d8829c.webp sizes=64,256,1024 took=266ms
+2026-11-29T20:51:22.950Z INFO worker=3 thumb ok key=u/692ebb74/334d78a68212.webp sizes=64,256,1024 took=424ms
+2026-11-29T20:51:24.830Z INFO worker=3 thumb ok key=u/bacb15f4/af3a0b3193df.jpeg sizes=64,256,1024 took=210ms
+2026-11-29T20:51:25.914Z INFO worker=0 thumb ok key=u/f3558222/23755bcf8d26.webp sizes=64,256,1024 took=889ms
+2026-11-29T20:51:25.699Z INFO worker=3 thumb ok key=u/1c047f9c/b61c1bf02886.webp sizes=64,256,1024 took=415ms
+2026-11-29T20:51:26.707Z INFO worker=4 thumb ok key=u/245fb178/789a62269cba.heic sizes=64,256,1024 took=794ms
+2026-11-29T20:51:28.464Z INFO worker=3 thumb ok key=u/c112dc65/3c914a33ac44.webp sizes=64,256,1024 took=203ms
+2026-11-29T20:51:28.230Z WARN worker=3 source fetch retry key=u/c112dc65 attempt=2 err="unexpected EOF"
+10.42.0.1 - - [29/Nov/2026:20:51:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:51:37.945Z INFO worker=4 thumb ok key=u/a58ac63f/ba86dd68212d.jpeg sizes=64,256,1024 took=513ms
+2026-11-29T20:51:41.655Z INFO worker=5 thumb ok key=u/3c5a7f67/20b25b3d30a4.jpeg sizes=64,256,1024 took=837ms
+2026-11-29T20:51:42.011Z INFO worker=4 thumb ok key=u/76476dbe/2f853f3d2427.png sizes=64,256,1024 took=816ms
+10.42.0.1 - - [29/Nov/2026:20:51:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:51:50.883Z INFO worker=4 thumb ok key=u/dbf637cb/cf4738806557.png sizes=64,256,1024 took=192ms
+2026-11-29T20:51:52.971Z INFO worker=2 thumb ok key=u/b00218ef/257f7ade0a2d.heic sizes=64,256,1024 took=502ms
+10.42.0.1 - - [29/Nov/2026:20:52:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:52:02.843Z INFO worker=0 thumb ok key=u/e9296110/963586481407.webp sizes=64,256,1024 took=490ms
+2026-11-29T20:52:02.156Z INFO worker=1 thumb ok key=u/134a210f/c25d4c591952.jpeg sizes=64,256,1024 took=443ms
+2026-11-29T20:52:11.102Z INFO worker=1 thumb ok key=u/81938cdd/1c4a00cf9405.webp sizes=64,256,1024 took=82ms
+10.42.0.1 - - [29/Nov/2026:20:52:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:52:22.892Z INFO worker=3 thumb ok key=u/0cee588d/d5bdb96fd442.heic sizes=64,256,1024 took=712ms
+2026-11-29T20:52:23.838Z INFO worker=2 thumb ok key=u/9470f454/20b23f1f3612.heic sizes=64,256,1024 took=213ms
+2026-11-29T20:52:24.561Z INFO worker=5 thumb ok key=u/1e97a432/65a165f8c782.jpeg sizes=64,256,1024 took=799ms
+2026-11-29T20:52:24.164Z INFO worker=2 thumb ok key=u/8089c272/5cfcbfad00bf.jpeg sizes=64,256,1024 took=198ms
+2026-11-29T20:52:24.397Z INFO worker=3 thumb ok key=u/e5b11740/3e1e80b41ffc.png sizes=64,256,1024 took=162ms
+10.42.0.1 - - [29/Nov/2026:20:52:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:52:30.068Z INFO worker=3 thumb ok key=u/72f3871b/6634c8cf86df.png sizes=64,256,1024 took=203ms
+2026-11-29T20:52:32.424Z INFO worker=4 thumb ok key=u/11301cdf/a741e267a8df.heic sizes=64,256,1024 took=95ms
+2026-11-29T20:52:33.373Z INFO worker=4 thumb ok key=u/e5fdacb8/596e77e229d4.heic sizes=64,256,1024 took=84ms
+2026-11-29T20:52:37.941Z INFO worker=2 thumb ok key=u/b5dc4031/936417b36507.jpeg sizes=64,256,1024 took=698ms
+2026-11-29T20:52:40.408Z INFO worker=1 thumb ok key=u/78c676b4/8102090ad157.webp sizes=64,256,1024 took=703ms
+2026-11-29T20:52:41.078Z INFO worker=0 thumb ok key=u/50e31e30/532b441199d5.heic sizes=64,256,1024 took=426ms
+2026-11-29T20:52:42.258Z INFO worker=2 thumb ok key=u/4c1f377a/5ff99d0ba60e.jpeg sizes=64,256,1024 took=899ms
+2026-11-29T20:52:42.888Z INFO worker=3 thumb ok key=u/ed85069d/c01df1ab4a00.jpeg sizes=64,256,1024 took=721ms
+10.42.0.1 - - [29/Nov/2026:20:52:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:52:45.872Z INFO worker=1 thumb ok key=u/fa471de4/4fee70f91410.jpeg sizes=64,256,1024 took=578ms
+2026-11-29T20:52:51.756Z INFO worker=4 thumb ok key=u/99af2456/d1ae1ea42d5e.jpeg sizes=64,256,1024 took=256ms
+2026-11-29T20:52:51.759Z INFO worker=3 thumb ok key=u/57460423/978c0c80948d.png sizes=64,256,1024 took=232ms
+2026-11-29T20:52:52.146Z INFO worker=4 thumb ok key=u/ba41c461/de75fb7d90d7.heic sizes=64,256,1024 took=817ms
+2026-11-29T20:52:55.885Z INFO worker=1 thumb ok key=u/6ff3ca39/827a772540e3.jpeg sizes=64,256,1024 took=525ms
+10.42.0.1 - - [29/Nov/2026:20:53:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:53:00.830Z INFO worker=2 thumb ok key=u/91049b2a/f784e587a7e6.jpeg sizes=64,256,1024 took=812ms
+2026-11-29T20:53:01.586Z INFO worker=2 thumb ok key=u/ab945af8/c04a7782b9ae.png sizes=64,256,1024 took=395ms
+2026-11-29T20:53:05.990Z INFO worker=4 thumb ok key=u/41804efa/0c2e2be46ee5.jpeg sizes=64,256,1024 took=692ms
+2026-11-29T20:53:05.031Z INFO worker=2 thumb ok key=u/d0aef03f/9b622bcc2fda.heic sizes=64,256,1024 took=87ms
+2026-11-29T20:53:13.470Z INFO worker=4 thumb ok key=u/6b4613f1/d90c4f8f47bd.heic sizes=64,256,1024 took=792ms
+10.42.0.1 - - [29/Nov/2026:20:53:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:53:16.482Z INFO worker=4 thumb ok key=u/250c3139/31c6427b5ad1.jpeg sizes=64,256,1024 took=315ms
+2026-11-29T20:53:19.990Z INFO worker=1 thumb ok key=u/753c5168/20b4a938b4bc.jpeg sizes=64,256,1024 took=196ms
+2026-11-29T20:53:21.351Z INFO worker=1 thumb ok key=u/72c46e19/b48d2b49325a.heic sizes=64,256,1024 took=780ms
+2026-11-29T20:53:21.503Z INFO worker=1 thumb ok key=u/d3ab09b2/c09e252bf8cb.heic sizes=64,256,1024 took=292ms
+2026-11-29T20:53:22.973Z INFO worker=0 thumb ok key=u/349f4e74/563ac7ac2f78.heic sizes=64,256,1024 took=266ms
+2026-11-29T20:53:24.102Z INFO worker=3 thumb ok key=u/5e66f43f/b162e070ec9a.webp sizes=64,256,1024 took=261ms
+2026-11-29T20:53:25.637Z INFO worker=1 thumb ok key=u/fa34e049/9b42c54d47c8.heic sizes=64,256,1024 took=317ms
+2026-11-29T20:53:27.685Z INFO worker=4 thumb ok key=u/8cdc4b16/cb93a0eb3e7a.heic sizes=64,256,1024 took=820ms
+2026-11-29T20:53:27.760Z INFO worker=1 thumb ok key=u/bf237110/cc5ce63c2b84.heic sizes=64,256,1024 took=153ms
+2026-11-29T20:53:27.788Z INFO worker=0 thumb ok key=u/cbf04958/adceaec4d1a2.webp sizes=64,256,1024 took=867ms
+10.42.0.1 - - [29/Nov/2026:20:53:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:53:32.439Z INFO worker=0 thumb ok key=u/6af3483e/bdffda5795e7.jpeg sizes=64,256,1024 took=811ms
+2026-11-29T20:53:33.796Z INFO worker=2 thumb ok key=u/0dc30067/ea5ac5b30854.webp sizes=64,256,1024 took=665ms
+2026-11-29T20:53:33.343Z WARN worker=2 source fetch retry key=u/0dc30067 attempt=2 err="unexpected EOF"
+2026-11-29T20:53:33.402Z INFO worker=1 thumb ok key=u/e1de80b0/724e8b77af10.jpeg sizes=64,256,1024 took=134ms
+2026-11-29T20:53:33.594Z INFO worker=4 thumb ok key=u/4ca94d68/4f1a7bf4a38a.webp sizes=64,256,1024 took=702ms
+2026-11-29T20:53:36.829Z INFO worker=5 thumb ok key=u/4ca69101/bb35f1525b46.png sizes=64,256,1024 took=755ms
+2026-11-29T20:53:38.975Z INFO worker=3 thumb ok key=u/e234f32f/8b7b5a286a79.heic sizes=64,256,1024 took=861ms
+2026-11-29T20:53:39.567Z INFO worker=5 thumb ok key=u/a227f71e/207630d3c9e8.jpeg sizes=64,256,1024 took=299ms
+2026-11-29T20:53:39.024Z INFO worker=2 thumb ok key=u/8e1ae834/f8b795e974dd.png sizes=64,256,1024 took=214ms
+2026-11-29T20:53:39.874Z WARN worker=2 source fetch retry key=u/8e1ae834 attempt=2 err="unexpected EOF"
+2026-11-29T20:53:42.066Z INFO worker=0 thumb ok key=u/6e5d062e/b430de175cb3.jpeg sizes=64,256,1024 took=121ms
+2026-11-29T20:53:43.346Z INFO worker=2 thumb ok key=u/db2a409f/e5d7982c7ca9.jpeg sizes=64,256,1024 took=123ms
+2026-11-29T20:53:43.995Z INFO worker=4 thumb ok key=u/0ade9777/b06aa16b7df2.jpeg sizes=64,256,1024 took=822ms
+10.42.0.1 - - [29/Nov/2026:20:53:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:53:46.223Z INFO worker=4 thumb ok key=u/d1292f98/03ac2fb6338d.jpeg sizes=64,256,1024 took=443ms
+2026-11-29T20:53:49.944Z INFO worker=5 thumb ok key=u/aac08ed6/523da9cbabb0.jpeg sizes=64,256,1024 took=189ms
+2026-11-29T20:53:49.164Z INFO worker=5 thumb ok key=u/402d08ef/b2479f61f03b.webp sizes=64,256,1024 took=754ms
+2026-11-29T20:53:53.598Z INFO worker=0 thumb ok key=u/366689fd/1a1f715a9040.heic sizes=64,256,1024 took=582ms
+2026-11-29T20:53:58.578Z INFO worker=4 thumb ok key=u/e19eec79/910a4051960b.heic sizes=64,256,1024 took=228ms
+10.42.0.1 - - [29/Nov/2026:20:54:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:54:02.802Z INFO worker=2 thumb ok key=u/4dfb81f2/28e05250576a.heic sizes=64,256,1024 took=796ms
+2026-11-29T20:54:08.463Z INFO worker=5 thumb ok key=u/b280c5d7/42e272ba7715.jpeg sizes=64,256,1024 took=51ms
+2026-11-29T20:54:08.683Z WARN worker=5 source fetch retry key=u/b280c5d7 attempt=2 err="unexpected EOF"
+2026-11-29T20:54:13.221Z INFO worker=1 thumb ok key=u/5c630f71/33df568d4e8a.jpeg sizes=64,256,1024 took=470ms
+10.42.0.1 - - [29/Nov/2026:20:54:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:54:21.996Z INFO worker=3 thumb ok key=u/64c05375/940ed1059d2c.jpeg sizes=64,256,1024 took=339ms
+2026-11-29T20:54:22.757Z INFO worker=5 thumb ok key=u/8c128ccc/39c4cdbaa39d.heic sizes=64,256,1024 took=725ms
+2026-11-29T20:54:23.593Z INFO worker=0 thumb ok key=u/93c37166/96d554192a04.png sizes=64,256,1024 took=110ms
+2026-11-29T20:54:27.952Z INFO worker=1 thumb ok key=u/13ead9a7/bc900866272b.heic sizes=64,256,1024 took=120ms
+2026-11-29T20:54:28.462Z INFO worker=4 thumb ok key=u/2259d2d3/69c6c6a23608.jpeg sizes=64,256,1024 took=93ms
+2026-11-29T20:54:28.491Z INFO worker=4 thumb ok key=u/2f1793ce/d42d77d90bb7.webp sizes=64,256,1024 took=268ms
+10.42.0.1 - - [29/Nov/2026:20:54:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:54:35.257Z INFO worker=1 thumb ok key=u/d4696cdb/cf3cfdc7d3bb.png sizes=64,256,1024 took=750ms
+2026-11-29T20:54:36.199Z INFO worker=2 thumb ok key=u/59f06144/aa26335ea909.png sizes=64,256,1024 took=738ms
+2026-11-29T20:54:38.495Z INFO worker=4 thumb ok key=u/119f7465/702e09de0550.jpeg sizes=64,256,1024 took=849ms
+2026-11-29T20:54:40.042Z INFO worker=0 thumb ok key=u/509b4da6/e5a90456dca5.jpeg sizes=64,256,1024 took=205ms
+10.42.0.1 - - [29/Nov/2026:20:54:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:54:47.023Z INFO worker=3 thumb ok key=u/b636a508/6a658a73bef9.webp sizes=64,256,1024 took=113ms
+2026-11-29T20:54:51.036Z INFO worker=1 thumb ok key=u/e855cf0c/6926e5b74e85.png sizes=64,256,1024 took=801ms
+2026-11-29T20:54:52.574Z INFO worker=5 thumb ok key=u/b89bcaeb/240f15c5d295.webp sizes=64,256,1024 took=371ms
+2026-11-29T20:54:58.800Z INFO worker=0 thumb ok key=u/b8a43d7d/0382452cccdb.jpeg sizes=64,256,1024 took=584ms
+10.42.0.1 - - [29/Nov/2026:20:55:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:55:06.184Z INFO worker=5 thumb ok key=u/afdc0e8b/cf7eab592711.jpeg sizes=64,256,1024 took=633ms
+2026-11-29T20:55:10.359Z INFO worker=4 thumb ok key=u/011e8809/2691a54f17ea.png sizes=64,256,1024 took=336ms
+10.42.0.1 - - [29/Nov/2026:20:55:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:55:17.022Z INFO worker=0 thumb ok key=u/118592e6/a9b9315c6d6c.webp sizes=64,256,1024 took=378ms
+2026-11-29T20:55:18.764Z INFO worker=4 thumb ok key=u/f7c8ffee/5a6b4cd39ef8.webp sizes=64,256,1024 took=651ms
+2026-11-29T20:55:19.997Z INFO worker=5 thumb ok key=u/87ab27ff/6b0215768343.png sizes=64,256,1024 took=676ms
+2026-11-29T20:55:26.340Z INFO worker=2 thumb ok key=u/038c84b8/c5b316755f7c.jpeg sizes=64,256,1024 took=899ms
+2026-11-29T20:55:29.727Z INFO worker=2 thumb ok key=u/124769ce/da2318c688f0.jpeg sizes=64,256,1024 took=571ms
+10.42.0.1 - - [29/Nov/2026:20:55:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:55:40.262Z INFO worker=4 thumb ok key=u/98c8a97b/f71df6b378ec.png sizes=64,256,1024 took=810ms
+10.42.0.1 - - [29/Nov/2026:20:55:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:55:48.026Z INFO worker=5 thumb ok key=u/1e08216c/f8d5a5d3e677.png sizes=64,256,1024 took=616ms
+2026-11-29T20:55:48.937Z INFO worker=5 thumb ok key=u/3432c788/834c6391d3c7.heic sizes=64,256,1024 took=605ms
+2026-11-29T20:55:51.929Z INFO worker=5 thumb ok key=u/9d5c5b91/3d1021bc84b2.heic sizes=64,256,1024 took=176ms
+2026-11-29T20:55:58.967Z INFO worker=5 thumb ok key=u/d20469b1/bc7282ed56b9.webp sizes=64,256,1024 took=87ms
+10.42.0.1 - - [29/Nov/2026:20:56:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:56:02.104Z INFO worker=0 thumb ok key=u/91d72114/10dc1347705a.heic sizes=64,256,1024 took=772ms
+2026-11-29T20:56:04.304Z INFO worker=5 thumb ok key=u/b82398d5/1ae9deade85d.jpeg sizes=64,256,1024 took=361ms
+2026-11-29T20:56:04.500Z INFO worker=3 thumb ok key=u/0bc959b6/412a08a105c4.jpeg sizes=64,256,1024 took=406ms
+2026-11-29T20:56:04.152Z INFO worker=5 thumb ok key=u/5ed0161f/ef2161f113ee.jpeg sizes=64,256,1024 took=211ms
+2026-11-29T20:56:04.043Z WARN worker=5 source fetch retry key=u/5ed0161f attempt=2 err="unexpected EOF"
+2026-11-29T20:56:04.233Z INFO worker=4 thumb ok key=u/f2684949/834d9efe0fb4.heic sizes=64,256,1024 took=405ms
+2026-11-29T20:56:06.494Z INFO worker=4 thumb ok key=u/b542413b/812498e3670f.jpeg sizes=64,256,1024 took=417ms
+2026-11-29T20:56:07.164Z INFO worker=2 thumb ok key=u/68a224fc/9ae8561e7756.heic sizes=64,256,1024 took=395ms
+2026-11-29T20:56:14.468Z INFO worker=2 thumb ok key=u/6f0f5ed2/9058e210c6a7.jpeg sizes=64,256,1024 took=163ms
+10.42.0.1 - - [29/Nov/2026:20:56:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:56:23.506Z INFO worker=1 thumb ok key=u/ca99b516/0d462144a040.jpeg sizes=64,256,1024 took=209ms
+2026-11-29T20:56:23.813Z INFO worker=4 thumb ok key=u/596dde3c/e48de7f2ebc9.jpeg sizes=64,256,1024 took=121ms
+2026-11-29T20:56:29.467Z INFO worker=1 thumb ok key=u/203f187b/e1a199cf25ae.heic sizes=64,256,1024 took=742ms
+10.42.0.1 - - [29/Nov/2026:20:56:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:56:32.383Z INFO worker=0 thumb ok key=u/b5648f87/ebf7b44d5b69.png sizes=64,256,1024 took=63ms
+2026-11-29T20:56:36.175Z INFO worker=2 thumb ok key=u/da1fb511/f94036b50bba.heic sizes=64,256,1024 took=769ms
+2026-11-29T20:56:37.101Z INFO worker=1 thumb ok key=u/23b4d0bb/c931fbf205db.heic sizes=64,256,1024 took=803ms
+2026-11-29T20:56:40.946Z INFO worker=4 thumb ok key=u/4e817b13/0ede002f6c44.heic sizes=64,256,1024 took=230ms
+2026-11-29T20:56:41.926Z INFO worker=1 thumb ok key=u/cfee950a/b03898f74a19.jpeg sizes=64,256,1024 took=144ms
+10.42.0.1 - - [29/Nov/2026:20:56:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:56:49.524Z INFO worker=4 thumb ok key=u/0fe5ec1c/9860a95fc5b4.png sizes=64,256,1024 took=766ms
+2026-11-29T20:56:59.183Z INFO worker=4 thumb ok key=u/036c805a/e22042442a04.jpeg sizes=64,256,1024 took=633ms
+10.42.0.1 - - [29/Nov/2026:20:57:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:57:03.960Z INFO worker=1 thumb ok key=u/6a4b381a/e0bdf07cd334.png sizes=64,256,1024 took=731ms
+2026-11-29T20:57:05.064Z INFO worker=3 thumb ok key=u/bd5ab2bd/670183a9b811.png sizes=64,256,1024 took=169ms
+2026-11-29T20:57:06.103Z INFO worker=2 thumb ok key=u/92cc1f32/c3e0091e9e21.webp sizes=64,256,1024 took=841ms
+2026-11-29T20:57:09.792Z INFO worker=4 thumb ok key=u/a2f44044/ac420c523e12.heic sizes=64,256,1024 took=812ms
+2026-11-29T20:57:10.439Z INFO worker=3 thumb ok key=u/7477e5b9/6f149603088b.jpeg sizes=64,256,1024 took=562ms
+2026-11-29T20:57:11.480Z INFO worker=5 thumb ok key=u/a55152da/ea5f1a51acb4.png sizes=64,256,1024 took=182ms
+2026-11-29T20:57:12.539Z INFO worker=3 thumb ok key=u/98d9d015/9f50ab32b07b.webp sizes=64,256,1024 took=458ms
+10.42.0.1 - - [29/Nov/2026:20:57:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:57:18.857Z INFO worker=0 thumb ok key=u/c3b7d004/be2958b65490.jpeg sizes=64,256,1024 took=340ms
+2026-11-29T20:57:19.753Z INFO worker=1 thumb ok key=u/81970791/ee5d581363c5.jpeg sizes=64,256,1024 took=665ms
+2026-11-29T20:57:22.280Z INFO worker=2 thumb ok key=u/e97226a1/2d95c5325ca7.jpeg sizes=64,256,1024 took=309ms
+2026-11-29T20:57:24.274Z INFO worker=4 thumb ok key=u/4b5b226e/a971d111d34a.jpeg sizes=64,256,1024 took=500ms
+2026-11-29T20:57:28.373Z INFO worker=3 thumb ok key=u/4d4fceae/cad42bfacf0f.jpeg sizes=64,256,1024 took=889ms
+10.42.0.1 - - [29/Nov/2026:20:57:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:57:30.463Z INFO worker=3 thumb ok key=u/408a15cc/cc78c7f0913b.png sizes=64,256,1024 took=767ms
+2026-11-29T20:57:30.394Z WARN worker=3 source fetch retry key=u/408a15cc attempt=2 err="unexpected EOF"
+2026-11-29T20:57:30.757Z INFO worker=3 thumb ok key=u/b2437699/7923359b1b68.jpeg sizes=64,256,1024 took=172ms
+2026-11-29T20:57:35.164Z INFO worker=3 thumb ok key=u/c4edf170/414ecc12264b.webp sizes=64,256,1024 took=213ms
+2026-11-29T20:57:39.569Z INFO worker=5 thumb ok key=u/d91e2b49/1425f049d899.webp sizes=64,256,1024 took=216ms
+2026-11-29T20:57:40.788Z INFO worker=2 thumb ok key=u/5018701f/cc05321a1c2e.webp sizes=64,256,1024 took=467ms
+2026-11-29T20:57:40.957Z INFO worker=5 thumb ok key=u/b76b71c0/0e5a5d88f750.heic sizes=64,256,1024 took=862ms
+2026-11-29T20:57:44.978Z INFO worker=3 thumb ok key=u/86c793e9/2db3f9ae23b3.jpeg sizes=64,256,1024 took=176ms
+10.42.0.1 - - [29/Nov/2026:20:57:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:57:45.391Z INFO worker=5 thumb ok key=u/0d56c040/bfb8b7dece1c.jpeg sizes=64,256,1024 took=517ms
+2026-11-29T20:57:45.335Z INFO worker=4 thumb ok key=u/eddbd5ab/cfdb270f306f.jpeg sizes=64,256,1024 took=248ms
+2026-11-29T20:57:46.906Z INFO worker=2 thumb ok key=u/50d173bd/eccd6d27cbeb.jpeg sizes=64,256,1024 took=113ms
+2026-11-29T20:57:47.806Z INFO worker=3 thumb ok key=u/eeb48b41/54bac5cbc0d6.heic sizes=64,256,1024 took=232ms
+2026-11-29T20:57:50.854Z INFO worker=0 thumb ok key=u/98a60fd7/3c29ac16f516.webp sizes=64,256,1024 took=767ms
+2026-11-29T20:57:51.419Z INFO worker=5 thumb ok key=u/c11f6480/aeee4e065ff9.heic sizes=64,256,1024 took=158ms
+2026-11-29T20:57:54.187Z INFO worker=2 thumb ok key=u/5214ed65/31cf7453aec4.webp sizes=64,256,1024 took=875ms
+2026-11-29T20:57:59.964Z INFO worker=2 thumb ok key=u/1c6d2bc8/ba2cbf550ead.jpeg sizes=64,256,1024 took=40ms
+10.42.0.1 - - [29/Nov/2026:20:58:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+2026-11-29T20:58:03.257Z INFO worker=0 thumb ok key=u/c2b8723a/8c8fea829542.png sizes=64,256,1024 took=180ms
+2026-11-29T20:58:04.011Z INFO worker=1 thumb ok key=u/ba4791f8/501320842445.jpeg sizes=64,256,1024 took=232ms
+2026-11-29T20:58:04.944Z INFO worker=3 thumb ok key=u/acd1e103/17176a8f9272.png sizes=64,256,1024 took=287ms
+2026-11-29T20:58:07.982Z INFO worker=0 thumb ok key=u/e4201c11/a9f9c75e7405.webp sizes=64,256,1024 took=676ms
+2026-11-29T20:58:10.030Z INFO worker=3 thumb ok key=u/3e8cecbb/62145bf5a856.heic sizes=64,256,1024 took=264ms
+2026-11-29T20:58:10.696Z INFO worker=0 thumb ok key=u/be2516e5/58708994afdd.heic sizes=64,256,1024 took=726ms
+2026-11-29T20:58:11.611Z INFO worker=3 decoding key=u/c8558b12/7a3ba1278169.webp icc=embedded(v4, 3 channels declared, 4 present)
+panic: runtime error: index out of range [4] with length 4
+
+goroutine 412 [running]:
+media/thumbnailer/internal/imaging.(*iccProfile).toneCurve(0xc0016f2000, 0x4)
+	/src/internal/imaging/icc.go:177 +0x2a5
+media/thumbnailer/internal/imaging.ConvertToSRGB(0xc000d24c80, 0xc0016f2000)
+	/src/internal/imaging/color.go:64 +0x18e
+media/thumbnailer/internal/worker.(*Worker).process(0xc0001c6000, {0xc000a8e0f0, 0x2e})
+	/src/internal/worker/worker.go:121 +0x3d1
+created by media/thumbnailer/internal/worker.Start in goroutine 1
+	/src/internal/worker/worker.go:58 +0x8c

@@ -1,0 +1,3141 @@
+# analytics namespace, under a ResourceQuota. Synthetic data.
+# The target: report-builder.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "report-builder"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  generation: 6
+  labels:
+    app: "report-builder"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "report-builder"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 0
+  readyReplicas: 4
+  availableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-19T09:01:00Z"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+    - type: "ReplicaFailure"
+      status: "True"
+      reason: "FailedCreate"
+      message: "pods \"report-builder-mn2kxrfd5x-\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+      lastUpdateTime: "2026-12-02T10:40:01Z"
+      lastTransitionTime: "2026-12-02T10:40:01Z"
+    - type: "Progressing"
+      status: "False"
+      reason: "ProgressDeadlineExceeded"
+      message: "ReplicaSet \"report-builder-mn2kxrfd5x\" has timed out progressing."
+      lastUpdateTime: "2026-12-02T10:50:01Z"
+      lastTransitionTime: "2026-12-02T10:50:01Z"
+  observedGeneration: 6
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "report-builder-d4mjzrdrjq"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "report-builder"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "report-builder"
+      pod-template-hash: "d4mjzrdrjq"
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+        pod-template-hash: "d4mjzrdrjq"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "report-builder-mn2kxrfd5x"
+  creationTimestamp: "2026-12-02T10:40:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "mn2kxrfd5x"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "report-builder"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "report-builder"
+      pod-template-hash: "mn2kxrfd5x"
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+        pod-template-hash: "mn2kxrfd5x"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+  conditions:
+    - type: "ReplicaFailure"
+      status: "True"
+      reason: "FailedCreate"
+      lastTransitionTime: "2026-12-02T10:40:01Z"
+      message: "pods \"report-builder-mn2kxrfd5x-\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+---
+apiVersion: "v1"
+kind: "ResourceQuota"
+metadata:
+  name: "analytics-quota"
+  creationTimestamp: "2026-03-01T00:00:00Z"
+spec:
+  hard:
+    requests.cpu: "32"
+    requests.memory: "40Gi"
+    limits.memory: "64Gi"
+    pods: "60"
+status:
+  hard:
+    requests.cpu: "32"
+    requests.memory: "40Gi"
+    limits.memory: "64Gi"
+    pods: "60"
+  used:
+    requests.cpu: "26500m"
+    requests.memory: "39Gi"
+    limits.memory: "52Gi"
+    pods: "41"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-pbfdb"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.4.76"
+  startTime: "2026-11-19T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fb6d4fdfe24732209f96c6b4ab53f5b6116a9e11d58028e5b583e5e09d04ae25"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:05Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-d9xw2"
+  creationTimestamp: "2026-11-19T09:00:15Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:17Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.59.37"
+  startTime: "2026-11-19T09:00:15Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://e993bb321f8ee648df5bbf4b1b2b953e4f994e130018275ce02c4291ffa3d02f"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:20Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-qhxbr"
+  creationTimestamp: "2026-11-19T09:00:30Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:32Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.207.173"
+  startTime: "2026-11-19T09:00:30Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6db5b18120ec46dc61e40920b9298f426c4a38eb5f7a16d96b4ce0194af858a3"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:35Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-6789b"
+  creationTimestamp: "2026-11-19T09:00:45Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:47Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.232.113"
+  startTime: "2026-11-19T09:00:45Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://efc133bd010913306e47d099db3436bb4e060ad4ff651713b59568fc8ce13b90"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:50Z"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "warehouse-gw"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  generation: 1
+  labels:
+    app: "warehouse-gw"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: "warehouse-gw"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "warehouse-gw"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 6
+  updatedReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-25T10:01:00Z"
+      lastTransitionTime: "2026-11-25T10:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"warehouse-gw-5ch8kphk4f\" has successfully progressed."
+      lastUpdateTime: "2026-11-25T10:01:00Z"
+      lastTransitionTime: "2026-11-25T10:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "6"
+    deployment.kubernetes.io/max-replicas: "7"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "warehouse-gw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: "warehouse-gw"
+      pod-template-hash: "5ch8kphk4f"
+  template:
+    metadata:
+      labels:
+        app: "warehouse-gw"
+        pod-template-hash: "5ch8kphk4f"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 6
+  fullyLabeledReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-fgg5g"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:17Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.124.110"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://ff48aa894bae8400d5ae004c49591497f8222bb95c8d8488ef1860c6d2e1a6c7"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-5ch8k"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:18Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.27.174"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b305fc416800f1b3dd071ddc0db9bf55e77d718288cf41ab2a8fcbe23097b4ae"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-crd98"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:19Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.126.99"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://42484852ac3f8e2e3e89b38942de5da082122dae4e61b91fa1d781315836f2f1"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:07Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-tc6d6"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:20Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.21.26"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://1b5ed0cfcf02a00f9193185e36995440c302f1989ea870bbf1fa87f62eebf06a"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:08Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-hb8jd"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:21Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:21Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.135.187"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://e9ab510054e5888d0f22b32cde4bfde6d59f72af0bbd1c32355182627abe8fa1"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:09Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "warehouse-gw-5ch8kphk4f-vkm9q"
+  creationTimestamp: "2026-11-25T10:00:00Z"
+  labels:
+    app: "warehouse-gw"
+    pod-template-hash: "5ch8kphk4f"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "warehouse-gw-5ch8kphk4f"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:22Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T10:00:22Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.24.218"
+  startTime: "2026-11-25T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/warehouse-gw:2.8.0"
+      imageID: "registry.example.internal/analytics/warehouse-gw@sha256:013a368483e92e8f05af8f73c3a408643ac8ccee73d33ce77a180525f9a798c7"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fc1f5dd2207d2cd26e553a2935049a560a72bddcd3fe57eef5bf34514d77f58c"
+      state:
+        running:
+          startedAt: "2026-11-25T10:00:10Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "etl-runner"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  generation: 1
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 12
+  selector:
+    matchLabels:
+      app: "etl-runner"
+      tier: "batch"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "etl-runner"
+        tier: "batch"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/etl-runner:7.7.1"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "3Gi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 12
+  updatedReplicas: 12
+  readyReplicas: 12
+  availableReplicas: 12
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-28T06:01:00Z"
+      lastTransitionTime: "2026-11-28T06:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"etl-runner-bhbtfsgzd8\" has successfully progressed."
+      lastUpdateTime: "2026-11-28T06:01:00Z"
+      lastTransitionTime: "2026-11-28T06:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "etl-runner-bhbtfsgzd8"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "12"
+    deployment.kubernetes.io/max-replicas: "13"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "etl-runner"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 12
+  selector:
+    matchLabels:
+      app: "etl-runner"
+      tier: "batch"
+      pod-template-hash: "bhbtfsgzd8"
+  template:
+    metadata:
+      labels:
+        app: "etl-runner"
+        tier: "batch"
+        pod-template-hash: "bhbtfsgzd8"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/etl-runner:7.7.1"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "3Gi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 12
+  fullyLabeledReplicas: 12
+  readyReplicas: 12
+  availableReplicas: 12
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-flfvg"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:17Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.97.225"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://5c18c9088daf65269d138e9dfc122f18e6b94a5468273873ec8c5694c66eea2a"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-bhbtf"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:18Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.74.25"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://001d0bdd6b70f496c218f6c60ef197f9381a138c99282868406e5f97a092c93f"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-rqg5w"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-02T07:10:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-02T07:10:12Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.123.9"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 3
+      containerID: "containerd://e849d93d664ab5bb543dcf91ac7a8722944fe4dcfececfd9ef8467aa43c68afa"
+      state:
+        running:
+          startedAt: "2026-12-02T07:10:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-28T06:00:05Z"
+          finishedAt: "2026-12-02T07:09:45Z"
+          containerID: "containerd://f2c3fe0d9981c525a01b439535c08c795534e75106c8ec5395cfe3aa095f17f1"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-lthsz"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:20Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.189.248"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b72e2795fc953aac140a90af06550a24b37a54061f6b928184b218b3a500dd1f"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:08Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-mp6nk"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:21Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:21Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.145.173"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://99e01287c0bf7d531b47b8da08cd74a395112513d8a612a1567fae5a14404c24"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:09Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-2sqtt"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:22Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:22Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.134.106"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://9758d723bbe543ec8946e9c4de1ca10f40ac382523b7486293c86f100e7b2055"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:10Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-qcmpf"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:23Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:23Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.59.138"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://ed88c602bbca7ac4a36984faaff0dfdf1630368280671c3044bb43f2a6d21053"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:11Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-794g6"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:24Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:24Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.243.14"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://a52cccc6f3bd0b7607e0ad41beb0ac32e0b3b4b89f754233e2abb5d40495a798"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:12Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-ldssf"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:25Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:25Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.133.185"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://4441eb81fd3e59a2f032d48522f5e496a01b6da65a39450a6561cf591724959e"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:13Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-bwwnt"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-02T00:10:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-02T00:10:12Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.223.64"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://6cee198dc3b7660dabcdccc5a8e7ab86388bce8bd10a74852017be95332493f4"
+      state:
+        running:
+          startedAt: "2026-12-02T00:10:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-28T06:00:05Z"
+          finishedAt: "2026-12-02T00:09:45Z"
+          containerID: "containerd://c8875fc8cbdcdf109bf24f19d8fa6791af5961c27a933d1b758cf51bb51ef0d1"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-mjrhf"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:27Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:27Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.70.56"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://317c78e0d5ed75881fe13c0da05fd5be9765c9930b61822bc44657385539fc72"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:15Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-trf6v"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+    pod-template-hash: "bhbtfsgzd8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "3Gi"
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:28Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:28Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.47.93"
+  startTime: "2026-11-28T06:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+      imageID: "registry.example.internal/analytics/etl-runner@sha256:13b17819750a433a3954bd9e8e9ab53fe32c2a76849cb4b9499c8fabef27fe52"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://644dfe6ac22a469dc1f68d7a826388ee005f212926cfafea94a126741624aecc"
+      state:
+        running:
+          startedAt: "2026-11-28T06:00:16Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "dashboards"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  generation: 1
+  labels:
+    app: "dashboards"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: "dashboards"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "dashboards"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/dashboards:13.0.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 5
+  updatedReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-12-01T12:01:00Z"
+      lastTransitionTime: "2026-12-01T12:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"dashboards-n6n88pd48d\" has successfully progressed."
+      lastUpdateTime: "2026-12-01T12:01:00Z"
+      lastTransitionTime: "2026-12-01T12:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "dashboards-n6n88pd48d"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "5"
+    deployment.kubernetes.io/max-replicas: "6"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "dashboards"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: "dashboards"
+      pod-template-hash: "n6n88pd48d"
+  template:
+    metadata:
+      labels:
+        app: "dashboards"
+        pod-template-hash: "n6n88pd48d"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/dashboards:13.0.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 5
+  fullyLabeledReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "dashboards-n6n88pd48d-zhcxv"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "dashboards-n6n88pd48d"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:17Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.15.98"
+  startTime: "2026-12-01T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      imageID: "registry.example.internal/analytics/dashboards@sha256:7e8380c392c33fffb85f3ad9dd7c122edc91fc20151d6694bfcad09039573e15"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://41a2ea44974cb8314a2da85225ce55f74995758435847690fe375fb66ce55db9"
+      state:
+        running:
+          startedAt: "2026-12-01T12:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "dashboards-n6n88pd48d-n6n88"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "dashboards-n6n88pd48d"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:18Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.174.130"
+  startTime: "2026-12-01T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      imageID: "registry.example.internal/analytics/dashboards@sha256:7e8380c392c33fffb85f3ad9dd7c122edc91fc20151d6694bfcad09039573e15"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://43bef514abbd509438d8776b745b0362aeacaf7e6cf0bba71bfcaf7b713e1934"
+      state:
+        running:
+          startedAt: "2026-12-01T12:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "dashboards-n6n88pd48d-tmq9f"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "dashboards-n6n88pd48d"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:19Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.53.54"
+  startTime: "2026-12-01T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      imageID: "registry.example.internal/analytics/dashboards@sha256:7e8380c392c33fffb85f3ad9dd7c122edc91fc20151d6694bfcad09039573e15"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://dce4bde02c2e356ae9ee428485ea917f29366aa86f1c9c830bc40eee9a691677"
+      state:
+        running:
+          startedAt: "2026-12-01T12:00:07Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "dashboards-n6n88pd48d-kktdj"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "dashboards-n6n88pd48d"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:20Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.178.98"
+  startTime: "2026-12-01T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      imageID: "registry.example.internal/analytics/dashboards@sha256:7e8380c392c33fffb85f3ad9dd7c122edc91fc20151d6694bfcad09039573e15"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://4ebbd70daf9fe5975696a03b5036e895c6881eb6f7185fd51eaa58f8edd12138"
+      state:
+        running:
+          startedAt: "2026-12-01T12:00:08Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "dashboards-n6n88pd48d-p6thl"
+  creationTimestamp: "2026-12-01T12:00:00Z"
+  labels:
+    app: "dashboards"
+    pod-template-hash: "n6n88pd48d"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "dashboards-n6n88pd48d"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:21Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:00:21Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.71.228"
+  startTime: "2026-12-01T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/dashboards:13.0.2"
+      imageID: "registry.example.internal/analytics/dashboards@sha256:7e8380c392c33fffb85f3ad9dd7c122edc91fc20151d6694bfcad09039573e15"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://573833fcfe92d95316dd27bca381a273cdb971881e7541484071ea809aaf502b"
+      state:
+        running:
+          startedAt: "2026-12-01T12:00:09Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "report-scheduler"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  generation: 1
+  labels:
+    app: "report-scheduler"
+    part-of: "report-builder"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "report-scheduler"
+      part-of: "report-builder"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "report-scheduler"
+        part-of: "report-builder"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-19T09:01:00Z"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"report-scheduler-v4kxlfpql8\" has successfully progressed."
+      lastUpdateTime: "2026-11-19T09:01:00Z"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "report-scheduler-v4kxlfpql8"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-scheduler"
+    part-of: "report-builder"
+    pod-template-hash: "v4kxlfpql8"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "report-scheduler"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "report-scheduler"
+      part-of: "report-builder"
+      pod-template-hash: "v4kxlfpql8"
+  template:
+    metadata:
+      labels:
+        app: "report-scheduler"
+        part-of: "report-builder"
+        pod-template-hash: "v4kxlfpql8"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-scheduler-v4kxlfpql8-pgxjh"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-scheduler"
+    part-of: "report-builder"
+    pod-template-hash: "v4kxlfpql8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-scheduler-v4kxlfpql8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:17Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.79.240"
+  startTime: "2026-11-19T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+      imageID: "registry.example.internal/analytics/report-scheduler@sha256:eaca62c1838e80e07f18cb3ecb91219542274a7ca195ad49b722e8585854607b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://f5e8af5821291ee5b2641adfe52e8e4a069eec0c4d935f238bbc05a2b8c82050"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-scheduler-v4kxlfpql8-v4kxl"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-scheduler"
+    part-of: "report-builder"
+    pod-template-hash: "v4kxlfpql8"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-scheduler-v4kxlfpql8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:18Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.186.50"
+  startTime: "2026-11-19T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-scheduler:5.0.3"
+      imageID: "registry.example.internal/analytics/report-scheduler@sha256:eaca62c1838e80e07f18cb3ecb91219542274a7ca195ad49b722e8585854607b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b1534a8ac9305bcb12ae673c8ae973b47ec4434dd4d8fa2447303a07bf7df508"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:06Z"
+---
+# Unrelated trouble elsewhere in the namespace.
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "notebook-proxy-49pdrqhnqn-mbnl7"
+  creationTimestamp: "2026-12-02T08:00:00Z"
+  labels:
+    app: "notebook-proxy"
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/notebook-proxy:0.9.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-02T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-02T08:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-02T08:00:10Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-02T08:00:10Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.87.51"
+  startTime: "2026-12-02T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/notebook-proxy:0.9.0"
+      imageID: "registry.example.internal/analytics/notebook-proxy@sha256:c0dc018c5d80382737c25d92411a63900cb57925d4aa24cf49f74a1b01a726ff"
+      ready: false
+      started: false
+      restartCount: 31
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=notebook-proxy-49pdrqhnqn-mbnl7"
+      containerID: "containerd://685de666693346cba29362be5e0f381b49abbaf1c0191c6fa5a7ac8c209c8cf2"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-02T11:05:00Z"
+          finishedAt: "2026-12-02T11:05:02Z"
+          containerID: "containerd://685de666693346cba29362be5e0f381b49abbaf1c0191c6fa5a7ac8c209c8cf2"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "anomaly-detector-g77ghdtf8j-mhwwl"
+  creationTimestamp: "2026-12-02T10:55:00Z"
+  labels:
+    app: "anomaly-detector"
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/anomaly-detector:1.3.0-rc"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-02T10:55:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-02T10:55:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-02T10:55:00Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-02T10:55:00Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.215.195"
+  startTime: "2026-12-02T10:55:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/anomaly-detector:1.3.0-rc"
+      imageID: ""
+      ready: false
+      started: false
+      restartCount: 0
+      state:
+        waiting:
+          reason: "ImagePullBackOff"
+          message: "Back-off pulling image \"registry.example.internal/analytics/anomaly-detector:1.3.0-rc\""
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "forecast-train-29401-zkb26"
+  creationTimestamp: "2026-12-02T10:30:00Z"
+  labels:
+    job-name: "forecast-train-29401"
+  ownerReferences:
+    - apiVersion: "batch/v1"
+      kind: "Job"
+      name: "forecast-train-29401"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "train"
+      image: "registry.example.internal/analytics/forecast-train:2026.12"
+      resources:
+        requests:
+          cpu: "8"
+          memory: "30Gi"
+        limits:
+          memory: "30Gi"
+status:
+  phase: "Pending"
+  conditions:
+    - type: "PodScheduled"
+      status: "False"
+      reason: "Unschedulable"
+      message: "0/4 nodes are available: 4 Insufficient memory."
+      lastTransitionTime: "2026-12-02T10:30:00Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-55gfg"
+  creationTimestamp: "2026-11-28T06:00:00Z"
+  labels:
+    app: "etl-runner"
+    tier: "batch"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "etl-runner-bhbtfsgzd8"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/etl-runner:7.7.1"
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Failed"
+  reason: "Evicted"
+  message: "The node was low on resource: ephemeral-storage. Threshold quantity: 10Gi, available: 8113412Ki. Container app was using 14Gi, request is 0, has larger consumption of ephemeral-storage. "
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-28T06:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-02T09:14:00Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-02T09:14:00Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.13.153"
+  startTime: "2026-11-28T06:00:00Z"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder.04c02f6ec0a3abf3"
+  creationTimestamp: "2026-12-02T10:40:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "report-builder"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set report-builder-mn2kxrfd5x from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-02T10:40:00Z"
+lastTimestamp: "2026-12-02T10:40:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder-mn2kxrfd5x.2d5955c7db0b79e5"
+  creationTimestamp: "2026-12-02T10:40:01Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "ReplicaSet"
+  name: "report-builder-mn2kxrfd5x"
+type: "Warning"
+reason: "FailedCreate"
+message: "Error creating: pods \"report-builder-mn2kxrfd5x-nqvg4\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+source:
+  component: "replicaset-controller"
+count: 1
+firstTimestamp: "2026-12-02T10:40:01Z"
+lastTimestamp: "2026-12-02T10:40:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder-mn2kxrfd5x.a6f98643626d5029"
+  creationTimestamp: "2026-12-02T10:40:03Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "ReplicaSet"
+  name: "report-builder-mn2kxrfd5x"
+type: "Warning"
+reason: "FailedCreate"
+message: "Error creating: pods \"report-builder-mn2kxrfd5x-cwg8h\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+source:
+  component: "replicaset-controller"
+count: 29
+firstTimestamp: "2026-12-02T10:40:03Z"
+lastTimestamp: "2026-12-02T11:09:10Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "notebook-proxy-49pdrqhnqn-mbnl7.c712b22b66c790ba"
+  creationTimestamp: "2026-12-02T08:03:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "notebook-proxy-49pdrqhnqn-mbnl7"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod notebook-proxy-49pdrqhnqn-mbnl7_analytics(uid-pod-notebook-proxy-49pdrqhnqn-mbnl7)"
+source:
+  component: "kubelet"
+count: 410
+firstTimestamp: "2026-12-02T08:03:00Z"
+lastTimestamp: "2026-12-02T11:09:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "anomaly-detector-g77ghdtf8j-mhwwl.67c0fa519dbfc384"
+  creationTimestamp: "2026-12-02T10:55:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "anomaly-detector-g77ghdtf8j-mhwwl"
+type: "Warning"
+reason: "Failed"
+message: "Failed to pull image \"registry.example.internal/analytics/anomaly-detector:1.3.0-rc\": rpc error: code = NotFound desc = failed to pull and unpack image: manifest unknown"
+source:
+  component: "kubelet"
+count: 7
+firstTimestamp: "2026-12-02T10:55:05Z"
+lastTimestamp: "2026-12-02T11:09:30Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "forecast-train-29401-zkb26.46a20ecb78de4935"
+  creationTimestamp: "2026-12-02T10:30:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "forecast-train-29401-zkb26"
+type: "Warning"
+reason: "FailedScheduling"
+message: "0/4 nodes are available: 4 Insufficient memory. preemption: 0/4 nodes are available: 4 No preemption victims found for incoming pod."
+source:
+  component: "default-scheduler"
+count: 22
+firstTimestamp: "2026-12-02T10:30:00Z"
+lastTimestamp: "2026-12-02T11:09:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder-d4mjzrdrjq-d9xw2.28c40ea0d65b4f88"
+  creationTimestamp: "2026-12-02T10:31:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "report-builder-d4mjzrdrjq-d9xw2"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: Get \"http://10.42.4.17:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: "kubelet"
+count: 3
+firstTimestamp: "2026-12-02T10:31:40Z"
+lastTimestamp: "2026-12-02T10:32:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "dashboards.102032e13ba5a196"
+  creationTimestamp: "2026-12-02T10:20:00Z"
+involvedObject:
+  apiVersion: "autoscaling/v2"
+  kind: "HorizontalPodAutoscaler"
+  name: "dashboards"
+type: "Normal"
+reason: "SuccessfulRescale"
+message: "New size: 5; reason: cpu resource utilization (percentage of request) above target"
+source:
+  component: "horizontal-pod-autoscaler"
+count: 1
+firstTimestamp: "2026-12-02T10:20:00Z"
+lastTimestamp: "2026-12-02T10:20:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "etl-runner-bhbtfsgzd8-rqg5w.302a5ded132438d5"
+  creationTimestamp: "2026-12-02T10:47:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "etl-runner-bhbtfsgzd8-rqg5w"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app"
+source:
+  component: "kubelet"
+count: 3
+firstTimestamp: "2026-12-02T10:47:00Z"
+lastTimestamp: "2026-12-02T10:48:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "analytics-quota.42643c37ffc8f1fa"
+  creationTimestamp: "2026-12-02T10:39:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "ResourceQuota"
+  name: "analytics-quota"
+type: "Normal"
+reason: "Updated"
+message: "status updated"
+source:
+  component: "resourcequota-controller"
+count: 1
+firstTimestamp: "2026-12-02T10:39:00Z"
+lastTimestamp: "2026-12-02T10:39:00Z"

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause: throttling_came_with_rollout is unknown and no node CPU data available.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Throttling_came_with_rollout is unknown, and no node CPU metrics are available to determine if contention is the cause.\",\"supporting\": [\"throttling_came_with_rollout\", \"ev-revision_health\"], \"contradicting\": [\"cpu_usage_near_limit\", \"ev-container_cpu\"],\"missing\": [\"node_cpu_contention\", \"throttling_data_available\"],\"status\": \"supported\"}] }",
+      "usage": {
+        "input_tokens": 5599,
+        "output_tokens": 1462
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

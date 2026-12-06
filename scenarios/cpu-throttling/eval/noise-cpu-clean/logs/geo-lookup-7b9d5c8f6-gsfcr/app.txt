@@ -1,0 +1,303 @@
+{"ts": "2026-11-16T14:50:00.000Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 91.7, "cache": "hit"}
+{"ts": "2026-11-16T14:50:04.283Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 74.8, "cache": "miss"}
+{"ts": "2026-11-16T14:50:07.900Z", "level": "info", "msg": "tile cache", "entries": 406801, "evictions_per_s": 27}
+{"ts": "2026-11-16T14:50:11.126Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 22.5, "cache": "miss"}
+{"ts": "2026-11-16T14:50:14.945Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 251.7, "cache": "miss"}
+{"ts": "2026-11-16T14:50:19.260Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:50:22.817Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 94.1, "cache": "miss"}
+{"ts": "2026-11-16T14:50:26.850Z", "level": "info", "msg": "latency window", "rps": 273, "p50_ms": 144, "p99_ms": 921, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:50:30.507Z", "level": "info", "msg": "tile cache", "entries": 419254, "evictions_per_s": 47}
+{"ts": "2026-11-16T14:50:33.846Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:50:37.484Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 152.1, "cache": "miss"}
+{"ts": "2026-11-16T14:50:41.884Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:50:45.773Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 37.7, "cache": "miss"}
+{"ts": "2026-11-16T14:50:49.869Z", "level": "info", "msg": "tile cache", "entries": 410147, "evictions_per_s": 29}
+{"ts": "2026-11-16T14:50:53.144Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 499.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:50:56.672Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:51:01.447Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 133.3, "cache": "hit"}
+{"ts": "2026-11-16T14:51:05.710Z", "level": "info", "msg": "tile cache", "entries": 404339, "evictions_per_s": 60}
+{"ts": "2026-11-16T14:51:09.217Z", "level": "info", "msg": "latency window", "rps": 302, "p50_ms": 104, "p99_ms": 1093, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:51:13.453Z", "level": "info", "msg": "latency window", "rps": 266, "p50_ms": 103, "p99_ms": 874, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:51:17.073Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 42.8, "cache": "miss"}
+{"ts": "2026-11-16T14:51:20.722Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:51:24.384Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:51:28.025Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 831.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:51:32.584Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 211.8, "cache": "miss"}
+{"ts": "2026-11-16T14:51:36.045Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 113.3, "cache": "miss"}
+{"ts": "2026-11-16T14:51:39.429Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 131.4, "cache": "miss"}
+{"ts": "2026-11-16T14:51:44.031Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 100.6, "cache": "hit"}
+{"ts": "2026-11-16T14:51:48.317Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 63.8, "cache": "miss"}
+{"ts": "2026-11-16T14:51:52.357Z", "level": "info", "msg": "tile cache", "entries": 401353, "evictions_per_s": 52}
+{"ts": "2026-11-16T14:51:56.779Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 124.0, "cache": "hit"}
+{"ts": "2026-11-16T14:52:00.689Z", "level": "info", "msg": "tile cache", "entries": 409793, "evictions_per_s": 46}
+{"ts": "2026-11-16T14:52:04.717Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 429.2, "cache": "hit"}
+{"ts": "2026-11-16T14:52:08.478Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 117.8, "cache": "miss"}
+{"ts": "2026-11-16T14:52:12.200Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 454.3, "cache": "miss"}
+{"ts": "2026-11-16T14:52:16.614Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:52:20.342Z", "level": "info", "msg": "latency window", "rps": 266, "p50_ms": 119, "p99_ms": 1360, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:52:23.953Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 216.8, "cache": "miss"}
+{"ts": "2026-11-16T14:52:27.730Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:52:32.329Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 174.9, "cache": "miss"}
+{"ts": "2026-11-16T14:52:35.550Z", "level": "info", "msg": "tile cache", "entries": 406475, "evictions_per_s": 32}
+{"ts": "2026-11-16T14:52:39.400Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:52:42.602Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 85.7, "cache": "miss"}
+{"ts": "2026-11-16T14:52:46.526Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 220.5, "cache": "hit"}
+{"ts": "2026-11-16T14:52:50.342Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 392.7, "cache": "miss"}
+{"ts": "2026-11-16T14:52:55.038Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 52.0, "cache": "miss"}
+{"ts": "2026-11-16T14:52:59.279Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 187.8, "cache": "miss"}
+{"ts": "2026-11-16T14:53:03.542Z", "level": "info", "msg": "latency window", "rps": 301, "p50_ms": 145, "p99_ms": 979, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:53:08.297Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 42.6, "cache": "miss"}
+{"ts": "2026-11-16T14:53:12.582Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 191.0, "cache": "hit"}
+{"ts": "2026-11-16T14:53:16.358Z", "level": "info", "msg": "tile cache", "entries": 404665, "evictions_per_s": 24}
+{"ts": "2026-11-16T14:53:20.135Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 113.3, "cache": "miss"}
+{"ts": "2026-11-16T14:53:24.457Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:53:28.797Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 66.9, "cache": "miss"}
+{"ts": "2026-11-16T14:53:33.083Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 119.5, "cache": "hit"}
+{"ts": "2026-11-16T14:53:37.278Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:53:41.710Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 733.8, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:53:45.901Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 48.3, "cache": "miss"}
+{"ts": "2026-11-16T14:53:49.803Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 267.1, "cache": "miss"}
+{"ts": "2026-11-16T14:53:54.221Z", "level": "info", "msg": "tile cache", "entries": 406529, "evictions_per_s": 26}
+{"ts": "2026-11-16T14:53:58.801Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 78.2, "cache": "hit"}
+{"ts": "2026-11-16T14:54:02.875Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 99.0, "cache": "hit"}
+{"ts": "2026-11-16T14:54:06.986Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 79.6, "cache": "miss"}
+{"ts": "2026-11-16T14:54:10.298Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 370.9, "cache": "hit"}
+{"ts": "2026-11-16T14:54:13.747Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 112.3, "cache": "miss"}
+{"ts": "2026-11-16T14:54:17.673Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 315.8, "cache": "hit"}
+{"ts": "2026-11-16T14:54:20.930Z", "level": "info", "msg": "tile cache", "entries": 409910, "evictions_per_s": 52}
+{"ts": "2026-11-16T14:54:25.444Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 109.5, "cache": "miss"}
+{"ts": "2026-11-16T14:54:29.716Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 240.8, "cache": "miss"}
+{"ts": "2026-11-16T14:54:33.871Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 72.9, "cache": "miss"}
+{"ts": "2026-11-16T14:54:38.329Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 157.2, "cache": "hit"}
+{"ts": "2026-11-16T14:54:43.023Z", "level": "info", "msg": "latency window", "rps": 307, "p50_ms": 102, "p99_ms": 906, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:54:47.497Z", "level": "info", "msg": "latency window", "rps": 291, "p50_ms": 137, "p99_ms": 978, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:54:51.695Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 472.3, "cache": "miss"}
+{"ts": "2026-11-16T14:54:55.861Z", "level": "info", "msg": "latency window", "rps": 292, "p50_ms": 156, "p99_ms": 1108, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:55:00.434Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 96.1, "cache": "hit"}
+{"ts": "2026-11-16T14:55:03.651Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:55:06.890Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 227.5, "cache": "miss"}
+{"ts": "2026-11-16T14:55:10.972Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 82.9, "cache": "miss"}
+{"ts": "2026-11-16T14:55:15.309Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 394.9, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:55:19.782Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 109.1, "cache": "miss"}
+{"ts": "2026-11-16T14:55:23.516Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 276.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:55:26.853Z", "level": "info", "msg": "tile cache", "entries": 411850, "evictions_per_s": 40}
+{"ts": "2026-11-16T14:55:30.712Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 160.3, "cache": "miss"}
+{"ts": "2026-11-16T14:55:34.000Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 40.6, "cache": "miss"}
+{"ts": "2026-11-16T14:55:37.207Z", "level": "info", "msg": "tile cache", "entries": 411593, "evictions_per_s": 35}
+{"ts": "2026-11-16T14:55:40.418Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 796.6, "cache": "miss"}
+{"ts": "2026-11-16T14:55:43.837Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 236.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:55:47.058Z", "level": "info", "msg": "latency window", "rps": 308, "p50_ms": 96, "p99_ms": 866, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:55:50.746Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 122.7, "cache": "hit"}
+{"ts": "2026-11-16T14:55:54.097Z", "level": "info", "msg": "latency window", "rps": 309, "p50_ms": 146, "p99_ms": 1101, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:55:57.418Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:56:01.363Z", "level": "info", "msg": "tile cache", "entries": 405226, "evictions_per_s": 48}
+{"ts": "2026-11-16T14:56:04.644Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 92.0, "cache": "miss"}
+{"ts": "2026-11-16T14:56:08.315Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 148.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:56:11.651Z", "level": "info", "msg": "tile cache", "entries": 410264, "evictions_per_s": 36}
+{"ts": "2026-11-16T14:56:15.327Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 58.9, "cache": "hit"}
+{"ts": "2026-11-16T14:56:18.872Z", "level": "info", "msg": "latency window", "rps": 269, "p50_ms": 109, "p99_ms": 1242, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:56:22.532Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 182.4, "cache": "miss"}
+{"ts": "2026-11-16T14:56:26.703Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 651.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:56:30.690Z", "level": "info", "msg": "latency window", "rps": 278, "p50_ms": 152, "p99_ms": 1011, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:56:34.052Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 23.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:56:38.401Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 297.9, "cache": "hit"}
+{"ts": "2026-11-16T14:56:42.689Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:56:46.316Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 271.0, "cache": "hit"}
+{"ts": "2026-11-16T14:56:50.506Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:56:55.110Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 102.7, "cache": "hit"}
+{"ts": "2026-11-16T14:56:58.727Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 77.1, "cache": "hit"}
+{"ts": "2026-11-16T14:57:01.998Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 103.6, "cache": "miss"}
+{"ts": "2026-11-16T14:57:06.769Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 55.9, "cache": "hit"}
+{"ts": "2026-11-16T14:57:11.491Z", "level": "info", "msg": "latency window", "rps": 294, "p50_ms": 127, "p99_ms": 1335, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:14.942Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:57:19.561Z", "level": "info", "msg": "tile cache", "entries": 405025, "evictions_per_s": 30}
+{"ts": "2026-11-16T14:57:23.528Z", "level": "info", "msg": "tile cache", "entries": 419950, "evictions_per_s": 60}
+{"ts": "2026-11-16T14:57:27.214Z", "level": "info", "msg": "latency window", "rps": 289, "p50_ms": 151, "p99_ms": 820, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:31.844Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 27.3, "cache": "miss"}
+{"ts": "2026-11-16T14:57:35.709Z", "level": "info", "msg": "tile cache", "entries": 402644, "evictions_per_s": 43}
+{"ts": "2026-11-16T14:57:39.813Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 65.4, "cache": "miss"}
+{"ts": "2026-11-16T14:57:43.185Z", "level": "info", "msg": "latency window", "rps": 261, "p50_ms": 150, "p99_ms": 1252, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:46.983Z", "level": "info", "msg": "latency window", "rps": 271, "p50_ms": 123, "p99_ms": 962, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:51.636Z", "level": "info", "msg": "latency window", "rps": 306, "p50_ms": 93, "p99_ms": 1151, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:55.160Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:57:58.480Z", "level": "info", "msg": "tile cache", "entries": 412483, "evictions_per_s": 54}
+{"ts": "2026-11-16T14:58:03.205Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 235.8, "cache": "hit"}
+{"ts": "2026-11-16T14:58:06.654Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 99.2, "cache": "miss"}
+{"ts": "2026-11-16T14:58:09.895Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 756.9, "cache": "miss"}
+{"ts": "2026-11-16T14:58:14.167Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:58:17.885Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 53.2, "cache": "miss"}
+{"ts": "2026-11-16T14:58:22.436Z", "level": "info", "msg": "latency window", "rps": 266, "p50_ms": 117, "p99_ms": 1076, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:58:26.939Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 298.8, "cache": "miss"}
+{"ts": "2026-11-16T14:58:30.464Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 740.2, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:58:34.325Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 342.8, "cache": "hit"}
+{"ts": "2026-11-16T14:58:38.827Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:58:42.143Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 60.5, "cache": "miss"}
+{"ts": "2026-11-16T14:58:45.728Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 60.7, "cache": "miss"}
+{"ts": "2026-11-16T14:58:49.176Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 273.6, "cache": "miss"}
+{"ts": "2026-11-16T14:58:52.645Z", "level": "info", "msg": "latency window", "rps": 277, "p50_ms": 124, "p99_ms": 1309, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:58:57.420Z", "level": "info", "msg": "latency window", "rps": 276, "p50_ms": 154, "p99_ms": 1156, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:59:01.678Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 124.8, "cache": "miss"}
+{"ts": "2026-11-16T14:59:05.636Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 316.6, "cache": "miss"}
+{"ts": "2026-11-16T14:59:09.212Z", "level": "info", "msg": "latency window", "rps": 281, "p50_ms": 113, "p99_ms": 1028, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:59:12.972Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 139.5, "cache": "miss"}
+{"ts": "2026-11-16T14:59:16.303Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 305.4, "cache": "miss"}
+{"ts": "2026-11-16T14:59:20.201Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 677.9, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:59:23.439Z", "level": "info", "msg": "latency window", "rps": 293, "p50_ms": 144, "p99_ms": 1378, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:59:27.798Z", "level": "info", "msg": "latency window", "rps": 288, "p50_ms": 158, "p99_ms": 1201, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:59:31.785Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 67.9, "cache": "miss"}
+{"ts": "2026-11-16T14:59:36.443Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 726.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:59:40.642Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 306.4, "cache": "miss"}
+{"ts": "2026-11-16T14:59:45.379Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 108.7, "cache": "miss"}
+{"ts": "2026-11-16T14:59:50.019Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 74.1, "cache": "miss"}
+{"ts": "2026-11-16T14:59:53.574Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 84.4, "cache": "miss"}
+{"ts": "2026-11-16T14:59:57.315Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 80.4, "cache": "hit"}
+{"ts": "2026-11-16T15:00:01.834Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 84.0, "cache": "miss"}
+{"ts": "2026-11-16T15:00:06.602Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 484.5, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:00:10.229Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 210.3, "cache": "miss"}
+{"ts": "2026-11-16T15:00:13.464Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 173.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:00:16.830Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 120.7, "cache": "miss"}
+{"ts": "2026-11-16T15:00:21.611Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:00:26.069Z", "level": "info", "msg": "latency window", "rps": 269, "p50_ms": 156, "p99_ms": 1346, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:00:30.592Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 49.4, "cache": "miss"}
+{"ts": "2026-11-16T15:00:34.607Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 144.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:00:38.979Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:00:42.426Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 111.9, "cache": "miss"}
+{"ts": "2026-11-16T15:00:46.145Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 83.9, "cache": "miss"}
+{"ts": "2026-11-16T15:00:50.279Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 152.4, "cache": "miss"}
+{"ts": "2026-11-16T15:00:54.210Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 329.3, "cache": "miss"}
+{"ts": "2026-11-16T15:00:58.420Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 43.8, "cache": "miss"}
+{"ts": "2026-11-16T15:01:02.969Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 143.0, "cache": "miss"}
+{"ts": "2026-11-16T15:01:07.006Z", "level": "info", "msg": "tile cache", "entries": 414221, "evictions_per_s": 46}
+{"ts": "2026-11-16T15:01:11.757Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:01:16.240Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 78.1, "cache": "miss"}
+{"ts": "2026-11-16T15:01:20.367Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 225.8, "cache": "miss"}
+{"ts": "2026-11-16T15:01:24.832Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 575.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:01:28.255Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 183.3, "cache": "miss"}
+{"ts": "2026-11-16T15:01:32.509Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 70.1, "cache": "miss"}
+{"ts": "2026-11-16T15:01:36.428Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 68.3, "cache": "hit"}
+{"ts": "2026-11-16T15:01:40.897Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 186.9, "cache": "miss"}
+{"ts": "2026-11-16T15:01:45.565Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 81.8, "cache": "hit"}
+{"ts": "2026-11-16T15:01:48.887Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:01:52.431Z", "level": "info", "msg": "tile cache", "entries": 416675, "evictions_per_s": 47}
+{"ts": "2026-11-16T15:01:55.762Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:01:59.641Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 84.1, "cache": "miss"}
+{"ts": "2026-11-16T15:02:03.369Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:02:07.694Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 107.8, "cache": "hit"}
+{"ts": "2026-11-16T15:02:11.630Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 89.5, "cache": "miss"}
+{"ts": "2026-11-16T15:02:15.899Z", "level": "info", "msg": "tile cache", "entries": 417061, "evictions_per_s": 59}
+{"ts": "2026-11-16T15:02:19.847Z", "level": "info", "msg": "tile cache", "entries": 417566, "evictions_per_s": 35}
+{"ts": "2026-11-16T15:02:23.776Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 197.1, "cache": "miss"}
+{"ts": "2026-11-16T15:02:27.573Z", "level": "info", "msg": "tile cache", "entries": 404555, "evictions_per_s": 46}
+{"ts": "2026-11-16T15:02:30.882Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:02:35.289Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 154.2, "cache": "miss"}
+{"ts": "2026-11-16T15:02:38.700Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 70.8, "cache": "miss"}
+{"ts": "2026-11-16T15:02:42.354Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 101.8, "cache": "miss"}
+{"ts": "2026-11-16T15:02:46.675Z", "level": "info", "msg": "tile cache", "entries": 411356, "evictions_per_s": 38}
+{"ts": "2026-11-16T15:02:50.230Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 313.1, "cache": "miss"}
+{"ts": "2026-11-16T15:02:54.789Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 107.4, "cache": "miss"}
+{"ts": "2026-11-16T15:02:58.212Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 232.4, "cache": "miss"}
+{"ts": "2026-11-16T15:03:02.550Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 146.4, "cache": "miss"}
+{"ts": "2026-11-16T15:03:06.577Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 104.1, "cache": "hit"}
+{"ts": "2026-11-16T15:03:11.333Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 60.7, "cache": "miss"}
+{"ts": "2026-11-16T15:03:14.963Z", "level": "info", "msg": "tile cache", "entries": 416047, "evictions_per_s": 34}
+{"ts": "2026-11-16T15:03:18.487Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 247.4, "cache": "hit"}
+{"ts": "2026-11-16T15:03:22.219Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 482.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:26.358Z", "level": "info", "msg": "tile cache", "entries": 400838, "evictions_per_s": 48}
+{"ts": "2026-11-16T15:03:30.857Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 136.3, "cache": "miss"}
+{"ts": "2026-11-16T15:03:34.164Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 80.2, "cache": "miss"}
+{"ts": "2026-11-16T15:03:37.787Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 244.2, "cache": "miss"}
+{"ts": "2026-11-16T15:03:41.616Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 168.3, "cache": "miss"}
+{"ts": "2026-11-16T15:03:45.686Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 95.9, "cache": "miss"}
+{"ts": "2026-11-16T15:03:50.026Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 260.3, "cache": "miss"}
+{"ts": "2026-11-16T15:03:53.693Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 78.2, "cache": "hit"}
+{"ts": "2026-11-16T15:03:57.131Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 180.3, "cache": "miss"}
+{"ts": "2026-11-16T15:04:01.264Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 2468.0, "cache": "miss"}
+{"ts": "2026-11-16T15:04:05.256Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 71.4, "cache": "hit"}
+{"ts": "2026-11-16T15:04:09.680Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 354.8, "cache": "hit"}
+{"ts": "2026-11-16T15:04:14.424Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 122.4, "cache": "miss"}
+{"ts": "2026-11-16T15:04:18.735Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 137.7, "cache": "miss"}
+{"ts": "2026-11-16T15:04:22.571Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 189.4, "cache": "hit"}
+{"ts": "2026-11-16T15:04:27.120Z", "level": "info", "msg": "latency window", "rps": 310, "p50_ms": 138, "p99_ms": 1074, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:04:31.658Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 977.6, "cache": "miss"}
+{"ts": "2026-11-16T15:04:34.882Z", "level": "info", "msg": "tile cache", "entries": 409227, "evictions_per_s": 39}
+{"ts": "2026-11-16T15:04:38.105Z", "level": "info", "msg": "latency window", "rps": 262, "p50_ms": 155, "p99_ms": 1376, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:04:42.333Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 80.6, "cache": "miss"}
+{"ts": "2026-11-16T15:04:46.499Z", "level": "info", "msg": "tile cache", "entries": 418344, "evictions_per_s": 22}
+{"ts": "2026-11-16T15:04:50.528Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 39.4, "cache": "miss"}
+{"ts": "2026-11-16T15:04:55.129Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 57.1, "cache": "hit"}
+{"ts": "2026-11-16T15:04:59.636Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 140.3, "cache": "miss"}
+{"ts": "2026-11-16T15:05:04.130Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 158.3, "cache": "miss"}
+{"ts": "2026-11-16T15:05:08.007Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 121.3, "cache": "miss"}
+{"ts": "2026-11-16T15:05:12.323Z", "level": "info", "msg": "tile cache", "entries": 406402, "evictions_per_s": 22}
+{"ts": "2026-11-16T15:05:16.515Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 42.1, "cache": "hit"}
+{"ts": "2026-11-16T15:05:19.814Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 87.2, "cache": "hit"}
+{"ts": "2026-11-16T15:05:23.332Z", "level": "info", "msg": "tile cache", "entries": 402968, "evictions_per_s": 33}
+{"ts": "2026-11-16T15:05:27.100Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 342.5, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:05:31.469Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 114.4, "cache": "miss"}
+{"ts": "2026-11-16T15:05:35.732Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 126.7, "cache": "miss"}
+{"ts": "2026-11-16T15:05:39.586Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 553.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:05:44.239Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 51.3, "cache": "miss"}
+{"ts": "2026-11-16T15:05:47.941Z", "level": "info", "msg": "tile cache", "entries": 415665, "evictions_per_s": 58}
+{"ts": "2026-11-16T15:05:52.453Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 37.5, "cache": "hit"}
+{"ts": "2026-11-16T15:05:56.441Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:06:00.754Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 19.8, "cache": "miss"}
+{"ts": "2026-11-16T15:06:04.789Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 85.3, "cache": "miss"}
+{"ts": "2026-11-16T15:06:08.940Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 43.5, "cache": "miss"}
+{"ts": "2026-11-16T15:06:12.348Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 73.7, "cache": "miss"}
+{"ts": "2026-11-16T15:06:16.140Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 852.5, "cache": "miss"}
+{"ts": "2026-11-16T15:06:20.632Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 226.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:06:24.571Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 279.5, "cache": "miss"}
+{"ts": "2026-11-16T15:06:28.547Z", "level": "info", "msg": "tile cache", "entries": 401312, "evictions_per_s": 37}
+{"ts": "2026-11-16T15:06:32.222Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 640.4, "cache": "hit"}
+{"ts": "2026-11-16T15:06:35.854Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 110.5, "cache": "miss"}
+{"ts": "2026-11-16T15:06:39.541Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:06:43.130Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 194.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:06:47.121Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 65.7, "cache": "miss"}
+{"ts": "2026-11-16T15:06:51.422Z", "level": "info", "msg": "latency window", "rps": 297, "p50_ms": 116, "p99_ms": 1192, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:06:55.569Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 57.7, "cache": "hit"}
+{"ts": "2026-11-16T15:07:00.296Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 24.3, "cache": "hit"}
+{"ts": "2026-11-16T15:07:03.745Z", "level": "info", "msg": "tile cache", "entries": 405144, "evictions_per_s": 39}
+{"ts": "2026-11-16T15:07:07.031Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 431.5, "cache": "miss"}
+{"ts": "2026-11-16T15:07:10.318Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 99.2, "cache": "miss"}
+{"ts": "2026-11-16T15:07:14.468Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 209.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:07:18.792Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 130.0, "cache": "miss"}
+{"ts": "2026-11-16T15:07:22.412Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 128.1, "cache": "hit"}
+{"ts": "2026-11-16T15:07:25.882Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 89.0, "cache": "miss"}
+{"ts": "2026-11-16T15:07:29.975Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 282.6, "cache": "hit"}
+{"ts": "2026-11-16T15:07:33.629Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 585.7, "cache": "miss"}
+{"ts": "2026-11-16T15:07:37.209Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 69.2, "cache": "miss"}
+{"ts": "2026-11-16T15:07:40.418Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 223.1, "cache": "miss"}
+{"ts": "2026-11-16T15:07:44.382Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 159.3, "cache": "miss"}
+{"ts": "2026-11-16T15:07:48.974Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 697.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:07:52.554Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 219.0, "cache": "hit"}
+{"ts": "2026-11-16T15:07:57.194Z", "level": "info", "msg": "tile cache", "entries": 408033, "evictions_per_s": 47}
+{"ts": "2026-11-16T15:08:01.897Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 121.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:08:05.996Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:08:09.976Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 147.6, "cache": "miss"}
+{"ts": "2026-11-16T15:08:13.537Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 78.2, "cache": "hit"}
+{"ts": "2026-11-16T15:08:17.025Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 148.8, "cache": "miss"}
+{"ts": "2026-11-16T15:08:20.366Z", "level": "info", "msg": "latency window", "rps": 310, "p50_ms": 120, "p99_ms": 1229, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:08:24.934Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 138.3, "cache": "miss"}
+{"ts": "2026-11-16T15:08:29.416Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 36.2, "cache": "hit"}
+{"ts": "2026-11-16T15:08:33.437Z", "level": "info", "msg": "tile cache", "entries": 409271, "evictions_per_s": 55}
+{"ts": "2026-11-16T15:08:37.450Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 145.6, "cache": "miss"}
+{"ts": "2026-11-16T15:08:42.223Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:08:46.994Z", "level": "info", "msg": "tile cache", "entries": 411661, "evictions_per_s": 25}
+{"ts": "2026-11-16T15:08:50.993Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 395.5, "cache": "miss"}
+{"ts": "2026-11-16T15:08:55.230Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 384.8, "cache": "miss"}
+{"ts": "2026-11-16T15:08:58.876Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 60.9, "cache": "miss"}
+{"ts": "2026-11-16T15:09:02.485Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 254.3, "cache": "miss"}
+{"ts": "2026-11-16T15:09:06.243Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 184.1, "cache": "miss"}
+{"ts": "2026-11-16T15:09:10.301Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:09:14.942Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 74.8, "cache": "miss"}
+{"ts": "2026-11-16T15:09:19.667Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 381.7, "cache": "hit"}
+{"ts": "2026-11-16T15:09:23.754Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:09:28.270Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 121.8, "cache": "miss"}
+{"ts": "2026-11-16T15:09:31.508Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 38.6, "cache": "miss"}
+{"ts": "2026-11-16T15:09:35.243Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 671.4, "cache": "hit"}
+{"ts": "2026-11-16T15:09:38.537Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 33.4, "cache": "hit"}
+{"ts": "2026-11-16T15:09:42.751Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:09:46.721Z", "level": "info", "msg": "latency window", "rps": 261, "p50_ms": 154, "p99_ms": 1333, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:09:50.953Z", "level": "info", "msg": "tile cache", "entries": 417442, "evictions_per_s": 30}
+{"ts": "2026-11-16T15:09:54.364Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 66.9, "cache": "miss"}
+{"ts": "2026-11-16T15:09:58.992Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 71.4, "cache": "hit"}

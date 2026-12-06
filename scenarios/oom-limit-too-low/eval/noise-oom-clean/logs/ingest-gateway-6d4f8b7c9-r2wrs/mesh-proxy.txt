@@ -1,0 +1,199 @@
+2026-11-08T21:10:00.000Z	info	stats	inbound|4318: rq_total_1m=11673 downstream_rq_p99_ms=34 upstream_rq_p99_ms=34 cx_active=506
+[2026-11-08T21:10:07.419Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2662 10 9 "10.0.5.36" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:14.536Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 899 18 17 "10.2.9.173" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:19.457Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2384 14 14 "10.0.8.57" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:25.457Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 840 12 12 "10.9.6.156" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:30.641Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1255 26 24 "10.9.7.172" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:35.951Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2745 6 6 "10.2.7.42" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:41.637Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 419 43 42 "10.8.6.157" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:46.634Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3631 6 6 "10.9.2.6" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:10:53.052Z] "GET /v1/metrics HTTP/1.1" 304 - via_upstream - "-" 0 880 36 36 "10.9.7.5" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:11:00.321Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3476 22 21 "10.2.5.182" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:11:05.559Z	info	xds	ADS: EDS push for 5 clusters, version 2026-11-08T21:11:00Z/6555
+[2026-11-08T21:11:12.486Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2132 10 8 "10.4.3.118" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:11:17.578Z] "GET /v1/traces HTTP/1.1" 304 - via_upstream - "-" 0 2678 3 3 "10.6.6.22" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:11:23.844Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3401 16 14 "10.2.3.131" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:11:31.259Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3190 15 14 "10.1.7.236" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:11:36.902Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:11:43.586Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+2026-11-08T21:11:48.959Z	info	xds	ADS: EDS push for 9 clusters, version 2026-11-08T21:11:00Z/6639
+[2026-11-08T21:11:54.763Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3116 9 9 "10.8.7.216" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:01.965Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2340 11 10 "10.2.2.159" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:08.932Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2942 9 8 "10.4.3.162" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:14.558Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1304 18 18 "10.4.1.216" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:21.346Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1113 11 11 "10.6.4.108" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:28.077Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2627 15 13 "10.3.9.100" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:12:33.923Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1153 40 38 "10.6.0.11" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:12:41.409Z	info	xds	ADS: EDS push for 9 clusters, version 2026-11-08T21:12:00Z/6070
+[2026-11-08T21:12:48.506Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 315 17 17 "10.1.5.187" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:12:54.415Z	info	stats	inbound|4318: rq_total_1m=13567 downstream_rq_p99_ms=26 upstream_rq_p99_ms=26 cx_active=464
+[2026-11-08T21:13:01.295Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3881 7 7 "10.2.4.90" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:13:06.837Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1076 7 6 "10.7.0.190" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:13:11.613Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2692 13 12 "10.2.3.193" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:13:16.594Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:13:22.789Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1921 12 10 "10.7.9.239" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:13:30.049Z	info	stats	inbound|4318: rq_total_1m=10009 downstream_rq_p99_ms=27 upstream_rq_p99_ms=27 cx_active=537
+[2026-11-08T21:13:36.778Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3141 14 12 "10.2.7.39" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:13:43.678Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3575 8 6 "10.4.9.155" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:13:48.970Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1007 32 30 "10.7.7.216" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:13:55.096Z	info	xds	ADS: EDS push for 3 clusters, version 2026-11-08T21:13:00Z/5368
+2026-11-08T21:14:00.641Z	info	stats	inbound|4318: rq_total_1m=12091 downstream_rq_p99_ms=32 upstream_rq_p99_ms=29 cx_active=335
+[2026-11-08T21:14:07.476Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 328 13 12 "10.3.7.27" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:12.599Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3686 13 13 "10.0.0.67" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:19.561Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3129 25 24 "10.4.1.222" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:26.594Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2938 15 15 "10.5.7.163" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:33.999Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2822 24 24 "10.2.0.25" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:39.718Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1571 10 8 "10.7.4.78" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:45.808Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2201 13 11 "10.1.5.97" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:52.107Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 693 9 7 "10.4.2.231" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:14:57.830Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 837 20 19 "10.3.1.26" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:15:04.898Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:15:11.755Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1814 5 5 "10.6.0.30" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:15:18.502Z] "GET /v1/traces HTTP/1.1" 404 - via_upstream - "-" 0 3212 4 3 "10.6.8.176" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:15:23.397Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3456 22 22 "10.7.9.160" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:15:30.167Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1922 17 17 "10.1.9.50" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:15:34.731Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1195 18 17 "10.9.7.226" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:15:39.660Z	info	xds	ADS: EDS push for 19 clusters, version 2026-11-08T21:15:00Z/4481
+[2026-11-08T21:15:46.664Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1911 15 13 "10.6.2.125" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:15:51.868Z	info	stats	inbound|4318: rq_total_1m=10109 downstream_rq_p99_ms=38 upstream_rq_p99_ms=36 cx_active=435
+2026-11-08T21:15:57.266Z	info	stats	inbound|4318: rq_total_1m=10456 downstream_rq_p99_ms=29 upstream_rq_p99_ms=29 cx_active=381
+[2026-11-08T21:16:04.308Z] "GET /v1/metrics HTTP/1.1" 404 - via_upstream - "-" 0 817 12 12 "10.2.3.136" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:11.108Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2198 6 6 "10.3.0.146" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:16.366Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1349 18 16 "10.4.9.156" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:22.249Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1445 16 16 "10.0.0.242" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:28.870Z] "GET /v1/metrics HTTP/1.1" 404 - via_upstream - "-" 0 1930 22 20 "10.6.4.63" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:35.109Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2420 13 11 "10.6.1.203" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:40.436Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3645 21 21 "10.6.5.100" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:47.621Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2941 9 8 "10.4.3.231" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:52.180Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1495 4 4 "10.2.2.136" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:16:57.529Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3618 12 10 "10.8.6.98" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:02.468Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1061 16 16 "10.1.8.45" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:06.998Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1893 34 34 "10.9.7.91" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:13.143Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 903 19 19 "10.0.4.105" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:19.148Z] "GET /v1/logs HTTP/1.1" 304 - via_upstream - "-" 0 1553 9 9 "10.4.4.79" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:24.638Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3268 14 12 "10.9.0.99" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:30.967Z] "GET /v1/traces HTTP/1.1" 304 - via_upstream - "-" 0 2000 15 13 "10.0.4.204" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:38.104Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3062 15 14 "10.7.6.109" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:45.310Z] "GET /v1/logs HTTP/1.1" 404 - via_upstream - "-" 0 598 8 6 "10.4.9.214" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:17:50.211Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:17:57.676Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1708 11 9 "10.0.7.194" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:04.193Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:18:10.703Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1986 10 9 "10.1.2.5" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:16.145Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3855 10 10 "10.4.2.210" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:21.380Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3772 12 11 "10.2.1.109" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:27.052Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+2026-11-08T21:18:33.185Z	info	stats	inbound|4318: rq_total_1m=9339 downstream_rq_p99_ms=47 upstream_rq_p99_ms=46 cx_active=302
+[2026-11-08T21:18:40.430Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2184 15 14 "10.5.9.136" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:47.847Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3503 9 9 "10.9.6.12" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:18:54.928Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1465 7 7 "10.4.6.149" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:00.776Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2924 17 15 "10.1.4.27" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:19:07.228Z	info	stats	inbound|4318: rq_total_1m=12214 downstream_rq_p99_ms=21 upstream_rq_p99_ms=21 cx_active=547
+[2026-11-08T21:19:13.474Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3430 15 13 "10.9.4.197" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:20.737Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 494 19 18 "10.0.7.240" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:27.779Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2481 6 6 "10.4.8.208" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:32.918Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:19:40.332Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2912 12 11 "10.3.9.104" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:45.307Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:19:52.454Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2274 13 13 "10.2.8.17" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:19:58.296Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1959 16 15 "10.6.1.30" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:20:04.121Z	info	stats	inbound|4318: rq_total_1m=11447 downstream_rq_p99_ms=62 upstream_rq_p99_ms=59 cx_active=627
+[2026-11-08T21:20:11.284Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:20:16.380Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2037 20 20 "10.2.1.103" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:21.622Z] "GET /v1/logs HTTP/1.1" 404 - via_upstream - "-" 0 1291 6 6 "10.6.1.82" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:27.270Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 271 13 11 "10.0.1.67" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:32.896Z] "GET /v1/metrics HTTP/1.1" 304 - via_upstream - "-" 0 1947 13 12 "10.2.5.158" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:37.938Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3040 8 7 "10.3.4.115" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:45.150Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2757 8 8 "10.6.7.147" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:50.675Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1840 32 31 "10.1.4.34" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:20:57.321Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1544 9 9 "10.2.3.12" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:21:03.782Z	info	xds	ADS: EDS push for 16 clusters, version 2026-11-08T21:21:00Z/4428
+[2026-11-08T21:21:11.003Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 226 11 11 "10.4.5.20" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:21:17.944Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3758 7 7 "10.8.1.216" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:21:23.141Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:21:28.284Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2914 24 24 "10.2.6.23" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:21:33.577Z	info	stats	inbound|4318: rq_total_1m=11314 downstream_rq_p99_ms=59 upstream_rq_p99_ms=56 cx_active=692
+[2026-11-08T21:21:38.694Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 335 13 13 "10.4.8.34" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:21:44.110Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 640 14 13 "10.3.4.205" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:21:49.792Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3021 29 28 "10.4.8.215" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:21:55.737Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 475 72 70 "10.5.9.26" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:02.317Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3964 18 16 "10.6.5.122" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:08.552Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1267 12 11 "10.4.2.188" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:14.686Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2284 9 8 "10.1.2.218" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:20.358Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2495 42 42 "10.0.0.17" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:27.157Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2768 21 20 "10.6.8.165" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:33.243Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2301 11 9 "10.0.4.155" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:39.482Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2908 8 8 "10.6.6.65" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:22:45.072Z	info	stats	inbound|4318: rq_total_1m=10702 downstream_rq_p99_ms=35 upstream_rq_p99_ms=35 cx_active=661
+[2026-11-08T21:22:50.553Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1910 15 15 "10.5.0.189" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:22:55.827Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2169 8 8 "10.7.1.92" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:03.259Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2539 11 9 "10.4.6.244" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:10.051Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3259 12 11 "10.1.4.178" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:15.025Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 997 25 23 "10.3.1.237" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:21.943Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 807 14 13 "10.8.3.63" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:26.582Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3459 14 14 "10.3.8.168" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:32.992Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2960 17 16 "10.0.0.217" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:39.585Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3726 25 23 "10.4.7.83" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:45.880Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 872 24 24 "10.5.9.46" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:23:52.479Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:23:59.450Z] "GET /v1/metrics HTTP/1.1" 404 - via_upstream - "-" 0 2129 27 27 "10.6.2.228" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:05.685Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1689 38 38 "10.6.1.219" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:11.166Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2202 17 15 "10.3.8.56" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:16.104Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2021 14 14 "10.4.7.124" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:21.741Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2641 21 21 "10.9.5.175" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:27.008Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1935 33 33 "10.8.2.242" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:24:31.745Z	info	stats	inbound|4318: rq_total_1m=13407 downstream_rq_p99_ms=15 upstream_rq_p99_ms=14 cx_active=518
+[2026-11-08T21:24:37.967Z] "GET /v1/traces HTTP/1.1" 304 - via_upstream - "-" 0 1663 5 5 "10.4.1.158" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:44.033Z] "GET /v1/logs HTTP/1.1" 304 - via_upstream - "-" 0 2763 17 15 "10.8.9.34" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:51.283Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2942 27 25 "10.5.3.78" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:24:56.226Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1560 15 13 "10.6.4.27" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:01.163Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 572 29 29 "10.0.1.80" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:06.154Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2980 11 10 "10.2.3.207" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:10.943Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 433 12 11 "10.5.8.19" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:25:16.191Z	info	xds	ADS: EDS push for 4 clusters, version 2026-11-08T21:25:00Z/6397
+[2026-11-08T21:25:22.041Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2692 7 7 "10.8.7.22" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:26.809Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2934 18 17 "10.8.7.73" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:33.113Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 398 18 16 "10.9.2.8" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:25:38.074Z	info	stats	inbound|4318: rq_total_1m=12781 downstream_rq_p99_ms=29 upstream_rq_p99_ms=29 cx_active=526
+[2026-11-08T21:25:42.716Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1092 16 14 "10.2.7.123" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:47.322Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 3392 7 7 "10.5.1.106" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:25:54.284Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:26:01.647Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1074 16 14 "10.9.0.48" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:26:06.536Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2578 14 14 "10.3.1.206" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:26:11.835Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1987 9 9 "10.3.3.243" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:26:18.507Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1584 11 10 "10.8.0.20" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:26:24.537Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 853 10 9 "10.6.4.28" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:26:29.475Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 2949 31 30 "10.1.8.186" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:26:35.690Z	info	xds	ADS: EDS push for 4 clusters, version 2026-11-08T21:26:00Z/5309
+2026-11-08T21:26:42.035Z	info	stats	inbound|4318: rq_total_1m=12369 downstream_rq_p99_ms=46 upstream_rq_p99_ms=44 cx_active=353
+[2026-11-08T21:26:47.582Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1289 8 7 "10.6.6.112" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:26:53.697Z	info	stats	inbound|4318: rq_total_1m=9249 downstream_rq_p99_ms=27 upstream_rq_p99_ms=27 cx_active=626
+[2026-11-08T21:27:00.657Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3149 41 40 "10.1.1.92" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:07.157Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1728 16 15 "10.0.9.249" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:12.247Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2857 12 10 "10.4.3.214" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:18.624Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 897 11 10 "10.1.2.76" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:25.913Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:27:31.840Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 234 20 19 "10.8.4.202" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:27:38.192Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-08T21:27:00Z/8114
+[2026-11-08T21:27:43.714Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1118 12 11 "10.2.7.144" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:49.179Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3421 6 5 "10.0.7.47" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:27:55.440Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 338 41 40 "10.4.3.96" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:01.482Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1898 15 13 "10.8.3.206" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:08.830Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2849 30 28 "10.2.5.63" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:15.554Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3383 12 10 "10.5.0.168" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:22.271Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2218 17 16 "10.4.2.186" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:29.117Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2004 13 12 "10.0.1.147" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:35.069Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:28:41.669Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 2740 16 14 "10.7.4.204" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:46.432Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 1424 15 14 "10.0.7.96" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:28:52.106Z] "GET /v1/metrics HTTP/1.1" 404 - via_upstream - "-" 0 3024 6 5 "10.8.4.226" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:28:59.403Z	info	stats	inbound|4318: rq_total_1m=13144 downstream_rq_p99_ms=52 upstream_rq_p99_ms=51 cx_active=464
+[2026-11-08T21:29:06.411Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:29:12.945Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 3061 14 12 "10.6.0.106" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:29:19.667Z] "GET /v1/metrics HTTP/1.1" 200 - via_upstream - "-" 0 905 9 7 "10.9.0.134" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:29:26.141Z	info	stats	inbound|4318: rq_total_1m=9594 downstream_rq_p99_ms=77 upstream_rq_p99_ms=74 cx_active=398
+[2026-11-08T21:29:31.847Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 1252 11 10 "10.0.5.244" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+2026-11-08T21:29:37.250Z	info	xds	ADS: EDS push for 15 clusters, version 2026-11-08T21:29:00Z/5636
+[2026-11-08T21:29:43.992Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 1291 18 18 "10.9.4.85" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:29:48.609Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.30.1.20:15020" "-" - -
+[2026-11-08T21:29:54.158Z] "GET /v1/traces HTTP/1.1" 200 - via_upstream - "-" 0 3747 14 13 "10.5.1.160" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318
+[2026-11-08T21:29:59.978Z] "GET /v1/logs HTTP/1.1" 200 - via_upstream - "-" 0 2183 9 9 "10.8.7.20" "client/1.0" "ingest-gateway.telemetry.svc.cluster.local" "127.0.0.1:4318" inbound|4318|| 10.30.1.20:4318

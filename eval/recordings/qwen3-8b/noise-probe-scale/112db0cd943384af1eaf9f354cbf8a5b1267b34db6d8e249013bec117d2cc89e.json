@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Increase memory limit to reduce GC pauses and prevent restarts\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"Container is experiencing frequent GC pauses due to memory pressure\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_data_available\", \"oom_after_long_run\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout may be too short for application's response time\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"search\",\n    \"name\": \"query-api\",\n    \"uid\": \"uid-deployment-query-api\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"4Gi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Memory limit increased to 4Gi to reduce GC frequency and prevent application restarts\",\n  \"rationale\": \"The logs show frequent G1 Evacuation GC pauses (up to 1540ms) and audit queue full warnings, indicating memory pressure. Increasing the memory limit from its current value (likely lower than 4Gi) will reduce GC frequency and prevent application restarts caused by memory pressure. The audit queue full warnings suggest the application is using memory beyond its current limit, leading to GC pauses and potential restarts.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13379,
+        "output_tokens": 939
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

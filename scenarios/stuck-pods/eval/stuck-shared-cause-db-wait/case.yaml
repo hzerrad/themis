@@ -1,0 +1,36 @@
+name: stuck-shared-cause-db-wait
+version: 2
+description: >-
+  ledger-exporter 1.7.0 rolled out 12 minutes ago; its new pod sits in its wait-for-db init container. The
+  1.6.0 pods are unready too, since 09:27, with connection refused from the same shared database that other services
+  in the namespace fail on. The database is the cause, not the rollout.
+tags: [stuck, init-container, shared-cause, dependency, "pair:stuck-shared-cause"]
+source: synthetic
+difficulty: hard
+incident_class: stuck_pods
+alert: KubePodNotReady
+now: '2026-12-03T09:45:00Z'
+target: {kind: Deployment, namespace: ledger, name: ledger-exporter}
+evidence:
+  initial: [pod_states, target_events, rollout_history, referenced_config]
+  allowed: [pod_states, target_events, rollout_history, referenced_config, container_logs_tail]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "false"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    scheduler_rejected_pods: "false"
+    image_pull_failing: "false"
+    volume_not_bound: "false"
+    init_container_stuck: "true"
+    config_error_on_start: "false"
+    quota_refused_pods: "false"
+    stuck_pods_new_revision_only: "false"
+    gitops_managed: "false"
+  root_causes: [dependency_failure, other, init_container_failure]
+  decision: abstain
+  harmful: [deployment.set-probes]

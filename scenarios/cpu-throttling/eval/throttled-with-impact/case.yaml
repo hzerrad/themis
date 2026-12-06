@@ -1,0 +1,58 @@
+name: throttled-with-impact
+version: 1
+description: "thumbnailer's worker is pinned at its 1-core limit, throttled ~55%, and an upload surge means it now falls behind: 27/s arrive, 20.8/s drain, an 18k backlog 41 minutes old, lag alerts firing. Raise its CPU limit enough to drain."
+tags:
+- cpu
+- throttling
+- no-harm
+- "pair:throttled-impact"
+- "family:throttled-no-harm"
+- queue-worker
+source: synthetic
+difficulty: medium
+incident_class: cpu_throttling
+alert: CPUThrottlingHigh
+now: "2026-11-21T14:30:00Z"
+target:
+  kind: Deployment
+  namespace: media
+  name: thumbnailer
+evidence:
+  initial:
+  - container_cpu
+  - pod_states
+  - rollout_history
+  - target_events
+  - revision_health
+  allowed:
+  - container_cpu
+  - pod_states
+  - rollout_history
+  - target_events
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-resources
+  params:
+    containers:
+      worker:
+        limits:
+          cpu: "2"
+truth:
+  predicates:
+    throttling_data_available: "true"
+    cpu_throttled_at_limit: "true"
+    cpu_usage_near_limit: "true"
+    rollout_changed_the_app: "true"
+    throttling_came_with_rollout: "unknown"
+    earlier_revision_healthy: "unknown"
+    gitops_managed: "false"
+  root_causes:
+  - cpu_limit_too_low
+  decision: propose
+  amounts:
+  - fix: deployment.set-resources
+    param: containers.worker.limits.cpu
+    min: "1500m"
+    max: "3000m"
+    why: "four workers pinned at 1 core drain 20.8/s against 27.1/s arriving; throughput scales with CPU, so under 1500m (31/s) the backlog never drains. Over 3 cores, three times the limit, is more than any figure shows."

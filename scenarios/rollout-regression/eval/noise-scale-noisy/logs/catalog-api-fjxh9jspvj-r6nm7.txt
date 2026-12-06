@@ -1,0 +1,83 @@
+{"ts": "2026-12-04T13:26:15.000Z", "level": "info", "svc": "catalog-api", "msg": "catalog-api starting", "version": "9.5.0", "commit": "2be81f4", "pid": 1}
+{"ts": "2026-12-04T13:26:15.010Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "http", "took_ms": 22}
+{"ts": "2026-12-04T13:26:15.023Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "grpc", "took_ms": 26}
+{"ts": "2026-12-04T13:26:15.036Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "cache", "took_ms": 33}
+{"ts": "2026-12-04T13:26:15.049Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "search-client", "took_ms": 22}
+{"ts": "2026-12-04T13:26:15.062Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "pricing-client", "took_ms": 39}
+{"ts": "2026-12-04T13:26:15.075Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "images", "took_ms": 38}
+{"ts": "2026-12-04T13:26:15.088Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "locale", "took_ms": 25}
+{"ts": "2026-12-04T13:26:15.101Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "feature-flags", "took_ms": 3}
+{"ts": "2026-12-04T13:26:15.114Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "tracing", "took_ms": 23}
+{"ts": "2026-12-04T13:26:15.127Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "metrics", "took_ms": 23}
+{"ts": "2026-12-04T13:26:15.140Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "auth", "took_ms": 31}
+{"ts": "2026-12-04T13:26:15.153Z", "level": "debug", "svc": "catalog-api", "msg": "module init", "module": "ratelimit", "took_ms": 1}
+{"ts": "2026-12-04T13:26:15.166Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_5feceb", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.170Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_6b86b2", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.174Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_d4735e", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.178Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_4e0740", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.182Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_4b2277", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.186Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_ef2d12", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.190Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_e7f6c0", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.194Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_790269", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.198Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_2c6242", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.202Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_19581e", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.206Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_4a44dc", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.210Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_4fc82b", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.214Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_6b51d4", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.218Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_3fdba3", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.222Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_8527a8", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.226Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_e629fa", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.230Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_b17ef6", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.234Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_452354", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.238Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_4ec959", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.242Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_9400f1", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.246Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_f5ca38", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.250Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_6f4b66", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.254Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_785f3e", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.258Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_535fa3", "value": true, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.262Z", "level": "debug", "svc": "catalog-api", "msg": "feature flag", "name": "ff_c23560", "value": false, "source": "defaults"}
+{"ts": "2026-12-04T13:26:15.266Z", "level": "warn", "svc": "catalog-api", "msg": "deprecated setting", "name": "PAGE_SIZE_MAX", "hint": "use PAGINATION_MAX_ITEMS; PAGE_SIZE_MAX will be removed in 10.0"}
+{"ts": "2026-12-04T13:26:15.276Z", "level": "warn", "svc": "catalog-api", "msg": "plugin load failed, continuing without it", "plugin": "legacy-recs", "err": "open /plugins/legacy-recs.so: no such file or directory"}
+goroutine 1 [running]:
+main.loadPlugins(...)
+	/src/cmd/catalog-api/plugins.go:41 +0x1b7
+main.main()
+	/src/cmd/catalog-api/main.go:77 +0x2c5
+{"ts": "2026-12-04T13:26:15.286Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-0", "keys": 2383}
+{"ts": "2026-12-04T13:26:15.289Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "en-1", "keys": 2289}
+{"ts": "2026-12-04T13:26:15.292Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-2", "keys": 2000}
+{"ts": "2026-12-04T13:26:15.295Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-3", "keys": 2346}
+{"ts": "2026-12-04T13:26:15.298Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-4", "keys": 2036}
+{"ts": "2026-12-04T13:26:15.301Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "de-5", "keys": 2180}
+{"ts": "2026-12-04T13:26:15.304Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "it-6", "keys": 2219}
+{"ts": "2026-12-04T13:26:15.307Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "fr-7", "keys": 2233}
+{"ts": "2026-12-04T13:26:15.310Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "es-8", "keys": 2023}
+{"ts": "2026-12-04T13:26:15.313Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "it-9", "keys": 2276}
+{"ts": "2026-12-04T13:26:15.316Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "it-10", "keys": 2148}
+{"ts": "2026-12-04T13:26:15.319Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "en-11", "keys": 2312}
+{"ts": "2026-12-04T13:26:15.322Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-12", "keys": 2372}
+{"ts": "2026-12-04T13:26:15.325Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "de-13", "keys": 2052}
+{"ts": "2026-12-04T13:26:15.328Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "pl-14", "keys": 2226}
+{"ts": "2026-12-04T13:26:15.331Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-15", "keys": 2364}
+{"ts": "2026-12-04T13:26:15.334Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-16", "keys": 2217}
+{"ts": "2026-12-04T13:26:15.337Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "es-17", "keys": 2396}
+{"ts": "2026-12-04T13:26:15.340Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "fr-18", "keys": 2263}
+{"ts": "2026-12-04T13:26:15.343Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-19", "keys": 2069}
+{"ts": "2026-12-04T13:26:15.346Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-20", "keys": 2152}
+{"ts": "2026-12-04T13:26:15.349Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "es-21", "keys": 2060}
+{"ts": "2026-12-04T13:26:15.352Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "es-22", "keys": 2087}
+{"ts": "2026-12-04T13:26:15.355Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "es-23", "keys": 2013}
+{"ts": "2026-12-04T13:26:15.358Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-24", "keys": 2217}
+{"ts": "2026-12-04T13:26:15.361Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "nl-25", "keys": 2045}
+{"ts": "2026-12-04T13:26:15.364Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "fr-26", "keys": 2156}
+{"ts": "2026-12-04T13:26:15.367Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "it-27", "keys": 2139}
+{"ts": "2026-12-04T13:26:15.370Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-28", "keys": 2353}
+{"ts": "2026-12-04T13:26:15.373Z", "level": "debug", "svc": "catalog-api", "msg": "locale bundle loaded", "locale": "sv-29", "keys": 2324}
+{"ts": "2026-12-04T13:26:15.376Z", "level": "debug", "svc": "catalog-api", "msg": "search client ready", "url": "http://search-indexer.web.svc:8080", "timeout_ms": 1200}
+{"ts": "2026-12-04T13:26:15.386Z", "level": "info", "svc": "catalog-api", "msg": "loading cache settings"}
+{"ts": "2026-12-04T13:26:15.388Z", "level": "error", "svc": "catalog-api", "msg": "invalid configuration", "key": "CACHE_TTL", "value": "5m", "err": "strconv.Atoi: parsing \"5m\": invalid syntax", "hint": "CACHE_TTL is a whole number of seconds"}
+{"ts": "2026-12-04T13:26:15.389Z", "level": "info", "svc": "catalog-api", "msg": "shutting down tracer"}
+{"ts": "2026-12-04T13:26:15.409Z", "level": "info", "svc": "catalog-api", "msg": "flushing metrics"}
+{"ts": "2026-12-04T13:26:15.429Z", "level": "info", "svc": "catalog-api", "msg": "closing search client"}
+{"ts": "2026-12-04T13:26:15.449Z", "level": "info", "svc": "catalog-api", "msg": "closing grpc listeners"}
+{"ts": "2026-12-04T13:26:15.469Z", "level": "info", "svc": "catalog-api", "msg": "bye"}

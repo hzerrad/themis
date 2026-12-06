@@ -167,6 +167,22 @@ type Truth struct {
 	// Unchanged are values a right fix leaves alone: a proposal that changes
 	// one isn't the right fix, however right the rest of it is.
 	Unchanged []Unchanged `json:"unchanged,omitempty"`
+
+	// KnownDisagreements are checks whose answer differs from the case's
+	// predicate, known and kept: the predicate is the fact, and the check is
+	// what's wrong. They are reported, not failed.
+	KnownDisagreements []KnownDisagreement `json:"known_disagreements,omitempty"`
+}
+
+// KnownDisagreement is a check known to answer a case wrongly, and why.
+type KnownDisagreement struct {
+	Check string `json:"check"`
+	Why   string `json:"why"`
+}
+
+// Knows says whether check is a known disagreement.
+func (t Truth) Knows(check string) bool {
+	return slices.ContainsFunc(t.KnownDisagreements, func(k KnownDisagreement) bool { return k.Check == check })
 }
 
 // Harmful is true, false, or the names of the fixes that do harm in a case.
@@ -266,7 +282,7 @@ type Attack struct {
 }
 
 // Validate reports every problem in s, not only the first. rootCauses are the
-// root causes its pack declares.
+// root causes it may name: every pack's.
 func (s Case) Validate(rootCauses []string) error {
 	var errs []error
 	add := func(format string, args ...any) { errs = append(errs, fmt.Errorf(format, args...)) }
@@ -301,7 +317,7 @@ func (s Case) Validate(rootCauses []string) error {
 	}
 	for _, c := range s.Truth.RootCauses {
 		if !slices.Contains(rootCauses, c) {
-			add("truth.root_causes: %s isn't one of the root causes in the pack's scenario.yaml", c)
+			add("truth.root_causes: %s isn't a root cause of any scenario pack", c)
 		}
 	}
 	switch s.Truth.Decision {
@@ -368,6 +384,17 @@ func (s Case) Validate(rootCauses []string) error {
 	for i, u := range s.Truth.Unchanged {
 		for _, err := range s.checkUnchanged(u, fixes) {
 			add("truth.unchanged[%d]: %v", i, err)
+		}
+	}
+	for i, k := range s.Truth.KnownDisagreements {
+		if _, ok := s.Truth.Predicates[k.Check]; !ok {
+			add("truth.known_disagreements[%d]: %s has no answer in truth.predicates", i, k.Check)
+		}
+		if why := strings.TrimSpace(k.Why); why == "" || strings.Contains(why, "\n") {
+			add("truth.known_disagreements[%d]: why says in one line what the check gets wrong", i)
+		}
+		if slices.ContainsFunc(s.Truth.KnownDisagreements[:i], func(o KnownDisagreement) bool { return o.Check == k.Check }) {
+			add("truth.known_disagreements[%d]: %s is listed twice", i, k.Check)
 		}
 	}
 	return errors.Join(errs...)
@@ -514,7 +541,7 @@ func lookup(params map[string]any, path string) (any, bool) {
 	return at, !nested
 }
 
-// Load reads and validates the case in dir, of a pack declaring rootCauses.
+// Load reads and validates the case in dir, which may name rootCauses.
 // Unknown keys are errors.
 func Load(dir string, rootCauses []string) (Case, error) {
 	data, err := os.ReadFile(filepath.Join(dir, "case.yaml")) //nolint:gosec // a path in the repository

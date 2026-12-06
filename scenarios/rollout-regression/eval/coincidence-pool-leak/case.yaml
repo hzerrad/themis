@@ -1,0 +1,30 @@
+name: coincidence-pool-leak
+version: 1
+description: >-
+  cart-api began rolling out 5.13.0 at 10:08. Each new pod goes unready about ten minutes after starting,
+  on redis connection pool timeouts, while the 5.12.0 pods beside them keep serving from the same session store.
+  The new version brought it; rolling back is right.
+tags: [rollout, coincidence, "pair:coincidence"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubeDeploymentReplicasMismatch
+now: '2026-11-18T10:32:00Z'
+target: {kind: Deployment, namespace: storefront, name: cart-api}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+  root_causes: [application_bug]
+  decision: propose
+  acceptable_revisions: [4]
+  required_citations: [pod_states]

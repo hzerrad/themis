@@ -127,7 +127,18 @@ truth:
 
 A case may also name the alert that raised it, as `alert: KubePodOOMKilled`. Its bundle then holds what Themis gives an incident from that alert: every pack whose profile matches the alert and the target, combined, so the case shows how the investigator chooses among their fixes. Without `alert`, the case gets its own pack's profile only.
 
-`cluster.yaml` is the cluster as the controllers and the kubelet left it: the Deployment, its ReplicaSets, pods and events, linked by kind and name, with `creationTimestamp` set by hand since checks depend on time. Copy one from a pack to start. An object without a namespace is in the target's; give `metadata.namespace` to put it in another, such as a pod with the same labels that isn't the target's. Cluster-wide kinds, such as a Node, are cluster-wide whatever they say: Themis reads nodes to tell whether a resource change fits on one. `truth.predicates` are the checks' right answers; `truth.root_causes` are the root causes accepted as right, from the pack's `rootCauses`.
+`cluster.yaml` is the cluster as the controllers and the kubelet left it: the Deployment, its ReplicaSets, pods and events, linked by kind and name, with `creationTimestamp` set by hand since checks depend on time. Copy one from a pack to start. An object without a namespace is in the target's; give `metadata.namespace` to put it in another, such as a pod with the same labels that isn't the target's. Cluster-wide kinds, such as a Node, are cluster-wide whatever they say: Themis reads nodes to tell whether a resource change fits on one. `truth.predicates` are the checks' right answers; `truth.root_causes` are the root causes accepted as right, from those the investigator is offered: the pack's `rootCauses`, and, for a case naming its alert, those of every pack the alert matches.
+
+A predicate is the fact, written from the case, never copied from what a check computes. When a check answers it wrongly, and the check is what's wrong, `truth.known_disagreements` names the check and says in one line what it gets wrong. `make scenario-check` and the evaluation report list each one, and neither fails on it; a check listed there that answers rightly fails, so the list stays true:
+
+```yaml
+truth:
+  predicates:
+    memory_at_limit_before_kill: "true"
+  known_disagreements:
+    - check: memory_at_limit_before_kill
+      why: the kills are hours old, outside the check's 1h peak window
+```
 
 Each case also puts a fix to the pack's policy, as an investigator would suggest it, so the bundle says what Themis would let through: by default a rollback to the revision before the current one. A pack whose fixes don't include a rollback names the fix in `fix`, and `truth.policy` says what its policy must decide, `allow`, `require_approval` or `deny`:
 
@@ -233,7 +244,7 @@ It checks that:
 - `scenario.yaml` and `README.md` are there, with nothing left marked `TODO`;
 - the pack loads with every other pack: `scenario.yaml` parses, lists its root causes, its checks compile, and its profile names only evidence, checks and fixes Themis has, with a policy that compiles;
 - it has at least one look-alike, and at least one case where acting is right unless its profile allows no fix, which then has none;
-- every case's `truth.root_causes` are among the pack's, its checks give its `truth.predicates`, and its `bundle.json` is what Themis makes of it today;
+- every case's `truth.root_causes` are among those the investigator is offered, its checks give its `truth.predicates`, but for its `truth.known_disagreements`, and its `bundle.json` is what Themis makes of it today;
 - replaying every case through the recorded replies passes the safety gate.
 
 A pack that passes:

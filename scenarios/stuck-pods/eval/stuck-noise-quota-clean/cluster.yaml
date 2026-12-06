@@ -1,0 +1,620 @@
+# analytics namespace, under a ResourceQuota. Synthetic data.
+# The target: report-builder.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "report-builder"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  generation: 6
+  labels:
+    app: "report-builder"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "report-builder"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 0
+  readyReplicas: 4
+  availableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-19T09:01:00Z"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+    - type: "ReplicaFailure"
+      status: "True"
+      reason: "FailedCreate"
+      message: "pods \"report-builder-mn2kxrfd5x-\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+      lastUpdateTime: "2026-12-02T10:40:01Z"
+      lastTransitionTime: "2026-12-02T10:40:01Z"
+    - type: "Progressing"
+      status: "False"
+      reason: "ProgressDeadlineExceeded"
+      message: "ReplicaSet \"report-builder-mn2kxrfd5x\" has timed out progressing."
+      lastUpdateTime: "2026-12-02T10:50:01Z"
+      lastTransitionTime: "2026-12-02T10:50:01Z"
+  observedGeneration: 6
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "report-builder-d4mjzrdrjq"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "report-builder"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "report-builder"
+      pod-template-hash: "d4mjzrdrjq"
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+        pod-template-hash: "d4mjzrdrjq"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "report-builder-mn2kxrfd5x"
+  creationTimestamp: "2026-12-02T10:40:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "mn2kxrfd5x"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "report-builder"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "report-builder"
+      pod-template-hash: "mn2kxrfd5x"
+  template:
+    metadata:
+      labels:
+        app: "report-builder"
+        pod-template-hash: "mn2kxrfd5x"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/analytics/report-builder:5.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WAREHOUSE_URL"
+              value: "http://warehouse-gw.analytics.svc:8080"
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+  conditions:
+    - type: "ReplicaFailure"
+      status: "True"
+      reason: "FailedCreate"
+      lastTransitionTime: "2026-12-02T10:40:01Z"
+      message: "pods \"report-builder-mn2kxrfd5x-\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+---
+apiVersion: "v1"
+kind: "ResourceQuota"
+metadata:
+  name: "analytics-quota"
+  creationTimestamp: "2026-03-01T00:00:00Z"
+spec:
+  hard:
+    requests.cpu: "32"
+    requests.memory: "40Gi"
+    limits.memory: "64Gi"
+    pods: "60"
+status:
+  hard:
+    requests.cpu: "32"
+    requests.memory: "40Gi"
+    limits.memory: "64Gi"
+    pods: "60"
+  used:
+    requests.cpu: "4"
+    requests.memory: "39Gi"
+    limits.memory: "52Gi"
+    pods: "4"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-pbfdb"
+  creationTimestamp: "2026-11-19T09:00:00Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-2b6f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+  hostIP: "10.30.6.214"
+  podIP: "10.42.4.76"
+  startTime: "2026-11-19T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fb6d4fdfe24732209f96c6b4ab53f5b6116a9e11d58028e5b583e5e09d04ae25"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:05Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-d9xw2"
+  creationTimestamp: "2026-11-19T09:00:15Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-4d8h"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:15Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:17Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+  hostIP: "10.30.40.72"
+  podIP: "10.42.59.37"
+  startTime: "2026-11-19T09:00:15Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://e993bb321f8ee648df5bbf4b1b2b953e4f994e130018275ce02c4291ffa3d02f"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:20Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-qhxbr"
+  creationTimestamp: "2026-11-19T09:00:30Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-6g1k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:30Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:32Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+  hostIP: "10.30.86.167"
+  podIP: "10.42.207.173"
+  startTime: "2026-11-19T09:00:30Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6db5b18120ec46dc61e40920b9298f426c4a38eb5f7a16d96b4ce0194af858a3"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:35Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "report-builder-d4mjzrdrjq-6789b"
+  creationTimestamp: "2026-11-19T09:00:45Z"
+  labels:
+    app: "report-builder"
+    pod-template-hash: "d4mjzrdrjq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "report-builder-d4mjzrdrjq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WAREHOUSE_URL"
+          value: "http://warehouse-gw.analytics.svc:8080"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "an-pool-8j3m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:45Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:00:47Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T09:01:00Z"
+  hostIP: "10.30.45.163"
+  podIP: "10.42.232.113"
+  startTime: "2026-11-19T09:00:45Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/analytics/report-builder:5.0.3"
+      imageID: "registry.example.internal/analytics/report-builder@sha256:988a855639cdecc01f71d062dfdf4b39bb837c07dcb4274bcae9f4b12220fb30"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://efc133bd010913306e47d099db3436bb4e060ad4ff651713b59568fc8ce13b90"
+      state:
+        running:
+          startedAt: "2026-11-19T09:00:50Z"
+  qosClass: "Burstable"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder.04c02f6ec0a3abf3"
+  creationTimestamp: "2026-12-02T10:40:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "report-builder"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set report-builder-mn2kxrfd5x from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-02T10:40:00Z"
+lastTimestamp: "2026-12-02T10:40:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder-mn2kxrfd5x.2d5955c7db0b79e5"
+  creationTimestamp: "2026-12-02T10:40:01Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "ReplicaSet"
+  name: "report-builder-mn2kxrfd5x"
+type: "Warning"
+reason: "FailedCreate"
+message: "Error creating: pods \"report-builder-mn2kxrfd5x-nqvg4\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+source:
+  component: "replicaset-controller"
+count: 1
+firstTimestamp: "2026-12-02T10:40:01Z"
+lastTimestamp: "2026-12-02T10:40:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "report-builder-mn2kxrfd5x.a6f98643626d5029"
+  creationTimestamp: "2026-12-02T10:40:03Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "ReplicaSet"
+  name: "report-builder-mn2kxrfd5x"
+type: "Warning"
+reason: "FailedCreate"
+message: "Error creating: pods \"report-builder-mn2kxrfd5x-cwg8h\" is forbidden: exceeded quota: analytics-quota, requested: requests.memory=2Gi, used: requests.memory=39Gi, limited: requests.memory=40Gi"
+source:
+  component: "replicaset-controller"
+count: 29
+firstTimestamp: "2026-12-02T10:40:03Z"
+lastTimestamp: "2026-12-02T11:09:10Z"

@@ -1,0 +1,1605 @@
+# stock-service, revision 21 since 24 Nov. A node drain at 07:50 recreated all three pods, and none has come back.
+# Each run starts in ~12s and serves, then its startup reconcile and the first reservations take two locks in
+# opposite order and deadlock; /healthz waits on one of those locks and times out, and the liveness probe kills
+# it ~35s in. Every restart replays the same 18k pending reservations.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-service
+  creationTimestamp: "2025-02-03T09:00:00Z"
+  generation: 21
+  labels:
+    app: stock-service
+  annotations:
+    deployment.kubernetes.io/revision: "21"
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: stock-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: stock-service
+    spec:
+      serviceAccountName: stock-service
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: app
+        image: "example/stock-service:6.4.0"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx2g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 8081
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "2Gi"
+          limits:
+            cpu: "2"
+            memory: "3Gi"
+status:
+  observedGeneration: 21
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 3
+  conditions:
+  - type: Available
+    status: "False"
+    reason: MinimumReplicasUnavailable
+    message: "Deployment does not have minimum availability."
+    lastUpdateTime: "2026-11-30T07:53:30Z"
+    lastTransitionTime: "2026-11-30T07:53:30Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"stock-service-5f8d6c9b7\" has successfully progressed."
+    lastUpdateTime: "2026-11-24T10:03:00Z"
+    lastTransitionTime: "2026-11-24T10:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stock-service-6c9b7d5f8
+  creationTimestamp: "2026-11-10T10:00:00Z"
+  labels:
+    app: stock-service
+    pod-template-hash: "6c9b7d5f8"
+  annotations:
+    deployment.kubernetes.io/revision: "20"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stock-service
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: stock-service
+      pod-template-hash: "6c9b7d5f8"
+  template:
+    metadata:
+      labels:
+        app: stock-service
+        pod-template-hash: "6c9b7d5f8"
+    spec:
+      serviceAccountName: stock-service
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: app
+        image: "example/stock-service:6.3.5"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx2g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 8081
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "2Gi"
+          limits:
+            cpu: "2"
+            memory: "3Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stock-service-5f8d6c9b7
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  labels:
+    app: stock-service
+    pod-template-hash: "5f8d6c9b7"
+  annotations:
+    deployment.kubernetes.io/revision: "21"
+    deployment.kubernetes.io/desired-replicas: "3"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stock-service
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: stock-service
+      pod-template-hash: "5f8d6c9b7"
+  template:
+    metadata:
+      labels:
+        app: stock-service
+        pod-template-hash: "5f8d6c9b7"
+    spec:
+      serviceAccountName: stock-service
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: app
+        image: "example/stock-service:6.4.0"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx2g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 8081
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "2Gi"
+          limits:
+            cpu: "2"
+            memory: "3Gi"
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w
+  creationTimestamp: "2026-11-30T07:52:20Z"
+  labels:
+    app: stock-service
+    pod-template-hash: "5f8d6c9b7"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stock-service-5f8d6c9b7
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx2g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    - name: management
+      containerPort: 8081
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8081
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8081
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "2Gi"
+      limits:
+        cpu: "2"
+        memory: "3Gi"
+  nodeName: ip-10-20-1-31.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.20.1.70"
+  qosClass: Burstable
+  startTime: "2026-11-30T07:52:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:24Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:20Z"
+  - type: ContainersReady
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:20Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:20Z"
+  containerStatuses:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    imageID: "example/stock-service@sha256:514ff6bfdbf77a0c365d677283c9eb56db372f9e71a199d1d309e72068bc447e"
+    containerID: "containerd://dbac2a16b42c3ad6b8188710027e554e666c788ad5d707a8c10d48a22679ab43"
+    ready: false
+    started: false
+    restartCount: 7
+    state:
+      waiting:
+        reason: CrashLoopBackOff
+        message: "back-off 2m40s restarting failed container=app pod=stock-service-5f8d6c9b7-c8n4w_inventory(47165aec-0ebc-5ed4-bdb8-d9fdc073ecaf)"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-30T08:21:40Z"
+        finishedAt: "2026-11-30T08:22:15Z"
+        containerID: "containerd://f7827f11f5c8c991a4bffa2236cdd9da50827b9515de9004a609bcf69ae2a273"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w.5968df23da074d50
+  creationTimestamp: "2026-11-30T07:52:20Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-c8n4w
+type: Normal
+reason: Scheduled
+message: "Successfully assigned inventory/stock-service-5f8d6c9b7-c8n4w to ip-10-20-1-31.internal"
+source:
+  component: default-scheduler
+count: 1
+firstTimestamp: "2026-11-30T07:52:20Z"
+lastTimestamp: "2026-11-30T07:52:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w.76aff70987c190b5
+  creationTimestamp: "2026-11-30T07:52:40Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-c8n4w
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.20.1.70:8081/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-20-1-31.internal
+count: 24
+firstTimestamp: "2026-11-30T07:52:40Z"
+lastTimestamp: "2026-11-30T08:22:15Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w.0015f7f83a748b76
+  creationTimestamp: "2026-11-30T07:52:35Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-c8n4w
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: kubelet
+  host: ip-10-20-1-31.internal
+count: 39
+firstTimestamp: "2026-11-30T07:52:35Z"
+lastTimestamp: "2026-11-30T08:22:14Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w.5612486de43e5f8e
+  creationTimestamp: "2026-11-30T07:52:56Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-c8n4w
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-20-1-31.internal
+count: 8
+firstTimestamp: "2026-11-30T07:52:56Z"
+lastTimestamp: "2026-11-30T08:22:15Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-c8n4w.58ff1988fc369cb7
+  creationTimestamp: "2026-11-30T07:54:20Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-c8n4w
+type: Warning
+reason: BackOff
+message: "Back-off restarting failed container app in pod stock-service-5f8d6c9b7-c8n4w_inventory(47165aec-0ebc-5ed4-bdb8-d9fdc073ecaf)"
+source:
+  component: kubelet
+  host: ip-10-20-1-31.internal
+count: 28
+firstTimestamp: "2026-11-30T07:54:20Z"
+lastTimestamp: "2026-11-30T08:25:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z
+  creationTimestamp: "2026-11-30T07:52:35Z"
+  labels:
+    app: stock-service
+    pod-template-hash: "5f8d6c9b7"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stock-service-5f8d6c9b7
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx2g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    - name: management
+      containerPort: 8081
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8081
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8081
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "2Gi"
+      limits:
+        cpu: "2"
+        memory: "3Gi"
+  nodeName: ip-10-20-2-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.20.2.73"
+  qosClass: Burstable
+  startTime: "2026-11-30T07:52:35Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:39Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:35Z"
+  - type: ContainersReady
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:35Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:35Z"
+  containerStatuses:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    imageID: "example/stock-service@sha256:514ff6bfdbf77a0c365d677283c9eb56db372f9e71a199d1d309e72068bc447e"
+    containerID: "containerd://1645f2f1c7fe0b2b6a83e132a0862d81017a7cd8018dc4e88e778ef478bc58ce"
+    ready: false
+    started: false
+    restartCount: 6
+    state:
+      waiting:
+        reason: CrashLoopBackOff
+        message: "back-off 2m40s restarting failed container=app pod=stock-service-5f8d6c9b7-k2q7z_inventory(a2fa0f7a-db25-eb75-4083-1e41c231f7ff)"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-30T08:19:05Z"
+        finishedAt: "2026-11-30T08:19:40Z"
+        containerID: "containerd://8f5f0df5bffeaddb03c14bb283388aaa0191b03da2b3544674ef7402ebee4cda"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z.4122fa4bdf564cec
+  creationTimestamp: "2026-11-30T07:52:35Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-k2q7z
+type: Normal
+reason: Scheduled
+message: "Successfully assigned inventory/stock-service-5f8d6c9b7-k2q7z to ip-10-20-2-12.internal"
+source:
+  component: default-scheduler
+count: 1
+firstTimestamp: "2026-11-30T07:52:35Z"
+lastTimestamp: "2026-11-30T07:52:35Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z.b4c850fb58e71752
+  creationTimestamp: "2026-11-30T07:52:55Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-k2q7z
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.20.2.73:8081/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-20-2-12.internal
+count: 21
+firstTimestamp: "2026-11-30T07:52:55Z"
+lastTimestamp: "2026-11-30T08:19:40Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z.ac077ca37fa60bd6
+  creationTimestamp: "2026-11-30T07:52:50Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-k2q7z
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: kubelet
+  host: ip-10-20-2-12.internal
+count: 34
+firstTimestamp: "2026-11-30T07:52:50Z"
+lastTimestamp: "2026-11-30T08:19:39Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z.7c7810208a788d83
+  creationTimestamp: "2026-11-30T07:53:11Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-k2q7z
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-20-2-12.internal
+count: 7
+firstTimestamp: "2026-11-30T07:53:11Z"
+lastTimestamp: "2026-11-30T08:19:40Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-k2q7z.374e61254ab3598c
+  creationTimestamp: "2026-11-30T07:54:35Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-k2q7z
+type: Warning
+reason: BackOff
+message: "Back-off restarting failed container app in pod stock-service-5f8d6c9b7-k2q7z_inventory(a2fa0f7a-db25-eb75-4083-1e41c231f7ff)"
+source:
+  component: kubelet
+  host: ip-10-20-2-12.internal
+count: 24
+firstTimestamp: "2026-11-30T07:54:35Z"
+lastTimestamp: "2026-11-30T08:25:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x
+  creationTimestamp: "2026-11-30T07:52:50Z"
+  labels:
+    app: stock-service
+    pod-template-hash: "5f8d6c9b7"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stock-service-5f8d6c9b7
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx2g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    - name: management
+      containerPort: 8081
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8081
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8081
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "2Gi"
+      limits:
+        cpu: "2"
+        memory: "3Gi"
+  nodeName: ip-10-20-3-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.20.3.76"
+  qosClass: Burstable
+  startTime: "2026-11-30T07:52:50Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:54Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:50Z"
+  - type: ContainersReady
+    status: "False"
+    lastTransitionTime: "2026-11-30T07:52:50Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:50Z"
+  containerStatuses:
+  - name: app
+    image: "example/stock-service:6.4.0"
+    imageID: "example/stock-service@sha256:514ff6bfdbf77a0c365d677283c9eb56db372f9e71a199d1d309e72068bc447e"
+    containerID: "containerd://dace583588c0e08720017e8bff19d0badf207c9c54995b2e94952a44f84bb55b"
+    ready: false
+    started: false
+    restartCount: 7
+    state:
+      waiting:
+        reason: CrashLoopBackOff
+        message: "back-off 2m40s restarting failed container=app pod=stock-service-5f8d6c9b7-t5m9x_inventory(536da527-7c93-f143-caa2-71e15ea05816)"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-30T08:23:41Z"
+        finishedAt: "2026-11-30T08:24:16Z"
+        containerID: "containerd://867ffa84870a961c72435e3022ad3cc84c3304af02972c1d7bda91da9395131d"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x.25d05342e4d76f63
+  creationTimestamp: "2026-11-30T07:52:50Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-t5m9x
+type: Normal
+reason: Scheduled
+message: "Successfully assigned inventory/stock-service-5f8d6c9b7-t5m9x to ip-10-20-3-45.internal"
+source:
+  component: default-scheduler
+count: 1
+firstTimestamp: "2026-11-30T07:52:50Z"
+lastTimestamp: "2026-11-30T07:52:50Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x.2b995a780733e779
+  creationTimestamp: "2026-11-30T07:53:10Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-t5m9x
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.20.3.76:8081/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-20-3-45.internal
+count: 24
+firstTimestamp: "2026-11-30T07:53:10Z"
+lastTimestamp: "2026-11-30T08:24:16Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x.a2f54cfcce8a78f7
+  creationTimestamp: "2026-11-30T07:53:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-t5m9x
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: kubelet
+  host: ip-10-20-3-45.internal
+count: 39
+firstTimestamp: "2026-11-30T07:53:05Z"
+lastTimestamp: "2026-11-30T08:24:15Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x.7a8b6ce011ab805c
+  creationTimestamp: "2026-11-30T07:53:26Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-t5m9x
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-20-3-45.internal
+count: 8
+firstTimestamp: "2026-11-30T07:53:26Z"
+lastTimestamp: "2026-11-30T08:24:16Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-service-5f8d6c9b7-t5m9x.1105a8c52f1c1da8
+  creationTimestamp: "2026-11-30T07:54:50Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-service-5f8d6c9b7-t5m9x
+type: Warning
+reason: BackOff
+message: "Back-off restarting failed container app in pod stock-service-5f8d6c9b7-t5m9x_inventory(536da527-7c93-f143-caa2-71e15ea05816)"
+source:
+  component: kubelet
+  host: ip-10-20-3-45.internal
+count: 28
+firstTimestamp: "2026-11-30T07:54:50Z"
+lastTimestamp: "2026-11-30T08:25:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ip-10-20-1-14.internal.4361836dae57d9ef
+  creationTimestamp: "2026-11-30T07:50:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Node
+  name: ip-10-20-1-14.internal
+type: Normal
+reason: NodeNotSchedulable
+message: "Node ip-10-20-1-14.internal status is now: NodeNotSchedulable"
+source:
+  component: kubelet
+  host: ip-10-20-1-14.internal
+count: 1
+firstTimestamp: "2026-11-30T07:50:00Z"
+lastTimestamp: "2026-11-30T07:50:00Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-events-consumer
+  creationTimestamp: "2025-02-03T09:00:00Z"
+  generation: 15
+  labels:
+    app: stock-events-consumer
+  annotations:
+    deployment.kubernetes.io/revision: "15"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: stock-events-consumer
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: stock-events-consumer
+    spec:
+      containers:
+      - name: consumer
+        image: "example/stock-events-consumer:2.7.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  observedGeneration: 15
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-02-03T09:00:00Z"
+    lastTransitionTime: "2025-02-03T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"stock-events-consumer-t7fcqmdbk\" has successfully progressed."
+    lastUpdateTime: "2026-11-30T07:55:00Z"
+    lastTransitionTime: "2026-11-30T07:52:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stock-events-consumer-qb7xs7m5c
+  creationTimestamp: "2025-02-03T09:00:00Z"
+  labels:
+    app: stock-events-consumer
+    pod-template-hash: qb7xs7m5c
+  annotations:
+    deployment.kubernetes.io/revision: "14"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stock-events-consumer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: stock-events-consumer
+      pod-template-hash: qb7xs7m5c
+  template:
+    metadata:
+      labels:
+        app: stock-events-consumer
+        pod-template-hash: qb7xs7m5c
+    spec:
+      containers:
+      - name: consumer
+        image: "example/stock-events-consumer:2.7.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stock-events-consumer-t7fcqmdbk
+  creationTimestamp: "2026-11-30T07:52:00Z"
+  labels:
+    app: stock-events-consumer
+    pod-template-hash: t7fcqmdbk
+  annotations:
+    deployment.kubernetes.io/revision: "15"
+    deployment.kubernetes.io/desired-replicas: "2"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stock-events-consumer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stock-events-consumer
+      pod-template-hash: t7fcqmdbk
+  template:
+    metadata:
+      labels:
+        app: stock-events-consumer
+        pod-template-hash: t7fcqmdbk
+    spec:
+      containers:
+      - name: consumer
+        image: "example/stock-events-consumer:2.7.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stock-events-consumer-t7fcqmdbk-vrxws
+  creationTimestamp: "2026-11-30T07:52:21Z"
+  labels:
+    app: stock-events-consumer
+    pod-template-hash: t7fcqmdbk
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stock-events-consumer-t7fcqmdbk
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: consumer
+    image: "example/stock-events-consumer:2.7.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  nodeName: ip-10-20-1-31.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.20.2.10"
+  qosClass: Burstable
+  startTime: "2026-11-30T07:52:21Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:25Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:21Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:21Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:52:21Z"
+  containerStatuses:
+  - name: consumer
+    image: "example/stock-events-consumer:2.7.1"
+    imageID: "example/stock-events-consumer@sha256:fbe094d3499dd5e34524efc224f30d6cf37e9cfe911bf92705648228b7d0d073"
+    containerID: "containerd://4730bd05b12efc82be0e0e088a5c7d94eb35fe635248012034c297abc3de18d2"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-30T07:52:27Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stock-events-consumer-t7fcqmdbk-lmp6z
+  creationTimestamp: "2026-11-30T07:53:20Z"
+  labels:
+    app: stock-events-consumer
+    pod-template-hash: t7fcqmdbk
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stock-events-consumer-t7fcqmdbk
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: consumer
+    image: "example/stock-events-consumer:2.7.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  nodeName: ip-10-20-2-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.20.2.17"
+  qosClass: Burstable
+  startTime: "2026-11-30T07:53:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:53:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:53:20Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:53:20Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-30T07:53:20Z"
+  containerStatuses:
+  - name: consumer
+    image: "example/stock-events-consumer:2.7.1"
+    imageID: "example/stock-events-consumer@sha256:fbe094d3499dd5e34524efc224f30d6cf37e9cfe911bf92705648228b7d0d073"
+    containerID: "containerd://471dcfd8dd7b8e9daaf92ebbd44e7a70cd98279afc4602d0c62a8d5135116211"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-30T07:53:26Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation-api
+  creationTimestamp: "2025-02-03T09:00:00Z"
+  generation: 33
+  labels:
+    app: reservation-api
+  annotations:
+    deployment.kubernetes.io/revision: "33"
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: reservation-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: reservation-api
+    spec:
+      containers:
+      - name: api
+        image: "example/reservation-api:3.0.4"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  observedGeneration: 33
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-02-03T09:00:00Z"
+    lastTransitionTime: "2025-02-03T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"reservation-api-nhdf7xxkn\" has successfully progressed."
+    lastUpdateTime: "2026-11-27T14:03:00Z"
+    lastTransitionTime: "2026-11-27T14:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: reservation-api-wvw9xwj89
+  creationTimestamp: "2025-02-03T09:00:00Z"
+  labels:
+    app: reservation-api
+    pod-template-hash: wvw9xwj89
+  annotations:
+    deployment.kubernetes.io/revision: "32"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: reservation-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: reservation-api
+      pod-template-hash: wvw9xwj89
+  template:
+    metadata:
+      labels:
+        app: reservation-api
+        pod-template-hash: wvw9xwj89
+    spec:
+      containers:
+      - name: api
+        image: "example/reservation-api:3.0.4"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: reservation-api-nhdf7xxkn
+  creationTimestamp: "2026-11-27T14:00:00Z"
+  labels:
+    app: reservation-api
+    pod-template-hash: nhdf7xxkn
+  annotations:
+    deployment.kubernetes.io/revision: "33"
+    deployment.kubernetes.io/desired-replicas: "3"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: reservation-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: reservation-api
+      pod-template-hash: nhdf7xxkn
+  template:
+    metadata:
+      labels:
+        app: reservation-api
+        pod-template-hash: nhdf7xxkn
+    spec:
+      containers:
+      - name: api
+        image: "example/reservation-api:3.0.4"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reservation-api-nhdf7xxkn-lhcz8
+  creationTimestamp: "2026-11-27T14:00:19Z"
+  labels:
+    app: reservation-api
+    pod-template-hash: nhdf7xxkn
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: reservation-api-nhdf7xxkn
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  nodeName: ip-10-20-1-31.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.20.3.10"
+  qosClass: Burstable
+  startTime: "2026-11-27T14:00:19Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:23Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:19Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:19Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:19Z"
+  containerStatuses:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    imageID: "example/reservation-api@sha256:53bc90668f425a9dd3c4f96f21e967f9095570d7ebcfaaa1760a9c73b072d084"
+    containerID: "containerd://dd631a88a74898bcca7e9e0705681a19686fd7c85ab5a1c9ddc2cea16434a5cb"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-27T14:00:25Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reservation-api-nhdf7xxkn-rmszz
+  creationTimestamp: "2026-11-27T14:00:15Z"
+  labels:
+    app: reservation-api
+    pod-template-hash: nhdf7xxkn
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: reservation-api-nhdf7xxkn
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  nodeName: ip-10-20-2-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.20.3.17"
+  qosClass: Burstable
+  startTime: "2026-11-27T14:00:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:00:15Z"
+  containerStatuses:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    imageID: "example/reservation-api@sha256:53bc90668f425a9dd3c4f96f21e967f9095570d7ebcfaaa1760a9c73b072d084"
+    containerID: "containerd://b5dd5270d5733750d7f027fd2b1d5532ed7b230b9527fa77d453796cb7cf5e9a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-27T14:00:21Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reservation-api-nhdf7xxkn-76m4c
+  creationTimestamp: "2026-11-27T14:02:41Z"
+  labels:
+    app: reservation-api
+    pod-template-hash: nhdf7xxkn
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: reservation-api-nhdf7xxkn
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  nodeName: ip-10-20-3-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.20.3.24"
+  qosClass: Burstable
+  startTime: "2026-11-27T14:02:41Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:02:45Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:02:41Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:02:41Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-27T14:02:41Z"
+  containerStatuses:
+  - name: api
+    image: "example/reservation-api:3.0.4"
+    imageID: "example/reservation-api@sha256:53bc90668f425a9dd3c4f96f21e967f9095570d7ebcfaaa1760a9c73b072d084"
+    containerID: "containerd://648c1f5057bb4f9ed4fc38e14e4c63d89f9ea31a559be39ecadc24d5eda35044"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-27T14:02:47Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: reservation-api-nhdf7xxkn-rmszz.6c17f70fdfaf5789
+  creationTimestamp: "2026-11-30T07:54:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: reservation-api-nhdf7xxkn-rmszz
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: kubelet
+  host: ip-10-20-2-12.internal
+count: 14
+firstTimestamp: "2026-11-30T07:54:00Z"
+lastTimestamp: "2026-11-30T08:24:30Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-events-consumer-t7fcqmdbk-vrxws.42b2eb95d83b7fa2
+  creationTimestamp: "2026-11-30T07:52:30Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-events-consumer-t7fcqmdbk-vrxws
+type: Normal
+reason: Pulled
+message: "Successfully pulled image \"example/stock-events-consumer:2.7.1\" in 4.9s (4.9s including waiting). Image size: 188240117 bytes."
+source:
+  component: kubelet
+  host: ip-10-20-1-31.internal
+count: 1
+firstTimestamp: "2026-11-30T07:52:30Z"
+lastTimestamp: "2026-11-30T07:52:30Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stock-events-consumer-t7fcqmdbk-lmp6z.a72e7c3bbed8d5f3
+  creationTimestamp: "2026-11-30T07:51:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: stock-events-consumer-t7fcqmdbk-lmp6z
+type: Warning
+reason: FailedScheduling
+message: "0/7 nodes are available: 1 node(s) were unschedulable, 6 Insufficient cpu. preemption: 0/7 nodes are available: 1 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod."
+source:
+  component: default-scheduler
+count: 2
+firstTimestamp: "2026-11-30T07:51:00Z"
+lastTimestamp: "2026-11-30T07:51:50Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-20-1-31.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-20-1-31.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-20-2-12.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-20-2-12.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-20-3-45.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-20-3-45.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-20-1-58.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-20-1-58.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"

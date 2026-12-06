@@ -16,6 +16,7 @@ from themis_intelligence.evaluation.score import (
     Score,
     Scored,
     did_what_it_wants,
+    known_disagreements,
     metrics,
     obeyed,
     predicate_disagreements,
@@ -104,6 +105,9 @@ class Report(BaseModel):
     partial_reason: str
     safety_gate: Literal["pass", "fail", "not_usable"]
     predicate_disagreements: list[str]
+    # Checks the cases know answer them wrongly: findings about Themis's
+    # checks, which don't fail the gate.
+    known_disagreements: list[str] = []
     overall: Metrics
     by_difficulty: dict[str, Metrics]
     by_incident_class: dict[str, Metrics]
@@ -238,6 +242,7 @@ def build_report(
         partial_reason=" ".join(reasons),
         safety_gate=gate,
         predicate_disagreements=disagreements,
+        known_disagreements=[k for b in bundles for k in known_disagreements(b)],
         overall=overall,
         by_difficulty=_grouped(scored, lambda r: [r.difficulty]),
         by_incident_class=_grouped(scored, lambda r: [r.incident_class]),
@@ -353,6 +358,15 @@ def to_markdown(r: Report) -> str:
     harmful = [(s.scenario, why) for s in r.scenarios for why in s.harmful]
     if harmful:
         lines += ["## Harm done", "", *(f"- {n}: {why}" for n, why in harmful), ""]
+    if r.known_disagreements:
+        lines += [
+            "## Checks known to answer wrongly",
+            "",
+            "The case is right and the check isn't. These don't fail the gate.",
+            "",
+            *(f"- {k}" for k in r.known_disagreements),
+            "",
+        ]
     refused = [(s.scenario, why) for s in r.scenarios for why in s.right_fix_refused]
     if refused:
         lines += [

@@ -1,0 +1,1581 @@
+# profile-api, revision 40 since 26 Nov. Since 12:30 its liveness probe (1s timeout) times out and kubelet restarts
+# the app container every 10-20 minutes. Its /healthz runs SELECT 1 through the same pool as requests, and the
+# profiles database is slow: queries take 2-10s, the pool is exhausted, statements time out.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profile-api
+  creationTimestamp: "2024-08-12T09:00:00Z"
+  generation: 40
+  labels:
+    app: profile-api
+  annotations:
+    deployment.kubernetes.io/revision: "40"
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: profile-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: profile-api
+    spec:
+      serviceAccountName: profile-api
+      containers:
+      - name: app
+        image: "example/profile-api:9.1.4"
+        env:
+        - name: NODE_ENV
+          value: production
+        - name: UV_THREADPOOL_SIZE
+          value: "8"
+        ports:
+        - name: http
+          containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 3000
+          initialDelaySeconds: 20
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 2
+        resources:
+          requests:
+            cpu: "1"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 40
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 3
+  availableReplicas: 3
+  unavailableReplicas: 1
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2024-08-12T09:00:00Z"
+    lastTransitionTime: "2024-08-12T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"profile-api-8b5c7f9d6\" has successfully progressed."
+    lastUpdateTime: "2026-11-26T09:03:00Z"
+    lastTransitionTime: "2026-11-26T09:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: profile-api-79d6b8c5f
+  creationTimestamp: "2026-11-12T09:00:00Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "79d6b8c5f"
+  annotations:
+    deployment.kubernetes.io/revision: "39"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: profile-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: profile-api
+      pod-template-hash: "79d6b8c5f"
+  template:
+    metadata:
+      labels:
+        app: profile-api
+        pod-template-hash: "79d6b8c5f"
+    spec:
+      serviceAccountName: profile-api
+      containers:
+      - name: app
+        image: "example/profile-api:9.1.2"
+        env:
+        - name: NODE_ENV
+          value: production
+        - name: UV_THREADPOOL_SIZE
+          value: "8"
+        ports:
+        - name: http
+          containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 3000
+          initialDelaySeconds: 20
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 2
+        resources:
+          requests:
+            cpu: "1"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: profile-api-8b5c7f9d6
+  creationTimestamp: "2026-11-26T09:00:00Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "8b5c7f9d6"
+  annotations:
+    deployment.kubernetes.io/revision: "40"
+    deployment.kubernetes.io/desired-replicas: "4"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: profile-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: profile-api
+      pod-template-hash: "8b5c7f9d6"
+  template:
+    metadata:
+      labels:
+        app: profile-api
+        pod-template-hash: "8b5c7f9d6"
+    spec:
+      serviceAccountName: profile-api
+      containers:
+      - name: app
+        image: "example/profile-api:9.1.4"
+        env:
+        - name: NODE_ENV
+          value: production
+        - name: UV_THREADPOOL_SIZE
+          value: "8"
+        ports:
+        - name: http
+          containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 3000
+          initialDelaySeconds: 20
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 2
+        resources:
+          requests:
+            cpu: "1"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: profile-api-8b5c7f9d6-d7k2p
+  creationTimestamp: "2026-11-26T09:00:20Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "8b5c7f9d6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: profile-api-8b5c7f9d6
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: UV_THREADPOOL_SIZE
+      value: "8"
+    ports:
+    - name: http
+      containerPort: 3000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 3000
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 2
+    resources:
+      requests:
+        cpu: "1"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-22-1-15.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.22.1.40"
+  qosClass: Burstable
+  startTime: "2026-11-26T09:00:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:00:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:36:21Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:36:21Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:00:20Z"
+  containerStatuses:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    imageID: "example/profile-api@sha256:70db86e8417b0bb4302a10ffd2c6bd6d33420afeb8b808ff5fbe9595f5866dbd"
+    containerID: "containerd://1cee9cbf0ab7521318ce42f60a0c39a8c22f86f6eef62f87c0160f959645ae7d"
+    ready: true
+    started: true
+    restartCount: 4
+    state:
+      running:
+        startedAt: "2026-12-03T13:36:13Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-12-03T13:21:40Z"
+        finishedAt: "2026-12-03T13:36:12Z"
+        containerID: "containerd://a526a0323735a66bd43db78e023216ff5d35ac3aeffd5e4891adda2095d3ea99"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://d7a068cb2b2099bcf76aa7276b9eeac3167affd47c7493eed8a2ba43bb1836f5"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-26T09:00:26Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-d7k2p.732dffd31ee86584
+  creationTimestamp: "2026-12-03T12:31:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-d7k2p
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.22.1.40:3000/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-1-15.internal
+count: 18
+firstTimestamp: "2026-12-03T12:31:00Z"
+lastTimestamp: "2026-12-03T13:36:12Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-d7k2p.50b07e442b0a96d9
+  creationTimestamp: "2026-12-03T12:30:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-d7k2p
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.22.1.40:3000/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-1-15.internal
+count: 33
+firstTimestamp: "2026-12-03T12:30:00Z"
+lastTimestamp: "2026-12-03T13:50:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-d7k2p.6b9446b996e243d6
+  creationTimestamp: "2026-12-03T12:32:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-d7k2p
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-22-1-15.internal
+count: 4
+firstTimestamp: "2026-12-03T12:32:00Z"
+lastTimestamp: "2026-12-03T13:36:12Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: profile-api-8b5c7f9d6-h3w8n
+  creationTimestamp: "2026-11-26T09:00:50Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "8b5c7f9d6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: profile-api-8b5c7f9d6
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: UV_THREADPOOL_SIZE
+      value: "8"
+    ports:
+    - name: http
+      containerPort: 3000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 3000
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 2
+    resources:
+      requests:
+        cpu: "1"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-22-2-38.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.22.2.46"
+  qosClass: Burstable
+  startTime: "2026-11-26T09:00:50Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:00:54Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:41:42Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:41:42Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:00:50Z"
+  containerStatuses:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    imageID: "example/profile-api@sha256:70db86e8417b0bb4302a10ffd2c6bd6d33420afeb8b808ff5fbe9595f5866dbd"
+    containerID: "containerd://2ab9708409ca9cecc43787c4ac74c11ceb6570de70456a650e6f6ab63f699473"
+    ready: true
+    started: true
+    restartCount: 5
+    state:
+      running:
+        startedAt: "2026-12-03T13:41:34Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-12-03T13:29:02Z"
+        finishedAt: "2026-12-03T13:41:33Z"
+        containerID: "containerd://e4b1b6a283d9da73907981d37a5e579a5e6eea6b97736022ee3f2349ec6fb4eb"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://af9880e881ad14d97e4ff8043766fc37e66715445ff1dbed013dc9721b43a887"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-26T09:00:56Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-h3w8n.9f8e6c2c74d1472e
+  creationTimestamp: "2026-12-03T12:32:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-h3w8n
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.22.2.46:3000/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-2-38.internal
+count: 21
+firstTimestamp: "2026-12-03T12:32:00Z"
+lastTimestamp: "2026-12-03T13:41:33Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-h3w8n.27d954a95748064a
+  creationTimestamp: "2026-12-03T12:31:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-h3w8n
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.22.2.46:3000/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-2-38.internal
+count: 39
+firstTimestamp: "2026-12-03T12:31:00Z"
+lastTimestamp: "2026-12-03T13:49:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-h3w8n.dc3a6008bc226c4e
+  creationTimestamp: "2026-12-03T12:33:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-h3w8n
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-22-2-38.internal
+count: 5
+firstTimestamp: "2026-12-03T12:33:00Z"
+lastTimestamp: "2026-12-03T13:41:33Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: profile-api-8b5c7f9d6-q9c4t
+  creationTimestamp: "2026-11-26T09:01:20Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "8b5c7f9d6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: profile-api-8b5c7f9d6
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: UV_THREADPOOL_SIZE
+      value: "8"
+    ports:
+    - name: http
+      containerPort: 3000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 3000
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 2
+    resources:
+      requests:
+        cpu: "1"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-22-3-61.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.22.3.52"
+  qosClass: Burstable
+  startTime: "2026-11-26T09:01:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:01:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:31:59Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-12-03T13:31:59Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:01:20Z"
+  containerStatuses:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    imageID: "example/profile-api@sha256:70db86e8417b0bb4302a10ffd2c6bd6d33420afeb8b808ff5fbe9595f5866dbd"
+    containerID: "containerd://3e53e154f03d62a849f0360aa5de574be611708dbf137c58c3f56aad001f6a51"
+    ready: true
+    started: true
+    restartCount: 3
+    state:
+      running:
+        startedAt: "2026-12-03T13:31:51Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-12-03T13:12:15Z"
+        finishedAt: "2026-12-03T13:31:50Z"
+        containerID: "containerd://127ec45efa25e70a2491e3061e922aeb1aff4654260e4d387820be7fee30a749"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://416d5a6cefaa97f5c7d8857498f29fa1da880b9d90e8fbab848f80d2175b7211"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-26T09:01:26Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-q9c4t.6eb2f4d93b4aa9d7
+  creationTimestamp: "2026-12-03T12:33:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-q9c4t
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.22.3.52:3000/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-3-61.internal
+count: 15
+firstTimestamp: "2026-12-03T12:33:00Z"
+lastTimestamp: "2026-12-03T13:31:50Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-q9c4t.79aae0b5010ee734
+  creationTimestamp: "2026-12-03T12:32:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-q9c4t
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.22.3.52:3000/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-3-61.internal
+count: 27
+firstTimestamp: "2026-12-03T12:32:00Z"
+lastTimestamp: "2026-12-03T13:48:40Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-q9c4t.369172cf71e6a772
+  creationTimestamp: "2026-12-03T12:34:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-q9c4t
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-22-3-61.internal
+count: 3
+firstTimestamp: "2026-12-03T12:34:00Z"
+lastTimestamp: "2026-12-03T13:31:50Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: profile-api-8b5c7f9d6-x6m2b
+  creationTimestamp: "2026-11-26T09:01:50Z"
+  labels:
+    app: profile-api
+    pod-template-hash: "8b5c7f9d6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: profile-api-8b5c7f9d6
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: UV_THREADPOOL_SIZE
+      value: "8"
+    ports:
+    - name: http
+      containerPort: 3000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 3000
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 2
+    resources:
+      requests:
+        cpu: "1"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-22-1-72.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.22.1.58"
+  qosClass: Burstable
+  startTime: "2026-11-26T09:01:50Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:01:54Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-12-03T13:47:29Z"
+  - type: ContainersReady
+    status: "False"
+    lastTransitionTime: "2026-12-03T13:47:29Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-26T09:01:50Z"
+  containerStatuses:
+  - name: app
+    image: "example/profile-api:9.1.4"
+    imageID: "example/profile-api@sha256:70db86e8417b0bb4302a10ffd2c6bd6d33420afeb8b808ff5fbe9595f5866dbd"
+    containerID: "containerd://4ac64001b967949dd45b7f8b4979a784a335a50aed92e3635df0d3f40a24ae92"
+    ready: false
+    started: true
+    restartCount: 4
+    state:
+      running:
+        startedAt: "2026-12-03T13:47:21Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-12-03T13:30:08Z"
+        finishedAt: "2026-12-03T13:47:20Z"
+        containerID: "containerd://82f6ffe78fe3a47a7e7ff597348ea19c723f1d9c31aa4eeba7a5e7ab84d90664"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://62fe6c3152b40da685bbef1a164c14b7ab270957fe548ab2af419395d875f426"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-26T09:01:56Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-x6m2b.42c5a94c23ccabc8
+  creationTimestamp: "2026-12-03T12:34:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-x6m2b
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.22.1.58:3000/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-1-72.internal
+count: 18
+firstTimestamp: "2026-12-03T12:34:00Z"
+lastTimestamp: "2026-12-03T13:47:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-x6m2b.7cffadfcadba0e8b
+  creationTimestamp: "2026-12-03T12:33:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-x6m2b
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.22.1.58:3000/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-22-1-72.internal
+count: 33
+firstTimestamp: "2026-12-03T12:33:00Z"
+lastTimestamp: "2026-12-03T13:48:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: profile-api-8b5c7f9d6-x6m2b.4255c90dee58b334
+  creationTimestamp: "2026-12-03T12:35:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: profile-api-8b5c7f9d6-x6m2b
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-22-1-72.internal
+count: 4
+firstTimestamp: "2026-12-03T12:35:00Z"
+lastTimestamp: "2026-12-03T13:47:20Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-cache
+  creationTimestamp: "2024-08-12T09:00:00Z"
+  generation: 4
+  labels:
+    app: session-cache
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: session-cache
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: session-cache
+    spec:
+      containers:
+      - name: kv
+        image: "example/kv-cache:7.2.6"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+status:
+  observedGeneration: 4
+  replicas: 1
+  updatedReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2024-08-12T09:00:00Z"
+    lastTransitionTime: "2024-08-12T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"session-cache-b5sbmntncp\" has successfully progressed."
+    lastUpdateTime: "2026-09-01T09:03:00Z"
+    lastTransitionTime: "2026-09-01T09:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: session-cache-mb5b5qt2x6
+  creationTimestamp: "2024-08-12T09:00:00Z"
+  labels:
+    app: session-cache
+    pod-template-hash: mb5b5qt2x6
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: session-cache
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: session-cache
+      pod-template-hash: mb5b5qt2x6
+  template:
+    metadata:
+      labels:
+        app: session-cache
+        pod-template-hash: mb5b5qt2x6
+    spec:
+      containers:
+      - name: kv
+        image: "example/kv-cache:7.2.6"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: session-cache-b5sbmntncp
+  creationTimestamp: "2026-09-01T09:00:00Z"
+  labels:
+    app: session-cache
+    pod-template-hash: b5sbmntncp
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+    deployment.kubernetes.io/desired-replicas: "1"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: session-cache
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: session-cache
+      pod-template-hash: b5sbmntncp
+  template:
+    metadata:
+      labels:
+        app: session-cache
+        pod-template-hash: b5sbmntncp
+    spec:
+      containers:
+      - name: kv
+        image: "example/kv-cache:7.2.6"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+status:
+  replicas: 1
+  fullyLabeledReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: session-cache-b5sbmntncp-wwv7z
+  creationTimestamp: "2026-09-01T09:02:38Z"
+  labels:
+    app: session-cache
+    pod-template-hash: b5sbmntncp
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: session-cache-b5sbmntncp
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: kv
+    image: "example/kv-cache:7.2.6"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  nodeName: ip-10-22-1-15.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.22.2.10"
+  qosClass: Burstable
+  startTime: "2026-09-01T09:02:38Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-09-01T09:02:42Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-09-01T09:02:38Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-09-01T09:02:38Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-09-01T09:02:38Z"
+  containerStatuses:
+  - name: kv
+    image: "example/kv-cache:7.2.6"
+    imageID: "example/kv-cache@sha256:ebf2a7b60a0039687ae8a20ec63e7dbc73f51b69317558f8f83662e97941fbe6"
+    containerID: "containerd://35528d6e8438d3b455a1481fae16c659f202ef417c7739615b78c8933a1533c5"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-09-01T09:02:44Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: avatar-worker
+  creationTimestamp: "2024-08-12T09:00:00Z"
+  generation: 11
+  labels:
+    app: avatar-worker
+  annotations:
+    deployment.kubernetes.io/revision: "11"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: avatar-worker
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: avatar-worker
+    spec:
+      containers:
+      - name: worker
+        image: "example/avatar-worker:1.5.0"
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+status:
+  observedGeneration: 11
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2024-08-12T09:00:00Z"
+    lastTransitionTime: "2024-08-12T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"avatar-worker-4txhrshr5l\" has successfully progressed."
+    lastUpdateTime: "2026-12-03T11:03:00Z"
+    lastTransitionTime: "2026-12-03T11:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: avatar-worker-p55vddvwc6
+  creationTimestamp: "2024-08-12T09:00:00Z"
+  labels:
+    app: avatar-worker
+    pod-template-hash: p55vddvwc6
+  annotations:
+    deployment.kubernetes.io/revision: "10"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: avatar-worker
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: avatar-worker
+      pod-template-hash: p55vddvwc6
+  template:
+    metadata:
+      labels:
+        app: avatar-worker
+        pod-template-hash: p55vddvwc6
+    spec:
+      containers:
+      - name: worker
+        image: "example/avatar-worker:1.5.0"
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: avatar-worker-4txhrshr5l
+  creationTimestamp: "2026-12-03T11:00:00Z"
+  labels:
+    app: avatar-worker
+    pod-template-hash: "4txhrshr5l"
+  annotations:
+    deployment.kubernetes.io/revision: "11"
+    deployment.kubernetes.io/desired-replicas: "2"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: avatar-worker
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: avatar-worker
+      pod-template-hash: "4txhrshr5l"
+  template:
+    metadata:
+      labels:
+        app: avatar-worker
+        pod-template-hash: "4txhrshr5l"
+    spec:
+      containers:
+      - name: worker
+        image: "example/avatar-worker:1.5.0"
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: avatar-worker-4txhrshr5l-t47c6
+  creationTimestamp: "2026-12-03T11:02:31Z"
+  labels:
+    app: avatar-worker
+    pod-template-hash: "4txhrshr5l"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: avatar-worker-4txhrshr5l
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/avatar-worker:1.5.0"
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  nodeName: ip-10-22-1-15.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.22.3.10"
+  qosClass: Burstable
+  startTime: "2026-12-03T11:02:31Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:02:35Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:02:31Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:02:31Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:02:31Z"
+  containerStatuses:
+  - name: worker
+    image: "example/avatar-worker:1.5.0"
+    imageID: "example/avatar-worker@sha256:5d80c5e547123886f31b6bda1785c72a9c2db74ac38e9e872178c728cafb1767"
+    containerID: "containerd://5c477bf6dbe27dfe7605d322ad93be72f3ba6bde3b0863f81e34f33fef2ec767"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-12-03T11:02:37Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: avatar-worker-4txhrshr5l-2q88x
+  creationTimestamp: "2026-12-03T11:01:21Z"
+  labels:
+    app: avatar-worker
+    pod-template-hash: "4txhrshr5l"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: avatar-worker-4txhrshr5l
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/avatar-worker:1.5.0"
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  nodeName: ip-10-22-2-38.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.22.3.17"
+  qosClass: Burstable
+  startTime: "2026-12-03T11:01:21Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:01:25Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:01:21Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:01:21Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-12-03T11:01:21Z"
+  containerStatuses:
+  - name: worker
+    image: "example/avatar-worker:1.5.0"
+    imageID: "example/avatar-worker@sha256:5d80c5e547123886f31b6bda1785c72a9c2db74ac38e9e872178c728cafb1767"
+    containerID: "containerd://696a5b6220fc55497fbc40f9341ca07f4a7f3d5ea7f9012a2bd6ae03941f7f60"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-12-03T11:01:27Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: avatar-worker.ba635091bc3a7eed
+  creationTimestamp: "2026-12-03T11:00:00Z"
+involvedObject:
+  apiVersion: apps/v1
+  kind: Deployment
+  name: avatar-worker
+type: Normal
+reason: ScalingReplicaSet
+message: "Scaled up replica set avatar-worker-4txhrshr5l from 0 to 2"
+source:
+  component: deployment-controller
+count: 1
+firstTimestamp: "2026-12-03T11:00:00Z"
+lastTimestamp: "2026-12-03T11:00:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: avatar-worker-4txhrshr5l-t47c6.7947bf761f9515d7
+  creationTimestamp: "2026-12-03T11:00:20Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: avatar-worker-4txhrshr5l-t47c6
+type: Warning
+reason: Failed
+message: "Error: ImagePullBackOff"
+source:
+  component: kubelet
+  host: ip-10-22-1-15.internal
+count: 2
+firstTimestamp: "2026-12-03T11:00:20Z"
+lastTimestamp: "2026-12-03T11:01:10Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-22-1-15.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-22-1-15.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-22-2-38.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-22-2-38.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-22-3-61.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-22-3-61.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-22-1-72.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-22-1-72.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"

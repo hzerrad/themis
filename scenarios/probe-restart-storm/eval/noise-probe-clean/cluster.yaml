@@ -1,0 +1,1942 @@
+# query-api, revision 9 since 17 Nov. This morning the index refresh moved to every 10 minutes; each refresh brings a
+# 1.2-1.9s G1 mixed pause, and the liveness probe (1s timeout, 5s period, one failure allowed) kills whichever pod
+# it catches mid-pause. The app works between refreshes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query-api
+  creationTimestamp: "2025-03-01T09:00:00Z"
+  generation: 9
+  labels:
+    app: query-api
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+spec:
+  replicas: 6
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: query-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: query-api
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/query-api:11.2.3"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx3g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 1
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "3Gi"
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 9
+  replicas: 6
+  updatedReplicas: 6
+  readyReplicas: 5
+  availableReplicas: 5
+  unavailableReplicas: 1
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-03-01T09:00:00Z"
+    lastTransitionTime: "2025-03-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"query-api-8c6f9b7d5\" has successfully progressed."
+    lastUpdateTime: "2026-11-17T09:03:00Z"
+    lastTransitionTime: "2026-11-17T09:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: query-api-7d5b8c6f9
+  creationTimestamp: "2026-11-03T09:00:00Z"
+  labels:
+    app: query-api
+    pod-template-hash: "7d5b8c6f9"
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: query-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: query-api
+      pod-template-hash: "7d5b8c6f9"
+  template:
+    metadata:
+      labels:
+        app: query-api
+        pod-template-hash: "7d5b8c6f9"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/query-api:11.2.1"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx3g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 1
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "3Gi"
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: query-api-8c6f9b7d5
+  creationTimestamp: "2026-11-17T09:00:00Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+    deployment.kubernetes.io/desired-replicas: "6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: query-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: query-api
+      pod-template-hash: "8c6f9b7d5"
+  template:
+    metadata:
+      labels:
+        app: query-api
+        pod-template-hash: "8c6f9b7d5"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/query-api:11.2.3"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx3g -XX:+UseG1GC"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 1
+        readinessProbe:
+          httpGet:
+            path: "/ready"
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "1"
+            memory: "3Gi"
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 6
+  fullyLabeledReplicas: 6
+  readyReplicas: 5
+  availableReplicas: 5
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-7tpq5
+  creationTimestamp: "2026-11-17T09:00:15Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-1-13.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.50.1.30"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:00:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:00:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:45Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:45Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:00:15Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://336558ae1f437b05790b756d09d9427236c1d837f3d8c43e9d92f4f9d7c6b8cb"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:00:18Z"
+        finishedAt: "2026-11-17T09:00:19Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://a909f8f7e98abf2059b05425e5d47b4848666778ad98ca62bd571607a02ff477"
+    ready: true
+    started: true
+    restartCount: 3
+    state:
+      running:
+        startedAt: "2026-11-19T09:50:20Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:30:58Z"
+        finishedAt: "2026-11-19T09:50:19Z"
+        containerID: "containerd://3713c5094bc135dceb60e715621b41171c3c7dba3679ff8f2ec229db85031d55"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://84c43e87dd675a46a45a81aab6e0a549c3a78084f7d0a1ceae19a3973e7cfffa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:00:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c64c3f69c833d02fc66b1c8139f334d503cb148e56072aaf8171357f148d96ca"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:00:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-7tpq5.c6501a673abb48c6
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-7tpq5
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.1.30:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-1-13.internal
+count: 4
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:19Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-7tpq5.85e7ca9367125526
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-7tpq5
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-1-13.internal
+count: 3
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:19Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-7tpq5.189252ec15e07f7c
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-7tpq5
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.1.30:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-1-13.internal
+count: 12
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T09:50:41Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-6d6jg
+  creationTimestamp: "2026-11-17T09:00:40Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-2-26.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.50.2.35"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:00:40Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:00:44Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:40:43Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:40:43Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:00:40Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://3f7fadf8dec80830ed30c407127c9b44f1e45cbeb48ce1faaa03a23bc754b626"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:00:43Z"
+        finishedAt: "2026-11-17T09:00:44Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://2e7ffade6103426aa19769f5eedb52b1cf3f2bf15503f7038261fd51c10ce239"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-19T09:40:18Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:22:55Z"
+        finishedAt: "2026-11-19T09:40:17Z"
+        containerID: "containerd://a4c2c63d6f171ff223d1d3875781c06d4bfec562677e13a9abb460db59e9af9b"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://ce233575f572fc6f82cb4d657bcf7e4e9939cff2c7e8fc263303ad9307295458"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:00:46Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://97827acb3674608b7fb38e1bef841e5002d7624e1d01dc018beafc139c86dab4"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:00:45Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-6d6jg.368f74db310c435f
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-6d6jg
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.2.35:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-2-26.internal
+count: 3
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:40:17Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-6d6jg.92d41bae2c864ce3
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-6d6jg
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-2-26.internal
+count: 2
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:40:17Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-6d6jg.6fc6bc9912b33925
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-6d6jg
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.2.35:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-2-26.internal
+count: 8
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T09:40:39Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-ggsnh
+  creationTimestamp: "2026-11-17T09:01:05Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-3-39.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.50.3.40"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:01:05Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:09Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-11-19T10:00:40Z"
+  - type: ContainersReady
+    status: "False"
+    lastTransitionTime: "2026-11-19T10:00:40Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:05Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://6e0c2c8cef591b22265f9131a61a3ca77a8b9f4229ed0ab67ba15e857dab38b2"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:01:08Z"
+        finishedAt: "2026-11-17T09:01:09Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://e279c4a3ed518a181f5eaaeefac10097f1d9d006b13b2047097bfb168ff3500d"
+    ready: false
+    started: true
+    restartCount: 4
+    state:
+      running:
+        startedAt: "2026-11-19T10:00:15Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:41:44Z"
+        finishedAt: "2026-11-19T10:00:14Z"
+        containerID: "containerd://c80a6766de5383bb1a7477c4201777ab7d3571daaeb5e32d6bae02b226f23854"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://3342d25a833c0c89f39b0c7137c3cbbdc1fc8f93cecb544f8c8b6fb7f05badc7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:01:11Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://83e09771706226220909920e84f21225fac6dc3d5da6e9c12db6cc0c4ed3bb7c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:01:10Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-ggsnh.28fc54e8f480e2f7
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-ggsnh
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.3.40:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-3-39.internal
+count: 5
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T10:00:14Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-ggsnh.2331e850e3ef28cd
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-ggsnh
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-3-39.internal
+count: 4
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T10:00:14Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-ggsnh.7178b62e1d63eb82
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-ggsnh
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.3.40:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-3-39.internal
+count: 16
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T10:00:36Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-2lxn4
+  creationTimestamp: "2026-11-17T09:01:30Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-1-42.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.50.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:01:30Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:34Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:32Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:32Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:30Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://6c3b7efb610e5fdd3ec814b415e6cc6d1525ee0a2ca20369a789b2cc0da17386"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:01:33Z"
+        finishedAt: "2026-11-17T09:01:34Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://9f79d946ac26427e9a58ed8bc31516077e3030f67e164d86d6cc64b351c160fa"
+    ready: true
+    started: true
+    restartCount: 3
+    state:
+      running:
+        startedAt: "2026-11-19T09:50:07Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:33:19Z"
+        finishedAt: "2026-11-19T09:50:06Z"
+        containerID: "containerd://50f2fa6f91cbb82870cadba4a553df0622afac5435bca9b5623ba6c3a5916ef5"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://5b97f1e07797009aae0bf28e4e5a0ee315e985cd8e6420c40496d54c06b3c058"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:01:36Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://6f5a9b3b8b63fd7e9985b8435aaf93dfab557ef469fc42dcb88d55055345a821"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:01:35Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-2lxn4.4fb6e536468e9ac1
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-2lxn4
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.1.45:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-1-42.internal
+count: 4
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:06Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-2lxn4.6faa6f1dc8cfedc4
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-2lxn4
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-1-42.internal
+count: 3
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:06Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-2lxn4.db7ad24d7dbcf476
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-2lxn4
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.1.45:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-1-42.internal
+count: 12
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T09:50:28Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-f4qfs
+  creationTimestamp: "2026-11-17T09:01:55Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-2-55.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.50.2.50"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:30:36Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:30:36Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:01:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://cfb8f2d59f0f4775d53faa3375cf23413961b90a1ee71d46119697537812f014"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:01:58Z"
+        finishedAt: "2026-11-17T09:01:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://e073da12b6bbf7eb6dc0bd18d95894a7cfcb4f16f76b6ee586847aca3827e97e"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-19T09:30:11Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:11:01Z"
+        finishedAt: "2026-11-19T09:30:10Z"
+        containerID: "containerd://a75f5995a15466d376b2384bdf1856d9492eca85613de77fd91f453c9a3de692"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://98c9c0a5ba994a1382ba620da34b43d36e205f841a14daa62869b23d1d297254"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:02:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9dc4ef23cd27f20c87b89806ea19785b04b2c74d9a7a73a062580830d4a3999c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:02:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-f4qfs.7ec1a741016f967e
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-f4qfs
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.2.50:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-2-55.internal
+count: 3
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:30:10Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-f4qfs.17e6d2f62dcf4d6b
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-f4qfs
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-2-55.internal
+count: 2
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:30:10Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-f4qfs.4a400baa5b03eaf9
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-f4qfs
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.2.50:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-2-55.internal
+count: 8
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T09:30:32Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: query-api-8c6f9b7d5-bmh4p
+  creationTimestamp: "2026-11-17T09:02:20Z"
+  labels:
+    app: query-api
+    pod-template-hash: "8c6f9b7d5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: query-api-8c6f9b7d5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/query-api:11.2.3"
+    env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-Xmx3g -XX:+UseG1GC"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 1
+    readinessProbe:
+      httpGet:
+        path: "/ready"
+        port: 8080
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "1"
+        memory: "3Gi"
+      limits:
+        cpu: "2"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-50-3-68.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.50.3.55"
+  qosClass: Burstable
+  startTime: "2026-11-17T09:02:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:02:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:46Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T09:50:46Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-17T09:02:20Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://78c76498f1b9e7f0cb1bdbf20d242a0b8fe1134b28626246757ed5d9f5f0c61a"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-17T09:02:23Z"
+        finishedAt: "2026-11-17T09:02:24Z"
+  containerStatuses:
+  - name: app
+    image: "example/query-api:11.2.3"
+    imageID: "example/query-api@sha256:fa5f961b12bdd4f6396be8c66967d59c8e2d17ac66d2d22013a46332eb727f8e"
+    containerID: "containerd://a3ba1c201a6f58e90205944c5ab7b924b24e2f44780e9581cfaf71413cc180d8"
+    ready: true
+    started: true
+    restartCount: 3
+    state:
+      running:
+        startedAt: "2026-11-19T09:50:21Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 143
+        startedAt: "2026-11-19T09:31:59Z"
+        finishedAt: "2026-11-19T09:50:20Z"
+        containerID: "containerd://e653e3e7fea50ba2ca3b38149a6709ea8c3037491a7fcfe380031cf59575bef4"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://036f10c14336993b04a7a0ad3ff3a5d32fa03cc0afd3431fc549d70d2d28f4bf"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:02:26Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://0d53ff4ad506f0e5da0e97fd3a20f178b540c7996f0a250a67f416bfa6b4f6bd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-17T09:02:25Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-bmh4p.4aff7c16cd1de5bb
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-bmh4p
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: Get \"http://10.50.3.55:15020/app-health/app/livez\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-50-3-68.internal
+count: 4
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-bmh4p.cd993e16cd6b3124
+  creationTimestamp: "2026-11-19T09:00:03Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-bmh4p
+type: Normal
+reason: Killing
+message: "Container app failed liveness probe, will be restarted"
+source:
+  component: kubelet
+  host: ip-10-50-3-68.internal
+count: 3
+firstTimestamp: "2026-11-19T09:00:03Z"
+lastTimestamp: "2026-11-19T09:50:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: query-api-8c6f9b7d5-bmh4p.a1f46dd170528043
+  creationTimestamp: "2026-11-19T09:00:05Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: query-api-8c6f9b7d5-bmh4p
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.50.3.55:15020/app-health/app/readyz\": dial tcp 127.0.0.6:8080: connect: connection refused"
+source:
+  component: kubelet
+  host: ip-10-50-3-68.internal
+count: 12
+firstTimestamp: "2026-11-19T09:00:05Z"
+lastTimestamp: "2026-11-19T09:50:42Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-1-13.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-1-13.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-2-26.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-2-26.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-3-39.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-3-39.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-1-42.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-1-42.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-2-55.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-2-55.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-3-68.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-3-68.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-1-71.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-1-71.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-2-84.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-2-84.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-50-3-97.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-50-3-97.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"

@@ -1,0 +1,4 @@
+{"ts": "2026-12-04T13:27:20.000Z", "level": "info", "svc": "catalog-api", "msg": "catalog-api starting", "version": "9.5.0", "commit": "2be81f4", "pid": 1}
+{"ts": "2026-12-04T13:27:20.050Z", "level": "info", "svc": "catalog-api", "msg": "loading cache settings"}
+{"ts": "2026-12-04T13:27:20.060Z", "level": "error", "svc": "catalog-api", "msg": "invalid configuration", "key": "CACHE_TTL", "value": "5m", "err": "strconv.Atoi: parsing \"5m\": invalid syntax", "hint": "CACHE_TTL is a whole number of seconds"}
+{"ts": "2026-12-04T13:27:20.080Z", "level": "info", "svc": "catalog-api", "msg": "bye"}

@@ -1,0 +1,262 @@
+[2026-11-25T11:00:00.000Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2231 287 285 "10.2.9.94" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:04.162Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2892 158 158 "10.1.7.241" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:00:08.349Z	info	stats	inbound|8080: rq_total_1m=9627 downstream_rq_p99_ms=617 upstream_rq_p99_ms=617 cx_active=658
+[2026-11-25T11:00:11.907Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 991 482 482 "10.1.5.205" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:15.582Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2514 202 202 "10.7.1.85" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:18.508Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1089 150 148 "10.6.3.144" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:21.513Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3705 834 833 "10.1.1.22" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:25.629Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2486 292 291 "10.4.9.73" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:28.562Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3994 205 204 "10.1.3.190" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:00:32.396Z	info	stats	inbound|8080: rq_total_1m=9624 downstream_rq_p99_ms=880 upstream_rq_p99_ms=880 cx_active=438
+[2026-11-25T11:00:35.602Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3963 185 185 "10.4.9.25" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:39.060Z] "GET /v1/rates/GBP-USD HTTP/1.1" 404 - via_upstream - "-" 0 3243 212 211 "10.0.0.36" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:43.171Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1567 299 299 "10.2.0.161" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:00:46.491Z] "GET /v1/rates/GBP-USD HTTP/1.1" 304 - via_upstream - "-" 0 3832 399 397 "10.9.9.224" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:00:49.619Z	info	stats	inbound|8080: rq_total_1m=9712 downstream_rq_p99_ms=1133 upstream_rq_p99_ms=1130 cx_active=367
+2026-11-25T11:00:53.772Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-25T11:00:00Z/4828
+[2026-11-25T11:00:56.800Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3901 64 63 "10.9.2.68" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:00.240Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 251 227 226 "10.7.0.54" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:01:04.098Z	info	stats	inbound|8080: rq_total_1m=12876 downstream_rq_p99_ms=781 upstream_rq_p99_ms=781 cx_active=501
+[2026-11-25T11:01:07.552Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 934 311 309 "10.4.9.183" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:10.857Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2410 372 370 "10.7.8.206" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:01:13.906Z	info	xds	ADS: EDS push for 4 clusters, version 2026-11-25T11:01:00Z/5706
+[2026-11-25T11:01:18.004Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 811 108 107 "10.8.6.205" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:22.057Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 296 442 440 "10.5.6.9" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:24.732Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1843 176 174 "10.0.3.101" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:28.578Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1397 108 108 "10.0.0.228" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:32.109Z] "GET /v1/rates/GBP-USD HTTP/1.1" 404 - via_upstream - "-" 0 1841 390 388 "10.3.7.64" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:36.329Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3047 357 355 "10.7.1.82" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:40.248Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2113 118 117 "10.6.7.216" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:01:42.861Z	info	stats	inbound|8080: rq_total_1m=12492 downstream_rq_p99_ms=757 upstream_rq_p99_ms=754 cx_active=527
+[2026-11-25T11:01:45.883Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2411 42 40 "10.0.5.12" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:49.434Z] "GET /v1/rates/USD-JPY HTTP/1.1" 404 - via_upstream - "-" 0 3367 215 215 "10.2.0.130" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:52.948Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2885 241 241 "10.1.0.25" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:56.080Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2738 295 295 "10.4.9.3" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:01:59.687Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3242 293 292 "10.8.9.88" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:03.850Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2364 62 61 "10.0.4.167" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:07.778Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2517 113 112 "10.9.7.197" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:02:10.706Z	info	stats	inbound|8080: rq_total_1m=9089 downstream_rq_p99_ms=1077 upstream_rq_p99_ms=1074 cx_active=671
+[2026-11-25T11:02:14.631Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3882 190 189 "10.8.1.68" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:18.169Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3853 343 343 "10.9.2.47" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:02:21.745Z	info	xds	ADS: EDS push for 11 clusters, version 2026-11-25T11:02:00Z/4890
+[2026-11-25T11:02:25.930Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1926 297 296 "10.4.5.182" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:28.731Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 737 96 95 "10.3.1.234" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:32.188Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2229 543 542 "10.6.2.11" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:35.680Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2651 296 296 "10.8.5.79" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:39.398Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2467 233 231 "10.8.5.103" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:43.218Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1640 270 269 "10.5.5.99" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:46.727Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 802 481 479 "10.0.3.201" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:02:49.768Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2365 55 53 "10.5.2.169" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:02:52.563Z	info	stats	inbound|8080: rq_total_1m=9823 downstream_rq_p99_ms=532 upstream_rq_p99_ms=531 cx_active=517
+2026-11-25T11:02:56.465Z	info	stats	inbound|8080: rq_total_1m=13075 downstream_rq_p99_ms=2189 upstream_rq_p99_ms=2189 cx_active=418
+[2026-11-25T11:02:59.374Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2701 265 264 "10.8.3.72" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:01.999Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1634 356 356 "10.1.4.49" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:04.928Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3436 272 272 "10.7.6.174" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:03:08.960Z	info	stats	inbound|8080: rq_total_1m=13997 downstream_rq_p99_ms=370 upstream_rq_p99_ms=369 cx_active=551
+[2026-11-25T11:03:11.846Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1867 449 447 "10.5.2.54" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:16.172Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1201 140 140 "10.5.6.239" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:18.896Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 992 147 146 "10.6.0.51" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:22.521Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2172 99 98 "10.4.0.112" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:26.704Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2653 281 280 "10.6.7.94" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:30.497Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3806 246 245 "10.6.4.239" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:34.186Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 962 37 36 "10.1.7.50" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:37.753Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1970 52 51 "10.2.7.237" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:41.225Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1687 191 190 "10.4.6.171" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:44.601Z] "GET /v1/rates/EUR-USD HTTP/1.1" 304 - via_upstream - "-" 0 3277 148 147 "10.5.3.139" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:03:48.125Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1850 288 287 "10.4.1.219" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:03:51.121Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-25T11:03:00Z/7343
+2026-11-25T11:03:54.801Z	info	stats	inbound|8080: rq_total_1m=12077 downstream_rq_p99_ms=926 upstream_rq_p99_ms=925 cx_active=574
+2026-11-25T11:03:58.316Z	info	stats	inbound|8080: rq_total_1m=11674 downstream_rq_p99_ms=712 upstream_rq_p99_ms=709 cx_active=507
+2026-11-25T11:04:01.329Z	info	stats	inbound|8080: rq_total_1m=12749 downstream_rq_p99_ms=302 upstream_rq_p99_ms=301 cx_active=417
+2026-11-25T11:04:04.306Z	info	stats	inbound|8080: rq_total_1m=10937 downstream_rq_p99_ms=1169 upstream_rq_p99_ms=1166 cx_active=301
+[2026-11-25T11:04:07.946Z] "GET /v1/rates/GBP-USD HTTP/1.1" 304 - via_upstream - "-" 0 1209 162 160 "10.6.7.124" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:04:10.834Z	info	stats	inbound|8080: rq_total_1m=11145 downstream_rq_p99_ms=912 upstream_rq_p99_ms=910 cx_active=322
+[2026-11-25T11:04:14.167Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2729 228 226 "10.9.1.37" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:04:18.448Z	info	xds	ADS: EDS push for 4 clusters, version 2026-11-25T11:04:00Z/7382
+[2026-11-25T11:04:21.878Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2191 266 266 "10.9.0.83" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:25.261Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3528 248 248 "10.5.7.116" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:28.288Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1596 413 413 "10.8.2.184" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:04:32.081Z	info	stats	inbound|8080: rq_total_1m=13514 downstream_rq_p99_ms=4472 upstream_rq_p99_ms=4471 cx_active=364
+2026-11-25T11:04:34.743Z	info	stats	inbound|8080: rq_total_1m=11897 downstream_rq_p99_ms=1142 upstream_rq_p99_ms=1142 cx_active=327
+[2026-11-25T11:04:37.848Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1311 111 111 "10.1.0.230" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:40.514Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 975 290 289 "10.1.4.149" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:44.062Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1282 138 137 "10.2.2.99" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:04:48.149Z	info	stats	inbound|8080: rq_total_1m=9750 downstream_rq_p99_ms=429 upstream_rq_p99_ms=429 cx_active=575
+[2026-11-25T11:04:51.000Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1935 314 313 "10.1.9.142" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:55.223Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 272 313 313 "10.5.0.211" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:04:59.366Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2482 254 252 "10.5.0.48" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:05:02.251Z	info	stats	inbound|8080: rq_total_1m=10183 downstream_rq_p99_ms=539 upstream_rq_p99_ms=537 cx_active=548
+[2026-11-25T11:05:05.611Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 485 149 149 "10.6.2.178" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:05:09.807Z	info	stats	inbound|8080: rq_total_1m=11160 downstream_rq_p99_ms=420 upstream_rq_p99_ms=418 cx_active=406
+[2026-11-25T11:05:13.959Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 661 185 183 "10.5.4.62" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:05:16.757Z	info	xds	ADS: EDS push for 19 clusters, version 2026-11-25T11:05:00Z/5623
+[2026-11-25T11:05:20.423Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1776 178 178 "10.2.0.194" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:24.345Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1720 303 302 "10.1.3.87" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:27.083Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 836 115 114 "10.6.2.3" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:30.612Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 624 114 112 "10.0.7.176" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:33.427Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2313 267 266 "10.9.9.34" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:37.528Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2680 193 191 "10.1.4.21" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:05:40.504Z	info	stats	inbound|8080: rq_total_1m=10899 downstream_rq_p99_ms=1460 upstream_rq_p99_ms=1458 cx_active=453
+[2026-11-25T11:05:44.214Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1012 65 63 "10.2.1.101" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:05:48.264Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-25T11:05:00Z/8361
+[2026-11-25T11:05:51.150Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1433 399 397 "10.6.4.50" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:55.327Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1405 874 873 "10.9.3.54" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:05:59.198Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 226 243 243 "10.2.6.225" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:02.036Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3600 118 116 "10.8.4.108" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:04.687Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1918 99 97 "10.3.2.81" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:06:08.650Z	info	xds	ADS: EDS push for 17 clusters, version 2026-11-25T11:06:00Z/4260
+[2026-11-25T11:06:11.657Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1601 51 50 "10.8.0.31" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:14.515Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 832 168 167 "10.3.1.126" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:18.182Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2044 244 243 "10.1.9.231" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:06:21.005Z	info	stats	inbound|8080: rq_total_1m=12918 downstream_rq_p99_ms=1206 upstream_rq_p99_ms=1206 cx_active=606
+[2026-11-25T11:06:24.834Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3719 182 180 "10.9.4.130" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:28.110Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2591 129 129 "10.2.1.188" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:32.267Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3496 357 357 "10.5.3.15" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:35.021Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3291 182 182 "10.8.2.112" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:39.325Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1224 212 210 "10.4.0.63" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:42.992Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 510 125 125 "10.9.4.21" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:46.647Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1512 109 109 "10.8.0.84" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:50.880Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2012 130 130 "10.3.2.119" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:53.796Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2061 97 96 "10.0.1.42" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:06:56.585Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2386 584 583 "10.7.2.69" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:00.230Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1834 296 294 "10.8.0.136" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:04.539Z] "GET /v1/rates/USD-JPY HTTP/1.1" 404 - via_upstream - "-" 0 2498 556 555 "10.3.1.131" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:08.716Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2489 182 180 "10.9.4.72" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:07:12.723Z	info	stats	inbound|8080: rq_total_1m=10155 downstream_rq_p99_ms=471 upstream_rq_p99_ms=471 cx_active=694
+[2026-11-25T11:07:16.427Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3676 334 333 "10.5.3.162" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:20.688Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2623 172 172 "10.8.6.25" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:24.245Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3012 107 106 "10.6.5.38" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:28.418Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 449 214 214 "10.2.7.107" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:32.275Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1740 125 125 "10.8.5.115" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:07:35.798Z	info	stats	inbound|8080: rq_total_1m=13721 downstream_rq_p99_ms=2345 upstream_rq_p99_ms=2342 cx_active=597
+[2026-11-25T11:07:38.653Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2225 194 192 "10.0.2.26" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:07:42.352Z	info	stats	inbound|8080: rq_total_1m=12957 downstream_rq_p99_ms=630 upstream_rq_p99_ms=627 cx_active=325
+[2026-11-25T11:07:45.856Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1453 62 61 "10.4.9.220" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:48.645Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1649 249 247 "10.3.2.54" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:51.502Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:07:55.643Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 614 172 172 "10.1.6.70" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:07:58.592Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2233 75 75 "10.3.0.226" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:08:01.281Z	info	xds	ADS: EDS push for 12 clusters, version 2026-11-25T11:08:00Z/8288
+[2026-11-25T11:08:04.946Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2323 382 380 "10.9.3.214" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:08.379Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2842 127 127 "10.5.2.179" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:12.253Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1992 182 182 "10.4.5.177" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:15.406Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3559 279 277 "10.3.4.66" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:19.591Z] "GET /v1/rates/GBP-USD HTTP/1.1" 304 - via_upstream - "-" 0 449 450 448 "10.7.0.164" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:23.847Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3851 236 235 "10.4.7.95" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:27.396Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3374 346 344 "10.1.5.208" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:30.884Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2917 105 104 "10.2.9.58" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:33.799Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2815 208 206 "10.5.3.74" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:36.766Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1809 192 190 "10.7.1.83" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:08:40.828Z	info	stats	inbound|8080: rq_total_1m=9616 downstream_rq_p99_ms=576 upstream_rq_p99_ms=573 cx_active=688
+2026-11-25T11:08:43.567Z	info	stats	inbound|8080: rq_total_1m=11948 downstream_rq_p99_ms=531 upstream_rq_p99_ms=531 cx_active=568
+[2026-11-25T11:08:46.317Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3631 122 122 "10.2.1.206" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:49.973Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 468 250 248 "10.7.4.175" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:52.851Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2190 528 528 "10.7.0.214" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:08:55.615Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:08:59.814Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 800 182 181 "10.4.8.99" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:09:03.595Z	info	stats	inbound|8080: rq_total_1m=11881 downstream_rq_p99_ms=956 upstream_rq_p99_ms=953 cx_active=329
+[2026-11-25T11:09:07.250Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1612 298 297 "10.1.6.77" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:11.418Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 688 405 403 "10.8.9.70" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:14.592Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2557 84 84 "10.3.4.17" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:17.778Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:09:20.512Z] "GET /v1/rates/EUR-USD HTTP/1.1" 404 - via_upstream - "-" 0 1152 123 121 "10.1.6.188" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:24.751Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1195 300 298 "10.7.8.109" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:27.796Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3443 203 202 "10.8.8.50" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:31.987Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1730 223 221 "10.6.5.196" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:35.447Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 705 374 373 "10.4.7.244" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:39.508Z] "GET /v1/rates/USD-JPY HTTP/1.1" 404 - via_upstream - "-" 0 375 115 114 "10.7.4.38" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:43.316Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 490 214 214 "10.4.2.35" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:46.374Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2168 429 428 "10.8.2.97" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:49.478Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 379 622 620 "10.0.8.239" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:09:52.775Z	info	stats	inbound|8080: rq_total_1m=13802 downstream_rq_p99_ms=201 upstream_rq_p99_ms=198 cx_active=457
+[2026-11-25T11:09:55.672Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2448 85 84 "10.3.0.248" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:09:58.970Z] "GET /v1/rates/EUR-USD HTTP/1.1" 304 - via_upstream - "-" 0 2084 516 514 "10.9.9.18" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:01.883Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2275 161 159 "10.9.2.165" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:04.765Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:10:08.735Z] "GET /v1/rates/USD-JPY HTTP/1.1" 304 - via_upstream - "-" 0 513 310 310 "10.5.5.163" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:11.775Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2847 142 141 "10.1.9.177" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:15.102Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2381 73 72 "10.2.3.157" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:19.049Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3324 320 319 "10.2.4.60" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:23.215Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1869 258 256 "10.4.2.97" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:10:27.421Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-25T11:10:00Z/8500
+[2026-11-25T11:10:30.642Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2527 121 120 "10.7.8.196" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:34.210Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:10:37.387Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3393 169 168 "10.2.0.201" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:40.092Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:10:43.290Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2701 301 299 "10.3.1.176" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:47.072Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:10:50.144Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3202 199 197 "10.6.4.146" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:53.049Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3686 226 226 "10.0.9.216" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:56.028Z] "GET /v1/rates/GBP-USD HTTP/1.1" 404 - via_upstream - "-" 0 614 236 235 "10.8.1.233" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:10:59.394Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3087 416 416 "10.8.5.102" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:02.196Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:11:04.797Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1569 312 311 "10.9.9.28" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:11:08.580Z	info	stats	inbound|8080: rq_total_1m=11156 downstream_rq_p99_ms=495 upstream_rq_p99_ms=493 cx_active=599
+[2026-11-25T11:11:11.275Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 996 188 186 "10.5.3.119" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:14.248Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2366 391 390 "10.3.7.163" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:11:17.958Z	info	xds	ADS: EDS push for 16 clusters, version 2026-11-25T11:11:00Z/6874
+[2026-11-25T11:11:21.838Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2932 437 436 "10.8.7.12" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:11:25.288Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-25T11:11:00Z/7728
+[2026-11-25T11:11:29.183Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3473 212 210 "10.8.6.93" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:32.206Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3105 80 79 "10.9.8.75" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:36.282Z] "GET /v1/rates/EUR-USD HTTP/1.1" 304 - via_upstream - "-" 0 712 56 55 "10.0.4.173" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:38.891Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2821 670 669 "10.5.3.223" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:42.526Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3171 120 118 "10.6.7.223" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:45.627Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3932 141 140 "10.2.1.7" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:48.909Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1409 271 270 "10.5.5.172" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:51.981Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 859 236 234 "10.9.2.109" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:54.635Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 519 470 470 "10.6.3.49" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:11:57.881Z] "GET /v1/rates/USD-JPY HTTP/1.1" 404 - via_upstream - "-" 0 2463 156 155 "10.7.9.10" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:00.957Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 647 319 318 "10.2.0.99" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:04.334Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 389 335 334 "10.2.4.213" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:12:07.928Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-25T11:12:00Z/7581
+[2026-11-25T11:12:11.444Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1260 109 109 "10.8.9.144" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:15.244Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1761 365 363 "10.4.1.167" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:18.226Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1098 104 104 "10.5.9.93" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:12:21.100Z	info	stats	inbound|8080: rq_total_1m=9672 downstream_rq_p99_ms=1037 upstream_rq_p99_ms=1034 cx_active=358
+[2026-11-25T11:12:24.144Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 339 128 128 "10.6.6.25" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:28.414Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 391 119 119 "10.1.3.58" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:12:31.025Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-25T11:12:00Z/4333
+[2026-11-25T11:12:35.026Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 489 117 115 "10.0.6.112" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:38.669Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+2026-11-25T11:12:41.817Z	info	xds	ADS: EDS push for 12 clusters, version 2026-11-25T11:12:00Z/4107
+[2026-11-25T11:12:44.796Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1932 236 236 "10.1.8.211" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:47.836Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3949 158 157 "10.7.2.117" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:12:51.479Z	info	xds	ADS: EDS push for 12 clusters, version 2026-11-25T11:12:00Z/6818
+[2026-11-25T11:12:54.084Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2125 365 363 "10.6.3.131" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:12:57.421Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3345 125 123 "10.7.2.94" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:13:00.338Z	info	stats	inbound|8080: rq_total_1m=11860 downstream_rq_p99_ms=478 upstream_rq_p99_ms=477 cx_active=489
+[2026-11-25T11:13:04.105Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3762 198 198 "10.4.6.21" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:08.142Z] "GET /v1/rates/GBP-USD HTTP/1.1" 404 - via_upstream - "-" 0 3193 130 128 "10.3.5.249" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:12.391Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1746 204 203 "10.1.2.221" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:16.262Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1819 70 70 "10.1.1.220" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:19.661Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 3036 360 358 "10.3.3.91" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:13:23.460Z	info	stats	inbound|8080: rq_total_1m=10240 downstream_rq_p99_ms=1245 upstream_rq_p99_ms=1243 cx_active=668
+[2026-11-25T11:13:27.268Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 478 340 339 "10.5.0.186" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:31.547Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+[2026-11-25T11:13:35.700Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2401 284 282 "10.9.1.211" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:38.845Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 2231 187 186 "10.9.5.169" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:42.459Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 932 220 220 "10.7.9.129" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:46.160Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1116 169 167 "10.7.2.230" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+2026-11-25T11:13:50.430Z	info	stats	inbound|8080: rq_total_1m=13253 downstream_rq_p99_ms=379 upstream_rq_p99_ms=376 cx_active=357
+[2026-11-25T11:13:53.935Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3827 281 279 "10.7.9.125" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:13:57.226Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1904 316 315 "10.8.1.142" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:00.745Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2435 204 202 "10.1.8.68" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:03.958Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 718 342 340 "10.3.6.178" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:07.640Z] "GET /v1/rates/EUR-USD HTTP/1.1" 304 - via_upstream - "-" 0 536 329 327 "10.5.8.159" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:10.471Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 585 142 140 "10.9.3.93" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:13.243Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 757 318 317 "10.9.7.107" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:16.116Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 1301 106 106 "10.2.0.138" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:19.498Z] "GET /v1/rates/EUR-USD HTTP/1.1" 304 - via_upstream - "-" 0 1155 127 125 "10.0.3.111" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:22.392Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 3338 51 51 "10.8.6.221" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:25.947Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.14.2.65:15020" "-" - -
+2026-11-25T11:14:29.878Z	info	stats	inbound|8080: rq_total_1m=9768 downstream_rq_p99_ms=493 upstream_rq_p99_ms=491 cx_active=550
+[2026-11-25T11:14:33.827Z] "GET /v1/rates/EUR-USD HTTP/1.1" 404 - via_upstream - "-" 0 3719 88 87 "10.0.3.6" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:37.128Z] "GET /v1/rates/GBP-USD HTTP/1.1" 304 - via_upstream - "-" 0 3823 375 375 "10.3.6.229" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:40.118Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1384 139 137 "10.6.4.65" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:43.652Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 1883 319 319 "10.0.8.71" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:46.558Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2920 156 155 "10.3.8.92" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:49.554Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 3250 153 153 "10.8.2.150" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:52.496Z] "GET /v1/rates/GBP-USD HTTP/1.1" 200 - via_upstream - "-" 0 1837 151 151 "10.0.1.226" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:55.456Z] "GET /v1/rates/EUR-USD HTTP/1.1" 200 - via_upstream - "-" 0 2540 117 117 "10.8.6.113" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080
+[2026-11-25T11:14:59.036Z] "GET /v1/rates/USD-JPY HTTP/1.1" 200 - via_upstream - "-" 0 2440 69 69 "10.1.1.218" "pricing-gateway/2.2.0" "rates-api.fx.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.14.2.65:8080

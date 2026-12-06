@@ -1,0 +1,23 @@
+2026-11-19 10:00:15.000 INFO  c.e.search.QueryApiApplication - Starting QueryApiApplication v11.2.3 using Java 21.0.5 with PID 1
+2026-11-19 10:00:16.000 INFO  c.e.search.index.Shards - opening 32 shards from /data/index (generation 8042)
+2026-11-19 10:00:16.500 INFO  c.e.search.index.Shards - shard 0 searcher warm, 6.6M docs
+2026-11-19 10:00:17.100 INFO  c.e.search.index.Shards - shard 1 searcher warm, 4.9M docs
+2026-11-19 10:00:17.700 INFO  c.e.search.index.Shards - shard 2 searcher warm, 8.0M docs
+2026-11-19 10:00:18.300 INFO  c.e.search.index.Shards - shard 3 searcher warm, 4.1M docs
+2026-11-19 10:00:18.900 INFO  c.e.search.index.Shards - shard 4 searcher warm, 8.3M docs
+2026-11-19 10:00:19.500 INFO  c.e.search.index.Shards - shard 5 searcher warm, 3.2M docs
+2026-11-19 10:00:20.100 INFO  c.e.search.index.Shards - shard 6 searcher warm, 3.8M docs
+2026-11-19 10:00:20.700 INFO  c.e.search.index.Shards - shard 7 searcher warm, 9.8M docs
+2026-11-19 10:00:21.300 INFO  c.e.search.index.Shards - shard 8 searcher warm, 1.9M docs
+2026-11-19 10:00:21.900 INFO  c.e.search.index.Shards - shard 9 searcher warm, 6.9M docs
+2026-11-19 10:00:22.500 INFO  c.e.search.index.Shards - shard 10 searcher warm, 1.8M docs
+2026-11-19 10:00:23.100 INFO  c.e.search.index.Shards - shard 11 searcher warm, 3.4M docs
+2026-11-19 10:00:23.700 INFO  c.e.search.index.Shards - shard 12 searcher warm, 7.0M docs
+2026-11-19 10:00:24.300 INFO  c.e.search.index.Shards - shard 13 searcher warm, 5.9M docs
+2026-11-19 10:00:24.900 INFO  c.e.search.index.Shards - shard 14 searcher warm, 6.2M docs
+2026-11-19 10:00:25.500 INFO  c.e.search.index.Shards - shard 15 searcher warm, 5.3M docs
+2026-11-19 10:00:26.100 INFO  c.e.search.index.Shards - shard 16 searcher warm, 6.6M docs
+2026-11-19 10:00:26.700 INFO  c.e.search.index.Shards - shard 17 searcher warm, 6.9M docs
+2026-11-19 10:00:27.300 INFO  c.e.search.index.Shards - shard 18 searcher warm, 2.4M docs
+2026-11-19 10:00:27.900 INFO  c.e.search.index.Shards - shard 19 searcher warm, 3.8M docs
+2026-11-19 10:00:29.000 INFO  c.e.search.index.Shards - warming shard 20 of 32, cache fill 65%

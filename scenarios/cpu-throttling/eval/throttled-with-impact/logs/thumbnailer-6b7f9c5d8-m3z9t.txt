@@ -1,0 +1,286 @@
+2026-11-21 14:12:00,000 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 9,800)
+2026-11-21 14:12:02,166 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:12:03,037 INFO thumbnailer.worker: batch=94001 source=live images=48 took=9.23s rate=5.2/s queue_depth=9827 oldest_age=1502s
+2026-11-21 14:12:12,267 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:12:14,646 ERROR thumbnailer.worker: upload u-ba360ed21b failed permanently, sent to dead-letter
+2026-11-21 14:12:15,536 INFO thumbnailer.worker: batch=94002 source=live images=48 took=8.98s rate=5.3/s queue_depth=9936 oldest_age=1513s
+2026-11-21 14:12:24,516 INFO thumbnailer.worker: batch=94003 source=live images=48 took=9.5s rate=5.1/s queue_depth=10020 oldest_age=1521s
+2026-11-21 14:12:34,016 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:12:35,116 WARN thumbnailer.lag: live lag 1531s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:12:37,548 INFO thumbnailer.worker: batch=94004 source=live images=48 took=9.52s rate=5.0/s queue_depth=10113 oldest_age=1533s
+2026-11-21 14:12:47,068 INFO thumbnailer.worker: batch=94005 source=live images=48 took=9.05s rate=5.3/s queue_depth=10150 oldest_age=1541s
+2026-11-21 14:12:56,118 INFO thumbnailer.worker: batch=94006 source=live images=48 took=8.9s rate=5.4/s queue_depth=10228 oldest_age=1549s
+2026-11-21 14:13:05,018 INFO thumbnailer.worker: batch=94007 source=live images=48 took=9.49s rate=5.1/s queue_depth=10311 oldest_age=1557s
+2026-11-21 14:13:14,508 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:13:14,860 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:13:16,295 ERROR thumbnailer.worker: upload u-7fc010efc9 failed permanently, sent to dead-letter
+2026-11-21 14:13:17,616 INFO thumbnailer.worker: batch=94008 source=live images=48 took=9.46s rate=5.1/s queue_depth=10378 oldest_age=1568s
+2026-11-21 14:13:27,076 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:13:27,700 INFO thumbnailer.worker: batch=94009 source=live images=48 took=9.04s rate=5.3/s queue_depth=10515 oldest_age=1577s
+2026-11-21 14:13:36,740 INFO thumbnailer.worker: batch=94010 source=live images=48 took=9.55s rate=5.0/s queue_depth=10587 oldest_age=1585s
+2026-11-21 14:13:46,290 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:13:48,294 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 10,662)
+2026-11-21 14:13:49,520 WARN thumbnailer.objstore: PUT media-thumbs/22/a2ec21df9812.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:13:50,864 INFO thumbnailer.worker: batch=94011 source=live images=48 took=9.01s rate=5.3/s queue_depth=10720 oldest_age=1598s
+2026-11-21 14:13:59,874 INFO thumbnailer.worker: batch=94012 source=live images=48 took=9.47s rate=5.1/s queue_depth=10775 oldest_age=1606s
+2026-11-21 14:14:09,344 INFO thumbnailer.worker: batch=94013 source=live images=48 took=9.2s rate=5.2/s queue_depth=10796 oldest_age=1614s
+2026-11-21 14:14:18,544 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:14:20,368 INFO thumbnailer.worker: batch=94014 source=live images=48 took=9.59s rate=5.0/s queue_depth=10895 oldest_age=1624s
+2026-11-21 14:14:29,958 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 10,994)
+2026-11-21 14:14:31,092 INFO thumbnailer.worker: batch=94015 source=live images=48 took=9.49s rate=5.1/s queue_depth=11035 oldest_age=1634s
+2026-11-21 14:14:40,582 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,078)
+2026-11-21 14:14:41,972 INFO thumbnailer.worker: batch=94016 source=live images=48 took=9.59s rate=5.0/s queue_depth=11071 oldest_age=1643s
+2026-11-21 14:14:51,562 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,166)
+2026-11-21 14:14:53,857 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,184)
+2026-11-21 14:14:55,312 INFO thumbnailer.worker: batch=94017 source=live images=48 took=8.97s rate=5.4/s queue_depth=11199 oldest_age=1655s
+2026-11-21 14:15:04,282 INFO thumbnailer.worker: batch=94018 source=live images=48 took=9.05s rate=5.3/s queue_depth=11261 oldest_age=1663s
+2026-11-21 14:15:13,332 INFO thumbnailer.worker: batch=94019 source=live images=48 took=9.57s rate=5.0/s queue_depth=11374 oldest_age=1671s
+2026-11-21 14:15:22,902 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:15:24,834 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:15:26,991 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,448)
+2026-11-21 14:15:27,321 WARN thumbnailer.lag: live lag 1684s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:15:28,084 INFO thumbnailer.worker: batch=94020 source=live images=48 took=9.24s rate=5.2/s queue_depth=11429 oldest_age=1684s
+2026-11-21 14:15:37,324 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:15:38,804 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,542)
+2026-11-21 14:15:41,224 INFO thumbnailer.store: flushed 107 objects to media-thumbs (7.2 MiB)
+2026-11-21 14:15:41,619 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 11,564)
+2026-11-21 14:15:43,139 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:15:44,182 INFO thumbnailer.worker: batch=94021 source=live images=48 took=8.9s rate=5.4/s queue_depth=11597 oldest_age=1699s
+2026-11-21 14:15:53,082 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:15:54,917 INFO thumbnailer.worker: batch=94022 source=live images=48 took=9.01s rate=5.3/s queue_depth=11647 oldest_age=1708s
+2026-11-21 14:16:03,927 INFO thumbnailer.worker: batch=94023 source=live images=48 took=9.57s rate=5.0/s queue_depth=11758 oldest_age=1716s
+2026-11-21 14:16:13,497 WARN thumbnailer.objstore: PUT media-thumbs/ee/d660a630ae50.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:16:14,552 INFO thumbnailer.worker: batch=94024 source=live images=48 took=9.07s rate=5.3/s queue_depth=11852 oldest_age=1726s
+2026-11-21 14:16:23,622 WARN thumbnailer.decode: skipped upload u-74c9a6faba: unsupported color profile, stored original only
+2026-11-21 14:16:25,383 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:16:26,718 INFO thumbnailer.worker: batch=94025 source=live images=48 took=9.24s rate=5.2/s queue_depth=11902 oldest_age=1737s
+2026-11-21 14:16:35,958 WARN thumbnailer.lag: live lag 1745s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:16:36,859 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,004)
+2026-11-21 14:16:37,837 WARN thumbnailer.objstore: PUT media-thumbs/fa/7dae857a528f.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:16:38,449 INFO thumbnailer.store: flushed 125 objects to media-thumbs (17.5 MiB)
+2026-11-21 14:16:39,941 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,029)
+2026-11-21 14:16:40,456 INFO thumbnailer.worker: batch=94026 source=live images=48 took=8.95s rate=5.4/s queue_depth=12034 oldest_age=1749s
+2026-11-21 14:16:49,406 INFO thumbnailer.worker: batch=94027 source=live images=48 took=8.94s rate=5.4/s queue_depth=12115 oldest_age=1757s
+2026-11-21 14:16:58,346 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,175)
+2026-11-21 14:17:00,691 WARN thumbnailer.objstore: PUT media-thumbs/36/f6e05432a4e2.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:17:01,923 INFO thumbnailer.worker: batch=94028 source=live images=48 took=8.96s rate=5.4/s queue_depth=12225 oldest_age=1768s
+2026-11-21 14:17:10,883 INFO thumbnailer.worker: batch=94029 source=live images=48 took=9.08s rate=5.3/s queue_depth=12237 oldest_age=1776s
+2026-11-21 14:17:19,963 INFO thumbnailer.worker: batch=94030 source=live images=48 took=9.35s rate=5.1/s queue_depth=12380 oldest_age=1784s
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:17:29,313 ERROR thumbnailer.worker: upload u-bb6fbd511e failed permanently, sent to dead-letter
+2026-11-21 14:17:30,096 WARN thumbnailer.objstore: PUT media-thumbs/6f/5fcb6af3f6bc.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:17:30,403 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,430)
+2026-11-21 14:17:30,778 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,433)
+2026-11-21 14:17:31,898 INFO thumbnailer.worker: batch=94031 source=live images=48 took=9.16s rate=5.2/s queue_depth=12452 oldest_age=1795s
+2026-11-21 14:17:41,058 INFO thumbnailer.worker: batch=94032 source=live images=48 took=9.33s rate=5.1/s queue_depth=12543 oldest_age=1803s
+2026-11-21 14:17:50,388 INFO thumbnailer.worker: batch=94033 source=live images=48 took=9.22s rate=5.2/s queue_depth=12615 oldest_age=1811s
+2026-11-21 14:17:59,608 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,663)
+2026-11-21 14:18:01,210 INFO thumbnailer.worker: batch=94034 source=live images=48 took=9.59s rate=5.0/s queue_depth=12652 oldest_age=1821s
+2026-11-21 14:18:10,800 INFO thumbnailer.worker: batch=94035 source=live images=48 took=9.14s rate=5.3/s queue_depth=12725 oldest_age=1829s
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:18:19,940 ERROR thumbnailer.worker: upload u-f9c0921caf failed permanently, sent to dead-letter
+2026-11-21 14:18:21,195 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:18:21,844 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,840)
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:18:24,293 ERROR thumbnailer.worker: upload u-1d9f4ccf92 failed permanently, sent to dead-letter
+2026-11-21 14:18:26,519 WARN thumbnailer.objstore: PUT media-thumbs/5c/e66a857b6f6e.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:18:27,166 INFO thumbnailer.store: flushed 136 objects to media-thumbs (16.6 MiB)
+2026-11-21 14:18:28,224 WARN thumbnailer.objstore: PUT media-thumbs/6e/c80a139c3988.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:18:29,027 WARN thumbnailer.lag: live lag 1845s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:18:29,884 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,904)
+2026-11-21 14:18:32,145 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 12,922)
+2026-11-21 14:18:33,115 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:18:34,120 INFO thumbnailer.worker: batch=94036 source=live images=48 took=9.28s rate=5.2/s queue_depth=12975 oldest_age=1850s
+2026-11-21 14:18:43,400 INFO thumbnailer.worker: batch=94037 source=live images=48 took=8.92s rate=5.4/s queue_depth=13038 oldest_age=1858s
+2026-11-21 14:18:52,320 INFO thumbnailer.worker: batch=94038 source=live images=48 took=8.97s rate=5.4/s queue_depth=13062 oldest_age=1866s
+2026-11-21 14:19:01,290 INFO thumbnailer.worker: batch=94039 source=live images=48 took=9.1s rate=5.3/s queue_depth=13158 oldest_age=1874s
+2026-11-21 14:19:10,390 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 13,227)
+2026-11-21 14:19:12,407 WARN thumbnailer.lag: live lag 1884s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:19:14,403 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:19:15,116 INFO thumbnailer.worker: batch=94040 source=live images=48 took=9.6s rate=5.0/s queue_depth=13293 oldest_age=1886s
+2026-11-21 14:19:24,716 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 13,341)
+2026-11-21 14:19:27,212 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:19:29,307 INFO thumbnailer.worker: batch=94041 source=live images=48 took=9.34s rate=5.1/s queue_depth=13409 oldest_age=1899s
+2026-11-21 14:19:38,647 INFO thumbnailer.worker: batch=94042 source=live images=48 took=9.15s rate=5.2/s queue_depth=13413 oldest_age=1907s
+2026-11-21 14:19:47,797 WARN thumbnailer.lag: live lag 1915s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:19:48,405 INFO thumbnailer.worker: batch=94043 source=live images=48 took=9.03s rate=5.3/s queue_depth=13552 oldest_age=1916s
+2026-11-21 14:19:57,435 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:19:58,418 INFO thumbnailer.worker: batch=94044 source=live images=48 took=9.19s rate=5.2/s queue_depth=13599 oldest_age=1925s
+2026-11-21 14:20:07,608 INFO thumbnailer.worker: batch=94045 source=live images=48 took=9.38s rate=5.1/s queue_depth=13668 oldest_age=1933s
+2026-11-21 14:20:16,988 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:20:17,667 WARN thumbnailer.decode: skipped upload u-f8cb0d17d2: unsupported color profile, stored original only
+2026-11-21 14:20:19,889 INFO thumbnailer.worker: batch=94046 source=live images=48 took=9.48s rate=5.1/s queue_depth=13800 oldest_age=1944s
+2026-11-21 14:20:29,369 INFO thumbnailer.worker: batch=94047 source=live images=48 took=9.43s rate=5.1/s queue_depth=13869 oldest_age=1952s
+2026-11-21 14:20:38,799 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:20:39,426 INFO thumbnailer.worker: batch=94048 source=live images=48 took=9.26s rate=5.2/s queue_depth=13919 oldest_age=1961s
+2026-11-21 14:20:48,686 INFO thumbnailer.worker: batch=94049 source=live images=48 took=9.07s rate=5.3/s queue_depth=13977 oldest_age=1969s
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:20:57,756 ERROR thumbnailer.worker: upload u-1681eb94cb failed permanently, sent to dead-letter
+2026-11-21 14:20:59,477 INFO thumbnailer.worker: batch=94050 source=live images=48 took=9.41s rate=5.1/s queue_depth=14106 oldest_age=1979s
+2026-11-21 14:21:08,887 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:21:09,659 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 14,176)
+2026-11-21 14:21:11,550 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 14,191)
+2026-11-21 14:21:13,462 INFO thumbnailer.worker: batch=94051 source=live images=48 took=9.23s rate=5.2/s queue_depth=14176 oldest_age=1991s
+2026-11-21 14:21:22,692 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:21:23,023 INFO thumbnailer.worker: batch=94052 source=live images=48 took=9.33s rate=5.1/s queue_depth=14250 oldest_age=2000s
+2026-11-21 14:21:32,353 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:21:34,683 ERROR thumbnailer.worker: upload u-68ba12bff1 failed permanently, sent to dead-letter
+2026-11-21 14:21:35,162 INFO thumbnailer.worker: batch=94053 source=live images=48 took=9.48s rate=5.1/s queue_depth=14406 oldest_age=2011s
+2026-11-21 14:21:44,642 INFO thumbnailer.worker: batch=94054 source=live images=48 took=8.91s rate=5.4/s queue_depth=14428 oldest_age=2019s
+2026-11-21 14:21:53,552 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 14,526)
+2026-11-21 14:21:55,210 INFO thumbnailer.worker: batch=94055 source=live images=48 took=9.42s rate=5.1/s queue_depth=14519 oldest_age=2029s
+2026-11-21 14:22:04,630 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:22:05,312 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:22:06,330 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:22:07,924 INFO thumbnailer.worker: batch=94056 source=live images=48 took=9.2s rate=5.2/s queue_depth=14671 oldest_age=2040s
+2026-11-21 14:22:17,124 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:22:19,321 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:22:19,794 WARN thumbnailer.decode: skipped upload u-50d3da9560: unsupported color profile, stored original only
+2026-11-21 14:22:20,237 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:22:21,158 INFO thumbnailer.worker: batch=94057 source=live images=48 took=9.49s rate=5.1/s queue_depth=14776 oldest_age=2052s
+2026-11-21 14:22:30,648 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 14,821)
+2026-11-21 14:22:31,530 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 14,828)
+2026-11-21 14:22:33,662 INFO thumbnailer.worker: batch=94058 source=live images=48 took=9.29s rate=5.2/s queue_depth=14868 oldest_age=2063s
+2026-11-21 14:22:42,952 INFO thumbnailer.worker: batch=94059 source=live images=48 took=8.98s rate=5.3/s queue_depth=14885 oldest_age=2071s
+2026-11-21 14:22:51,932 INFO thumbnailer.worker: batch=94060 source=live images=48 took=9.14s rate=5.3/s queue_depth=15005 oldest_age=2079s
+2026-11-21 14:23:01,072 WARN thumbnailer.lag: live lag 2087s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:23:02,173 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,072)
+2026-11-21 14:23:04,013 INFO thumbnailer.worker: batch=94061 source=live images=48 took=9.13s rate=5.3/s queue_depth=15057 oldest_age=2090s
+2026-11-21 14:23:13,143 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,160)
+2026-11-21 14:23:13,783 INFO thumbnailer.worker: batch=94062 source=live images=48 took=9.0s rate=5.3/s queue_depth=15172 oldest_age=2098s
+2026-11-21 14:23:22,783 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,236)
+2026-11-21 14:23:24,442 INFO thumbnailer.worker: batch=94063 source=live images=48 took=9.43s rate=5.1/s queue_depth=15212 oldest_age=2108s
+2026-11-21 14:23:33,872 INFO thumbnailer.store: flushed 147 objects to media-thumbs (14.7 MiB)
+2026-11-21 14:23:36,028 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,342)
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:23:37,039 ERROR thumbnailer.worker: upload u-0d94f43c1e failed permanently, sent to dead-letter
+2026-11-21 14:23:39,448 INFO thumbnailer.worker: batch=94064 source=live images=48 took=9.28s rate=5.2/s queue_depth=15371 oldest_age=2121s
+2026-11-21 14:23:48,728 INFO thumbnailer.store: flushed 95 objects to media-thumbs (4.9 MiB)
+2026-11-21 14:23:49,341 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:23:50,991 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,461)
+2026-11-21 14:23:52,334 INFO thumbnailer.worker: batch=94065 source=live images=48 took=8.99s rate=5.3/s queue_depth=15471 oldest_age=2133s
+2026-11-21 14:24:01,324 WARN thumbnailer.decode: skipped upload u-32e283f125: unsupported color profile, stored original only
+2026-11-21 14:24:01,921 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:24:02,907 INFO thumbnailer.worker: batch=94066 source=live images=48 took=9.31s rate=5.2/s queue_depth=15569 oldest_age=2142s
+2026-11-21 14:24:12,217 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:24:13,496 INFO thumbnailer.store: flushed 64 objects to media-thumbs (10.3 MiB)
+2026-11-21 14:24:15,610 INFO thumbnailer.worker: batch=94067 source=live images=48 took=9.55s rate=5.0/s queue_depth=15671 oldest_age=2153s
+2026-11-21 14:24:25,160 INFO thumbnailer.worker: batch=94068 source=live images=48 took=9.47s rate=5.1/s queue_depth=15764 oldest_age=2162s
+2026-11-21 14:24:34,630 WARN thumbnailer.lag: live lag 2170s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:24:36,277 INFO thumbnailer.worker: batch=94069 source=live images=48 took=9.15s rate=5.2/s queue_depth=15797 oldest_age=2172s
+2026-11-21 14:24:45,427 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 15,895)
+2026-11-21 14:24:46,073 INFO thumbnailer.worker: batch=94070 source=live images=48 took=9.57s rate=5.0/s queue_depth=15892 oldest_age=2180s
+2026-11-21 14:24:55,643 INFO thumbnailer.worker: batch=94071 source=live images=48 took=9.29s rate=5.2/s queue_depth=15970 oldest_age=2189s
+2026-11-21 14:25:04,933 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 16,050)
+2026-11-21 14:25:07,140 WARN thumbnailer.objstore: PUT media-thumbs/57/00cc2c8e115d.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:25:08,910 INFO thumbnailer.worker: batch=94072 source=live images=48 took=9.31s rate=5.2/s queue_depth=16089 oldest_age=2201s
+2026-11-21 14:25:18,220 WARN thumbnailer.decode: skipped upload u-7df9e67d46: unsupported color profile, stored original only
+2026-11-21 14:25:19,014 INFO thumbnailer.store: flushed 147 objects to media-thumbs (10.8 MiB)
+2026-11-21 14:25:20,737 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 16,176)
+2026-11-21 14:25:22,714 INFO thumbnailer.worker: batch=94073 source=live images=48 took=9.28s rate=5.2/s queue_depth=16181 oldest_age=2213s
+2026-11-21 14:25:31,994 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:25:33,545 INFO thumbnailer.store: flushed 152 objects to media-thumbs (3.2 MiB)
+2026-11-21 14:25:34,313 INFO thumbnailer.worker: batch=94074 source=live images=48 took=9.48s rate=5.1/s queue_depth=16281 oldest_age=2223s
+2026-11-21 14:25:43,793 INFO thumbnailer.worker: batch=94075 source=live images=48 took=9.45s rate=5.1/s queue_depth=16368 oldest_age=2232s
+2026-11-21 14:25:53,243 INFO thumbnailer.worker: batch=94076 source=live images=48 took=9.37s rate=5.1/s queue_depth=16417 oldest_age=2240s
+2026-11-21 14:26:02,613 INFO thumbnailer.worker: batch=94077 source=live images=48 took=9.32s rate=5.2/s queue_depth=16506 oldest_age=2248s
+2026-11-21 14:26:11,933 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:26:14,151 INFO thumbnailer.worker: batch=94078 source=live images=48 took=9.19s rate=5.2/s queue_depth=16580 oldest_age=2259s
+2026-11-21 14:26:23,341 WARN thumbnailer.decode: skipped upload u-679ed77c07: unsupported color profile, stored original only
+2026-11-21 14:26:25,090 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:26:26,508 INFO thumbnailer.worker: batch=94079 source=live images=48 took=9.52s rate=5.0/s queue_depth=16667 oldest_age=2270s
+2026-11-21 14:26:36,028 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:26:37,160 INFO thumbnailer.worker: batch=94080 source=live images=48 took=9.04s rate=5.3/s queue_depth=16793 oldest_age=2279s
+2026-11-21 14:26:46,200 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:26:48,469 WARN thumbnailer.decode: skipped upload u-cf07660fd0: unsupported color profile, stored original only
+2026-11-21 14:26:48,908 INFO thumbnailer.worker: batch=94081 source=live images=48 took=9.14s rate=5.3/s queue_depth=16894 oldest_age=2290s
+2026-11-21 14:26:58,048 INFO thumbnailer.worker: batch=94082 source=live images=48 took=9.43s rate=5.1/s queue_depth=16932 oldest_age=2298s
+2026-11-21 14:27:07,478 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:27:09,142 WARN thumbnailer.lag: live lag 2308s above alert threshold 300s; enqueue rate 27.1/s, fleet drain rate 20.8/s
+2026-11-21 14:27:09,681 WARN thumbnailer.decode: skipped upload u-d53fa72efe: unsupported color profile, stored original only
+2026-11-21 14:27:11,295 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,056)
+2026-11-21 14:27:11,833 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,060)
+2026-11-21 14:27:12,278 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,064)
+2026-11-21 14:27:13,466 INFO thumbnailer.worker: batch=94083 source=live images=48 took=9.16s rate=5.2/s queue_depth=17081 oldest_age=2311s
+2026-11-21 14:27:22,626 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:27:24,083 WARN thumbnailer.decode: skipped upload u-af10a078e9: unsupported color profile, stored original only
+2026-11-21 14:27:24,770 INFO thumbnailer.worker: batch=94084 source=live images=48 took=9.4s rate=5.1/s queue_depth=17130 oldest_age=2322s
+2026-11-21 14:27:34,170 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:27:36,138 INFO thumbnailer.worker: batch=94085 source=live images=48 took=9.54s rate=5.0/s queue_depth=17270 oldest_age=2332s
+2026-11-21 14:27:45,678 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:27:47,665 INFO thumbnailer.worker: batch=94086 source=live images=48 took=9.24s rate=5.2/s queue_depth=17361 oldest_age=2342s
+2026-11-21 14:27:56,905 INFO thumbnailer.worker: batch=94087 source=live images=48 took=8.92s rate=5.4/s queue_depth=17383 oldest_age=2350s
+2026-11-21 14:28:05,825 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:28:06,750 INFO thumbnailer.worker: batch=94088 source=live images=48 took=9.21s rate=5.2/s queue_depth=17459 oldest_age=2359s
+2026-11-21 14:28:15,960 INFO thumbnailer.worker: batch=94089 source=live images=48 took=9.09s rate=5.3/s queue_depth=17543 oldest_age=2367s
+2026-11-21 14:28:25,050 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:28:27,045 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,659)
+2026-11-21 14:28:27,945 WARN thumbnailer.objstore: PUT media-thumbs/fb/7802b4a1c3b2.webp throttled by object store, retry 1 after 200ms
+2026-11-21 14:28:28,304 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,669)
+2026-11-21 14:28:29,809 INFO thumbnailer.worker: batch=94090 source=live images=48 took=9.57s rate=5.0/s queue_depth=17669 oldest_age=2379s
+2026-11-21 14:28:39,379 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,758)
+2026-11-21 14:28:41,301 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 17,773)
+2026-11-21 14:28:43,722 INFO thumbnailer.worker: batch=94091 source=live images=48 took=9.05s rate=5.3/s queue_depth=17753 oldest_age=2392s
+2026-11-21 14:28:52,772 INFO thumbnailer.worker: batch=94092 source=live images=48 took=8.94s rate=5.4/s queue_depth=17859 oldest_age=2400s
+2026-11-21 14:29:01,712 INFO thumbnailer.worker: batch=94093 source=live images=48 took=9.26s rate=5.2/s queue_depth=17896 oldest_age=2408s
+2026-11-21 14:29:10,972 INFO thumbnailer.worker: batch=94094 source=live images=48 took=9.24s rate=5.2/s queue_depth=18039 oldest_age=2416s
+2026-11-21 14:29:20,212 WARN thumbnailer.decode: skipped upload u-c5c76158ed: unsupported color profile, stored original only
+2026-11-21 14:29:22,269 INFO thumbnailer.backfill: paused, live queue above 500 (backlog 18,099)
+2026-11-21 14:29:24,259 INFO thumbnailer.worker: batch=94095 source=live images=48 took=9.12s rate=5.3/s queue_depth=18123 oldest_age=2428s
+2026-11-21 14:29:33,379 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:29:34,390 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+2026-11-21 14:29:35,563 INFO thumbnailer.worker: batch=94096 source=live images=48 took=9.36s rate=5.1/s queue_depth=18192 oldest_age=2438s
+2026-11-21 14:29:44,923 INFO thumbnailer.worker: batch=94097 source=live images=48 took=9.41s rate=5.1/s queue_depth=18250 oldest_age=2446s
+2026-11-21 14:29:54,333 DEBUG thumbnailer.health: GET /healthz 200 (kube-probe/1.31)
+2026-11-21 14:29:55,546 INFO thumbnailer.metrics: rss=612MiB threads=9 workers=2 prefetch=96
+Traceback (most recent call last):
+  File "/app/thumbnailer/decode.py", line 141, in decode
+    img = codec.open(buf)
+  File "/app/thumbnailer/codec.py", line 58, in open
+    raise CorruptImage(f"truncated at byte {n}")
+thumbnailer.codec.CorruptImage: truncated at byte 1048576
+2026-11-21 14:29:57,099 ERROR thumbnailer.worker: upload u-76b3f1814d failed permanently, sent to dead-letter
+2026-11-21 14:29:59,036 INFO thumbnailer.worker: batch=94098 source=live images=48 took=9.46s rate=5.1/s queue_depth=18399 oldest_age=2459s

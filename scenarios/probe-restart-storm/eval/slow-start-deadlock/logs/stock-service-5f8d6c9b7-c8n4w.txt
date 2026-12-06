@@ -1,0 +1,64 @@
+2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1
+2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu
+2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml
+2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081
+2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...
+2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)
+2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date
+2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations
+2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694
+2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101
+2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765
+2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331
+2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913
+2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413
+2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)
+2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot
+2026-11-30 08:21:46.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400
+2026-11-30 08:21:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400
+2026-11-30 08:21:47.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400
+2026-11-30 08:21:47.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400
+2026-11-30 08:21:48.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400
+2026-11-30 08:21:49.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400
+2026-11-30 08:21:49.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400
+2026-11-30 08:21:50.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400
+2026-11-30 08:21:50.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s
+2026-11-30 08:21:51.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)
+2026-11-30 08:21:51.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds
+2026-11-30 08:21:52.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting
+2026-11-30 08:21:52.192 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 11ms sku=728306
+2026-11-30 08:21:52.375 INFO  1 --- [http-nio-exec-19] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=317894
+2026-11-30 08:21:52.540 INFO  1 --- [http-nio-exec-14] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=566854
+2026-11-30 08:21:52.737 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=922421
+2026-11-30 08:21:52.792 INFO  1 --- [http-nio-exec-17] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=455257
+2026-11-30 08:21:52.974 INFO  1 --- [http-nio-exec-24] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=917201
+2026-11-30 08:21:53.102 INFO  1 --- [http-nio-exec-27] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 51ms sku=942060
+2026-11-30 08:21:53.213 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=146306
+2026-11-30 08:21:53.272 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=703622
+2026-11-30 08:21:53.508 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=772720
+2026-11-30 08:21:53.559 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 46ms sku=887022
+2026-11-30 08:21:53.658 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=330756
+2026-11-30 08:21:53.842 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 56ms sku=502995
+2026-11-30 08:21:53.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)
+2026-11-30 08:21:53.940 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=498797
+2026-11-30 08:21:54.074 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=341502
+2026-11-30 08:21:54.286 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 60ms sku=676270
+2026-11-30 08:21:54.345 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=820046
+2026-11-30 08:21:54.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17
+2026-11-30 08:21:54.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001
+2026-11-30 08:21:56.000 WARN  1 --- [http-nio-exec-5] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:21:57.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms
+2026-11-30 08:21:57.900 WARN  1 --- [http-nio-exec-25] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:21:59.800 WARN  1 --- [http-nio-exec-32] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:01.700 WARN  1 --- [http-nio-exec-14] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:03.600 WARN  1 --- [http-nio-exec-3] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:05.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:06.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms
+2026-11-30 08:22:07.400 WARN  1 --- [http-nio-exec-9] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:09.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready
+2026-11-30 08:22:09.300 WARN  1 --- [http-nio-exec-24] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:11.200 WARN  1 --- [http-nio-exec-27] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:13.100 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)
+2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down
+2026-11-30 08:22:15.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]
+2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.

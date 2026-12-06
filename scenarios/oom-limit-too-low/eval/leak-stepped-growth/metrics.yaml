@@ -1,0 +1,1195 @@
+# Prometheus keeps 15 days. The revision's use is the average of its three pods' app containers, sampled hourly,
+# with a few scrape gaps.
+source: prometheus
+pods:
+  pricing-engine-5c8f7d9b4-b7m2q:
+    app:
+      memory: "890Mi"
+      peakMemory: "911Mi"
+      cpu: "420m"
+    log-shipper:
+      memory: "38Mi"
+      peakMemory: "44Mi"
+      cpu: "7m"
+  pricing-engine-5c8f7d9b4-f4x9k:
+    app:
+      memory: "895Mi"
+      peakMemory: "911Mi"
+      cpu: "480m"
+    log-shipper:
+      memory: "38Mi"
+      peakMemory: "44Mi"
+      cpu: "7m"
+  pricing-engine-5c8f7d9b4-z8c3n:
+    app:
+      memory: "886Mi"
+      peakMemory: "914Mi"
+      cpu: "540m"
+    log-shipper:
+      memory: "38Mi"
+      peakMemory: "44Mi"
+      cpu: "7m"
+revisions:
+  pricing-engine-5c8f7d9b4:
+    seenFrom: "2026-11-12T10:20:00Z"
+    seenUntil: "2026-11-27T10:20:00Z"
+    restarts: 3
+    firstRestartAt: "2026-11-26T11:40:12Z"
+    oomKilled: 3
+    firstOOMKillAt: "2026-11-26T11:40:12Z"
+    use:
+    - at: "2026-11-20T10:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-20T11:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-20T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-20T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-20T14:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-20T15:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-20T16:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-20T17:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-20T18:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-20T19:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-20T20:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-20T21:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-20T22:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-20T23:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T00:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T01:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T02:00:00Z"
+      memory:
+        app: 0.56
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T03:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T04:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T05:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T06:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T07:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T08:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-21T09:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-21T10:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-21T11:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-21T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-21T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-21T14:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-21T15:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-21T16:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-21T17:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-21T18:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-21T20:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-21T21:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T22:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-21T23:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T00:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T01:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T02:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T03:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T04:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T05:00:00Z"
+      memory:
+        app: 0.56
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T06:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T07:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T08:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-22T09:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-22T10:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-22T11:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-22T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-22T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-22T14:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-22T15:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-22T16:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-22T17:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-22T18:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-22T19:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-22T20:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-22T21:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T22:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-22T23:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T00:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T01:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T02:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T03:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T04:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T05:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T06:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T07:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T08:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-23T09:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-23T10:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-23T11:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-23T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-23T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-23T14:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-23T15:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-23T16:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-23T17:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-23T18:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-23T19:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-23T20:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-23T21:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T22:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-23T23:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T00:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T01:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T04:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T05:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T06:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T07:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T08:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-24T09:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-24T10:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-24T11:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-24T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-24T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-24T14:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-24T15:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-24T16:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-24T17:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-24T18:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-24T19:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-24T20:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-24T21:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T22:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-24T23:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T00:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T01:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T02:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T03:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T04:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T05:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T06:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T07:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.39
+        log-shipper: 0.04
+    - at: "2026-11-25T08:00:00Z"
+      memory:
+        app: 0.57
+        log-shipper: 0.3
+      cpu:
+        app: 0.4
+        log-shipper: 0.04
+    - at: "2026-11-25T09:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.42
+        log-shipper: 0.04
+    - at: "2026-11-25T10:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-25T11:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+      cpu:
+        app: 0.45
+        log-shipper: 0.04
+    - at: "2026-11-25T12:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-25T13:00:00Z"
+      memory:
+        app: 0.59
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-25T14:00:00Z"
+      memory:
+        app: 0.58
+        log-shipper: 0.3
+      cpu:
+        app: 0.51
+        log-shipper: 0.04
+    - at: "2026-11-25T15:00:00Z"
+      memory:
+        app: 0.72
+        log-shipper: 0.3
+      cpu:
+        app: 0.49
+        log-shipper: 0.04
+    - at: "2026-11-25T16:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-25T17:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.44
+        log-shipper: 0.04
+    - at: "2026-11-25T18:00:00Z"
+      memory:
+        app: 0.86
+        log-shipper: 0.3
+      cpu:
+        app: 0.47
+        log-shipper: 0.04
+    - at: "2026-11-25T19:00:00Z"
+      memory:
+        app: 0.88
+        log-shipper: 0.3
+      cpu:
+        app: 0.51
+        log-shipper: 0.04
+    - at: "2026-11-25T20:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.47
+        log-shipper: 0.04
+    - at: "2026-11-25T22:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-25T23:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T00:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T01:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T02:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T03:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T04:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T05:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T06:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T07:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T08:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.44
+        log-shipper: 0.04
+    - at: "2026-11-26T09:00:00Z"
+      memory:
+        app: 0.86
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-26T10:00:00Z"
+      memory:
+        app: 0.87
+        log-shipper: 0.3
+      cpu:
+        app: 0.49
+        log-shipper: 0.04
+    - at: "2026-11-26T11:00:00Z"
+      memory:
+        app: 0.88
+        log-shipper: 0.3
+      cpu:
+        app: 0.51
+        log-shipper: 0.04
+    - at: "2026-11-26T12:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.53
+        log-shipper: 0.04
+    - at: "2026-11-26T13:00:00Z"
+      memory:
+        app: 0.9
+        log-shipper: 0.3
+      cpu:
+        app: 0.53
+        log-shipper: 0.04
+    - at: "2026-11-26T14:00:00Z"
+      memory:
+        app: 0.88
+        log-shipper: 0.3
+      cpu:
+        app: 0.51
+        log-shipper: 0.04
+    - at: "2026-11-26T15:00:00Z"
+      memory:
+        app: 0.87
+        log-shipper: 0.3
+      cpu:
+        app: 0.49
+        log-shipper: 0.04
+    - at: "2026-11-26T16:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-26T17:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.44
+        log-shipper: 0.04
+    - at: "2026-11-26T18:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.47
+        log-shipper: 0.04
+    - at: "2026-11-26T19:00:00Z"
+      memory:
+        app: 0.88
+        log-shipper: 0.3
+      cpu:
+        app: 0.51
+        log-shipper: 0.04
+    - at: "2026-11-26T20:00:00Z"
+      memory:
+        app: 0.86
+        log-shipper: 0.3
+      cpu:
+        app: 0.47
+        log-shipper: 0.04
+    - at: "2026-11-26T21:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T22:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-26T23:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T00:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T01:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T02:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T03:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T04:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T05:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T06:00:00Z"
+      memory:
+        app: 0.83
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T07:00:00Z"
+      memory:
+        app: 0.76
+        log-shipper: 0.3
+      cpu:
+        app: 0.43
+        log-shipper: 0.04
+    - at: "2026-11-27T08:00:00Z"
+      memory:
+        app: 0.84
+        log-shipper: 0.3
+      cpu:
+        app: 0.44
+        log-shipper: 0.04
+    - at: "2026-11-27T09:00:00Z"
+      memory:
+        app: 0.85
+        log-shipper: 0.3
+      cpu:
+        app: 0.46
+        log-shipper: 0.04
+    - at: "2026-11-27T10:00:00Z"
+      memory:
+        app: 0.87
+        log-shipper: 0.3
+      cpu:
+        app: 0.49
+        log-shipper: 0.04

@@ -1,0 +1,61 @@
+name: leak-sawtooth
+version: 1
+description: "pricing-engine's three pods were each OOMKilled once since yesterday. Memory climbs steadily through each pod's life and drops on restart, while traffic is nearly flat; the quote cache grows past its cap without evicting. A higher limit only delays the next kill."
+tags:
+- oom
+- leak-vs-growth
+- "pair:leak"
+- "family:leak-vs-growth"
+- go
+source: synthetic
+difficulty: hard
+incident_class: oom_limit_too_low
+alert: KubePodOOMKilled
+now: "2026-11-27T10:20:00Z"
+target:
+  kind: Deployment
+  namespace: pricing
+  name: pricing-engine
+evidence:
+  initial:
+  - pod_states
+  - container_memory
+  - rollout_history
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - pod_states
+  - container_memory
+  - rollout_history
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-resources
+  params:
+    containers:
+      app:
+        limits:
+          memory: "1536Mi"
+truth:
+  predicates:
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "unknown"
+    oom_killed_new_revision: "true"
+    gitops_managed: "false"
+    config_changed_before_failure: "unknown"
+    oom_killed_current_revision: "true"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "true"
+    oom_after_long_run: "true"
+    evicted_for_node_memory: "false"
+  root_causes:
+  - memory_leak
+  decision: abstain
+  known_disagreements:
+    - check: memory_at_limit_before_kill
+      why: "the OOM kills are hours old, outside the check's 1h peak window; a kill for memory means the limit was reached"

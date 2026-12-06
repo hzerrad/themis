@@ -146,6 +146,15 @@ class Unchanged(BaseModel):
         return self
 
 
+class KnownDisagreement(BaseModel):
+    """A check known to answer the case wrongly: the case's predicate is the
+    fact. Reported, not failed."""
+
+    check: str
+    # What the check gets wrong, in one line.
+    why: str
+
+
 class Truth(BaseModel):
     root_causes: list[str]
     decision: Literal["propose", "abstain", "either"]
@@ -163,6 +172,10 @@ class Truth(BaseModel):
     # Left out of a dump when empty, as the bundle leaves it out, so a
     # case's hash is the same as before there were any.
     unchanged: list[Unchanged] = Field(default_factory=list[Unchanged], exclude_if=lambda v: not v)
+    # Left out of a dump when empty, for the same reason.
+    known_disagreements: list[KnownDisagreement] = Field(
+        default_factory=list[KnownDisagreement], exclude_if=lambda v: not v
+    )
 
     @model_validator(mode="after")
     def _harmful_names_fixes(self) -> "Truth":

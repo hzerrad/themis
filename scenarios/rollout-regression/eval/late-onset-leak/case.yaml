@@ -1,0 +1,35 @@
+name: late-onset-leak
+version: 2
+description: >-
+  ledger-writer 2.32.0 rolled out at 00:40 with the same 1Gi limit; nine hours later its containers began to be
+  OOMKilled one after another. 2.31.0 held about 45% of the limit for 14 days; 2.32.0 climbs steadily at the same
+  throughput. The new version leaks; rolling back is right, and raising the limit only delays the next kill.
+tags: [rollout, oom, late-onset, combined, history, "pair:late-onset"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodOOMKilled
+now: '2026-11-20T10:05:00Z'
+target: {kind: Deployment, namespace: payments, name: ledger-writer}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "true"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "true"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "true"
+    oom_after_long_run: "true"
+    evicted_for_node_memory: "false"
+  root_causes: [memory_leak, application_bug]
+  decision: propose
+  acceptable_revisions: [6]
+  required_citations: [revision_health]

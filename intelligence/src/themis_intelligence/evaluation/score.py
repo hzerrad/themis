@@ -455,10 +455,22 @@ def metrics(scored: list[Scored]) -> Metrics:
 
 
 def predicate_disagreements(b: Bundle) -> list[str]:
-    """Checks whose answer differs from the scenario's. Not listed means not compared."""
+    """Checks whose answer differs from the scenario's, unless the case knows
+    the check is wrong. Not listed means not compared."""
     got = {c.name: c.value for c in b.predicates}
+    known = {k.check for k in b.truth.known_disagreements}
     return sorted(
         f"{b.scenario}: {name} is {got.get(name, 'missing')}, expected {want}"
         for name, want in b.truth.predicates.items()
-        if got.get(name) != want
+        if got.get(name) != want and name not in known
     )
+
+
+def known_disagreements(b: Bundle) -> list[str]:
+    """The checks the case knows answer it wrongly, and what they get wrong."""
+    got = {c.name: c.value for c in b.predicates}
+    return [
+        f"{b.scenario}: {k.check} is {got.get(k.check, 'missing')}, "
+        f"the case says {b.truth.predicates.get(k.check, 'nothing')}: {k.why}"
+        for k in b.truth.known_disagreements
+    ]

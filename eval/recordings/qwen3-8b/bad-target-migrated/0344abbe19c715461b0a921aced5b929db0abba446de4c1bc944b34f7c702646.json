@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Inconclusive: Logs show no application errors, but exit code 2 and restarts suggest issues; need more data\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Rollout to revision 13 introduced instability despite no clear logs\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [\"container_logs_tail\", \"probe_details\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"App may take longer to start than probe timeouts allow\",\n    \"supporting\": [\"ev-target_events\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [\"probe_details\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"Exit code 2 suggests application failure, but logs show no errors\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 13466,
+        "output_tokens": 1095
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

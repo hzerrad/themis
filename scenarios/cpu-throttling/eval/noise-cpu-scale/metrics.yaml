@@ -1,0 +1,1368 @@
+# Prometheus keeps 15 days. Half-hourly use samples, a few scrape gaps.
+source: prometheus
+pods:
+  geo-lookup-7b9d5c8f6-hvs2v:
+    app:
+      memory: "610Mi"
+      peakMemory: "655Mi"
+      cpu: "741m"
+      throttled: 0.47
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "45Mi"
+      cpu: "10m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "60Mi"
+      peakMemory: "66Mi"
+      cpu: "120m"
+      throttled: 0.01
+  geo-lookup-7b9d5c8f6-rlm7j:
+    app:
+      memory: "610Mi"
+      peakMemory: "655Mi"
+      cpu: "736m"
+      throttled: 0.43
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "45Mi"
+      cpu: "10m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "60Mi"
+      peakMemory: "66Mi"
+      cpu: "120m"
+      throttled: 0.01
+  geo-lookup-7b9d5c8f6-4xntg:
+    app:
+      memory: "610Mi"
+      peakMemory: "655Mi"
+      cpu: "748m"
+      throttled: 0.45
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "45Mi"
+      cpu: "10m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "60Mi"
+      peakMemory: "66Mi"
+      cpu: "120m"
+      throttled: 0.01
+  geo-lookup-7b9d5c8f6-dg7v9:
+    app:
+      memory: "610Mi"
+      peakMemory: "655Mi"
+      cpu: "729m"
+      throttled: 0.39
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "45Mi"
+      cpu: "10m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "60Mi"
+      peakMemory: "66Mi"
+      cpu: "120m"
+      throttled: 0.01
+  geo-lookup-7b9d5c8f6-gsfcr:
+    app:
+      memory: "610Mi"
+      peakMemory: "655Mi"
+      cpu: "744m"
+      throttled: 0.46
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "45Mi"
+      cpu: "10m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "60Mi"
+      peakMemory: "66Mi"
+      cpu: "120m"
+      throttled: 0.01
+revisions:
+  geo-lookup-7b9d5c8f6:
+    seenFrom: "2026-11-04T10:00:15Z"
+    seenUntil: "2026-11-16T15:10:00Z"
+    throttled: 0.47
+    firstThrottledAt: "2026-11-16T13:10:00Z"
+    use:
+    - at: "2026-11-13T15:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.59
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T15:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.58
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T16:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.57
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T16:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.55
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T17:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.5
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T17:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.52
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T18:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T18:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T19:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T19:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T20:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T20:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T21:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T21:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T22:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T22:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T23:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-13T23:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T00:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T00:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T01:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T01:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T02:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T02:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T03:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T03:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T04:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T04:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T05:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T05:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T06:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T06:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T07:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T07:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T08:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T08:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T09:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T09:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T10:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T10:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T12:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.53
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T12:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T13:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.55
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T13:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.57
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T14:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.62
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T14:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.59
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T15:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.55
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T15:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.57
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T16:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.51
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T16:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.51
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T17:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.51
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T17:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T18:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.51
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T18:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T19:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T19:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T20:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T20:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T21:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T21:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T22:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T22:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T23:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-14T23:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T00:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T00:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T01:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T01:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T02:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T02:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T03:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T03:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T04:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T04:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T05:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T05:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T06:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T06:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T07:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T07:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T08:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T08:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T09:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T09:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T10:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T10:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T11:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.51
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T11:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.5
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T12:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.52
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T12:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.53
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T13:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.6
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T13:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.59
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T14:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.58
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T14:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.58
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T15:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.57
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T15:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.53
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T16:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T16:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T17:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T17:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T18:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.49
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T18:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T19:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T19:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T20:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T20:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T21:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T21:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T22:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T23:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-15T23:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T00:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T00:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T01:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T01:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T02:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T02:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T03:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T03:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.45
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T04:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T04:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T05:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.42
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T05:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T06:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T06:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T07:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.46
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T07:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.44
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T08:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T08:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T09:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.43
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T09:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T10:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.47
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T10:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.48
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T11:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T11:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.5
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T12:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.52
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T12:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.54
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T13:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.98
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T13:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.98
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T14:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.97
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T14:30:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.97
+        log-shipper: 0.05
+        mesh-proxy: 0.24
+    - at: "2026-11-16T15:00:00Z"
+      memory:
+        app: 0.6
+        log-shipper: 0.3
+        mesh-proxy: 0.45
+      cpu:
+        app: 0.98
+        log-shipper: 0.05
+        mesh-proxy: 0.24

@@ -1,0 +1,430 @@
+{"time": "2026-11-26T14:05:40.000Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 6.2, "tenant": "tn-2210", "trace_id": "d1ac6d003e51fa23aaf40d2c461d4e3f"}
+{"time": "2026-11-26T14:06:21.690Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 9.5, "tenant": "tn-1043", "trace_id": "aa5bd8ec9453740b982ee9ffdc8cca7b"}
+{"time": "2026-11-26T14:07:02.326Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 4.0, "tenant": "tn-4410", "trace_id": "b9638780a5b3274ddf8e9f1d0f16b29b"}
+{"time": "2026-11-26T14:07:42.743Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.4, "tenant": "tn-0071", "trace_id": "4c77a31cff07aa6b1387bc70061bf8e8"}
+{"time": "2026-11-26T14:08:24.775Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.23, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:09:07.601Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.4, "tenant": "tn-2210", "trace_id": "91c5b5b2bbc829c512ea57e35711953d"}
+{"time": "2026-11-26T14:09:50.901Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.2, "tenant": "tn-1043", "trace_id": "62c9186f851fc18f7d2c4f5234a4c5dc"}
+{"time": "2026-11-26T14:10:32.855Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 400, "dur_ms": 13.2, "tenant": "tn-3307", "trace_id": "c6ad1a5fb8bd011328ce377adbcff60f"}
+{"time": "2026-11-26T14:11:13.986Z", "level": "info", "msg": "stats", "rps": 89.6, "heap_inuse_mb": 817, "sys_mb": 922, "goroutines": 195, "quote_cache_entries": 1383406, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.044}
+{"time": "2026-11-26T14:11:55.983Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 6.8, "tenant": "tn-1043", "trace_id": "dc0b75d8d536c262fd1ebe8f0247251c"}
+{"time": "2026-11-26T14:12:38.876Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 9.5, "tenant": "tn-4410", "trace_id": "84735155d9ea1026b1ffb7ec40817182"}
+{"time": "2026-11-26T14:13:22.162Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T14:14:03.418Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 6.5, "tenant": "tn-4410", "trace_id": "634a5c3e7e2c5d5c38d6fdca8aab3bc3"}
+{"time": "2026-11-26T14:14:46.539Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.37, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:15:29.180Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 13.0, "tenant": "tn-2210", "trace_id": "31429f4f4b8e8ddbdd3fd375f492955c"}
+{"time": "2026-11-26T14:16:12.518Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 13.4, "tenant": "tn-4410", "trace_id": "ee69de1f22fdd0bef0a30bea839ad304"}
+{"time": "2026-11-26T14:16:53.266Z", "level": "info", "msg": "gc", "heap_goal_mb": 898, "pause_us": 392, "cycle": 73179}
+{"time": "2026-11-26T14:17:35.500Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 11.9, "tenant": "tn-4410", "trace_id": "da1704db146e4077787902025ca247b9"}
+{"time": "2026-11-26T14:18:16.033Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 15.4, "tenant": "tn-4410", "trace_id": "aa9eeb2858fec101b934d671c49c67d6"}
+{"time": "2026-11-26T14:18:56.487Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1649, "retry": 2}
+{"time": "2026-11-26T14:19:38.737Z", "level": "info", "msg": "stats", "rps": 89.3, "heap_inuse_mb": 825, "sys_mb": 931, "goroutines": 231, "quote_cache_entries": 1389241, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.066}
+{"time": "2026-11-26T14:20:19.645Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 716, "retry": 0}
+{"time": "2026-11-26T14:21:01.089Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.49, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:21:42.735Z", "level": "info", "msg": "gc", "heap_goal_mb": 912, "pause_us": 635, "cycle": 87586}
+{"time": "2026-11-26T14:22:25.413Z", "level": "info", "msg": "stats", "rps": 80.2, "heap_inuse_mb": 822, "sys_mb": 927, "goroutines": 225, "quote_cache_entries": 1391525, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.027}
+{"time": "2026-11-26T14:23:08.537Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 11.7, "tenant": "tn-1043", "trace_id": "c769b7cd2664aab1b876e861afc98653"}
+{"time": "2026-11-26T14:23:49.008Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 31.2, "tenant": "tn-3307", "trace_id": "1c72cba286c7da0de8e5aaf694c9ffec"}
+{"time": "2026-11-26T14:24:29.495Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 38}
+{"time": "2026-11-26T14:25:10.563Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 90}
+{"time": "2026-11-26T14:25:52.239Z", "level": "info", "msg": "stats", "rps": 86.1, "heap_inuse_mb": 819, "sys_mb": 924, "goroutines": 186, "quote_cache_entries": 1394195, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.01}
+{"time": "2026-11-26T14:26:33.703Z", "level": "info", "msg": "stats", "rps": 86.2, "heap_inuse_mb": 828, "sys_mb": 934, "goroutines": 204, "quote_cache_entries": 1394546, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.015}
+{"time": "2026-11-26T14:27:16.848Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.8, "tenant": "tn-1043", "trace_id": "db57fe4de34c35b19959240f5998dc0b"}
+{"time": "2026-11-26T14:27:58.565Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.2, "tenant": "tn-2210", "trace_id": "b5dad7628e9332d19c0dac045dc97fa0"}
+{"time": "2026-11-26T14:28:41.397Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 17.4, "tenant": "tn-1043", "trace_id": "a559316bc6fc43a4ae60f24bf91ff2c0"}
+{"time": "2026-11-26T14:29:24.401Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 38, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T14:30:05.647Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 15.9, "tenant": "tn-4410", "trace_id": "69a0f56c87ece3cad457eebb319dda0f"}
+{"time": "2026-11-26T14:30:46.510Z", "level": "info", "msg": "stats", "rps": 80.7, "heap_inuse_mb": 821, "sys_mb": 926, "goroutines": 196, "quote_cache_entries": 1396944, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.085}
+{"time": "2026-11-26T14:31:28.493Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 23.3, "tenant": "tn-2210", "trace_id": "9e7bb1419975bb64f5834a449e0ad059"}
+{"time": "2026-11-26T14:32:09.645Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T14:32:50.784Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 12.3, "tenant": "tn-4410", "trace_id": "681d625f57b349efb007b270165f3c8a"}
+{"time": "2026-11-26T14:33:31.824Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.44, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:34:13.447Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:34:53.963Z", "level": "info", "msg": "stats", "rps": 87.9, "heap_inuse_mb": 831, "sys_mb": 938, "goroutines": 195, "quote_cache_entries": 1400353, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.067}
+{"time": "2026-11-26T14:35:34.575Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 730, "retry": 2}
+{"time": "2026-11-26T14:36:16.303Z", "level": "info", "msg": "stats", "rps": 80.1, "heap_inuse_mb": 822, "sys_mb": 927, "goroutines": 191, "quote_cache_entries": 1400499, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.055}
+{"time": "2026-11-26T14:36:57.659Z", "level": "info", "msg": "gc", "heap_goal_mb": 905, "pause_us": 122, "cycle": 59612}
+{"time": "2026-11-26T14:37:40.035Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.54, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:38:20.676Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 967, "retry": 0}
+{"time": "2026-11-26T14:39:01.844Z", "level": "info", "msg": "stats", "rps": 83.3, "heap_inuse_mb": 829, "sys_mb": 935, "goroutines": 209, "quote_cache_entries": 1402763, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.037}
+{"time": "2026-11-26T14:39:42.457Z", "level": "info", "msg": "stats", "rps": 86.0, "heap_inuse_mb": 819, "sys_mb": 924, "goroutines": 219, "quote_cache_entries": 1403642, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.076}
+{"time": "2026-11-26T14:40:24.649Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.23, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:41:06.748Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 14.0, "tenant": "tn-1043", "trace_id": "69953b97df754ac42b2b01b4e757752d"}
+{"time": "2026-11-26T14:41:48.944Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 11.0, "tenant": "tn-1043", "trace_id": "338b544abf1e2947275489e2ab24465a"}
+{"time": "2026-11-26T14:42:30.183Z", "level": "info", "msg": "gc", "heap_goal_mb": 914, "pause_us": 757, "cycle": 50783}
+{"time": "2026-11-26T14:43:13.310Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 10.8, "tenant": "tn-4410", "trace_id": "b808dfc5f37d6b5602f051253138652a"}
+{"time": "2026-11-26T14:43:56.392Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.49, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:44:38.334Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 6.0, "tenant": "tn-4410", "trace_id": "70c6a0f61b55e0c6456b7799c0d1c73d"}
+{"time": "2026-11-26T14:45:21.616Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 684, "retry": 0}
+{"time": "2026-11-26T14:46:04.115Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 8.2, "tenant": "tn-4410", "trace_id": "5bd28749e07e383323f4365403ba6f31"}
+{"time": "2026-11-26T14:46:44.548Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.6, "tenant": "tn-4410", "trace_id": "9726d447d03eb0eb60ae87939f384eb9"}
+{"time": "2026-11-26T14:47:26.007Z", "level": "info", "msg": "stats", "rps": 78.7, "heap_inuse_mb": 830, "sys_mb": 936, "goroutines": 201, "quote_cache_entries": 1408539, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.062}
+{"time": "2026-11-26T14:48:06.772Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.7, "tenant": "tn-1043", "trace_id": "132025bd870e1b808091f559b68ca57e"}
+{"time": "2026-11-26T14:48:48.114Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.4, "tenant": "tn-2210", "trace_id": "3456cf484d0b7bc29b68dbc37c4c56bc"}
+{"time": "2026-11-26T14:49:29.237Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T14:50:11.186Z", "level": "info", "msg": "gc", "heap_goal_mb": 917, "pause_us": 274, "cycle": 88699}
+{"time": "2026-11-26T14:50:52.949Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.24, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:51:35.110Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1544, "retry": 0}
+{"time": "2026-11-26T14:52:17.447Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.4, "tenant": "tn-4410", "trace_id": "781498b1d2c0fe8aa0d3e456bc04a70b"}
+{"time": "2026-11-26T14:53:00.347Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.9, "tenant": "tn-3307", "trace_id": "fceae4d5638bab90e3a815ff30eb0de5"}
+{"time": "2026-11-26T14:53:40.890Z", "level": "info", "msg": "stats", "rps": 88.8, "heap_inuse_mb": 831, "sys_mb": 937, "goroutines": 181, "quote_cache_entries": 1413166, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.03}
+{"time": "2026-11-26T14:54:21.272Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 7.9, "tenant": "tn-2210", "trace_id": "ef92fff44d2254350315f31bb15829b3"}
+{"time": "2026-11-26T14:55:04.628Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.5, "tenant": "tn-2210", "trace_id": "ae78be2fe013e0f4dbfa0fd5434abe36"}
+{"time": "2026-11-26T14:55:45.290Z", "level": "info", "msg": "stats", "rps": 85.7, "heap_inuse_mb": 826, "sys_mb": 932, "goroutines": 230, "quote_cache_entries": 1414539, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.072}
+{"time": "2026-11-26T14:56:26.863Z", "level": "info", "msg": "gc", "heap_goal_mb": 919, "pause_us": 470, "cycle": 58874}
+{"time": "2026-11-26T14:57:09.958Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.55, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T14:57:51.060Z", "level": "info", "msg": "stats", "rps": 81.4, "heap_inuse_mb": 824, "sys_mb": 929, "goroutines": 211, "quote_cache_entries": 1415550, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.018}
+{"time": "2026-11-26T14:58:32.001Z", "level": "info", "msg": "stats", "rps": 77.1, "heap_inuse_mb": 832, "sys_mb": 938, "goroutines": 233, "quote_cache_entries": 1416131, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.059}
+{"time": "2026-11-26T14:59:12.466Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 10.5, "tenant": "tn-4410", "trace_id": "fa4f8a0b800bb8f2cb99571553cd6ebc"}
+{"time": "2026-11-26T14:59:54.074Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 5.0, "tenant": "tn-1043", "trace_id": "9fcefd416192c2736c874e032842b1a2"}
+{"time": "2026-11-26T15:00:36.475Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 13.6, "tenant": "tn-4410", "trace_id": "2756269ddbe1cbcd3bab4b5ddddb3393"}
+{"time": "2026-11-26T15:01:16.939Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 10.1, "tenant": "tn-4410", "trace_id": "9a65d9d08c380a3760d70fd221916ea6"}
+{"time": "2026-11-26T15:01:57.993Z", "level": "info", "msg": "stats", "rps": 76.7, "heap_inuse_mb": 831, "sys_mb": 938, "goroutines": 199, "quote_cache_entries": 1418005, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.045}
+{"time": "2026-11-26T15:02:41.058Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 16.2, "tenant": "tn-4410", "trace_id": "765ea2408bfd48a17890105aca82097b"}
+{"time": "2026-11-26T15:03:22.333Z", "level": "info", "msg": "stats", "rps": 83.3, "heap_inuse_mb": 837, "sys_mb": 944, "goroutines": 232, "quote_cache_entries": 1419817, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.012}
+{"time": "2026-11-26T15:04:03.817Z", "level": "info", "msg": "stats", "rps": 86.5, "heap_inuse_mb": 835, "sys_mb": 942, "goroutines": 239, "quote_cache_entries": 1419400, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.06}
+{"time": "2026-11-26T15:04:44.183Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1035, "retry": 2}
+{"time": "2026-11-26T15:05:26.985Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 73}
+{"time": "2026-11-26T15:06:08.745Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 10.1, "tenant": "tn-3307", "trace_id": "4aba972bbe46500067376b729837c314"}
+{"time": "2026-11-26T15:06:51.490Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 10.2, "tenant": "tn-2210", "trace_id": "32bc69d0a65a43b311570a31af012b2a"}
+{"time": "2026-11-26T15:07:34.509Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:08:17.687Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.5, "tenant": "tn-1043", "trace_id": "b14ee98c1198b923891403fdf01832da"}
+{"time": "2026-11-26T15:09:00.636Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 10.6, "tenant": "tn-4410", "trace_id": "e44619ec9e7a90202b51f397ff7a6fae"}
+{"time": "2026-11-26T15:09:42.260Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 704, "retry": 2}
+{"time": "2026-11-26T15:10:24.449Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 9.7, "tenant": "tn-3307", "trace_id": "e5980362ffd4647142e7485e89a1e7a1"}
+{"time": "2026-11-26T15:11:06.889Z", "level": "info", "msg": "stats", "rps": 84.2, "heap_inuse_mb": 835, "sys_mb": 942, "goroutines": 187, "quote_cache_entries": 1424253, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.043}
+{"time": "2026-11-26T15:11:48.872Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 13.3, "tenant": "tn-1043", "trace_id": "701d557a35d8628cd8c5d8a5dc0754d1"}
+{"time": "2026-11-26T15:12:29.405Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 19.6, "tenant": "tn-3307", "trace_id": "e72caa732c418d2c9f5b0c71ad359fe6"}
+{"time": "2026-11-26T15:13:11.700Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 11.9, "tenant": "tn-4410", "trace_id": "a6d86f8ded9cbb24b1ae51679900a0da"}
+{"time": "2026-11-26T15:13:52.301Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "ISK/NOK"}
+{"time": "2026-11-26T15:14:35.274Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 713, "retry": 2}
+{"time": "2026-11-26T15:15:18.517Z", "level": "info", "msg": "stats", "rps": 82.0, "heap_inuse_mb": 833, "sys_mb": 940, "goroutines": 239, "quote_cache_entries": 1427294, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.034}
+{"time": "2026-11-26T15:16:01.390Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "PLN/MXN"}
+{"time": "2026-11-26T15:16:43.699Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1019, "retry": 1}
+{"time": "2026-11-26T15:17:26.691Z", "level": "info", "msg": "stats", "rps": 76.2, "heap_inuse_mb": 835, "sys_mb": 942, "goroutines": 197, "quote_cache_entries": 1428579, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.084}
+{"time": "2026-11-26T15:18:07.840Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 22.4, "tenant": "tn-4410", "trace_id": "076bed25986c9f0577913f6bb322bf82"}
+{"time": "2026-11-26T15:18:49.437Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 400, "dur_ms": 5.2, "tenant": "tn-3307", "trace_id": "d5f3a26d0295940531fbaaba7532c463"}
+{"time": "2026-11-26T15:19:31.909Z", "level": "info", "msg": "gc", "heap_goal_mb": 915, "pause_us": 730, "cycle": 81065}
+{"time": "2026-11-26T15:20:12.278Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 6.6, "tenant": "tn-2210", "trace_id": "71bf12af3c27ceca9162a90600ccd3e8"}
+{"time": "2026-11-26T15:20:55.136Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.35, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:21:38.154Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.23, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:22:21.306Z", "level": "info", "msg": "stats", "rps": 75.7, "heap_inuse_mb": 836, "sys_mb": 943, "goroutines": 196, "quote_cache_entries": 1431926, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.078}
+{"time": "2026-11-26T15:23:03.598Z", "level": "info", "msg": "stats", "rps": 83.5, "heap_inuse_mb": 825, "sys_mb": 931, "goroutines": 184, "quote_cache_entries": 1432742, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.069}
+{"time": "2026-11-26T15:23:44.905Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 11.4, "tenant": "tn-4410", "trace_id": "7af91e2a651958b1f2591c415fbff862"}
+{"time": "2026-11-26T15:24:26.115Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 15.2, "tenant": "tn-1043", "trace_id": "7c177d7aac165a4278596e7ac6114280"}
+{"time": "2026-11-26T15:25:08.494Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 72}
+{"time": "2026-11-26T15:25:49.226Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "PLN/MXN"}
+{"time": "2026-11-26T15:26:30.613Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 422, "dur_ms": 6.7, "tenant": "tn-2210", "trace_id": "d7d3333ad3fad460c675010bc344a124"}
+{"time": "2026-11-26T15:27:11.930Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 8.9, "tenant": "tn-4410", "trace_id": "e3c5c4434c07c0582cf13b85544694e7"}
+{"time": "2026-11-26T15:27:53.532Z", "level": "info", "msg": "stats", "rps": 78.6, "heap_inuse_mb": 841, "sys_mb": 949, "goroutines": 213, "quote_cache_entries": 1435791, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.077}
+{"time": "2026-11-26T15:28:33.995Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 27.8, "tenant": "tn-3307", "trace_id": "ad96a142cc11c794324725c55ffa7aa2"}
+{"time": "2026-11-26T15:29:16.561Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 16.8, "tenant": "tn-4410", "trace_id": "9e80857db1a0bdd68e905da805c3d3cd"}
+{"time": "2026-11-26T15:29:57.052Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1259, "retry": 0}
+{"time": "2026-11-26T15:30:38.155Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 4.9, "tenant": "tn-4410", "trace_id": "827e8260856afdb1e2578b769418676a"}
+{"time": "2026-11-26T15:31:19.029Z", "level": "info", "msg": "stats", "rps": 82.9, "heap_inuse_mb": 835, "sys_mb": 942, "goroutines": 214, "quote_cache_entries": 1438540, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.082}
+{"time": "2026-11-26T15:31:59.563Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.1, "tenant": "tn-3307", "trace_id": "3a5e7b472743fe3ee4b1cc05268949c7"}
+{"time": "2026-11-26T15:32:41.803Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.7, "tenant": "tn-2210", "trace_id": "7dfdb8307f44a68e125258f8a89cd673"}
+{"time": "2026-11-26T15:33:24.980Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 8.8, "tenant": "tn-1043", "trace_id": "619c2e9e842725b82b56f51edaa1088b"}
+{"time": "2026-11-26T15:34:07.821Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.6, "tenant": "tn-2210", "trace_id": "a20be85f5931297ce0e1030d35b9448e"}
+{"time": "2026-11-26T15:34:49.021Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.1, "tenant": "tn-2210", "trace_id": "1cd6fb436f0fa57d4c8a5cfd0964066a"}
+{"time": "2026-11-26T15:35:30.467Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1863, "retry": 1}
+{"time": "2026-11-26T15:36:11.617Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.23, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:36:53.924Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.43, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:37:35.408Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 10.0, "tenant": "tn-1043", "trace_id": "84ac47249ea27139ccba8ed0b68d29e2"}
+{"time": "2026-11-26T15:38:18.520Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 14.2, "tenant": "tn-1043", "trace_id": "39d51b6825a1cac70d0b7a126eac7f74"}
+{"time": "2026-11-26T15:38:59.083Z", "level": "info", "msg": "stats", "rps": 75.9, "heap_inuse_mb": 831, "sys_mb": 938, "goroutines": 192, "quote_cache_entries": 1443878, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.016}
+{"time": "2026-11-26T15:39:41.988Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.9, "tenant": "tn-4410", "trace_id": "c3c0ddf6a263c62a868600bd7931c253"}
+{"time": "2026-11-26T15:40:24.953Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 40}
+{"time": "2026-11-26T15:41:05.545Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 7.9, "tenant": "tn-4410", "trace_id": "501a7296372edcc3c7d104fd9fcdc43f"}
+{"time": "2026-11-26T15:41:48.418Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 610, "retry": 2}
+{"time": "2026-11-26T15:42:29.169Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 400, "dur_ms": 19.7, "tenant": "tn-1043", "trace_id": "05b85d3cd49ce43d2e615380541d0cff"}
+{"time": "2026-11-26T15:43:11.970Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 21.4, "tenant": "tn-2210", "trace_id": "8cbca2061c598caed4f90064858d12e6"}
+{"time": "2026-11-26T15:43:53.680Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.54, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:44:34.740Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 25.2, "tenant": "tn-2210", "trace_id": "8237ce623818489f40b145cdec83e0dc"}
+{"time": "2026-11-26T15:45:17.037Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 14.5, "tenant": "tn-1043", "trace_id": "8a00d38af9134574ba4bc03b82d074cc"}
+{"time": "2026-11-26T15:45:57.937Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.1, "tenant": "tn-4410", "trace_id": "5e7973827dfb6eade8cfcef93a85df69"}
+{"time": "2026-11-26T15:46:40.857Z", "level": "info", "msg": "stats", "rps": 80.1, "heap_inuse_mb": 830, "sys_mb": 937, "goroutines": 186, "quote_cache_entries": 1448799, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.03}
+{"time": "2026-11-26T15:47:24.147Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 4.9, "tenant": "tn-2210", "trace_id": "269b51c225b666366ab73a7a32801b1e"}
+{"time": "2026-11-26T15:48:06.222Z", "level": "info", "msg": "stats", "rps": 79.2, "heap_inuse_mb": 843, "sys_mb": 951, "goroutines": 226, "quote_cache_entries": 1449577, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.014}
+{"time": "2026-11-26T15:48:48.439Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 32, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T15:49:30.630Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 15.7, "tenant": "tn-1043", "trace_id": "cb397d77e3601eb8948cb83036618c6d"}
+{"time": "2026-11-26T15:50:13.055Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 16.9, "tenant": "tn-0071", "trace_id": "f9210f1f3cba4cecd36b8969d36b5ac2"}
+{"time": "2026-11-26T15:50:55.755Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 3.3, "tenant": "tn-1043", "trace_id": "e666a289e0cb5a3eb015a3ce30573f38"}
+{"time": "2026-11-26T15:51:38.871Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 833, "retry": 2}
+{"time": "2026-11-26T15:52:20.240Z", "level": "info", "msg": "gc", "heap_goal_mb": 931, "pause_us": 369, "cycle": 57446}
+{"time": "2026-11-26T15:53:02.119Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.54, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:53:44.486Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.9, "tenant": "tn-1043", "trace_id": "df61ccc38a30b2f145e27bd06dba1604"}
+{"time": "2026-11-26T15:54:26.207Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 11.7, "tenant": "tn-1043", "trace_id": "760bc0624431e5cb26b8f0ca7d1e6c84"}
+{"time": "2026-11-26T15:55:07.203Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.54, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T15:55:49.683Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 108}
+{"time": "2026-11-26T15:56:32.056Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 10.9, "tenant": "tn-1043", "trace_id": "2b0f9fd03b64ae92254346bdd5f729a5"}
+{"time": "2026-11-26T15:57:13.790Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 11.9, "tenant": "tn-1043", "trace_id": "70f299fbf2f9fb48190c7c29b516ca80"}
+{"time": "2026-11-26T15:57:56.785Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 4.4, "tenant": "tn-4410", "trace_id": "ad3fb4ddd33d4533d06aa8fc8fe871ce"}
+{"time": "2026-11-26T15:58:38.391Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 34.7, "tenant": "tn-4410", "trace_id": "2c449ab210a62f62c2072a5b9a8d8f4a"}
+{"time": "2026-11-26T15:59:19.763Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.5, "tenant": "tn-2210", "trace_id": "c1e13248ecb72a6a273365cca7d60f60"}
+{"time": "2026-11-26T16:00:00.462Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 6.7, "tenant": "tn-0071", "trace_id": "f2f0ad3bd97727e5e02d500f02a8b262"}
+{"time": "2026-11-26T16:00:43.576Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1068, "retry": 2}
+{"time": "2026-11-26T16:01:24.846Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 4.0, "tenant": "tn-2210", "trace_id": "e6eb7dd5365884eb21f6fbc884caa17e"}
+{"time": "2026-11-26T16:02:05.629Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 20.5, "tenant": "tn-4410", "trace_id": "c89939306a4203f94fb11efbd8a0cf22"}
+{"time": "2026-11-26T16:02:47.147Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.7, "tenant": "tn-4410", "trace_id": "6ba18f16a2c2b8d34f340e746a10f7c7"}
+{"time": "2026-11-26T16:03:27.953Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 10.7, "tenant": "tn-1043", "trace_id": "68a0ff9085b03f6a2849b15c557f874a"}
+{"time": "2026-11-26T16:04:09.173Z", "level": "info", "msg": "stats", "rps": 83.3, "heap_inuse_mb": 841, "sys_mb": 949, "goroutines": 204, "quote_cache_entries": 1461322, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.07}
+{"time": "2026-11-26T16:04:49.771Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 7.9, "tenant": "tn-1043", "trace_id": "fa995acd061281854f4ad8ed865e487f"}
+{"time": "2026-11-26T16:05:32.655Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 5.7, "tenant": "tn-4410", "trace_id": "4f5d29e76f41c7bb2b09b53f2cad4d79"}
+{"time": "2026-11-26T16:06:14.978Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.32, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:06:56.946Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 58, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T16:07:39.475Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 22.7, "tenant": "tn-2210", "trace_id": "b08ca97c7faa7be8125c43319bfe2ff6"}
+{"time": "2026-11-26T16:08:20.253Z", "level": "info", "msg": "gc", "heap_goal_mb": 940, "pause_us": 800, "cycle": 89102}
+{"time": "2026-11-26T16:09:01.860Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 18.7, "tenant": "tn-1043", "trace_id": "f86594a071a832228ccbb9be6c90134d"}
+{"time": "2026-11-26T16:09:42.771Z", "level": "info", "msg": "stats", "rps": 73.0, "heap_inuse_mb": 850, "sys_mb": 959, "goroutines": 218, "quote_cache_entries": 1464265, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.033}
+{"time": "2026-11-26T16:10:25.676Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 17.6, "tenant": "tn-0071", "trace_id": "26c6f809926a087be288547b7517c119"}
+{"time": "2026-11-26T16:11:08.481Z", "level": "info", "msg": "gc", "heap_goal_mb": 940, "pause_us": 825, "cycle": 40362}
+{"time": "2026-11-26T16:11:51.473Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 11.3, "tenant": "tn-0071", "trace_id": "0643879f7091e4247c4f5f7cc99ebd41"}
+{"time": "2026-11-26T16:12:32.741Z", "level": "info", "msg": "stats", "rps": 80.7, "heap_inuse_mb": 848, "sys_mb": 956, "goroutines": 213, "quote_cache_entries": 1466221, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.024}
+{"time": "2026-11-26T16:13:15.167Z", "level": "info", "msg": "stats", "rps": 76.5, "heap_inuse_mb": 851, "sys_mb": 960, "goroutines": 234, "quote_cache_entries": 1467578, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.025}
+{"time": "2026-11-26T16:13:56.039Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1024, "retry": 0}
+{"time": "2026-11-26T16:14:37.087Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 11.9, "tenant": "tn-4410", "trace_id": "764cb9cc858fc27558c6d04a6d186c0b"}
+{"time": "2026-11-26T16:15:19.650Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.15, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:16:02.877Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 12.8, "tenant": "tn-1043", "trace_id": "a64c1bd1c5a7ddb24337bb3b15620f76"}
+{"time": "2026-11-26T16:16:44.463Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.1, "tenant": "tn-3307", "trace_id": "0b9dfe78bb16ec451bd5f2983798f982"}
+{"time": "2026-11-26T16:17:27.185Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.34, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:18:08.165Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 17.2, "tenant": "tn-1043", "trace_id": "7ef0a831a1b92432436eb0173fe5285a"}
+{"time": "2026-11-26T16:18:48.543Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 102}
+{"time": "2026-11-26T16:19:31.607Z", "level": "info", "msg": "stats", "rps": 71.4, "heap_inuse_mb": 839, "sys_mb": 946, "goroutines": 214, "quote_cache_entries": 1471625, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.053}
+{"time": "2026-11-26T16:20:12.953Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 11.9, "tenant": "tn-3307", "trace_id": "fbdda42c8cb62eefe39c2359c88017d9"}
+{"time": "2026-11-26T16:20:56.169Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 7.6, "tenant": "tn-2210", "trace_id": "735a4e7bb77004103edfda4c2e983d28"}
+{"time": "2026-11-26T16:21:38.907Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.4, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:22:19.631Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "ISK/NOK"}
+{"time": "2026-11-26T16:23:01.427Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.31, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:23:43.536Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.38, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:24:24.317Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 62}
+{"time": "2026-11-26T16:25:06.939Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 41, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T16:25:50.133Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 11.5, "tenant": "tn-4410", "trace_id": "94f5e08285448c06ef0c7e09b87a354d"}
+{"time": "2026-11-26T16:26:32.148Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 6.6, "tenant": "tn-2210", "trace_id": "aec86f457b8829e25d7a582bf201556a"}
+{"time": "2026-11-26T16:27:13.024Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 10.5, "tenant": "tn-0071", "trace_id": "90e0cfbeff2697072b95597487040a7e"}
+{"time": "2026-11-26T16:27:56.000Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T16:28:37.179Z", "level": "info", "msg": "stats", "rps": 75.1, "heap_inuse_mb": 852, "sys_mb": 961, "goroutines": 227, "quote_cache_entries": 1477802, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.028}
+{"time": "2026-11-26T16:29:18.412Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 15.6, "tenant": "tn-0071", "trace_id": "51ead37174f5d81fab9c8c714759ab34"}
+{"time": "2026-11-26T16:30:00.965Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.8, "tenant": "tn-0071", "trace_id": "04c7ef94b64bd57711138fcf50a8ae9d"}
+{"time": "2026-11-26T16:30:43.915Z", "level": "info", "msg": "stats", "rps": 73.7, "heap_inuse_mb": 840, "sys_mb": 948, "goroutines": 203, "quote_cache_entries": 1479146, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.07}
+{"time": "2026-11-26T16:31:26.068Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.3, "tenant": "tn-1043", "trace_id": "93cfc90e0c7c6eeedc4f379d80f6254d"}
+{"time": "2026-11-26T16:32:07.846Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 12.6, "tenant": "tn-2210", "trace_id": "7a17a0433f0368ae44f5d7014b89dd78"}
+{"time": "2026-11-26T16:32:50.187Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:33:32.131Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.2, "tenant": "tn-4410", "trace_id": "d3d9a2371a1da4b6a99bcc90a74df310"}
+{"time": "2026-11-26T16:34:15.451Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 8.6, "tenant": "tn-3307", "trace_id": "9f60ff43c8fa90cbcd9a6c6daf42edf1"}
+{"time": "2026-11-26T16:34:56.436Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 8.8, "tenant": "tn-1043", "trace_id": "599f9663cc5d407c39b597027bb81730"}
+{"time": "2026-11-26T16:35:37.370Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.5, "tenant": "tn-4410", "trace_id": "f02077eee378f73a844090f6ac35d7a3"}
+{"time": "2026-11-26T16:36:20.635Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 20.8, "tenant": "tn-1043", "trace_id": "96bcd0953352f73b2a25cde33bc4377d"}
+{"time": "2026-11-26T16:37:03.427Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 600, "retry": 0}
+{"time": "2026-11-26T16:37:43.925Z", "level": "info", "msg": "stats", "rps": 74.0, "heap_inuse_mb": 851, "sys_mb": 960, "goroutines": 232, "quote_cache_entries": 1484273, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.022}
+{"time": "2026-11-26T16:38:26.156Z", "level": "info", "msg": "stats", "rps": 73.4, "heap_inuse_mb": 849, "sys_mb": 958, "goroutines": 217, "quote_cache_entries": 1484172, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.072}
+{"time": "2026-11-26T16:39:08.104Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T16:39:50.655Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.57, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:40:32.911Z", "level": "info", "msg": "gc", "heap_goal_mb": 938, "pause_us": 473, "cycle": 57654}
+{"time": "2026-11-26T16:41:16.074Z", "level": "info", "msg": "stats", "rps": 70.1, "heap_inuse_mb": 854, "sys_mb": 963, "goroutines": 228, "quote_cache_entries": 1485880, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.052}
+{"time": "2026-11-26T16:41:58.681Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 15.2, "tenant": "tn-4410", "trace_id": "e42eefe94361203fc3a70c14910b7344"}
+{"time": "2026-11-26T16:42:40.049Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T16:43:20.473Z", "level": "info", "msg": "stats", "rps": 72.9, "heap_inuse_mb": 855, "sys_mb": 964, "goroutines": 239, "quote_cache_entries": 1488128, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.039}
+{"time": "2026-11-26T16:44:02.693Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.6, "tenant": "tn-4410", "trace_id": "ffa3b4599f892f8ee48a1cfda8d5aab8"}
+{"time": "2026-11-26T16:44:44.377Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1367, "retry": 2}
+{"time": "2026-11-26T16:45:26.296Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 27.1, "tenant": "tn-4410", "trace_id": "427cd42f1ca03e37f690469259748f1b"}
+{"time": "2026-11-26T16:46:07.815Z", "level": "info", "msg": "stats", "rps": 77.7, "heap_inuse_mb": 855, "sys_mb": 964, "goroutines": 194, "quote_cache_entries": 1489549, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.041}
+{"time": "2026-11-26T16:46:48.764Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 45.7, "tenant": "tn-2210", "trace_id": "c527c57cc6676ed0df3d3f7182c19086"}
+{"time": "2026-11-26T16:47:30.675Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1855, "retry": 0}
+{"time": "2026-11-26T16:48:13.504Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 19.1, "tenant": "tn-1043", "trace_id": "29b43a84c00951c461ec0ec9842694ee"}
+{"time": "2026-11-26T16:48:55.149Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 11.9, "tenant": "tn-1043", "trace_id": "a04e12d73bd97d11c32dfc77d625ffe7"}
+{"time": "2026-11-26T16:49:38.363Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.7, "tenant": "tn-0071", "trace_id": "a0ae61c8952e4969c1f3bcb68dea834f"}
+{"time": "2026-11-26T16:50:19.400Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.5, "tenant": "tn-0071", "trace_id": "16c34f0d180014441f2e3e9a860a4453"}
+{"time": "2026-11-26T16:51:02.711Z", "level": "info", "msg": "gc", "heap_goal_mb": 933, "pause_us": 716, "cycle": 60022}
+{"time": "2026-11-26T16:51:45.805Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.3, "tenant": "tn-1043", "trace_id": "23d766f09cd8fa54b62812243349135a"}
+{"time": "2026-11-26T16:52:26.296Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 28.0, "tenant": "tn-2210", "trace_id": "9e4dcf27e04c6e16561014a97e1e87be"}
+{"time": "2026-11-26T16:53:06.666Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 92}
+{"time": "2026-11-26T16:53:49.536Z", "level": "info", "msg": "stats", "rps": 68.9, "heap_inuse_mb": 851, "sys_mb": 960, "goroutines": 207, "quote_cache_entries": 1495052, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.031}
+{"time": "2026-11-26T16:54:31.029Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.4, "tenant": "tn-2210", "trace_id": "8485ac55eae6fcb72bc238579351187a"}
+{"time": "2026-11-26T16:55:11.625Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.3, "tenant": "tn-4410", "trace_id": "882f9e1e665611dc5b10e862e87a3921"}
+{"time": "2026-11-26T16:55:52.082Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 8.0, "tenant": "tn-3307", "trace_id": "6f79792839f4d71142ba9c25adf3b0d5"}
+{"time": "2026-11-26T16:56:33.032Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 59}
+{"time": "2026-11-26T16:57:14.828Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 119}
+{"time": "2026-11-26T16:57:55.253Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 19.0, "tenant": "tn-1043", "trace_id": "7f07a663581772bf3e66c09971cfd714"}
+{"time": "2026-11-26T16:58:35.691Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 8.5, "tenant": "tn-3307", "trace_id": "5b896c8092a72fe5e62ad049a3adbac7"}
+{"time": "2026-11-26T16:59:18.433Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 13.5, "tenant": "tn-2210", "trace_id": "d43f902567c023c2651fd0805689d853"}
+{"time": "2026-11-26T17:00:00.349Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.7, "tenant": "tn-2210", "trace_id": "7dd89000e8029498e39ce3e57a53ec3a"}
+{"time": "2026-11-26T17:00:42.383Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T17:01:25.665Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 6.2, "tenant": "tn-4410", "trace_id": "a9c87a61f140cdd9d18c31182a9573bb"}
+{"time": "2026-11-26T17:02:08.439Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.3, "tenant": "tn-2210", "trace_id": "4754cda3ce61df410370f013f3d22016"}
+{"time": "2026-11-26T17:02:51.128Z", "level": "info", "msg": "stats", "rps": 74.2, "heap_inuse_mb": 848, "sys_mb": 957, "goroutines": 199, "quote_cache_entries": 1501403, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.076}
+{"time": "2026-11-26T17:03:32.792Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 6.1, "tenant": "tn-1043", "trace_id": "3176c3d681592de4a2a8928279f34b01"}
+{"time": "2026-11-26T17:04:14.175Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 17.8, "tenant": "tn-4410", "trace_id": "7308ddea3514983d21ae9741cf031c34"}
+{"time": "2026-11-26T17:04:54.719Z", "level": "info", "msg": "gc", "heap_goal_mb": 951, "pause_us": 775, "cycle": 41509}
+{"time": "2026-11-26T17:05:37.607Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.12, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:06:19.992Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.38, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:07:01.753Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 12.9, "tenant": "tn-4410", "trace_id": "7ed9bb9a00d05b6e58b4020ad47ecbd9"}
+{"time": "2026-11-26T17:07:44.511Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 8.3, "tenant": "tn-1043", "trace_id": "940dcfab71fdc929fa883de4a72c4565"}
+{"time": "2026-11-26T17:08:27.106Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.6, "tenant": "tn-3307", "trace_id": "06c61c5f1f2507ea5f4c238e602c9e88"}
+{"time": "2026-11-26T17:09:08.783Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 400, "dur_ms": 6.3, "tenant": "tn-1043", "trace_id": "3666d5eacb8569bbdc32963b8fd4114d"}
+{"time": "2026-11-26T17:09:51.366Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 20.7, "tenant": "tn-3307", "trace_id": "fa12bc524b66549bc2974baa737892dc"}
+{"time": "2026-11-26T17:10:33.053Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.47, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:11:15.829Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 10.8, "tenant": "tn-2210", "trace_id": "582ab0a66f7e1939e21e7a2f0ff7f95b"}
+{"time": "2026-11-26T17:11:57.520Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 23.0, "tenant": "tn-0071", "trace_id": "e73d978131bc0ff20a6ea665bde61211"}
+{"time": "2026-11-26T17:12:38.792Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 4.8, "tenant": "tn-4410", "trace_id": "6ab99a7d079ad35a07476b9e492d4318"}
+{"time": "2026-11-26T17:13:19.210Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 810, "retry": 2}
+{"time": "2026-11-26T17:14:01.686Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1804, "retry": 0}
+{"time": "2026-11-26T17:14:42.121Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.48, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:15:24.546Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 13.8, "tenant": "tn-2210", "trace_id": "35c6cd87b33e2e54540f7108f357edf0"}
+{"time": "2026-11-26T17:16:06.522Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.4, "tenant": "tn-1043", "trace_id": "c02c6a5fca017078e678881241f2095d"}
+{"time": "2026-11-26T17:16:46.926Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 12.4, "tenant": "tn-1043", "trace_id": "14e36fdcfb96f4658aed9e35654a6488"}
+{"time": "2026-11-26T17:17:28.542Z", "level": "info", "msg": "stats", "rps": 75.2, "heap_inuse_mb": 852, "sys_mb": 961, "goroutines": 217, "quote_cache_entries": 1510513, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.023}
+{"time": "2026-11-26T17:18:10.986Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 7.6, "tenant": "tn-0071", "trace_id": "60d62a4b2646cce00949710a117b5880"}
+{"time": "2026-11-26T17:18:54.213Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 31.3, "tenant": "tn-4410", "trace_id": "141ffccef77094fc58004f22f019c394"}
+{"time": "2026-11-26T17:19:35.787Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.2, "tenant": "tn-2210", "trace_id": "b1a2dc147ec58ab63fea88a2743e0365"}
+{"time": "2026-11-26T17:20:16.696Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:20:59.388Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 14.4, "tenant": "tn-1043", "trace_id": "118da5e3094f4d1730530caf6b45c068"}
+{"time": "2026-11-26T17:21:41.860Z", "level": "info", "msg": "stats", "rps": 68.3, "heap_inuse_mb": 864, "sys_mb": 975, "goroutines": 226, "quote_cache_entries": 1513505, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.074}
+{"time": "2026-11-26T17:22:24.630Z", "level": "info", "msg": "stats", "rps": 77.7, "heap_inuse_mb": 865, "sys_mb": 975, "goroutines": 235, "quote_cache_entries": 1514515, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.04}
+{"time": "2026-11-26T17:23:05.596Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:23:47.361Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.2, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:24:30.224Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 10.6, "tenant": "tn-4410", "trace_id": "1d353c0e730e38e2acb00b0fa7ca456f"}
+{"time": "2026-11-26T17:25:12.688Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.8, "tenant": "tn-4410", "trace_id": "be111c928cc67cf3c10db8988154cc69"}
+{"time": "2026-11-26T17:25:54.353Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.5, "tenant": "tn-2210", "trace_id": "4be1ecc59e68dab2cdd4a721b4baaf82"}
+{"time": "2026-11-26T17:26:37.578Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1695, "retry": 0}
+{"time": "2026-11-26T17:27:18.485Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 15.5, "tenant": "tn-4410", "trace_id": "1a7334dcb27064feb8dea067a942ede7"}
+{"time": "2026-11-26T17:28:01.138Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 500, "dur_ms": 9.8, "tenant": "tn-0071", "trace_id": "557b4b4fe3b7da3c9bd39f91fb5b3923"}
+{"time": "2026-11-26T17:28:41.639Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 422, "dur_ms": 7.7, "tenant": "tn-3307", "trace_id": "4e13db9cb0e81ef4108b6935d43cd41e"}
+{"time": "2026-11-26T17:29:23.431Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 27.7, "tenant": "tn-0071", "trace_id": "cdb7f9acbfd147095d7cfad09657f9aa"}
+{"time": "2026-11-26T17:30:04.154Z", "level": "info", "msg": "stats", "rps": 77.8, "heap_inuse_mb": 862, "sys_mb": 973, "goroutines": 190, "quote_cache_entries": 1519647, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.012}
+{"time": "2026-11-26T17:30:45.719Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 100}
+{"time": "2026-11-26T17:31:28.611Z", "level": "info", "msg": "stats", "rps": 76.0, "heap_inuse_mb": 861, "sys_mb": 971, "goroutines": 195, "quote_cache_entries": 1520127, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.047}
+{"time": "2026-11-26T17:32:11.587Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.26, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:32:54.030Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 17.3, "tenant": "tn-4410", "trace_id": "ac46ed24115cf8f2ff8a2abe39990471"}
+{"time": "2026-11-26T17:33:37.078Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 11.3, "tenant": "tn-2210", "trace_id": "16b16afba9deefe3d3127a2d8377f430"}
+{"time": "2026-11-26T17:34:19.248Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.3, "tenant": "tn-1043", "trace_id": "c7f9647a8ce39b642e70c9b8743ac41e"}
+{"time": "2026-11-26T17:35:00.402Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.17, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:35:41.061Z", "level": "info", "msg": "stats", "rps": 79.4, "heap_inuse_mb": 857, "sys_mb": 967, "goroutines": 204, "quote_cache_entries": 1523751, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.084}
+{"time": "2026-11-26T17:36:21.694Z", "level": "info", "msg": "gc", "heap_goal_mb": 953, "pause_us": 329, "cycle": 64800}
+{"time": "2026-11-26T17:37:04.223Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.45, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:37:47.080Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 4.0, "tenant": "tn-3307", "trace_id": "d2bf08b12af0472828c677688bf99bed"}
+{"time": "2026-11-26T17:38:27.565Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 14.2, "tenant": "tn-1043", "trace_id": "8ffb2387cc2315a8f4b110562f4b686a"}
+{"time": "2026-11-26T17:39:08.026Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 8.9, "tenant": "tn-2210", "trace_id": "d3cbb4d25cc44b5b764cc8ef4f1c1a71"}
+{"time": "2026-11-26T17:39:48.556Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.9, "tenant": "tn-4410", "trace_id": "0c96f51bb7f3a1a99af97b402bddc4dd"}
+{"time": "2026-11-26T17:40:30.434Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 12.0, "tenant": "tn-3307", "trace_id": "8be0fc930d4a88a483105bb74a20a437"}
+{"time": "2026-11-26T17:41:12.565Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 43, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T17:41:54.829Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 6.5, "tenant": "tn-1043", "trace_id": "b2cc453474dde4bbfd9fdf3cbd09f04e"}
+{"time": "2026-11-26T17:42:36.925Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.8, "tenant": "tn-4410", "trace_id": "dca0281f333066c6b377d26a8891cbb1"}
+{"time": "2026-11-26T17:43:18.797Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 13.2, "tenant": "tn-0071", "trace_id": "f7f7fa90cb6bf9189f46f2a87bdc9c05"}
+{"time": "2026-11-26T17:44:01.387Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1749, "retry": 0}
+{"time": "2026-11-26T17:44:42.470Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 7.2, "tenant": "tn-4410", "trace_id": "890c81ac0e7adde54532e5b32d0aed90"}
+{"time": "2026-11-26T17:45:24.939Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 20.5, "tenant": "tn-2210", "trace_id": "40755b764e8742959684e45560ab2d87"}
+{"time": "2026-11-26T17:46:07.118Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.3, "tenant": "tn-2210", "trace_id": "53d20444305e384f85732a0f0dce6692"}
+{"time": "2026-11-26T17:46:49.887Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 400, "dur_ms": 12.6, "tenant": "tn-3307", "trace_id": "af9328c3c695f96515618400b0ccadc7"}
+{"time": "2026-11-26T17:47:31.978Z", "level": "info", "msg": "gc", "heap_goal_mb": 954, "pause_us": 811, "cycle": 70852}
+{"time": "2026-11-26T17:48:13.468Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 6.5, "tenant": "tn-2210", "trace_id": "d3410ad9af6bc0291451482a2bcec627"}
+{"time": "2026-11-26T17:48:55.518Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 422, "dur_ms": 13.8, "tenant": "tn-4410", "trace_id": "a1adfd3c3646cc890b2c103432e864ef"}
+{"time": "2026-11-26T17:49:37.971Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 11.4, "tenant": "tn-2210", "trace_id": "7d612eaae4f68e72f6c62e3754eabc81"}
+{"time": "2026-11-26T17:50:19.657Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.4, "tenant": "tn-2210", "trace_id": "c838b0154c242d8d6ad2c7f5f12c149a"}
+{"time": "2026-11-26T17:51:02.403Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 14.0, "tenant": "tn-1043", "trace_id": "c4726dcb90cd00c6d5bad9727d7e6d8f"}
+{"time": "2026-11-26T17:51:44.033Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.44, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T17:52:25.723Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 26.2, "tenant": "tn-2210", "trace_id": "f44632256817e47d4390ff9a103a05a1"}
+{"time": "2026-11-26T17:53:06.614Z", "level": "info", "msg": "stats", "rps": 72.4, "heap_inuse_mb": 870, "sys_mb": 981, "goroutines": 234, "quote_cache_entries": 1535509, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.012}
+{"time": "2026-11-26T17:53:47.528Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 8.3, "tenant": "tn-0071", "trace_id": "68d2092811258a7dffc5fcab5cc64f28"}
+{"time": "2026-11-26T17:54:28.847Z", "level": "info", "msg": "stats", "rps": 83.2, "heap_inuse_mb": 857, "sys_mb": 966, "goroutines": 207, "quote_cache_entries": 1535866, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.035}
+{"time": "2026-11-26T17:55:09.327Z", "level": "info", "msg": "stats", "rps": 83.9, "heap_inuse_mb": 862, "sys_mb": 972, "goroutines": 198, "quote_cache_entries": 1536788, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.033}
+{"time": "2026-11-26T17:55:51.027Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 732, "retry": 1}
+{"time": "2026-11-26T17:56:33.998Z", "level": "info", "msg": "stats", "rps": 73.0, "heap_inuse_mb": 872, "sys_mb": 983, "goroutines": 204, "quote_cache_entries": 1537879, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.02}
+{"time": "2026-11-26T17:57:15.906Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 11.8, "tenant": "tn-2210", "trace_id": "ac200e6c5da7a3d658f7ba523fc6fb16"}
+{"time": "2026-11-26T17:57:58.183Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 8.0, "tenant": "tn-2210", "trace_id": "cf3ed15cb520826c691f6736800e8ac0"}
+{"time": "2026-11-26T17:58:39.211Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 12.0, "tenant": "tn-3307", "trace_id": "9e925af5e4bfacdec3058734b0985db1"}
+{"time": "2026-11-26T17:59:19.670Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 400, "dur_ms": 4.1, "tenant": "tn-3307", "trace_id": "c2997672f08f36fc588ece8c7975ca79"}
+{"time": "2026-11-26T18:00:00.362Z", "level": "info", "msg": "gc", "heap_goal_mb": 950, "pause_us": 440, "cycle": 40596}
+{"time": "2026-11-26T18:00:40.723Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 15.9, "tenant": "tn-2210", "trace_id": "d0ffb57ee765363af626830b6a89ea90"}
+{"time": "2026-11-26T18:01:21.822Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T18:02:03.769Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.8, "tenant": "tn-0071", "trace_id": "36e564398b0b53ae923b5274b3146ed2"}
+{"time": "2026-11-26T18:02:47.048Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 422, "dur_ms": 13.7, "tenant": "tn-4410", "trace_id": "67d27d1368e47dc37828d8d8e45bf5d2"}
+{"time": "2026-11-26T18:03:30.011Z", "level": "info", "msg": "gc", "heap_goal_mb": 958, "pause_us": 781, "cycle": 87248}
+{"time": "2026-11-26T18:04:12.499Z", "level": "info", "msg": "stats", "rps": 83.8, "heap_inuse_mb": 863, "sys_mb": 974, "goroutines": 218, "quote_cache_entries": 1543416, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.086}
+{"time": "2026-11-26T18:04:53.681Z", "level": "info", "msg": "rules reloaded", "source": "configmap/pricing-engine-rules", "rules": 1284, "dur_ms": 64}
+{"time": "2026-11-26T18:05:34.578Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 19.1, "tenant": "tn-4410", "trace_id": "e93794ecb5d1cea1f0b0cbbb2506dd07"}
+{"time": "2026-11-26T18:06:16.891Z", "level": "error", "msg": "rate source returned stale data", "source": "fx-feed", "age_s": 57, "stack": "pricing/fx.(*Client).Latest\n\t/src/pricing/fx/client.go:218\npricing/quote.(*Engine).Price\n\t/src/pricing/quote/engine.go:97"}
+{"time": "2026-11-26T18:06:58.918Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 15.9, "tenant": "tn-4410", "trace_id": "15518e6df4f10fe8e7a095c272df24ac"}
+{"time": "2026-11-26T18:07:42.170Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 7.6, "tenant": "tn-0071", "trace_id": "023001f2362958d6bef4133150c13bf8"}
+{"time": "2026-11-26T18:08:24.390Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.51, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:09:06.485Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 41.0, "tenant": "tn-1043", "trace_id": "fd6ce6dc276939afee04995f8b43c0a6"}
+{"time": "2026-11-26T18:09:47.697Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1454, "retry": 0}
+{"time": "2026-11-26T18:10:28.267Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 930, "retry": 1}
+{"time": "2026-11-26T18:11:10.715Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 12.1, "tenant": "tn-4410", "trace_id": "4deea58db3f4def96a60c1c234956e37"}
+{"time": "2026-11-26T18:11:51.722Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 5.5, "tenant": "tn-4410", "trace_id": "c9456df36e11547f14ac3d5ebd747995"}
+{"time": "2026-11-26T18:12:34.637Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 400, "dur_ms": 18.8, "tenant": "tn-2210", "trace_id": "76370ff3606784a9b993963d7cc7a9e9"}
+{"time": "2026-11-26T18:13:15.348Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.38, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:13:57.955Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 9.9, "tenant": "tn-3307", "trace_id": "64cf560ed720305efeeac2727d3eadb6"}
+{"time": "2026-11-26T18:14:38.335Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.9, "tenant": "tn-0071", "trace_id": "9b7847321d94471d9c24959fddc3a434"}
+{"time": "2026-11-26T18:15:20.319Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.0, "tenant": "tn-0071", "trace_id": "137c7c08db1a7637043badaa464cd4c2"}
+{"time": "2026-11-26T18:16:03.124Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 19.8, "tenant": "tn-2210", "trace_id": "09f4e9d11bfe966f46a419208a5b5c0f"}
+{"time": "2026-11-26T18:16:44.081Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 16.3, "tenant": "tn-2210", "trace_id": "9f66966bdf9664b0c3b813180025a6e7"}
+{"time": "2026-11-26T18:17:26.421Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.3, "tenant": "tn-4410", "trace_id": "f8771407b6b689ce543dc7316668ce60"}
+{"time": "2026-11-26T18:18:08.185Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 15.9, "tenant": "tn-4410", "trace_id": "4ad8b63bff5832e67de15ada56351387"}
+{"time": "2026-11-26T18:18:49.553Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 1611, "retry": 1}
+{"time": "2026-11-26T18:19:30.507Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.53, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:20:13.524Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 13.8, "tenant": "tn-1043", "trace_id": "8462bb514cfbbbc82266b07789940dad"}
+{"time": "2026-11-26T18:20:55.235Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.44, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:21:38.418Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.28, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:22:21.458Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 15.2, "tenant": "tn-4410", "trace_id": "c992627436d23ce7202c3894f1079341"}
+{"time": "2026-11-26T18:23:02.347Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 6.7, "tenant": "tn-2210", "trace_id": "b1bb250e9310cfbcf25bc4ce77aa4bc5"}
+{"time": "2026-11-26T18:23:43.877Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 6.0, "tenant": "tn-3307", "trace_id": "58584df3be0ae096f73be2b25aeb1fbf"}
+{"time": "2026-11-26T18:24:24.253Z", "level": "info", "msg": "stats", "rps": 76.8, "heap_inuse_mb": 876, "sys_mb": 988, "goroutines": 193, "quote_cache_entries": 1556815, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.016}
+{"time": "2026-11-26T18:25:06.466Z", "level": "info", "msg": "stats", "rps": 78.1, "heap_inuse_mb": 880, "sys_mb": 992, "goroutines": 208, "quote_cache_entries": 1556756, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.053}
+{"time": "2026-11-26T18:25:48.903Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 10.3, "tenant": "tn-0071", "trace_id": "384ff076893a5652d3449d04e4dc471e"}
+{"time": "2026-11-26T18:26:31.491Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T18:27:13.919Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 8.6, "tenant": "tn-4410", "trace_id": "12721c26ea609aa9241352c0d8b89897"}
+{"time": "2026-11-26T18:27:54.552Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 22.3, "tenant": "tn-1043", "trace_id": "89f24fec82d3085d27ee7066b45408da"}
+{"time": "2026-11-26T18:28:34.925Z", "level": "info", "msg": "stats", "rps": 86.4, "heap_inuse_mb": 880, "sys_mb": 993, "goroutines": 214, "quote_cache_entries": 1559146, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.084}
+{"time": "2026-11-26T18:29:15.992Z", "level": "info", "msg": "stats", "rps": 85.5, "heap_inuse_mb": 870, "sys_mb": 982, "goroutines": 227, "quote_cache_entries": 1560494, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.021}
+{"time": "2026-11-26T18:29:58.514Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 7.7, "tenant": "tn-3307", "trace_id": "784088cedf2d9f3db35040ea15a0e786"}
+{"time": "2026-11-26T18:30:39.910Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 17.8, "tenant": "tn-4410", "trace_id": "234339dffe6867bcd5864eea488574f5"}
+{"time": "2026-11-26T18:31:22.951Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 7.4, "tenant": "tn-3307", "trace_id": "e48d9964afb2fb9d0bc508ef6569ca46"}
+{"time": "2026-11-26T18:32:06.026Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 16.8, "tenant": "tn-3307", "trace_id": "e08f77b66b08a3e4cfbaac0e68ba3ffd"}
+{"time": "2026-11-26T18:32:47.712Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 400, "dur_ms": 14.7, "tenant": "tn-1043", "trace_id": "11c62ef07791099e4f3eb994324d70a2"}
+{"time": "2026-11-26T18:33:28.546Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 400, "dur_ms": 11.0, "tenant": "tn-4410", "trace_id": "be848eb249e11be72ceeb6bec0cefd1d"}
+{"time": "2026-11-26T18:34:11.168Z", "level": "info", "msg": "stats", "rps": 84.0, "heap_inuse_mb": 868, "sys_mb": 979, "goroutines": 232, "quote_cache_entries": 1563151, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.018}
+{"time": "2026-11-26T18:34:51.695Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 0.14, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:35:34.414Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 12.7, "tenant": "tn-2210", "trace_id": "d68e585f2eb12d650cc9e3b98aa29a71"}
+{"time": "2026-11-26T18:36:16.897Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 17.8, "tenant": "tn-0071", "trace_id": "d5600d3346a31595eb55eebcd131c363"}
+{"time": "2026-11-26T18:36:59.513Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 26.7, "tenant": "tn-2210", "trace_id": "9fc4cba425456b09ca81b2bd0c05d66d"}
+{"time": "2026-11-26T18:37:42.363Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 7.2, "tenant": "tn-2210", "trace_id": "a625751788875c09c373720ee4aa34f8"}
+{"time": "2026-11-26T18:38:23.873Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 4.5, "tenant": "tn-1043", "trace_id": "89f950693a45b77d43a19293df216660"}
+{"time": "2026-11-26T18:39:05.213Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 8.5, "tenant": "tn-1043", "trace_id": "d1931f2abdc6b8e698f8a50e503d1ead"}
+{"time": "2026-11-26T18:39:47.044Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 6.9, "tenant": "tn-2210", "trace_id": "e60ea3a37a5fca540debebe2e2ab50c9"}
+{"time": "2026-11-26T18:40:27.496Z", "level": "warn", "msg": "fx feed slow", "upstream": "fx-feed.pricing.svc:9090", "dur_ms": 643, "retry": 2}
+{"time": "2026-11-26T18:41:09.945Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 17.8, "tenant": "tn-2210", "trace_id": "c3eb1a0313ff6ff3d673ab2f1335c82b"}
+{"time": "2026-11-26T18:41:50.445Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 14.2, "tenant": "tn-1043", "trace_id": "0cfa3c787383117578a91d2ca1675ef4"}
+{"time": "2026-11-26T18:42:33.143Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "ISK/NOK"}
+{"time": "2026-11-26T18:43:15.168Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.59, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:43:55.838Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 10.6, "tenant": "tn-4410", "trace_id": "239f76c0ca79e8614011cb6d765776a2"}
+{"time": "2026-11-26T18:44:37.087Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.42, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:45:17.917Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 422, "dur_ms": 11.9, "tenant": "tn-2210", "trace_id": "a5fba44a26a449dc4c05193324bdda52"}
+{"time": "2026-11-26T18:46:00.668Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 18.2, "tenant": "tn-4410", "trace_id": "17ba1ea6f0da8fbee18fdbcad15d5cb1"}
+{"time": "2026-11-26T18:46:41.835Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 22.3, "tenant": "tn-1043", "trace_id": "0abb607277b5343822adbb2906d4eb90"}
+{"time": "2026-11-26T18:47:24.828Z", "level": "info", "msg": "gc", "heap_goal_mb": 963, "pause_us": 377, "cycle": 77856}
+{"time": "2026-11-26T18:48:06.245Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "THB/ZAR"}
+{"time": "2026-11-26T18:48:48.471Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 19.4, "tenant": "tn-4410", "trace_id": "06cfd301dbcfc142bbc7799706c6688d"}
+{"time": "2026-11-26T18:49:28.998Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 4.4, "tenant": "tn-3307", "trace_id": "4aee68fa2406cca8e01b0975c9e41fa9"}
+{"time": "2026-11-26T18:50:11.803Z", "level": "warn", "msg": "quote rejected", "reason": "currency pair not enabled for tenant", "tenant": "tn-0071", "pair": "ISK/NOK"}
+{"time": "2026-11-26T18:50:52.503Z", "level": "info", "msg": "stats", "rps": 88.0, "heap_inuse_mb": 880, "sys_mb": 993, "goroutines": 185, "quote_cache_entries": 1574766, "quote_cache_evictions_per_s": 1, "gc_cpu_fraction": 0.012}
+{"time": "2026-11-26T18:51:34.692Z", "level": "info", "msg": "stats", "rps": 82.7, "heap_inuse_mb": 876, "sys_mb": 988, "goroutines": 214, "quote_cache_entries": 1575432, "quote_cache_evictions_per_s": 0, "gc_cpu_fraction": 0.072}
+{"time": "2026-11-26T18:52:18.044Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 15.8, "tenant": "tn-3307", "trace_id": "e2dec36b8263b6da706604b2689ef73d"}
+{"time": "2026-11-26T18:53:01.094Z", "level": "info", "msg": "stats", "rps": 80.4, "heap_inuse_mb": 875, "sys_mb": 987, "goroutines": 216, "quote_cache_entries": 1576001, "quote_cache_evictions_per_s": 3, "gc_cpu_fraction": 0.021}
+{"time": "2026-11-26T18:53:43.308Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 16.5, "tenant": "tn-4410", "trace_id": "6a5543009ab95846d98b10a38ae1ee46"}
+{"time": "2026-11-26T18:54:23.702Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 14.2, "tenant": "tn-0071", "trace_id": "e7c4b928b30458429baa49f132124111"}
+{"time": "2026-11-26T18:55:04.887Z", "level": "info", "msg": "gc", "heap_goal_mb": 972, "pause_us": 612, "cycle": 56661}
+{"time": "2026-11-26T18:55:47.580Z", "level": "info", "msg": "gc", "heap_goal_mb": 961, "pause_us": 472, "cycle": 86332}
+{"time": "2026-11-26T18:56:30.852Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.34, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T18:57:13.336Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 10.0, "tenant": "tn-1043", "trace_id": "6d20a4b80a9215a07d8ec70245b3d454"}
+{"time": "2026-11-26T18:57:55.146Z", "level": "info", "msg": "stats", "rps": 86.5, "heap_inuse_mb": 875, "sys_mb": 987, "goroutines": 221, "quote_cache_entries": 1579906, "quote_cache_evictions_per_s": 2, "gc_cpu_fraction": 0.015}
+{"time": "2026-11-26T18:58:36.174Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 3.4, "tenant": "tn-4410", "trace_id": "91af4ef926700d39e92ea60daf28b070"}
+{"time": "2026-11-26T18:59:18.951Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 4.3, "tenant": "tn-4410", "trace_id": "acfa67f0e7a61c8f3f43dc7f265c6ebc"}
+{"time": "2026-11-26T19:00:01.196Z", "level": "info", "msg": "gc", "heap_goal_mb": 972, "pause_us": 870, "cycle": 71464}
+{"time": "2026-11-26T19:00:44.532Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes", "status": 200, "dur_ms": 9.3, "tenant": "tn-1043", "trace_id": "3cc044dfb7a25c9274ed6c03dd62e305"}
+{"time": "2026-11-26T19:01:27.092Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/quotes/batch", "status": 200, "dur_ms": 9.8, "tenant": "tn-4410", "trace_id": "22e1afd6926c2907ab4c77565ddc0728"}
+{"time": "2026-11-26T19:02:09.869Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "dur_ms": 0.4, "ua": "kube-probe/1.31"}
+{"time": "2026-11-26T19:02:52.504Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 9.1, "tenant": "tn-2210", "trace_id": "42cc5d01d6b2a003d7f9a6edb17d4957"}
+{"time": "2026-11-26T19:03:33.604Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 21.6, "tenant": "tn-0071", "trace_id": "04992094502dab74885851b7939efdd7"}
+{"time": "2026-11-26T19:04:15.738Z", "level": "info", "msg": "request", "method": "GET", "path": "/v2/rates/fx", "status": 200, "dur_ms": 5.3, "tenant": "tn-1043", "trace_id": "6518a2bb50767f34cdd83781e2d607f1"}
+{"time": "2026-11-26T19:04:56.875Z", "level": "info", "msg": "request", "method": "POST", "path": "/v2/rules/eval", "status": 200, "dur_ms": 5.4, "tenant": "tn-1043", "trace_id": "dd5ff2bfd19acee7c38c44f1d7606d5e"}

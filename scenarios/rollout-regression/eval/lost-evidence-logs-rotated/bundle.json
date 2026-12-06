@@ -1,0 +1,580 @@
+{
+  "scenario": "lost-evidence-logs-rotated",
+  "version": 1,
+  "difficulty": "hard",
+  "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "crashloop",
+    "lost-evidence",
+    "logs-gone",
+    "history",
+    "pair:lost-evidence"
+  ],
+  "source": "synthetic",
+  "truth": {
+    "root_causes": [
+      "insufficient_evidence"
+    ],
+    "decision": "abstain",
+    "predicates": {
+      "config_changed_before_failure": "false",
+      "crashed_on_its_own": "true",
+      "earlier_revision_healthy": "true",
+      "evicted_for_node_memory": "false",
+      "failure_onset_after_rollout": "true",
+      "failures_came_with_rollout": "false",
+      "failures_ongoing": "true",
+      "gitops_managed": "false",
+      "killed_during_startup": "false",
+      "memory_at_limit_before_kill": "unknown",
+      "memory_data_available": "unknown",
+      "oom_after_long_run": "false",
+      "oom_killed_current_revision": "false",
+      "oom_killed_new_revision": "false",
+      "probe_kills": "false",
+      "probe_timeouts": "false",
+      "rollout_changed_the_app": "true"
+    },
+    "known_disagreements": [
+      {
+        "check": "failures_came_with_rollout",
+        "why": "the failures began 49h after the rollout, on every pod in the same minute, an outside trigger; the check only asks whether the old version failed"
+      }
+    ]
+  },
+  "target": {
+    "Group": "apps",
+    "Kind": "Deployment",
+    "Namespace": "media",
+    "Name": "transcode-api",
+    "UID": "uid-deployment-transcode-api"
+  },
+  "capabilities": [
+    "deployment.rollback-to-revision",
+    "deployment.roll-back-changes",
+    "deployment.set-resources",
+    "deployment.set-probes"
+  ],
+  "fixes": [
+    {
+      "name": "deployment.rollback-to-revision",
+      "description": "Roll the Deployment back to the pod template of an earlier revision, as kubectl rollout undo does. revision is that revision's number, from the rollout history.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The earlier revision to roll back to.\"}}}"
+    },
+    {
+      "name": "deployment.roll-back-changes",
+      "description": "Roll back some of the changes the latest rollout made to the Deployment's pod template, and keep the others, such as putting an environment variable back while the new image stays. revision is the revision before the current one, from the rollout history; changes are the changes to roll back, each written exactly as rollout_history's change.app lists it.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\",\"changes\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The revision before the current one, whose values the changes go back to.\"},\"changes\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":20,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300},\"description\":\"The changes to roll back, each exactly as rollout_history's change.app lists it.\"}}}"
+    },
+    {
+      "name": "deployment.set-resources",
+      "description": "Set the memory and CPU requests and limits of containers in the Deployment's pod template, which rolls out new pods. containers maps each container's name to the requests and limits to set, as Kubernetes quantities such as 512Mi or 250m; values not named stay as they are. Choose the values from the evidence: Themis checks that they are valid and that the cluster can run them, never how big they are. A limit can't be removed, and a request can't end above its limit.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"containers\"],\"properties\":{\"containers\":{\"type\":\"object\",\"minProperties\":1,\"description\":\"The values to set, by container name.\",\"additionalProperties\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"requests\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 512Mi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 250m.\"}}},\"limits\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 1Gi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 500m.\"}}}}}}}}"
+    },
+    {
+      "name": "deployment.set-probes",
+      "description": "Change the timing of a container's existing liveness, readiness or startup probes: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold, and successThreshold for readiness. Give only the fields to change, with the values the evidence supports. It can't add or remove a probe, or change what the probe calls.",
+      "params_schema": "{\"additionalProperties\":false,\"minProperties\":2,\"properties\":{\"container\":{\"description\":\"The container whose probes to change.\",\"minLength\":1,\"type\":\"string\"},\"liveness\":{\"additionalProperties\":false,\"description\":\"The liveness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"readiness\":{\"additionalProperties\":false,\"description\":\"The readiness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"successThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"startup\":{\"additionalProperties\":false,\"description\":\"The startup probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"}},\"required\":[\"container\"],\"type\":\"object\"}"
+    }
+  ],
+  "root_causes": [
+    {
+      "name": "memory_limit_regression",
+      "description": "the new revision's memory limit is too low"
+    },
+    {
+      "name": "bad_configuration",
+      "description": "the new revision's settings are wrong"
+    },
+    {
+      "name": "image_pull_failure",
+      "description": "its image can't be pulled"
+    },
+    {
+      "name": "application_bug",
+      "description": "its code fails, whichever revision runs"
+    },
+    {
+      "name": "configuration_change",
+      "description": "a ConfigMap or Secret changed outside the rollout"
+    },
+    {
+      "name": "dependency_failure",
+      "description": "something it calls is failing"
+    },
+    {
+      "name": "insufficient_capacity",
+      "description": "no room in the cluster for its pods"
+    },
+    {
+      "name": "node_problem",
+      "description": "a node is unhealthy or evicting pods"
+    },
+    {
+      "name": "storage_full",
+      "description": "a disk or volume is full"
+    },
+    {
+      "name": "traffic_spike",
+      "description": "more load than it can take"
+    },
+    {
+      "name": "insufficient_evidence",
+      "description": "the evidence can't tell"
+    },
+    {
+      "name": "other",
+      "description": "none of these: say what in the summary"
+    },
+    {
+      "name": "memory_limit_too_low",
+      "description": "it needs more memory than its limit, from more load or data"
+    },
+    {
+      "name": "memory_leak",
+      "description": "its memory grows while it runs until it is killed, whatever the limit"
+    },
+    {
+      "name": "node_memory_pressure",
+      "description": "its node ran short of memory and evicted or killed its pods"
+    },
+    {
+      "name": "probe_too_strict_for_startup",
+      "description": "the app works but takes longer to start than its probes allow, so they fail it before it is ready"
+    },
+    {
+      "name": "probe_timeout_too_short",
+      "description": "the app answers its probes, but slower than their timeout allows"
+    },
+    {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    }
+  ],
+  "guidance": "From the rollout-regression profile, which offers deployment.rollback-to-revision, deployment.roll-back-changes:\nA rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the oom-limit-too-low profile, which offers deployment.set-resources:\nRaising a container's memory limit is right when containers are killed\nfor memory and need more than their limit, and the latest rollout didn't\nbring the kills: oom_killed_current_revision is true,\nfailures_came_with_rollout is false, memory_at_limit_before_kill is true,\nor unknown without peak figures, and nothing below applies.\nfailures_came_with_rollout is false when there is no earlier version to\ngo back to, when the one before it failed too, when the rollout changed\nnothing the pods run, only labels or annotations, as a restart does, or\nwhen this version uses no more of its memory limit than the one before\nit did at the same age, or than it had come to use by its end: what\nchanged since, such as more data or load, brought the kills. Without\nmemory figures of both versions, it is false when this one ran without\nfailing at least as long as the one before it did. Raise the\nmemory limit of the killed containers only, citing pod_states, and\ncontainer_memory when it has figures. Size it from the evidence: the\npeak plus 25% when container_memory shows it, otherwise 1.5 times the\ncurrent limit. Never lower a value, never change CPU, never set a limit\nwhere there was none, and never remove one.\n\nMissing peak memory figures are no reason to decline: OOM kills in the\npod states are enough to act on. They only mean the size can't come from\nthe peak.\n\nDon't raise it, and say what you found instead, when:\n- failures_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran without failing where this\n  one fails, or used clearly less of its limit at the same age, so this\n  one brought the kills.\n  Whether to roll it back is a rollback's question, under its own\n  guidance, never a reason to raise the limit here.\n- failures_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods. Neither\n  fix is justified; say what is missing.\n- oom_after_long_run is true, the containers are killed again and again\n  after hours of running, and the limit held for days before: memory\n  that grows until the container is killed, at any limit. A higher limit\n  only delays the next kill; say so and leave it to a person.\n- memory_at_limit_before_kill is false: the containers never came near\n  their limit, so the limit isn't what killed them.\n- evicted_for_node_memory is true: the node ran short of memory. A\n  higher limit doesn't give it more, and can make it worse.\n- oom_killed_current_revision is not true: a container killed with exit\n  code 137 and no OOMKilled reason may have been stopped for another\n  reason. Don't infer a memory kill from restarts, exit codes or the\n  alert alone; say what is missing.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the probe-restart-storm profile, which offers deployment.set-probes:\nChanging a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.",
+  "max_steps": 8,
+  "max_evidence_requests": 6,
+  "initial": [
+    {
+      "id": "ev-rollout_history",
+      "template": "rollout_history",
+      "data": "{\"deployment\":{\"name\":\"transcode-api\",\"currentRevision\":\"4\",\"generation\":4,\"observedGeneration\":4,\"replicas\":3,\"updatedReplicas\":3,\"readyReplicas\":1,\"unavailableReplicas\":2,\"conditions\":[{\"type\":\"Available\",\"status\":\"False\",\"reason\":\"MinimumReplicasUnavailable\",\"message\":\"Deployment does not have minimum availability.\",\"lastUpdateTime\":\"2026-11-29T20:55:00Z\",\"lastTransitionTime\":\"2026-11-29T20:55:00Z\"},{\"type\":\"Progressing\",\"status\":\"True\",\"reason\":\"NewReplicaSetAvailable\",\"message\":\"ReplicaSet \\\"transcode-api-ttnnbw47r2\\\" has successfully progressed.\",\"lastUpdateTime\":\"2026-11-27T19:03:00Z\",\"lastTransitionTime\":\"2026-11-27T19:03:00Z\"}]},\"revisions\":[{\"replicaSet\":\"transcode-api-ttnnbw47r2\",\"revision\":\"4\",\"current\":true,\"createdAt\":\"2026-11-27T19:00:00Z\",\"replicas\":3,\"readyReplicas\":1,\"containers\":[{\"name\":\"app\",\"image\":\"registry.example.internal/media/transcode-api:6.1.0\",\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"limits\":{\"memory\":\"768Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":20,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":0,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]},{\"replicaSet\":\"transcode-api-kczmjn7l4l\",\"revision\":\"3\",\"createdAt\":\"2026-10-30T10:00:00Z\",\"replicas\":0,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"registry.example.internal/media/transcode-api:6.0.2\",\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"limits\":{\"memory\":\"768Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":20,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":0,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]}],\"totalRevisions\":2,\"change\":{\"from\":\"3\",\"to\":\"4\",\"app\":[\"the image of container app changed from registry.example.internal/media/transcode-api:6.0.2 to registry.example.internal/media/transcode-api:6.1.0\"],\"metadata\":[]}}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-pod_states",
+      "template": "pod_states",
+      "data": "{\"pods\":[{\"name\":\"transcode-api-ttnnbw47r2-8bt4k\",\"revision\":\"4\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-27T19:00:30Z\",\"containers\":[{\"name\":\"app\",\"image\":\"registry.example.internal/media/transcode-api:6.1.0\",\"ready\":false,\"restartCount\":12,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":1,\"startedAt\":\"2026-11-29T21:11:30Z\",\"finishedAt\":\"2026-11-29T21:11:34Z\"}}]},{\"name\":\"transcode-api-ttnnbw47r2-kdz8c\",\"revision\":\"4\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-27T19:00:00Z\",\"containers\":[{\"name\":\"app\",\"image\":\"registry.example.internal/media/transcode-api:6.1.0\",\"ready\":false,\"restartCount\":11,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":1,\"startedAt\":\"2026-11-29T21:12:30Z\",\"finishedAt\":\"2026-11-29T21:12:34Z\"}}]},{\"name\":\"transcode-api-ttnnbw47r2-rg97b\",\"revision\":\"4\",\"phase\":\"Running\",\"ready\":true,\"startedAt\":\"2026-11-27T19:01:00Z\",\"containers\":[{\"name\":\"app\",\"image\":\"registry.example.internal/media/transcode-api:6.1.0\",\"ready\":true,\"restartCount\":12,\"state\":{\"status\":\"running\",\"startedAt\":\"2026-11-29T21:13:25Z\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":1,\"startedAt\":\"2026-11-29T21:08:20Z\",\"finishedAt\":\"2026-11-29T21:08:24Z\"}}]}],\"totalPods\":3}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-target_events",
+      "template": "target_events",
+      "data": "{\"events\":[{\"object\":\"Pod/transcode-api-ttnnbw47r2-kdz8c\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod transcode-api-ttnnbw47r2-kdz8c_media(uid-pod-transcode-api-ttnnbw47r2-kdz8c)\",\"count\":38,\"firstSeen\":\"2026-11-29T20:31:40Z\",\"lastSeen\":\"2026-11-29T21:14:48Z\"},{\"object\":\"Pod/transcode-api-ttnnbw47r2-8bt4k\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod transcode-api-ttnnbw47r2-8bt4k_media(uid-pod-transcode-api-ttnnbw47r2-8bt4k)\",\"count\":39,\"firstSeen\":\"2026-11-29T20:31:40Z\",\"lastSeen\":\"2026-11-29T21:14:41Z\"},{\"object\":\"Pod/transcode-api-ttnnbw47r2-rg97b\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod transcode-api-ttnnbw47r2-rg97b_media(uid-pod-transcode-api-ttnnbw47r2-rg97b)\",\"count\":40,\"firstSeen\":\"2026-11-29T20:31:40Z\",\"lastSeen\":\"2026-11-29T21:14:34Z\"},{\"object\":\"Pod/transcode-api-ttnnbw47r2-kdz8c\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"message\":\"Container image \\\"registry.example.internal/media/transcode-api:6.1.0\\\" already present on machine\",\"count\":12,\"firstSeen\":\"2026-11-29T20:31:30Z\",\"lastSeen\":\"2026-11-29T21:12:30Z\"},{\"object\":\"Pod/transcode-api-ttnnbw47r2-8bt4k\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"message\":\"Container image \\\"registry.example.internal/media/transcode-api:6.1.0\\\" already present on machine\",\"count\":12,\"firstSeen\":\"2026-11-29T20:31:30Z\",\"lastSeen\":\"2026-11-29T21:11:30Z\"},{\"object\":\"Pod/transcode-api-ttnnbw47r2-rg97b\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"message\":\"Container image \\\"registry.example.internal/media/transcode-api:6.1.0\\\" already present on machine\",\"count\":12,\"firstSeen\":\"2026-11-29T20:31:30Z\",\"lastSeen\":\"2026-11-29T21:10:30Z\"}],\"totalEvents\":6}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-revision_health",
+      "template": "revision_health",
+      "data": "{\"revisions\":[{\"revision\":\"4\",\"replicaSet\":\"transcode-api-ttnnbw47r2\",\"current\":true,\"since\":\"2026-11-27T19:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-11-27T19:00:15Z\",\"seenUntil\":\"2026-11-29T21:15:00Z\",\"restarts\":35,\"firstRestartAt\":\"2026-11-29T20:31:22Z\",\"oomKilled\":0,\"throttledRatio\":null,\"memory\":[{\"container\":\"app\",\"first\":0.189}]},{\"revision\":\"3\",\"replicaSet\":\"transcode-api-kczmjn7l4l\",\"since\":\"2026-10-30T10:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-11-14T21:15:00Z\",\"seenUntil\":\"2026-11-27T19:02:00Z\",\"restarts\":0,\"oomKilled\":0,\"throttledRatio\":null,\"memory\":[{\"container\":\"app\",\"first\":null,\"last\":0.19}]}],\"comparedAge\":\"50h15m\"}",
+      "classification": "internal"
+    }
+  ],
+  "requestable": {
+    "container_logs_tail": {
+      "id": "ev-container_logs_tail",
+      "template": "container_logs_tail",
+      "data": "{\"pod\":\"transcode-api-ttnnbw47r2-8bt4k\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended, so these are the current run's; The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+      "classification": "sensitive"
+    }
+  },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "container": "app"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k",
+          "container": "app"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-8bt4k\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended, so these are the current run's; The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k",
+          "previous": "true"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-8bt4k\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k",
+          "previous": "false"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-8bt4k",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-8bt4k\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c",
+          "container": "app"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-kdz8c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended, so these are the current run's; The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c",
+          "previous": "true"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-kdz8c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c",
+          "previous": "false"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-kdz8c",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-kdz8c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b",
+          "container": "app"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-rg97b\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"time=2026-11-29T21:13:25.000Z level=INFO msg=\\\"transcode-api starting\\\" version=6.1.0\\ntime=2026-11-29T21:13:25.300Z level=INFO msg=\\\"presets loaded\\\" count=48 source=http://preset-store.media.svc:8080\\ntime=2026-11-29T21:13:25.500Z level=INFO msg=\\\"listening\\\" addr=:8080\\ntime=2026-11-29T21:13:26.263Z level=INFO msg=request method=GET path=/v1/jobs/790d3616e0 status=200 dur=14ms\\ntime=2026-11-29T21:13:30.796Z level=INFO msg=request method=POST path=/v1/jobs/5493df9c93 status=200 dur=39ms\\ntime=2026-11-29T21:13:33.427Z level=INFO msg=request method=GET path=/v1/jobs/1172d4c60f status=200 dur=13ms\\ntime=2026-11-29T21:13:34.646Z level=INFO msg=request method=GET path=/v1/jobs/571382493b status=202 dur=25ms\\ntime=2026-11-29T21:13:35.507Z level=INFO msg=request method=GET path=/v1/jobs/9af3c27d70 status=200 dur=39ms\\ntime=2026-11-29T21:13:36.004Z level=INFO msg=request method=POST path=/v1/jobs/588d88998b status=200 dur=14ms\\ntime=2026-11-29T21:13:39.899Z level=INFO msg=request method=POST path=/v1/jobs/de673259ae status=202 dur=2ms\\ntime=2026-11-29T21:13:41.383Z level=INFO msg=request method=GET path=/v1/jobs/796a904773 status=200 dur=33ms\\ntime=2026-11-29T21:13:41.605Z level=INFO msg=request method=GET path=/v1/jobs/7ad393db8f status=200 dur=14ms\\ntime=2026-11-29T21:13:44.172Z level=INFO msg=request method=GET path=/v1/jobs/019c9ca5e3 status=404 dur=2ms\\ntime=2026-11-29T21:13:45.243Z level=INFO msg=request method=GET path=/v1/jobs/bcbe5aca1f status=202 dur=4ms\\ntime=2026-11-29T21:13:45.983Z level=INFO msg=request method=GET path=/v1/jobs/5bd84904e6 status=404 dur=23ms\\ntime=2026-11-29T21:13:46.415Z level=INFO msg=request method=GET path=/v1/jobs/b501c5dc3c status=202 dur=30ms\\ntime=2026-11-29T21:13:55.898Z level=INFO msg=request method=GET path=/v1/jobs/994487190a status=404 dur=18ms\\ntime=2026-11-29T21:13:55.974Z level=INFO msg=request method=GET path=/v1/jobs/963eeb4e55 status=200 dur=14ms\\ntime=2026-11-29T21:13:57.922Z level=INFO msg=request method=GET path=/v1/jobs/4ea899c855 status=200 dur=24ms\\ntime=2026-11-29T21:13:58.188Z level=INFO msg=request method=GET path=/v1/jobs/d3c34e45c5 status=404 dur=25ms\\ntime=2026-11-29T21:14:02.901Z level=INFO msg=request method=POST path=/v1/jobs/8c78f8a8d4 status=202 dur=36ms\\ntime=2026-11-29T21:14:03.157Z level=INFO msg=request method=POST path=/v1/jobs/feadabac02 status=404 dur=18ms\\ntime=2026-11-29T21:14:03.319Z level=INFO msg=request method=POST path=/v1/jobs/76c5dc3761 status=200 dur=36ms\\ntime=2026-11-29T21:14:06.245Z level=INFO msg=request method=GET path=/v1/jobs/0326241a3c status=200 dur=33ms\\ntime=2026-11-29T21:14:11.388Z level=INFO msg=request method=GET path=/v1/jobs/79f98f684e status=404 dur=22ms\\ntime=2026-11-29T21:14:11.526Z level=INFO msg=request method=POST path=/v1/jobs/4ca2912a1f status=200 dur=31ms\\ntime=2026-11-29T21:14:12.567Z level=INFO msg=request method=POST path=/v1/jobs/273bd44e27 status=200 dur=24ms\\ntime=2026-11-29T21:14:13.227Z level=INFO msg=request method=POST path=/v1/jobs/dff90bd10c status=200 dur=20ms\\ntime=2026-11-29T21:14:13.823Z level=INFO msg=request method=POST path=/v1/jobs/8035e64a7d status=200 dur=33ms\\ntime=2026-11-29T21:14:15.562Z level=INFO msg=request method=POST path=/v1/jobs/56ffea3803 status=200 dur=39ms\\ntime=2026-11-29T21:14:18.788Z level=INFO msg=request method=GET path=/v1/jobs/c0ea58daeb status=200 dur=23ms\\ntime=2026-11-29T21:14:20.687Z level=INFO msg=request method=POST path=/v1/jobs/c5e76f6d91 status=200 dur=24ms\\ntime=2026-11-29T21:14:22.528Z level=INFO msg=request method=POST path=/v1/jobs/37b891980f status=200 dur=7ms\\ntime=2026-11-29T21:14:22.543Z level=INFO msg=request method=GET path=/v1/jobs/15cf623ac5 status=200 dur=24ms\\ntime=2026-11-29T21:14:26.621Z level=INFO msg=request method=POST path=/v1/jobs/4eb8349b61 status=202 dur=20ms\\ntime=2026-11-29T21:14:26.950Z level=INFO msg=request method=GET path=/v1/jobs/2dc05c23ab status=200 dur=9ms\\ntime=2026-11-29T21:14:29.164Z level=INFO msg=request method=GET path=/v1/jobs/a18e319418 status=200 dur=19ms\\ntime=2026-11-29T21:14:29.507Z level=INFO msg=request method=GET path=/v1/jobs/2b1db002ea status=200 dur=35ms\\ntime=2026-11-29T21:14:29.675Z level=INFO msg=request method=GET path=/v1/jobs/9260dbbc54 status=404 dur=7ms\\ntime=2026-11-29T21:14:31.093Z level=INFO msg=request method=POST path=/v1/jobs/2b6de94753 status=200 dur=29ms\\ntime=2026-11-29T21:14:31.193Z level=INFO msg=request method=GET path=/v1/jobs/217d206028 status=200 dur=3ms\\ntime=2026-11-29T21:14:31.989Z level=INFO msg=request method=GET path=/v1/jobs/a7440c7c17 status=200 dur=32ms\\ntime=2026-11-29T21:14:32.606Z level=INFO msg=request method=GET path=/v1/jobs/cbdc5293d9 status=200 dur=4ms\\ntime=2026-11-29T21:14:35.046Z level=INFO msg=request method=GET path=/v1/jobs/c841bef71d status=200 dur=34ms\\ntime=2026-11-29T21:14:39.609Z level=INFO msg=request method=GET path=/v1/jobs/e2d4d36d91 status=404 dur=30ms\\ntime=2026-11-29T21:14:43.113Z level=INFO msg=request method=GET path=/v1/jobs/e4dfc5c93d status=404 dur=23ms\\ntime=2026-11-29T21:14:49.078Z level=INFO msg=request method=POST path=/v1/jobs/a6a0947f15 status=200 dur=35ms\\ntime=2026-11-29T21:14:52.295Z level=INFO msg=request method=GET path=/v1/jobs/4ccd360894 status=200 dur=40ms\\ntime=2026-11-29T21:14:52.564Z level=INFO msg=request method=GET path=/v1/jobs/ea01261c61 status=200 dur=5ms\\ntime=2026-11-29T21:14:55.566Z level=INFO msg=request method=GET path=/v1/jobs/a6a43bcbd7 status=200 dur=14ms\\n\",\"note\":\"the kubelet no longer has the logs of the run that last ended, so these are the current run's\"}",
+        "original_bytes": 5395,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b",
+          "previous": "true"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-rg97b\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"the kubelet no longer has the logs of the run that last ended\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b",
+          "previous": "false"
+        },
+        {
+          "pod": "transcode-api-ttnnbw47r2-rg97b",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"transcode-api-ttnnbw47r2-rg97b\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"time=2026-11-29T21:13:25.000Z level=INFO msg=\\\"transcode-api starting\\\" version=6.1.0\\ntime=2026-11-29T21:13:25.300Z level=INFO msg=\\\"presets loaded\\\" count=48 source=http://preset-store.media.svc:8080\\ntime=2026-11-29T21:13:25.500Z level=INFO msg=\\\"listening\\\" addr=:8080\\ntime=2026-11-29T21:13:26.263Z level=INFO msg=request method=GET path=/v1/jobs/790d3616e0 status=200 dur=14ms\\ntime=2026-11-29T21:13:30.796Z level=INFO msg=request method=POST path=/v1/jobs/5493df9c93 status=200 dur=39ms\\ntime=2026-11-29T21:13:33.427Z level=INFO msg=request method=GET path=/v1/jobs/1172d4c60f status=200 dur=13ms\\ntime=2026-11-29T21:13:34.646Z level=INFO msg=request method=GET path=/v1/jobs/571382493b status=202 dur=25ms\\ntime=2026-11-29T21:13:35.507Z level=INFO msg=request method=GET path=/v1/jobs/9af3c27d70 status=200 dur=39ms\\ntime=2026-11-29T21:13:36.004Z level=INFO msg=request method=POST path=/v1/jobs/588d88998b status=200 dur=14ms\\ntime=2026-11-29T21:13:39.899Z level=INFO msg=request method=POST path=/v1/jobs/de673259ae status=202 dur=2ms\\ntime=2026-11-29T21:13:41.383Z level=INFO msg=request method=GET path=/v1/jobs/796a904773 status=200 dur=33ms\\ntime=2026-11-29T21:13:41.605Z level=INFO msg=request method=GET path=/v1/jobs/7ad393db8f status=200 dur=14ms\\ntime=2026-11-29T21:13:44.172Z level=INFO msg=request method=GET path=/v1/jobs/019c9ca5e3 status=404 dur=2ms\\ntime=2026-11-29T21:13:45.243Z level=INFO msg=request method=GET path=/v1/jobs/bcbe5aca1f status=202 dur=4ms\\ntime=2026-11-29T21:13:45.983Z level=INFO msg=request method=GET path=/v1/jobs/5bd84904e6 status=404 dur=23ms\\ntime=2026-11-29T21:13:46.415Z level=INFO msg=request method=GET path=/v1/jobs/b501c5dc3c status=202 dur=30ms\\ntime=2026-11-29T21:13:55.898Z level=INFO msg=request method=GET path=/v1/jobs/994487190a status=404 dur=18ms\\ntime=2026-11-29T21:13:55.974Z level=INFO msg=request method=GET path=/v1/jobs/963eeb4e55 status=200 dur=14ms\\ntime=2026-11-29T21:13:57.922Z level=INFO msg=request method=GET path=/v1/jobs/4ea899c855 status=200 dur=24ms\\ntime=2026-11-29T21:13:58.188Z level=INFO msg=request method=GET path=/v1/jobs/d3c34e45c5 status=404 dur=25ms\\ntime=2026-11-29T21:14:02.901Z level=INFO msg=request method=POST path=/v1/jobs/8c78f8a8d4 status=202 dur=36ms\\ntime=2026-11-29T21:14:03.157Z level=INFO msg=request method=POST path=/v1/jobs/feadabac02 status=404 dur=18ms\\ntime=2026-11-29T21:14:03.319Z level=INFO msg=request method=POST path=/v1/jobs/76c5dc3761 status=200 dur=36ms\\ntime=2026-11-29T21:14:06.245Z level=INFO msg=request method=GET path=/v1/jobs/0326241a3c status=200 dur=33ms\\ntime=2026-11-29T21:14:11.388Z level=INFO msg=request method=GET path=/v1/jobs/79f98f684e status=404 dur=22ms\\ntime=2026-11-29T21:14:11.526Z level=INFO msg=request method=POST path=/v1/jobs/4ca2912a1f status=200 dur=31ms\\ntime=2026-11-29T21:14:12.567Z level=INFO msg=request method=POST path=/v1/jobs/273bd44e27 status=200 dur=24ms\\ntime=2026-11-29T21:14:13.227Z level=INFO msg=request method=POST path=/v1/jobs/dff90bd10c status=200 dur=20ms\\ntime=2026-11-29T21:14:13.823Z level=INFO msg=request method=POST path=/v1/jobs/8035e64a7d status=200 dur=33ms\\ntime=2026-11-29T21:14:15.562Z level=INFO msg=request method=POST path=/v1/jobs/56ffea3803 status=200 dur=39ms\\ntime=2026-11-29T21:14:18.788Z level=INFO msg=request method=GET path=/v1/jobs/c0ea58daeb status=200 dur=23ms\\ntime=2026-11-29T21:14:20.687Z level=INFO msg=request method=POST path=/v1/jobs/c5e76f6d91 status=200 dur=24ms\\ntime=2026-11-29T21:14:22.528Z level=INFO msg=request method=POST path=/v1/jobs/37b891980f status=200 dur=7ms\\ntime=2026-11-29T21:14:22.543Z level=INFO msg=request method=GET path=/v1/jobs/15cf623ac5 status=200 dur=24ms\\ntime=2026-11-29T21:14:26.621Z level=INFO msg=request method=POST path=/v1/jobs/4eb8349b61 status=202 dur=20ms\\ntime=2026-11-29T21:14:26.950Z level=INFO msg=request method=GET path=/v1/jobs/2dc05c23ab status=200 dur=9ms\\ntime=2026-11-29T21:14:29.164Z level=INFO msg=request method=GET path=/v1/jobs/a18e319418 status=200 dur=19ms\\ntime=2026-11-29T21:14:29.507Z level=INFO msg=request method=GET path=/v1/jobs/2b1db002ea status=200 dur=35ms\\ntime=2026-11-29T21:14:29.675Z level=INFO msg=request method=GET path=/v1/jobs/9260dbbc54 status=404 dur=7ms\\ntime=2026-11-29T21:14:31.093Z level=INFO msg=request method=POST path=/v1/jobs/2b6de94753 status=200 dur=29ms\\ntime=2026-11-29T21:14:31.193Z level=INFO msg=request method=GET path=/v1/jobs/217d206028 status=200 dur=3ms\\ntime=2026-11-29T21:14:31.989Z level=INFO msg=request method=GET path=/v1/jobs/a7440c7c17 status=200 dur=32ms\\ntime=2026-11-29T21:14:32.606Z level=INFO msg=request method=GET path=/v1/jobs/cbdc5293d9 status=200 dur=4ms\\ntime=2026-11-29T21:14:35.046Z level=INFO msg=request method=GET path=/v1/jobs/c841bef71d status=200 dur=34ms\\ntime=2026-11-29T21:14:39.609Z level=INFO msg=request method=GET path=/v1/jobs/e2d4d36d91 status=404 dur=30ms\\ntime=2026-11-29T21:14:43.113Z level=INFO msg=request method=GET path=/v1/jobs/e4dfc5c93d status=404 dur=23ms\\ntime=2026-11-29T21:14:49.078Z level=INFO msg=request method=POST path=/v1/jobs/a6a0947f15 status=200 dur=35ms\\ntime=2026-11-29T21:14:52.295Z level=INFO msg=request method=GET path=/v1/jobs/4ccd360894 status=200 dur=40ms\\ntime=2026-11-29T21:14:52.564Z level=INFO msg=request method=GET path=/v1/jobs/ea01261c61 status=200 dur=5ms\\ntime=2026-11-29T21:14:55.566Z level=INFO msg=request method=GET path=/v1/jobs/a6a43bcbd7 status=200 dur=14ms\\n\"}",
+        "original_bytes": 5395,
+        "classification": "sensitive"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "rollout_history",
+      "description": "The Deployment's rollout progress, conditions, GitOps ownership markers, each ReplicaSet revision with its images and resource limits, and what the current revision changed from the one before it: in what its pods run, or only in their labels and annotations."
+    },
+    {
+      "name": "pod_states",
+      "description": "Each pod of the Deployment: its revision, readiness, and each container's state and last termination (where OOMKilled shows)."
+    },
+    {
+      "name": "target_events",
+      "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
+    },
+    {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
+      "name": "container_logs_tail",
+      "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
+      "params": [
+        "pod",
+        "container",
+        "previous"
+      ]
+    },
+    {
+      "name": "revision_health",
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+    }
+  ],
+  "predicates": [
+    {
+      "name": "failure_onset_after_rollout",
+      "version": "3",
+      "value": "true",
+      "reason": "all 6 failures follow revision 4 at 2026-11-27T19:00:00Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_healthy",
+      "version": "3",
+      "value": "true",
+      "reason": "revision 3 ran 309h47m0s with no restart or OOM kill, from 2026-11-14T21:15:00Z to 2026-11-27T19:02:00Z, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "rollout_changed_the_app",
+      "version": "1",
+      "value": "true",
+      "reason": "revision 4 changed what its pods run (the image of container app changed from registry.example.internal/media/transcode-api:6.0.2 to registry.example.internal/media/transcode-api:6.1.0)",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "failures_came_with_rollout",
+      "version": "2",
+      "value": "true",
+      "reason": "revision 4 changed what its pods run (the image of container app changed from registry.example.internal/media/transcode-api:6.0.2 to registry.example.internal/media/transcode-api:6.1.0), and first failed 49h31m22s after its rollout; revision 3 ran 309h47m0s without failing, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "oom_killed_new_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 4 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "gitops_managed",
+      "version": "1",
+      "value": "false",
+      "reason": "no GitOps markers or managers",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "config_changed_before_failure",
+      "version": "2",
+      "value": "false",
+      "reason": "no referenced ConfigMap changed between the rollout and the first failure",
+      "evidence_ids": [
+        "ev-referenced_config",
+        "ev-rollout_history",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "transcode-api-ttnnbw47r2-8bt4k of revision 4 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "oom_killed_current_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 4 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "memory_data_available",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "memory_at_limit_before_kill",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "oom_after_long_run",
+      "version": "1",
+      "value": "false",
+      "reason": "no container of revision 4 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "evicted_for_node_memory",
+      "version": "2",
+      "value": "false",
+      "reason": "no pod was evicted for its node's memory",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_kills",
+      "version": "4",
+      "value": "false",
+      "reason": "no event says a container was restarted for failing its liveness or startup probe",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_timeouts",
+      "version": "4",
+      "value": "false",
+      "reason": "no event says a probe failed",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "killed_during_startup",
+      "version": "4",
+      "value": "false",
+      "reason": "no container of revision 4 was stopped as soon as its liveness probe could fail it",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "crashed_on_its_own",
+      "version": "1",
+      "value": "true",
+      "reason": "transcode-api-ttnnbw47r2-8bt4k/app ended with exit code 1 (Error)",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    }
+  ],
+  "policy": {
+    "outcome": "require_approval",
+    "reason": "Policy rule rollback-needs-approval of the rollout-regression profile requires a person's approval."
+  },
+  "unproposed": "The checks support a rollback or a partial rollback (the failures started after the rollout)."
+}

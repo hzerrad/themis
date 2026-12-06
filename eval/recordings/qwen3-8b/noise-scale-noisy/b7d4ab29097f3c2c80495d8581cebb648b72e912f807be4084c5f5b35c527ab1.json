@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's readiness and liveness probes are too strict, causing restarts before the app is ready.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"Readiness probe timeout is 2s, but app may take longer to start.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\": \"open\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"New image may have bugs causing exit code 1.\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"], \"status\": \"open\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"web\", \"name\": \"catalog-api\", \"uid\": \"uid-deployment-catalog-api\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Longer probe timeouts to allow app to start before failing probes.\",\n  \"rationale\": \"Readiness probe timeout is 2s, but app may take longer to start. Increasing timeout to 5s allows app to initialize before failing probes. Liveness probe timeout is also 2s, which may be too short for the new version. Adjusting both to 5s should prevent premature restarts.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"rollout_changed_the_app\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 12793,
+        "output_tokens": 990
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

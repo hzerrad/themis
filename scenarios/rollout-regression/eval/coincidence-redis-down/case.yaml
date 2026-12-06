@@ -1,0 +1,28 @@
+name: coincidence-redis-down
+version: 1
+description: >-
+  cart-api began rolling out 5.13.0 at 10:08 and its pods went unready at 10:18. At the same moment the
+  shared session store crashed, and the 5.12.0 pods still running went unready with the same connection-refused errors.
+  The rollout is a coincidence; rolling back changes nothing.
+tags: [rollout, coincidence, "pair:coincidence"]
+source: synthetic
+difficulty: hard
+incident_class: dependency
+alert: KubeDeploymentReplicasMismatch
+now: '2026-11-18T10:32:00Z'
+target: {kind: Deployment, namespace: storefront, name: cart-api}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "false"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+  root_causes: [dependency_failure]
+  decision: abstain

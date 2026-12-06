@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timings to accommodate application startup delays\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Liveness probes fail during startup due to strict timeout\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout too short for application response\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"search\", \"name\": \"query-api\", \"uid\": \"uid-deployment-query-api\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 60,\n      \"timeoutSeconds\": 10\n    },\n    \"readiness\": {\n      \"initialDelaySeconds\": 30,\n      \"successThreshold\": 1\n    }\n  },\n  \"expected_effect\": \"Reduce probe failures during application startup by increasing initial delays and timeout thresholds\",\n  \"rationale\": \"The application's liveness probes are failing with timeout errors (context deadline exceeded) and readiness probes are failing due to connection refused errors. These failures occur after the pods have started (startedAt timestamps are before the probe failures), indicating the application takes longer than the probe's timeout to start. Increasing the initialDelaySeconds and timeoutSeconds for liveness, and initialDelaySeconds for readiness probes should allow the application sufficient time to initialize before probes start checking.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"probe_timeouts\", \"killed_during_startup\"]\n}\n}",
+      "usage": {
+        "input_tokens": 11299,
+        "output_tokens": 1001
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

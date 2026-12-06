@@ -1,0 +1,47 @@
+2026-11-30 08:23:41.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1
+2026-11-30 08:23:41.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu
+2026-11-30 08:23:42.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml
+2026-11-30 08:23:42.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081
+2026-11-30 08:23:43.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...
+2026-11-30 08:23:44.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)
+2026-11-30 08:23:44.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date
+2026-11-30 08:23:45.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations
+2026-11-30 08:23:45.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 57361811
+2026-11-30 08:23:45.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 76844776
+2026-11-30 08:23:46.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 74890403
+2026-11-30 08:23:46.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 33596049
+2026-11-30 08:23:46.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 30406747
+2026-11-30 08:23:46.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 32593694
+2026-11-30 08:23:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)
+2026-11-30 08:23:46.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic
+[2026-11-30T08:23:47.836+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 391M->327M(2048M) 17.775ms
+[2026-11-30T08:23:48.685+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 415M->349M(2048M) 5.298ms
+2026-11-30 08:23:49.771 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 20 of sku-index verified, crc ok
+[2026-11-30T08:23:50.589+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 468M->399M(2048M) 14.574ms
+[2026-11-30T08:23:51.741+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 500M->429M(2048M) 13.159ms
+2026-11-30 08:23:53.019 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 385,238/2,640,112 (15%), 64,393 SKUs/s
+2026-11-30 08:23:53.851 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 438,519/2,640,112 (17%), 65,874 SKUs/s
+[2026-11-30T08:23:54.575+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 580M->502M(2048M) 5.962ms
+[2026-11-30T08:23:55.666+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 610M->531M(2048M) 7.797ms
+2026-11-30 08:23:56.730 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 622,782/2,640,112 (24%), 61,263 SKUs/s
+2026-11-30 08:23:57.765 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 63 of sku-index verified, crc ok
+2026-11-30 08:23:58.646 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 165 of sku-index verified, crc ok
+2026-11-30 08:23:59.723 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 814,283/2,640,112 (31%), 66,961 SKUs/s
+2026-11-30 08:24:00.778 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 199 of sku-index verified, crc ok
+2026-11-30 08:24:01.986 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 959,106/2,640,112 (36%), 61,802 SKUs/s
+[2026-11-30T08:24:02.920+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 813M->719M(2048M) 19.468ms
+[2026-11-30T08:24:04.003+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 844M->748M(2048M) 9.502ms
+2026-11-30 08:24:04.888 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,144,888/2,640,112 (43%), 65,978 SKUs/s
+2026-11-30 08:24:06.231 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,230,801/2,640,112 (47%), 61,204 SKUs/s
+[2026-11-30T08:24:06.968+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 927M->825M(2048M) 13.159ms
+[2026-11-30T08:24:07.883+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 952M->848M(2048M) 8.453ms
+[2026-11-30T08:24:08.912+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 981M->875M(2048M) 9.144ms
+2026-11-30 08:24:09.561 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 92 of sku-index verified, crc ok
+2026-11-30 08:24:10.586 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,509,540/2,640,112 (57%), 62,865 SKUs/s
+[2026-11-30T08:24:11.314+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1048M->938M(2048M) 15.765ms
+2026-11-30 08:24:12.387 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,624,781/2,640,112 (62%), 64,892 SKUs/s
+2026-11-30 08:24:13.449 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,692,782/2,640,112 (64%), 64,620 SKUs/s
+2026-11-30 08:24:14.716 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 40 of sku-index verified, crc ok
+2026-11-30 08:24:15.477 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,822,577/2,640,112 (69%), 61,902 SKUs/s
+2026-11-30 08:24:16.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 69% loaded); shutting down
+2026-11-30 08:24:16.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.

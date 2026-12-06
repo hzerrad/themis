@@ -1,0 +1,1411 @@
+# geo-lookup, revision 16 since 4 Nov. Since 13:00 a partner's batch geocoding raised traffic, and the app container
+# sits at its 750m CPU limit, throttled ~40-47% of periods; p99 is ~1s against a 150ms target and requests miss
+# their deadline. log-shipper and the injected mesh-proxy are fine.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geo-lookup
+  creationTimestamp: "2025-03-01T09:00:00Z"
+  generation: 16
+  labels:
+    app: geo-lookup
+  annotations:
+    deployment.kubernetes.io/revision: "16"
+spec:
+  replicas: 5
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: geo-lookup
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.7"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 16
+  replicas: 5
+  updatedReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-03-01T09:00:00Z"
+    lastTransitionTime: "2025-03-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"geo-lookup-7b9d5c8f6\" has successfully progressed."
+    lastUpdateTime: "2026-11-04T10:03:00Z"
+    lastTransitionTime: "2026-11-04T10:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: geo-lookup-6f8c4b9d7
+  creationTimestamp: "2026-10-20T10:00:00Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "6f8c4b9d7"
+  annotations:
+    deployment.kubernetes.io/revision: "15"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: geo-lookup
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: geo-lookup
+      pod-template-hash: "6f8c4b9d7"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+        pod-template-hash: "6f8c4b9d7"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.5"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: geo-lookup-7b9d5c8f6
+  creationTimestamp: "2026-11-04T10:00:00Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  annotations:
+    deployment.kubernetes.io/revision: "16"
+    deployment.kubernetes.io/desired-replicas: "5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: geo-lookup
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: geo-lookup
+      pod-template-hash: "7b9d5c8f6"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+        pod-template-hash: "7b9d5c8f6"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.7"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 5
+  fullyLabeledReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-hvs2v
+  creationTimestamp: "2026-11-04T10:00:15Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.40.1.30"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:00:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://43d71b2bc36f9a8c1863395112d95477c49d3349ec43a9f37a7f3c2cac0691bc"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:00:18Z"
+        finishedAt: "2026-11-04T10:00:19Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://1ff8a431e164defcef248071c0631af37e50920922aaf8ee4a5a063ee63e8c61"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:21Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://8861a2c2ce8f0f4ae7a24a6e738e81a0503b1a5cde0cf49dd6d64b642e318708"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://68fa47148814703457d71feecbb6f2c2d867069b2e29c0f7d6edbd1f79f7fdbc"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:20Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-rlm7j
+  creationTimestamp: "2026-11-04T10:00:40Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.40.2.35"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:00:40Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:44Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://b70f7406dc8fa40f1637d217262b1e53127f185733ca6d437ce3536734239751"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:00:43Z"
+        finishedAt: "2026-11-04T10:00:44Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://c9fe65e3db65020f57ff502f908d05baa061965c5674b9f371567e3a8dc0bb1e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:46Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://c09a09addab0223bb2fdee9d5aa54a88198bf376335d12317dca475caf62c8b8"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:46Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://04fc254ddbd4013b77119f759829d76e4a9c2f7c1aeee5a3522a53e802fa541a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:45Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: geo-lookup-7b9d5c8f6-rlm7j.cf919b0ced1def70
+  creationTimestamp: "2026-11-16T14:20:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: geo-lookup-7b9d5c8f6-rlm7j
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.40.2.35:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-40-2-23.internal
+count: 4
+firstTimestamp: "2026-11-16T14:20:00Z"
+lastTimestamp: "2026-11-16T15:04:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-4xntg
+  creationTimestamp: "2026-11-04T10:01:05Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.40.3.40"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:05Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:09Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://3d754cceca0a194a4ab7b13f89baad49a077d78e75647e3e095a0c64bfadd32e"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:08Z"
+        finishedAt: "2026-11-04T10:01:09Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://ecfc6e6aec2c35f68350c1450f3258d6d279e57644f188c6caf6c08e9417ef69"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:11Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://b7b7ef90f91290572d1843ebea15ea0d6682ca44404d8f852ff7c90084603d40"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:11Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://6fb844ceb81e4d06397612fde68f5d5867fb2e954fc8ffb0c60dc6496317ec14"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:10Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-dg7v9
+  creationTimestamp: "2026-11-04T10:01:30Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.40.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:30Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:34Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c6f578beff8f587762eb556e512571aa4e928c9a90d5ab329fc144829be22bc8"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:33Z"
+        finishedAt: "2026-11-04T10:01:34Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://c19427c4fb3cc03011e6dfd7d71f2640090387ee198ab92e6e9b95c7d62d6a70"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:36Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://650bd6386dc39fc1843945440c33e16561816fe917329466ecdae6063cb5c6ae"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:36Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://06e1f1192498cc265d07db71843d7b256f02f6608d47b167f4bb8d157aa3ee5e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:35Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: geo-lookup-7b9d5c8f6-dg7v9.98417174960821c0
+  creationTimestamp: "2026-11-16T14:20:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: geo-lookup-7b9d5c8f6-dg7v9
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.40.1.45:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-40-1-45.internal
+count: 4
+firstTimestamp: "2026-11-16T14:20:00Z"
+lastTimestamp: "2026-11-16T15:04:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-gsfcr
+  creationTimestamp: "2026-11-04T10:01:55Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.40.2.50"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://f58a31a48b59a04651d54d695e01a7020d6b78b59013930b735750ca83b2b2d4"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:58Z"
+        finishedAt: "2026-11-04T10:01:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://48c336843f1445a009fadbd91870dfb0ec0e643cac18e53f84560bc60bd0b60a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:01Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://00c424ae541c54d0b4614d3a6278b9093b90e0ef5d4dc9f613f90fadc2565b0c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c02444f495345f997306059624dd7f7e2c1dc8181fc7cfdf525e77baa2203334"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-12.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-12.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-23.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-23.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-34.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-34.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-45.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-45.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-56.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-56.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-67.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-67.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-78.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-78.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-89.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-89.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-90.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-90.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"

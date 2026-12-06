@@ -1,0 +1,2421 @@
+# web namespace. catalog-api serves product data. Synthetic data.
+# The target: catalog-api.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "catalog-api"
+  creationTimestamp: "2026-11-26T10:00:00Z"
+  generation: 22
+  labels:
+    app: "catalog"
+    component: "api"
+  annotations:
+    deployment.kubernetes.io/revision: "22"
+spec:
+  replicas: 12
+  selector:
+    matchLabels:
+      app: "catalog"
+      component: "api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "catalog"
+        component: "api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/web/catalog-api:9.5.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_TTL"
+              value: "5m"
+            - name: "SEARCH_URL"
+              value: "http://search-indexer.web.svc:8080"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "catalog-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "320Mi"
+            limits:
+              memory: "640Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 15
+  updatedReplicas: 3
+  readyReplicas: 12
+  availableReplicas: 12
+  unavailableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-26T10:03:00Z"
+      lastTransitionTime: "2026-11-26T10:03:00Z"
+    - type: "Progressing"
+      status: "False"
+      reason: "ProgressDeadlineExceeded"
+      message: "ReplicaSet \"catalog-api-l9gw66klwv\" has timed out progressing."
+      lastUpdateTime: "2026-12-04T13:12:00Z"
+      lastTransitionTime: "2026-12-04T13:12:00Z"
+  observedGeneration: 22
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "catalog-api-72c7qhzc8b"
+  creationTimestamp: "2026-11-26T10:00:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  annotations:
+    deployment.kubernetes.io/revision: "21"
+    deployment.kubernetes.io/desired-replicas: "12"
+    deployment.kubernetes.io/max-replicas: "13"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "catalog-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 12
+  selector:
+    matchLabels:
+      app: "catalog"
+      component: "api"
+      pod-template-hash: "72c7qhzc8b"
+  template:
+    metadata:
+      labels:
+        app: "catalog"
+        component: "api"
+        pod-template-hash: "72c7qhzc8b"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/web/catalog-api:9.4.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_TTL"
+              value: "300"
+            - name: "SEARCH_URL"
+              value: "http://search-indexer.web.svc:8080"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "catalog-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "320Mi"
+            limits:
+              memory: "640Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 12
+  fullyLabeledReplicas: 12
+  readyReplicas: 12
+  availableReplicas: 12
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "catalog-api-l9gw66klwv"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "l9gw66klwv"
+  annotations:
+    deployment.kubernetes.io/revision: "22"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "catalog-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "catalog"
+      component: "api"
+      pod-template-hash: "l9gw66klwv"
+  template:
+    metadata:
+      labels:
+        app: "catalog"
+        component: "api"
+        pod-template-hash: "l9gw66klwv"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/web/catalog-api:9.5.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_TTL"
+              value: "5m"
+            - name: "SEARCH_URL"
+              value: "http://search-indexer.web.svc:8080"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "catalog-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "320Mi"
+            limits:
+              memory: "640Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "catalog-api-config"
+  creationTimestamp: "2026-06-01T08:00:00Z"
+  managedFields:
+    - manager: "kubectl-client-side-apply"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-06-01T08:00:00Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:DEFAULT_LOCALE: {}
+          f:PAGE_SIZE_MAX: {}
+          f:IMAGE_CDN: {}
+data:
+  DEFAULT_LOCALE: "en"
+  PAGE_SIZE_MAX: "100"
+  IMAGE_CDN: "https://img.example.internal"
+---
+# Revision 22 (9.5.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "l9gw66klwv"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-l9gw66klwv"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "5m"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-1h4c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+  hostIP: "10.30.54.221"
+  podIP: "10.42.12.153"
+  startTime: "2026-12-04T13:02:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      imageID: "registry.example.internal/web/catalog-api@sha256:061a6bf09f42424839239a8fcfe79c7f528671fc6d0d34b770e13edbc8eb4601"
+      ready: false
+      started: false
+      restartCount: 7
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=catalog-api-l9gw66klwv-486cb"
+      containerID: "containerd://12abb36f81f162316af3a2591cabd8ac0788430b95e5ab43202d326f1e2c5f9d"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-04T13:28:13Z"
+          finishedAt: "2026-12-04T13:28:15Z"
+          containerID: "containerd://12abb36f81f162316af3a2591cabd8ac0788430b95e5ab43202d326f1e2c5f9d"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://cd446a3dcfb3fdfc8aa433411089f4c8a85dbfe3d89943db9c96806ca6bb2427"
+      state:
+        running:
+          startedAt: "2026-12-04T13:02:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "l9gw66klwv"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-l9gw66klwv"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "5m"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-3k8n"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+  hostIP: "10.30.163.150"
+  podIP: "10.42.64.69"
+  startTime: "2026-12-04T13:02:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      imageID: "registry.example.internal/web/catalog-api@sha256:061a6bf09f42424839239a8fcfe79c7f528671fc6d0d34b770e13edbc8eb4601"
+      ready: false
+      started: false
+      restartCount: 8
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=catalog-api-l9gw66klwv-cns9l"
+      containerID: "containerd://b178cefd4066d858dc8474b9adcd31bc46330410dfadbe1bdd89096f9eb7d584"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-04T13:26:19Z"
+          finishedAt: "2026-12-04T13:26:21Z"
+          containerID: "containerd://b178cefd4066d858dc8474b9adcd31bc46330410dfadbe1bdd89096f9eb7d584"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://a0ce5b6976f5e9d547ce923c71dd226b088bdac04de018cb701e0259c1fad5df"
+      state:
+        running:
+          startedAt: "2026-12-04T13:02:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "l9gw66klwv"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-l9gw66klwv"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "5m"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-5m2r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-04T13:02:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-12-04T13:02:05Z"
+  hostIP: "10.30.132.56"
+  podIP: "10.42.110.102"
+  startTime: "2026-12-04T13:02:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.5.0"
+      imageID: "registry.example.internal/web/catalog-api@sha256:061a6bf09f42424839239a8fcfe79c7f528671fc6d0d34b770e13edbc8eb4601"
+      ready: false
+      started: false
+      restartCount: 7
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=catalog-api-l9gw66klwv-fl4m9"
+      containerID: "containerd://2acc1092e649833f595a7f80729049996f3c5a3b75e5a16f2a835562e49d859f"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-12-04T13:27:20Z"
+          finishedAt: "2026-12-04T13:27:22Z"
+          containerID: "containerd://2acc1092e649833f595a7f80729049996f3c5a3b75e5a16f2a835562e49d859f"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://610794e8fbe1c8d1dcf9294e5a0b039ed8761c91b9db5fd4e4edcc62ff6a8481"
+      state:
+        running:
+          startedAt: "2026-12-04T13:02:04Z"
+  qosClass: "Burstable"
+---
+# Revision 21 (9.4.2).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-lzb9f"
+  creationTimestamp: "2026-11-26T10:00:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-1h4c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:15Z"
+  hostIP: "10.30.54.221"
+  podIP: "10.42.74.223"
+  startTime: "2026-11-26T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://83a1ec55fe09297404d4b1518d4d0c517f44819335e3e29336a8e7d54aac90c0"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:05Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://da9a1fc64a19c9c132d84a013584c282b967a6e47a735365190cc5cdfb98a9b1"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-b2q7q"
+  creationTimestamp: "2026-11-26T10:00:20Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-3k8n"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:22Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:35Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:35Z"
+  hostIP: "10.30.163.150"
+  podIP: "10.42.72.171"
+  startTime: "2026-11-26T10:00:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d2ef6c9e47ac13318649e373f4e891e3234e74c2c76d11d1e4f5a9a0643e228d"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:25Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://66a955676229c38f70e78308b5a444c33a02ed0f767c05d37a6d967c77470df2"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:24Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-wmq5v"
+  creationTimestamp: "2026-11-26T10:00:40Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-5m2r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:55Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:00:55Z"
+  hostIP: "10.30.132.56"
+  podIP: "10.42.98.169"
+  startTime: "2026-11-26T10:00:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://1feb93909d9f2f3e7c9e912bd426dae1e15a85c03a27984eb7429958f50d6b25"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:45Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://dfde76a8ff5bc3a998e5edf1fb9a103942e47134443dd0ed6dfc298b0f55a42f"
+      state:
+        running:
+          startedAt: "2026-11-26T10:00:44Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-p9lzk"
+  creationTimestamp: "2026-11-26T10:01:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-7q6t"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:15Z"
+  hostIP: "10.30.30.45"
+  podIP: "10.42.139.17"
+  startTime: "2026-11-26T10:01:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://92c09e83fb29cd34aa1ace17cd6617e6b2e1f030cf9ccb5c9f52dfa19c99decf"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:05Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8a6160d726b55172768580ecfab1c009d34f2e4bd14b4f4710be04172785e27f"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-cxz5l"
+  creationTimestamp: "2026-11-26T10:01:20Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-9s1v"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:22Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:35Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:35Z"
+  hostIP: "10.30.164.8"
+  podIP: "10.42.239.90"
+  startTime: "2026-11-26T10:01:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d553f03463bb9360b62ea9017c803b486a3e5bbaecc8e1a9e586e0080f159e8b"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:25Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://34312fced92167e2e87ec9014fcb46b4d829475db878bb12a632529c24754d43"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:24Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-wxptg"
+  creationTimestamp: "2026-11-26T10:01:40Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-1h4c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:55Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:01:55Z"
+  hostIP: "10.30.54.221"
+  podIP: "10.42.192.15"
+  startTime: "2026-11-26T10:01:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://deeb84258e335f95c7f1cedc72385fba0441cde67839b0d5711b60451a0b4ad6"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:45Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://ea67b11f658450c883a83d087428f46baef780deccbd35d85e3a1e32a615e2d8"
+      state:
+        running:
+          startedAt: "2026-11-26T10:01:44Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-xlbbq"
+  creationTimestamp: "2026-11-26T10:02:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-3k8n"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:15Z"
+  hostIP: "10.30.163.150"
+  podIP: "10.42.182.58"
+  startTime: "2026-11-26T10:02:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://9714f09fef80bb70c010ced856720691b10a84c39185f8e73333ce2276dae349"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:05Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://963d44808a175fd79276de7cf6a15d499f3562a4b9fac1d8b5980f2c1ad65f99"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-h76g2"
+  creationTimestamp: "2026-11-26T10:02:20Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-5m2r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:22Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:35Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:35Z"
+  hostIP: "10.30.132.56"
+  podIP: "10.42.193.12"
+  startTime: "2026-11-26T10:02:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fa1f82be08ba65e9dd900b6284a1cf6e2a17b179c7a385cfcf40dff0aeea0bec"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:25Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://7230800d6028aa020f9c25052c0d4daa31e4c07cce45124b74ac93040ebca27d"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:24Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-wlh2f"
+  creationTimestamp: "2026-11-26T10:02:40Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-7q6t"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:55Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:02:55Z"
+  hostIP: "10.30.30.45"
+  podIP: "10.42.97.240"
+  startTime: "2026-11-26T10:02:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://9e17f1f7474ea82931cd977a2e37f0792b04a2c16859538760961c6fa23eea0e"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:45Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://63578339a543cd69fadc94c65c29233bbd540e098614e2c69060875366996da7"
+      state:
+        running:
+          startedAt: "2026-11-26T10:02:44Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-s999z"
+  creationTimestamp: "2026-11-26T10:03:00Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-9s1v"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:15Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:15Z"
+  hostIP: "10.30.164.8"
+  podIP: "10.42.183.224"
+  startTime: "2026-11-26T10:03:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://5cd29c3ba114861cbbabd845af10fcec5fcc380d36c147e0eff5c48eef1b0d5f"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:05Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://bd878fc21aac5176ce1ff4139c5463d9b90f5238ffdde8bd8ebd21a94fe3d6c3"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-wvrz2"
+  creationTimestamp: "2026-11-26T10:03:20Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-1h4c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:22Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:35Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:35Z"
+  hostIP: "10.30.54.221"
+  podIP: "10.42.7.50"
+  startTime: "2026-11-26T10:03:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://102dcb462046c74661a0593dac97b0436b9fd799f1c5d41dbaffa974735bb090"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:25Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://ec7f75036b2649b5a48d19ba3b2bf760450edb735c1055e872b4a50e92c81e09"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:24Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-72c7qhzc8b-vnwg9"
+  creationTimestamp: "2026-11-26T10:03:40Z"
+  labels:
+    app: "catalog"
+    component: "api"
+    pod-template-hash: "72c7qhzc8b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-72c7qhzc8b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_TTL"
+          value: "300"
+        - name: "SEARCH_URL"
+          value: "http://search-indexer.web.svc:8080"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "catalog-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "320Mi"
+        limits:
+          memory: "640Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "web-pool-3k8n"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:55Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T10:03:55Z"
+  hostIP: "10.30.163.150"
+  podIP: "10.42.53.116"
+  startTime: "2026-11-26T10:03:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/web/catalog-api:9.4.2"
+      imageID: "registry.example.internal/web/catalog-api@sha256:5c4f74620064cd2d9b831487f9bc5a10872a85648ee91ca2245afcc9fd832bec"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://a0a305d4fc083675664df723dfd0b710249543171ddfbb51fe8a7cca7311b18e"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:45Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://e9f5cb0fa93f84e17eea0ed4ed30fc86f876c50505d4732dbb52bd4bf92666cf"
+      state:
+        running:
+          startedAt: "2026-11-26T10:03:44Z"
+  qosClass: "Burstable"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api.68a47001075c72f7"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "catalog-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set catalog-api-l9gw66klwv from 0 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-04T13:02:00Z"
+lastTimestamp: "2026-12-04T13:02:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.b6e9922223187aae"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned web/catalog-api-l9gw66klwv-486cb to web-pool-1h4c"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-04T13:02:00Z"
+lastTimestamp: "2026-12-04T13:02:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.2cbd269975b9c964"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Pulling"
+message: "Pulling image \"registry.example.internal/web/catalog-api:9.5.0\""
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.7d2c8d70d32c8ebc"
+  creationTimestamp: "2026-12-04T13:02:04Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Pulled"
+message: "Successfully pulled image \"registry.example.internal/web/catalog-api:9.5.0\" in 2.814s (2.814s including waiting). Image size: 48213377 bytes."
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:04Z"
+lastTimestamp: "2026-12-04T13:02:04Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.1648a992cf009b61"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.a0637ecca12df802"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.bd622bc5f00436f7"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.5fe317ee93b3fc22"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.1420b0916381bcb4"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-486cb.0fbc0f442c5dff6f"
+  creationTimestamp: "2026-12-04T13:02:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-486cb"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod catalog-api-l9gw66klwv-486cb_web(uid-pod-catalog-api-l9gw66klwv-486cb)"
+source:
+  component: "kubelet"
+count: 44
+firstTimestamp: "2026-12-04T13:02:20Z"
+lastTimestamp: "2026-12-04T13:29:52Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.0463273ac01aadd7"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned web/catalog-api-l9gw66klwv-cns9l to web-pool-3k8n"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-04T13:02:00Z"
+lastTimestamp: "2026-12-04T13:02:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.0d5c46ef1ddc98f6"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/web/catalog-api:9.5.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.8540e28176eb53f8"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.25bb86555161ed4d"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.a335f61e9071ab23"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.0c31dee35b289945"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.f89d7a221c0281c1"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-cns9l.5bb7c45ee236d613"
+  creationTimestamp: "2026-12-04T13:02:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-cns9l"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod catalog-api-l9gw66klwv-cns9l_web(uid-pod-catalog-api-l9gw66klwv-cns9l)"
+source:
+  component: "kubelet"
+count: 45
+firstTimestamp: "2026-12-04T13:02:20Z"
+lastTimestamp: "2026-12-04T13:29:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.a2d8cdf77a4c12b2"
+  creationTimestamp: "2026-12-04T13:02:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned web/catalog-api-l9gw66klwv-fl4m9 to web-pool-5m2r"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-04T13:02:00Z"
+lastTimestamp: "2026-12-04T13:02:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.c2660268f7807f44"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/web/catalog-api:9.5.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.6a63ee3ce92de0ad"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.5cf1bf2e345f8520"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.f985e569392f9453"
+  creationTimestamp: "2026-12-04T13:02:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:01Z"
+lastTimestamp: "2026-12-04T13:02:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.44263bd12593a7d3"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.bbe716a217b9466b"
+  creationTimestamp: "2026-12-04T13:02:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-04T13:02:05Z"
+lastTimestamp: "2026-12-04T13:02:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api-l9gw66klwv-fl4m9.cdde1769b512aefb"
+  creationTimestamp: "2026-12-04T13:02:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "catalog-api-l9gw66klwv-fl4m9"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod catalog-api-l9gw66klwv-fl4m9_web(uid-pod-catalog-api-l9gw66klwv-fl4m9)"
+source:
+  component: "kubelet"
+count: 46
+firstTimestamp: "2026-12-04T13:02:20Z"
+lastTimestamp: "2026-12-04T13:29:30Z"

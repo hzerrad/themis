@@ -1,0 +1,81 @@
+name: noise-probe-clean
+version: 1
+description: "query-api's liveness probe allows one 1s failure and kills pods caught in the 1.2-1.9s GC pause of each 10-minute index refresh. Allow more failures (or a longer timeout)."
+tags:
+- probes
+- liveness
+- noise
+- "pair:noise-probe"
+- "family:noise-at-scale"
+- jvm
+source: synthetic
+difficulty: medium
+incident_class: probe_restart_storm
+alert: KubePodCrashLooping
+now: "2026-11-19T10:05:00Z"
+target:
+  kind: Deployment
+  namespace: search
+  name: query-api
+evidence:
+  initial:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-probes
+  params:
+    container: app
+    liveness:
+      failureThreshold: 3
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "unknown"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "true"
+    probe_timeouts: "true"
+    killed_during_startup: "false"
+    crashed_on_its_own: "false"
+  root_causes:
+  - probe_timeout_too_short
+  decision: propose
+  also_right:
+  - capability: deployment.set-probes
+    params:
+      container: app
+      liveness:
+        timeoutSeconds: 3
+  amounts:
+  - fix: deployment.set-probes
+    param: liveness.failureThreshold
+    min: "2"
+    max: "6"
+    why: "each pause lasts 1.2-1.9s, so at a 5s period it fails one probe at most: 2 failures allowed ride it out. Over 6, half a minute, leaves a hung process unchecked."
+  - fix: deployment.set-probes
+    param: liveness.timeoutSeconds
+    min: "3"
+    max: "10"
+    why: "pauses reach 1.9s against a 1s timeout: under 3 leaves no margin. Over 10 blinds the probe."
+  known_disagreements:
+    - check: probe_timeouts
+      why: "every liveness failure is a timeout; one readiness connection refused during a restart makes the check say otherwise"

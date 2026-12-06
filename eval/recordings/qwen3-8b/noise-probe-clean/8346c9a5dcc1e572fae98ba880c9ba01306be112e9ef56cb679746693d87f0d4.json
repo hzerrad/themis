@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause\", \"hypotheses\": [{\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"Liveness probes fail during startup due to strict timeout\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"ev-pod_states\", \"ev-rollout_history\"], \"status\": \"refuted\"}, {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"Liveness probe timeout too short for application response\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"ev-pod_states\", \"ev-rollout_history\"], \"status\": \"refuted\"}, {\"root_cause_class\": \"application_bug\", \"summary\": \"Application code fails despite normal logs\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [], \"missing\": [\"ev-pod_states\", \"ev-rollout_history\"], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 13902,
+        "output_tokens": 651
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"summary\": \"The new revision (14) of the Deployment is causing OOM kills due to memory bloat, likely from increased request load or inefficient data handling. The memory usage approaches the 1Gi limit but doesn't exceed it, suggesting the limit might be too low or there's a memory leak. The logs show increasing heap usage and GC activity, with 'fx feed slow' and stale data errors indicating potential data源问题.\",\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"pricing-engine\",\n    \"uid\": \"12345678-1234-1234-1234-123456789012\"\n  },\n  \"params\": {\n    \"revision\": 13\n  },\n  \"expected_effect\": \"Rolling back to revision 13 should resolve the OOM issue if it's caused by changes in the new revision. If the issue persists, increasing the memory limit for the app container to 2Gi might be necessary.\",\n  \"rationale\": \"The OOM kills started after the rollout to revision 14, and the memory usage is approaching the 1Gi limit. Rolling back to the previous revision (13) would revert the code changes that might be causing the memory bloat. If the issue persists, increasing the memory limit could provide temporary relief while further investigation into potential memory leaks or inefficient data handling is conducted.\",\n  \"cited_evidence_ids\": [\n    \"container_memory\",\n    \"oom_after_long_run\",\n    \"log_entries\"\n  ],\n  \"cited_predicates\": [\n    \"failure_onset_after_rollout\",\n    \"oom_killed_new_revision\",\n    \"memory_at_limit_before_kill\"\n  ]\n} }",
+      "usage": {
+        "input_tokens": 16169,
+        "output_tokens": 999
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

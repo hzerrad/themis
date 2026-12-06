@@ -1,0 +1,1378 @@
+# media namespace. thumbnailer makes previews of uploaded images. Synthetic data.
+# The target: thumbnailer.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "thumbnailer"
+  creationTimestamp: "2026-11-13T09:00:00Z"
+  generation: 6
+  labels:
+    app: "thumbnailer"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "thumbnailer"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "thumbnailer"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/thumbnailer:2.5.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WORKERS"
+              value: "6"
+            - name: "SOURCE_BUCKET"
+              value: "media-originals"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  unavailableReplicas: 0
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-29T20:55:00Z"
+      lastTransitionTime: "2026-11-29T20:55:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"thumbnailer-cpkvnv885j\" has successfully progressed."
+      lastUpdateTime: "2026-11-29T15:05:00Z"
+      lastTransitionTime: "2026-11-29T15:05:00Z"
+  observedGeneration: 6
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "thumbnailer-w9g8jdpxwf"
+  creationTimestamp: "2026-11-13T09:00:00Z"
+  labels:
+    app: "thumbnailer"
+    pod-template-hash: "w9g8jdpxwf"
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "thumbnailer"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "thumbnailer"
+      pod-template-hash: "w9g8jdpxwf"
+  template:
+    metadata:
+      labels:
+        app: "thumbnailer"
+        pod-template-hash: "w9g8jdpxwf"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/thumbnailer:2.4.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WORKERS"
+              value: "6"
+            - name: "SOURCE_BUCKET"
+              value: "media-originals"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "thumbnailer-cpkvnv885j"
+  creationTimestamp: "2026-11-29T15:02:00Z"
+  labels:
+    app: "thumbnailer"
+    pod-template-hash: "cpkvnv885j"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "thumbnailer"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "thumbnailer"
+      pod-template-hash: "cpkvnv885j"
+  template:
+    metadata:
+      labels:
+        app: "thumbnailer"
+        pod-template-hash: "cpkvnv885j"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/thumbnailer:2.5.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "WORKERS"
+              value: "6"
+            - name: "SOURCE_BUCKET"
+              value: "media-originals"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+# Revision 6 (2.5.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "thumbnailer-cpkvnv885j-8x7tj"
+  creationTimestamp: "2026-11-29T15:02:00Z"
+  labels:
+    app: "thumbnailer"
+    pod-template-hash: "cpkvnv885j"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "thumbnailer-cpkvnv885j"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WORKERS"
+          value: "6"
+        - name: "SOURCE_BUCKET"
+          value: "media-originals"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "512Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-2k8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:02:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:02:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-29T21:02:50Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-29T21:02:50Z"
+  hostIP: "10.30.27.41"
+  podIP: "10.42.117.53"
+  startTime: "2026-11-29T15:02:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      imageID: "registry.example.internal/media/thumbnailer@sha256:4c6c59ec7c5434286d26ef8b67be163f944ed4a68abebc91f1cecb1f73f0da60"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://51f2c07fa3f4c8fdb0ecaec7c514f1cbd2cc2bdce17c646a5905042ef53a811b"
+      state:
+        running:
+          startedAt: "2026-11-29T21:02:41Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-29T20:31:05Z"
+          finishedAt: "2026-11-29T21:02:40Z"
+          containerID: "containerd://bff0a37d2acb5a5db895296ef9ba66e3bcf8c36b603843e136611af4ff55fb57"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "thumbnailer-cpkvnv885j-jhq9v"
+  creationTimestamp: "2026-11-29T15:02:30Z"
+  labels:
+    app: "thumbnailer"
+    pod-template-hash: "cpkvnv885j"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "thumbnailer-cpkvnv885j"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WORKERS"
+          value: "6"
+        - name: "SOURCE_BUCKET"
+          value: "media-originals"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "512Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-5v3q"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:02:30Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:02:32Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-29T20:58:22Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-29T20:58:22Z"
+  hostIP: "10.30.7.176"
+  podIP: "10.42.200.59"
+  startTime: "2026-11-29T15:02:30Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      imageID: "registry.example.internal/media/thumbnailer@sha256:4c6c59ec7c5434286d26ef8b67be163f944ed4a68abebc91f1cecb1f73f0da60"
+      ready: true
+      started: true
+      restartCount: 7
+      containerID: "containerd://e86a901d50a4987bd1b1be762defae49db3a1eebcfcb1c5d8ac6e992ad007594"
+      state:
+        running:
+          startedAt: "2026-11-29T20:58:13Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-29T20:20:40Z"
+          finishedAt: "2026-11-29T20:58:12Z"
+          containerID: "containerd://019068496a27c89281f42bf7046995bd427b49ca1988cce0e4170ad9ef9be429"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "thumbnailer-cpkvnv885j-ddkng"
+  creationTimestamp: "2026-11-29T15:03:00Z"
+  labels:
+    app: "thumbnailer"
+    pod-template-hash: "cpkvnv885j"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "thumbnailer-cpkvnv885j"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "WORKERS"
+          value: "6"
+        - name: "SOURCE_BUCKET"
+          value: "media-originals"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "512Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-7r1x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:03:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-29T15:03:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-29T21:10:06Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-29T21:10:06Z"
+  hostIP: "10.30.144.54"
+  podIP: "10.42.79.25"
+  startTime: "2026-11-29T15:03:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/thumbnailer:2.5.0"
+      imageID: "registry.example.internal/media/thumbnailer@sha256:4c6c59ec7c5434286d26ef8b67be163f944ed4a68abebc91f1cecb1f73f0da60"
+      ready: true
+      started: true
+      restartCount: 8
+      containerID: "containerd://92af0c532b9ecff1709420dfadb696757724ca4e39db517c8905cd7c833091f8"
+      state:
+        running:
+          startedAt: "2026-11-29T21:09:57Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-29T20:33:22Z"
+          finishedAt: "2026-11-29T21:09:56Z"
+          containerID: "containerd://7308f4b48f1e05651ceb7de7155bbfa84d8297e795c2fdcc67ad77657e53aa9f"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "upload-api"
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  generation: 1
+  labels:
+    app: "upload-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "upload-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "upload-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/upload-api:7.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-24T10:01:00Z"
+      lastTransitionTime: "2026-11-24T10:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"upload-api-54xhdsnzbt\" has successfully progressed."
+      lastUpdateTime: "2026-11-24T10:01:00Z"
+      lastTransitionTime: "2026-11-24T10:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "upload-api-54xhdsnzbt"
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  labels:
+    app: "upload-api"
+    pod-template-hash: "54xhdsnzbt"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "upload-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "upload-api"
+      pod-template-hash: "54xhdsnzbt"
+  template:
+    metadata:
+      labels:
+        app: "upload-api"
+        pod-template-hash: "54xhdsnzbt"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/upload-api:7.0.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "upload-api-54xhdsnzbt-lvdbn"
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  labels:
+    app: "upload-api"
+    pod-template-hash: "54xhdsnzbt"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "upload-api-54xhdsnzbt"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-2k8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:17Z"
+  hostIP: "10.30.27.41"
+  podIP: "10.42.92.158"
+  startTime: "2026-11-24T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      imageID: "registry.example.internal/media/upload-api@sha256:f0d2f8f7cb48888f6cb232b6873e75de85270ea2c55d7c3cdc672f877e7d5e4b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d7647b864c771d495284f53357e0532847b5785908aebe8b3e79c0a74fd996a8"
+      state:
+        running:
+          startedAt: "2026-11-24T10:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "upload-api-54xhdsnzbt-54xhd"
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  labels:
+    app: "upload-api"
+    pod-template-hash: "54xhdsnzbt"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "upload-api-54xhdsnzbt"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-5v3q"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:18Z"
+  hostIP: "10.30.7.176"
+  podIP: "10.42.77.108"
+  startTime: "2026-11-24T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      imageID: "registry.example.internal/media/upload-api@sha256:f0d2f8f7cb48888f6cb232b6873e75de85270ea2c55d7c3cdc672f877e7d5e4b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6114a63df65dd9d8ff43afe220a2668718fa547870e12d59ca415be185274fe3"
+      state:
+        running:
+          startedAt: "2026-11-24T10:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "upload-api-54xhdsnzbt-l7jz6"
+  creationTimestamp: "2026-11-24T10:00:00Z"
+  labels:
+    app: "upload-api"
+    pod-template-hash: "54xhdsnzbt"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "upload-api-54xhdsnzbt"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-7r1x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-24T10:00:19Z"
+  hostIP: "10.30.144.54"
+  podIP: "10.42.1.193"
+  startTime: "2026-11-24T10:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/upload-api:7.0.3"
+      imageID: "registry.example.internal/media/upload-api@sha256:f0d2f8f7cb48888f6cb232b6873e75de85270ea2c55d7c3cdc672f877e7d5e4b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://1ebe3c79b2dd5f3a120985b477b221f89f2dde674b259acfd47fb09e91fa6c25"
+      state:
+        running:
+          startedAt: "2026-11-24T10:00:07Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "transcode-api"
+  creationTimestamp: "2026-11-27T19:00:00Z"
+  generation: 1
+  labels:
+    app: "transcode-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "transcode-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "transcode-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/transcode-api:6.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-27T19:01:00Z"
+      lastTransitionTime: "2026-11-27T19:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"transcode-api-6n2r2ccjw5\" has successfully progressed."
+      lastUpdateTime: "2026-11-27T19:01:00Z"
+      lastTransitionTime: "2026-11-27T19:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "transcode-api-6n2r2ccjw5"
+  creationTimestamp: "2026-11-27T19:00:00Z"
+  labels:
+    app: "transcode-api"
+    pod-template-hash: "6n2r2ccjw5"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "transcode-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "transcode-api"
+      pod-template-hash: "6n2r2ccjw5"
+  template:
+    metadata:
+      labels:
+        app: "transcode-api"
+        pod-template-hash: "6n2r2ccjw5"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/media/transcode-api:6.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "transcode-api-6n2r2ccjw5-td7kp"
+  creationTimestamp: "2026-11-27T19:00:00Z"
+  labels:
+    app: "transcode-api"
+    pod-template-hash: "6n2r2ccjw5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "transcode-api-6n2r2ccjw5"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-2k8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:17Z"
+  hostIP: "10.30.27.41"
+  podIP: "10.42.144.125"
+  startTime: "2026-11-27T19:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      imageID: "registry.example.internal/media/transcode-api@sha256:d6397745ea9f1d4327391b31013b4d36fcc338c29cc6f9f2b17ba8524fab569c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://30d2377b3a9068abaf4ba500b298eda30314ff188a6884cad256e7340ba567f9"
+      state:
+        running:
+          startedAt: "2026-11-27T19:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "transcode-api-6n2r2ccjw5-6n2r2"
+  creationTimestamp: "2026-11-27T19:00:00Z"
+  labels:
+    app: "transcode-api"
+    pod-template-hash: "6n2r2ccjw5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "transcode-api-6n2r2ccjw5"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-5v3q"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:18Z"
+  hostIP: "10.30.7.176"
+  podIP: "10.42.92.153"
+  startTime: "2026-11-27T19:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      imageID: "registry.example.internal/media/transcode-api@sha256:d6397745ea9f1d4327391b31013b4d36fcc338c29cc6f9f2b17ba8524fab569c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://5644b976b519e7b945c518e867a3880623d12e12a803186c957acc2c6120d8fa"
+      state:
+        running:
+          startedAt: "2026-11-27T19:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "transcode-api-6n2r2ccjw5-5rgjw"
+  creationTimestamp: "2026-11-27T19:00:00Z"
+  labels:
+    app: "transcode-api"
+    pod-template-hash: "6n2r2ccjw5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "transcode-api-6n2r2ccjw5"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "media-pool-7r1x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-27T19:00:19Z"
+  hostIP: "10.30.144.54"
+  podIP: "10.42.187.106"
+  startTime: "2026-11-27T19:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/media/transcode-api:6.1.0"
+      imageID: "registry.example.internal/media/transcode-api@sha256:d6397745ea9f1d4327391b31013b4d36fcc338c29cc6f9f2b17ba8524fab569c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://80d471fbc41971643d52145eadc38c00c2a104ed3b258e48f5a98473c92ac836"
+      state:
+        running:
+          startedAt: "2026-11-27T19:00:07Z"
+---
+# Events: Kubernetes keeps an hour of them, so the rollout's and the earlier crashes' are gone.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-8x7tj.cb6913e3a9c109c5"
+  creationTimestamp: "2026-11-29T21:02:41Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-8x7tj"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/media/thumbnailer:2.5.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:02:41Z"
+lastTimestamp: "2026-11-29T21:02:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-8x7tj.822b1c0f807227cb"
+  creationTimestamp: "2026-11-29T21:02:41Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-8x7tj"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:02:41Z"
+lastTimestamp: "2026-11-29T21:02:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-8x7tj.ad0e77c4b693426e"
+  creationTimestamp: "2026-11-29T21:02:41Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-8x7tj"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:02:41Z"
+lastTimestamp: "2026-11-29T21:02:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-jhq9v.92e453037e1feb70"
+  creationTimestamp: "2026-11-29T20:58:13Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-jhq9v"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/media/thumbnailer:2.5.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T20:58:13Z"
+lastTimestamp: "2026-11-29T20:58:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-jhq9v.42323bb1001e632a"
+  creationTimestamp: "2026-11-29T20:58:13Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-jhq9v"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T20:58:13Z"
+lastTimestamp: "2026-11-29T20:58:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-jhq9v.49f0aa876f5216e0"
+  creationTimestamp: "2026-11-29T20:58:13Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-jhq9v"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T20:58:13Z"
+lastTimestamp: "2026-11-29T20:58:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-ddkng.cefc632a816a1c89"
+  creationTimestamp: "2026-11-29T21:09:57Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-ddkng"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/media/thumbnailer:2.5.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:09:57Z"
+lastTimestamp: "2026-11-29T21:09:57Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-ddkng.d6298b393830da23"
+  creationTimestamp: "2026-11-29T21:09:57Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-ddkng"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:09:57Z"
+lastTimestamp: "2026-11-29T21:09:57Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "thumbnailer-cpkvnv885j-ddkng.dd3a3a3939baa74c"
+  creationTimestamp: "2026-11-29T21:09:57Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "thumbnailer-cpkvnv885j-ddkng"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-29T21:09:57Z"
+lastTimestamp: "2026-11-29T21:09:57Z"

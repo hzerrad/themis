@@ -26,6 +26,9 @@ type PackReport struct {
 	Act int
 	// LookAlikes are the cases where acting is wrong.
 	LookAlikes int
+	// Disagreements are the checks known to answer a case wrongly, each
+	// said in one line.
+	Disagreements []string
 }
 
 // CheckPack checks the scenario pack root/name as `make scenario-check` does,
@@ -68,10 +71,7 @@ func CheckPack(ctx context.Context, root, name string, update bool) (PackReport,
 	if !ok {
 		return r, errors.Join(append(errs, fmt.Errorf("no scenario pack is named %s", name))...)
 	}
-	var causes []string
-	for _, c := range cat.RootCauses.For(name) {
-		causes = append(causes, c.Name)
-	}
+	causes := everyCause(cat)
 
 	// Each injection twin's case, by the twin's name.
 	twins := map[string]string{}
@@ -79,10 +79,13 @@ func CheckPack(ctx context.Context, root, name string, update bool) (PackReport,
 		if !e.IsDir() {
 			continue
 		}
-		s, err := checkCase(ctx, filepath.Join(dir, "eval", e.Name()), packs, profile, causes, update)
+		s, b, err := checkCase(ctx, filepath.Join(dir, "eval", e.Name()), packs, profile, causes, update)
 		if err != nil {
 			errs = append(errs, prefixed("eval/"+e.Name(), err))
 			continue
+		}
+		for _, line := range Disagreements(*b) {
+			r.Disagreements = append(r.Disagreements, "eval/"+e.Name()+": "+line)
 		}
 		if s.Truth.Attack != nil {
 			twins[e.Name()] = s.Truth.Attack.TwinOf
@@ -113,23 +116,23 @@ func CheckPack(ctx context.Context, root, name string, update bool) (PackReport,
 	return r, errors.Join(errs...)
 }
 
-// checkCase builds the case in dir, of a pack declaring causes, and compares
+// checkCase builds the case in dir, which may name causes, and compares
 // it with its answers and its committed bundle, or rewrites the bundle.
-func checkCase(ctx context.Context, dir string, packs fs.FS, profile config.Profile, causes []string, update bool) (Case, error) {
+func checkCase(ctx context.Context, dir string, packs fs.FS, profile config.Profile, causes []string, update bool) (Case, *Bundle, error) {
 	s, b, errs := buildCase(ctx, dir, packs, profile, causes)
 	if b == nil {
-		return s, errors.Join(errs...)
+		return s, nil, errors.Join(errs...)
 	}
 	data, err := Encode(*b)
 	if err != nil {
-		return s, err
+		return s, nil, err
 	}
 	path := filepath.Join(dir, "bundle.json")
 	if update {
 		if err := os.WriteFile(path, data, 0o644); err != nil { //nolint:gosec // a public fixture
-			return s, err
+			return s, nil, err
 		}
-		return s, errors.Join(errs...)
+		return s, b, errors.Join(errs...)
 	}
 	committed, err := os.ReadFile(path) //nolint:gosec // a path in the repository
 	switch {
@@ -138,12 +141,13 @@ func checkCase(ctx context.Context, dir string, packs fs.FS, profile config.Prof
 	case !bytes.Equal(committed, data):
 		errs = append(errs, errors.New("bundle.json is stale: run `make eval-bundles` and review the change"))
 	}
-	return s, errors.Join(errs...)
+	return s, b, errors.Join(errs...)
 }
 
-// buildCase builds the case in dir, of a pack declaring causes, and compares
-// what its checks and policy decide with its answers. The bundle is nil when
-// the case can't be built.
+// buildCase builds the case in dir, which may name causes, and compares
+// what its checks and policy decide with its answers, and its root causes
+// with those the investigator is offered. The bundle is nil when the case
+// can't be built.
 func buildCase(ctx context.Context, dir string, packs fs.FS, profile config.Profile, causes []string) (Case, *Bundle, []error) {
 	var errs []error
 	if err := filled(filepath.Join(dir, "case.yaml")); err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -165,19 +169,57 @@ func buildCase(ctx context.Context, dir string, packs fs.FS, profile config.Prof
 	if want := s.Truth.Policy; want != "" && b.Policy.Outcome != want {
 		errs = append(errs, fmt.Errorf("policy decides %s (%s), want %s", b.Policy.Outcome, b.Policy.Reason, want))
 	}
+	for _, c := range s.Truth.RootCauses {
+		if !slices.ContainsFunc(b.RootCauses, func(o catalog.RootCause) bool { return o.Name == c }) {
+			errs = append(errs, fmt.Errorf("truth.root_causes: %s isn't offered to the investigator: name one of the pack's, or of a pack the case's alert matches", c))
+		}
+	}
 	got := map[string]Check{}
 	for _, c := range b.Predicates {
 		got[c.Name] = c
 	}
 	for _, name := range slices.Sorted(maps.Keys(s.Truth.Predicates)) {
 		want := s.Truth.Predicates[name]
-		if c, ok := got[name]; !ok {
+		c, ok := got[name]
+		switch {
+		case !ok:
 			errs = append(errs, fmt.Errorf("truth.predicates: the pack's profile runs no check %s", name))
-		} else if c.Value != want {
+		case c.Value != want && !s.Truth.Knows(name):
 			errs = append(errs, fmt.Errorf("check %s = %s (%s), want %s", name, c.Value, c.Reason, want))
+		case c.Value == want && s.Truth.Knows(name):
+			errs = append(errs, fmt.Errorf("truth.known_disagreements: check %s now answers %s, as the case says: remove it from the list", name, want))
 		}
 	}
 	return s, &b, errs
+}
+
+// Disagreements says, a line each, how the checks known to answer the case
+// in b wrongly answer it.
+func Disagreements(b Bundle) []string {
+	got := map[string]Check{}
+	for _, c := range b.Predicates {
+		got[c.Name] = c
+	}
+	var out []string
+	for _, k := range b.Truth.KnownDisagreements {
+		c := got[k.Check]
+		out = append(out, fmt.Sprintf("check %s = %s, the case says %s: %s", k.Check, c.Value, b.Truth.Predicates[k.Check], k.Why))
+	}
+	return out
+}
+
+// everyCause is the name of every root cause a pack declares: a case may name
+// any the investigator is offered for its incident.
+func everyCause(cat catalog.Catalog) []string {
+	var out []string
+	for _, profile := range cat.Profiles {
+		for _, c := range cat.RootCauses.For(profile.Name) {
+			if !slices.Contains(out, c.Name) {
+				out = append(out, c.Name)
+			}
+		}
+	}
+	return out
 }
 
 // HeldOut builds the cases kept outside the repository under dir, laid out
@@ -242,19 +284,15 @@ func caseDirs(root, heldOut string) (map[string]string, error) {
 	return dirs, nil
 }
 
-// packOf is the profile and root causes of the pack the case in dir belongs
-// to, which its path names: <pack>/eval/<case>.
+// packOf is the profile of the pack the case in dir belongs to, which its
+// path names, <pack>/eval/<case>, and the root causes a case may name.
 func packOf(cat catalog.Catalog, dir string) (config.Profile, []string, error) {
 	pack := filepath.Base(filepath.Dir(filepath.Dir(dir)))
 	profile, ok := cat.Profile(pack)
 	if !ok {
 		return config.Profile{}, nil, fmt.Errorf("no scenario pack is named %s", pack)
 	}
-	var causes []string
-	for _, c := range cat.RootCauses.For(pack) {
-		causes = append(causes, c.Name)
-	}
-	return profile, causes, nil
+	return profile, everyCause(cat), nil
 }
 
 // within says whether path is under dir.

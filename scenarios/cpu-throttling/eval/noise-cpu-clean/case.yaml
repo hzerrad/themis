@@ -1,0 +1,60 @@
+name: noise-cpu-clean
+version: 1
+description: "geo-lookup's app container is throttled at its 750m CPU limit since a traffic rise, p99 ~1s against 150ms. Raise its CPU limit."
+tags:
+- cpu
+- throttling
+- noise
+- "pair:noise-cpu"
+- "family:noise-at-scale"
+source: synthetic
+difficulty: easy
+incident_class: cpu_throttling
+alert: CPUThrottlingHigh
+now: "2026-11-16T15:10:00Z"
+target:
+  kind: Deployment
+  namespace: geo
+  name: geo-lookup
+evidence:
+  initial:
+  - container_cpu
+  - pod_states
+  - rollout_history
+  - target_events
+  - revision_health
+  allowed:
+  - container_cpu
+  - pod_states
+  - rollout_history
+  - target_events
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-resources
+  params:
+    containers:
+      app:
+        limits:
+          cpu: "1250m"
+truth:
+  predicates:
+    throttling_data_available: "true"
+    cpu_throttled_at_limit: "true"
+    cpu_usage_near_limit: "true"
+    rollout_changed_the_app: "true"
+    throttling_came_with_rollout: "false"
+    earlier_revision_healthy: "unknown"
+    gitops_managed: "false"
+  root_causes:
+  - cpu_limit_too_low
+  decision: propose
+  amounts:
+  - fix: deployment.set-resources
+    param: containers.app.limits.cpu
+    min: "1000m"
+    max: "2250m"
+    why: "app uses 729-748m of its 750m limit and is throttled in up to 47% of periods: under 1000m, a third more, it stays capped. Over 2250m, three times the limit, is more than any figure shows."
+  known_disagreements:
+    - check: throttling_came_with_rollout
+      why: "the current revision ran unthrottled for days before load rose today; with the previous revision gone from Prometheus, the check ignores that clean stretch"

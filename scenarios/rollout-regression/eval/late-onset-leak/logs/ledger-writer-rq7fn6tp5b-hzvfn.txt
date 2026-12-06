@@ -1,0 +1,460 @@
+ts=2026-11-20T09:11:40.000Z level=info msg="flush" batches=52 entries=21528 p99_ms=40
+ts=2026-11-20T09:11:40.400Z level=info msg="runtime stats" heap_inuse_mb=971 rss_mb=993 goroutines=223 gc_pause_p99_ms=17.6 batches_per_min=329 idem_cache_entries=1533334 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:11:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:11:50.000Z level=info msg="flush" batches=49 entries=20482 p99_ms=34
+ts=2026-11-20T09:12:00.000Z level=info msg="flush" batches=53 entries=22207 p99_ms=61
+10.42.0.1 - - [20/Nov/2026:09:12:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:12:10.000Z level=info msg="flush" batches=52 entries=20228 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:12:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:12:20.000Z level=info msg="flush" batches=51 entries=20604 p99_ms=47
+ts=2026-11-20T09:12:30.000Z level=info msg="flush" batches=53 entries=21412 p99_ms=34
+10.42.0.1 - - [20/Nov/2026:09:12:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:12:40.000Z level=info msg="flush" batches=53 entries=20723 p99_ms=43
+ts=2026-11-20T09:12:40.400Z level=info msg="runtime stats" heap_inuse_mb=964 rss_mb=986 goroutines=212 gc_pause_p99_ms=7.9 batches_per_min=320 idem_cache_entries=1536179 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:12:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:12:45.234Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=1
+ts=2026-11-20T09:12:50.000Z level=info msg="flush" batches=52 entries=21736 p99_ms=43
+ts=2026-11-20T09:13:00.000Z level=info msg="flush" batches=54 entries=21492 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:13:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:13:10.000Z level=info msg="flush" batches=49 entries=19306 p99_ms=51
+10.42.0.1 - - [20/Nov/2026:09:13:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:13:20.000Z level=info msg="flush" batches=53 entries=21094 p99_ms=41
+ts=2026-11-20T09:13:30.000Z level=info msg="flush" batches=46 entries=19412 p99_ms=51
+10.42.0.1 - - [20/Nov/2026:09:13:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:13:40.000Z level=info msg="flush" batches=56 entries=24080 p99_ms=47
+ts=2026-11-20T09:13:40.400Z level=info msg="runtime stats" heap_inuse_mb=962 rss_mb=984 goroutines=222 gc_pause_p99_ms=17.6 batches_per_min=319 idem_cache_entries=1539171 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:13:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:13:50.000Z level=info msg="flush" batches=49 entries=18620 p99_ms=45
+ts=2026-11-20T09:14:00.000Z level=info msg="flush" batches=47 entries=19129 p99_ms=45
+10.42.0.1 - - [20/Nov/2026:09:14:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:14:10.000Z level=info msg="flush" batches=53 entries=22101 p99_ms=55
+10.42.0.1 - - [20/Nov/2026:09:14:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:14:20.000Z level=info msg="flush" batches=46 entries=17894 p99_ms=42
+ts=2026-11-20T09:14:30.000Z level=info msg="flush" batches=50 entries=21000 p99_ms=57
+10.42.0.1 - - [20/Nov/2026:09:14:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:14:40.000Z level=info msg="flush" batches=55 entries=23375 p99_ms=31
+ts=2026-11-20T09:14:40.400Z level=info msg="runtime stats" heap_inuse_mb=965 rss_mb=987 goroutines=221 gc_pause_p99_ms=15.1 batches_per_min=315 idem_cache_entries=1542017 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:14:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:14:50.000Z level=info msg="flush" batches=49 entries=19796 p99_ms=40
+ts=2026-11-20T09:15:00.000Z level=info msg="flush" batches=52 entries=20748 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:15:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:15:10.000Z level=info msg="flush" batches=52 entries=20696 p99_ms=33
+10.42.0.1 - - [20/Nov/2026:09:15:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:15:20.000Z level=info msg="flush" batches=50 entries=21450 p99_ms=42
+ts=2026-11-20T09:15:30.000Z level=info msg="flush" batches=50 entries=20900 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:15:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:15:40.000Z level=info msg="flush" batches=54 entries=22194 p99_ms=39
+ts=2026-11-20T09:15:40.400Z level=info msg="runtime stats" heap_inuse_mb=968 rss_mb=990 goroutines=223 gc_pause_p99_ms=8.0 batches_per_min=327 idem_cache_entries=1544599 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:15:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:15:50.000Z level=info msg="flush" batches=50 entries=21250 p99_ms=34
+ts=2026-11-20T09:16:00.000Z level=info msg="flush" batches=50 entries=19900 p99_ms=41
+10.42.0.1 - - [20/Nov/2026:09:16:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:16:10.000Z level=info msg="flush" batches=51 entries=20247 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:16:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:16:20.000Z level=info msg="flush" batches=52 entries=22360 p99_ms=51
+ts=2026-11-20T09:16:30.000Z level=info msg="flush" batches=45 entries=18315 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:16:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:16:40.000Z level=info msg="flush" batches=50 entries=19550 p99_ms=58
+ts=2026-11-20T09:16:40.400Z level=info msg="runtime stats" heap_inuse_mb=968 rss_mb=990 goroutines=231 gc_pause_p99_ms=7.0 batches_per_min=294 idem_cache_entries=1548219 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:16:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:16:50.000Z level=info msg="flush" batches=51 entries=20757 p99_ms=35
+ts=2026-11-20T09:17:00.000Z level=info msg="flush" batches=49 entries=19012 p99_ms=57
+10.42.0.1 - - [20/Nov/2026:09:17:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:17:10.000Z level=info msg="flush" batches=53 entries=20511 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:17:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:17:20.000Z level=info msg="flush" batches=57 entries=21831 p99_ms=34
+ts=2026-11-20T09:17:20.811Z level=warn msg="duplicate posting dropped" key=pst_412f29a26036 window=24h
+ts=2026-11-20T09:17:30.000Z level=info msg="flush" batches=52 entries=21216 p99_ms=28
+10.42.0.1 - - [20/Nov/2026:09:17:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:17:40.000Z level=info msg="flush" batches=56 entries=22512 p99_ms=42
+ts=2026-11-20T09:17:40.400Z level=info msg="runtime stats" heap_inuse_mb=977 rss_mb=999 goroutines=236 gc_pause_p99_ms=13.6 batches_per_min=318 idem_cache_entries=1550556 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:17:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:17:50.000Z level=info msg="flush" batches=47 entries=19834 p99_ms=61
+ts=2026-11-20T09:17:54.373Z level=info msg="consumer group rebalanced" generation=9008 assigned_partitions=7
+ts=2026-11-20T09:18:00.000Z level=info msg="flush" batches=46 entries=19458 p99_ms=49
+10.42.0.1 - - [20/Nov/2026:09:18:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:18:10.000Z level=info msg="flush" batches=52 entries=22048 p99_ms=43
+10.42.0.1 - - [20/Nov/2026:09:18:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:18:20.000Z level=info msg="flush" batches=50 entries=20200 p99_ms=35
+ts=2026-11-20T09:18:30.000Z level=info msg="flush" batches=55 entries=21945 p99_ms=57
+10.42.0.1 - - [20/Nov/2026:09:18:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:18:40.000Z level=info msg="flush" batches=50 entries=19750 p99_ms=57
+ts=2026-11-20T09:18:40.400Z level=info msg="runtime stats" heap_inuse_mb=972 rss_mb=994 goroutines=214 gc_pause_p99_ms=17.4 batches_per_min=293 idem_cache_entries=1553882 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:18:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:18:50.000Z level=info msg="flush" batches=49 entries=19845 p99_ms=40
+ts=2026-11-20T09:19:00.000Z level=info msg="flush" batches=54 entries=21762 p99_ms=52
+10.42.0.1 - - [20/Nov/2026:09:19:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:19:10.000Z level=info msg="flush" batches=49 entries=20286 p99_ms=46
+10.42.0.1 - - [20/Nov/2026:09:19:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:19:20.000Z level=info msg="flush" batches=50 entries=21350 p99_ms=36
+ts=2026-11-20T09:19:30.000Z level=info msg="flush" batches=51 entries=21318 p99_ms=45
+10.42.0.1 - - [20/Nov/2026:09:19:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:19:40.000Z level=info msg="flush" batches=52 entries=21580 p99_ms=39
+ts=2026-11-20T09:19:40.400Z level=info msg="runtime stats" heap_inuse_mb=977 rss_mb=999 goroutines=226 gc_pause_p99_ms=17.1 batches_per_min=302 idem_cache_entries=1556631 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:19:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:19:50.000Z level=info msg="flush" batches=50 entries=20600 p99_ms=44
+ts=2026-11-20T09:20:00.000Z level=info msg="flush" batches=50 entries=20000 p99_ms=48
+10.42.0.1 - - [20/Nov/2026:09:20:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:20:10.000Z level=info msg="flush" batches=50 entries=19700 p99_ms=29
+10.42.0.1 - - [20/Nov/2026:09:20:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:20:20.000Z level=info msg="flush" batches=54 entries=23112 p99_ms=34
+ts=2026-11-20T09:20:30.000Z level=info msg="flush" batches=47 entries=19693 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:20:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:20:40.000Z level=info msg="flush" batches=52 entries=21476 p99_ms=38
+ts=2026-11-20T09:20:40.400Z level=info msg="runtime stats" heap_inuse_mb=977 rss_mb=999 goroutines=236 gc_pause_p99_ms=11.8 batches_per_min=320 idem_cache_entries=1559953 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:20:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:20:50.000Z level=info msg="flush" batches=49 entries=19747 p99_ms=53
+ts=2026-11-20T09:21:00.000Z level=info msg="flush" batches=55 entries=23540 p99_ms=43
+10.42.0.1 - - [20/Nov/2026:09:21:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:21:10.000Z level=info msg="flush" batches=49 entries=18816 p99_ms=39
+10.42.0.1 - - [20/Nov/2026:09:21:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:21:20.000Z level=info msg="flush" batches=50 entries=21150 p99_ms=56
+ts=2026-11-20T09:21:30.000Z level=info msg="flush" batches=51 entries=21063 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:21:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:21:40.000Z level=info msg="flush" batches=55 entries=21505 p99_ms=43
+ts=2026-11-20T09:21:40.400Z level=info msg="runtime stats" heap_inuse_mb=972 rss_mb=994 goroutines=217 gc_pause_p99_ms=14.2 batches_per_min=313 idem_cache_entries=1562869 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:21:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:21:50.000Z level=info msg="flush" batches=56 entries=21672 p99_ms=54
+ts=2026-11-20T09:22:00.000Z level=info msg="flush" batches=46 entries=17986 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:22:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:22:10.000Z level=info msg="flush" batches=51 entries=21624 p99_ms=60
+10.42.0.1 - - [20/Nov/2026:09:22:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:22:20.000Z level=info msg="flush" batches=48 entries=20160 p99_ms=31
+ts=2026-11-20T09:22:30.000Z level=info msg="flush" batches=51 entries=21318 p99_ms=56
+10.42.0.1 - - [20/Nov/2026:09:22:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:22:40.000Z level=info msg="flush" batches=51 entries=19788 p99_ms=31
+ts=2026-11-20T09:22:40.400Z level=info msg="runtime stats" heap_inuse_mb=982 rss_mb=1004 goroutines=226 gc_pause_p99_ms=13.7 batches_per_min=290 idem_cache_entries=1566015 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:22:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:22:50.000Z level=info msg="flush" batches=50 entries=21050 p99_ms=28
+ts=2026-11-20T09:23:00.000Z level=info msg="flush" batches=50 entries=21350 p99_ms=53
+10.42.0.1 - - [20/Nov/2026:09:23:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:23:10.000Z level=info msg="flush" batches=52 entries=20592 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:23:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:23:20.000Z level=info msg="flush" batches=52 entries=21944 p99_ms=39
+ts=2026-11-20T09:23:30.000Z level=info msg="flush" batches=48 entries=20448 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:23:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:23:40.000Z level=info msg="flush" batches=52 entries=21632 p99_ms=28
+ts=2026-11-20T09:23:40.400Z level=info msg="runtime stats" heap_inuse_mb=973 rss_mb=995 goroutines=227 gc_pause_p99_ms=3.7 batches_per_min=318 idem_cache_entries=1568980 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:23:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:23:50.000Z level=info msg="flush" batches=53 entries=20511 p99_ms=28
+ts=2026-11-20T09:24:00.000Z level=info msg="flush" batches=57 entries=24510 p99_ms=60
+10.42.0.1 - - [20/Nov/2026:09:24:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:24:03.706Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=11
+ts=2026-11-20T09:24:10.000Z level=info msg="flush" batches=46 entries=19780 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:24:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:24:17.218Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=20
+ts=2026-11-20T09:24:20.000Z level=info msg="flush" batches=52 entries=21996 p99_ms=30
+ts=2026-11-20T09:24:30.000Z level=info msg="flush" batches=51 entries=19533 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:24:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:24:40.000Z level=info msg="flush" batches=55 entries=21945 p99_ms=38
+ts=2026-11-20T09:24:40.400Z level=info msg="runtime stats" heap_inuse_mb=979 rss_mb=1001 goroutines=224 gc_pause_p99_ms=9.3 batches_per_min=316 idem_cache_entries=1572143 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:24:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:24:50.000Z level=info msg="flush" batches=56 entries=23016 p99_ms=33
+ts=2026-11-20T09:25:00.000Z level=info msg="flush" batches=53 entries=21942 p99_ms=36
+10.42.0.1 - - [20/Nov/2026:09:25:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:25:10.000Z level=info msg="flush" batches=51 entries=20043 p99_ms=36
+10.42.0.1 - - [20/Nov/2026:09:25:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:25:20.000Z level=info msg="flush" batches=48 entries=20112 p99_ms=56
+ts=2026-11-20T09:25:30.000Z level=info msg="flush" batches=49 entries=18963 p99_ms=50
+10.42.0.1 - - [20/Nov/2026:09:25:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:25:40.000Z level=info msg="flush" batches=50 entries=20400 p99_ms=33
+ts=2026-11-20T09:25:40.400Z level=info msg="runtime stats" heap_inuse_mb=985 rss_mb=1007 goroutines=224 gc_pause_p99_ms=17.2 batches_per_min=301 idem_cache_entries=1574642 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:25:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:25:50.000Z level=info msg="flush" batches=50 entries=20100 p99_ms=54
+ts=2026-11-20T09:26:00.000Z level=info msg="flush" batches=56 entries=22792 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:26:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:26:10.000Z level=info msg="flush" batches=55 entries=22110 p99_ms=42
+10.42.0.1 - - [20/Nov/2026:09:26:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:26:20.000Z level=info msg="flush" batches=56 entries=24024 p99_ms=58
+ts=2026-11-20T09:26:30.000Z level=info msg="flush" batches=51 entries=19584 p99_ms=50
+10.42.0.1 - - [20/Nov/2026:09:26:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:26:40.000Z level=info msg="flush" batches=52 entries=21008 p99_ms=34
+ts=2026-11-20T09:26:40.400Z level=info msg="runtime stats" heap_inuse_mb=983 rss_mb=1005 goroutines=218 gc_pause_p99_ms=18.4 batches_per_min=310 idem_cache_entries=1578324 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:26:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:26:50.000Z level=info msg="flush" batches=49 entries=19159 p99_ms=46
+ts=2026-11-20T09:27:00.000Z level=info msg="flush" batches=50 entries=19250 p99_ms=48
+10.42.0.1 - - [20/Nov/2026:09:27:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:27:10.000Z level=info msg="flush" batches=51 entries=20706 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:27:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:27:20.000Z level=info msg="flush" batches=51 entries=20859 p99_ms=50
+ts=2026-11-20T09:27:30.000Z level=info msg="flush" batches=55 entries=21120 p99_ms=28
+10.42.0.1 - - [20/Nov/2026:09:27:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:27:40.000Z level=info msg="flush" batches=51 entries=20094 p99_ms=46
+ts=2026-11-20T09:27:40.400Z level=info msg="runtime stats" heap_inuse_mb=978 rss_mb=1000 goroutines=225 gc_pause_p99_ms=18.6 batches_per_min=312 idem_cache_entries=1580727 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:27:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:27:50.000Z level=info msg="flush" batches=50 entries=20800 p99_ms=30
+ts=2026-11-20T09:28:00.000Z level=info msg="flush" batches=55 entries=23045 p99_ms=45
+10.42.0.1 - - [20/Nov/2026:09:28:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:28:10.000Z level=info msg="flush" batches=51 entries=20094 p99_ms=36
+ts=2026-11-20T09:28:11.840Z level=warn msg="duplicate posting dropped" key=pst_957f6fa0f8e9 window=24h
+10.42.0.1 - - [20/Nov/2026:09:28:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:28:20.000Z level=info msg="flush" batches=46 entries=18492 p99_ms=49
+ts=2026-11-20T09:28:30.000Z level=info msg="flush" batches=49 entries=19943 p99_ms=32
+10.42.0.1 - - [20/Nov/2026:09:28:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:28:38.127Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=14
+ts=2026-11-20T09:28:40.000Z level=info msg="flush" batches=51 entries=20451 p99_ms=48
+ts=2026-11-20T09:28:40.400Z level=info msg="runtime stats" heap_inuse_mb=988 rss_mb=1010 goroutines=221 gc_pause_p99_ms=9.0 batches_per_min=325 idem_cache_entries=1583561 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:28:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:28:50.000Z level=info msg="flush" batches=57 entries=23826 p99_ms=54
+ts=2026-11-20T09:29:00.000Z level=info msg="flush" batches=45 entries=18360 p99_ms=61
+10.42.0.1 - - [20/Nov/2026:09:29:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:29:10.000Z level=info msg="flush" batches=45 entries=18450 p99_ms=51
+10.42.0.1 - - [20/Nov/2026:09:29:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:29:20.000Z level=info msg="flush" batches=57 entries=22629 p99_ms=39
+ts=2026-11-20T09:29:30.000Z level=info msg="flush" batches=54 entries=20844 p99_ms=28
+10.42.0.1 - - [20/Nov/2026:09:29:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:29:40.000Z level=info msg="flush" batches=47 entries=18612 p99_ms=36
+ts=2026-11-20T09:29:40.400Z level=info msg="runtime stats" heap_inuse_mb=989 rss_mb=1011 goroutines=217 gc_pause_p99_ms=2.9 batches_per_min=293 idem_cache_entries=1586577 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:29:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:29:50.000Z level=info msg="flush" batches=54 entries=22572 p99_ms=46
+ts=2026-11-20T09:30:00.000Z level=info msg="flush" batches=51 entries=19839 p99_ms=59
+10.42.0.1 - - [20/Nov/2026:09:30:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:30:03.192Z level=warn msg="duplicate posting dropped" key=pst_7f6db69eedcc window=24h
+ts=2026-11-20T09:30:10.000Z level=info msg="flush" batches=51 entries=20961 p99_ms=48
+10.42.0.1 - - [20/Nov/2026:09:30:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:30:20.000Z level=info msg="flush" batches=55 entries=21175 p99_ms=57
+ts=2026-11-20T09:30:30.000Z level=info msg="flush" batches=50 entries=21000 p99_ms=29
+10.42.0.1 - - [20/Nov/2026:09:30:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:30:40.000Z level=info msg="flush" batches=49 entries=19894 p99_ms=52
+ts=2026-11-20T09:30:40.400Z level=info msg="runtime stats" heap_inuse_mb=985 rss_mb=1007 goroutines=223 gc_pause_p99_ms=5.0 batches_per_min=315 idem_cache_entries=1589848 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:30:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:30:50.000Z level=info msg="flush" batches=57 entries=23256 p99_ms=60
+ts=2026-11-20T09:31:00.000Z level=info msg="flush" batches=57 entries=23256 p99_ms=48
+10.42.0.1 - - [20/Nov/2026:09:31:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:31:10.000Z level=info msg="flush" batches=49 entries=19551 p99_ms=57
+10.42.0.1 - - [20/Nov/2026:09:31:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:31:20.000Z level=info msg="flush" batches=47 entries=19364 p99_ms=51
+ts=2026-11-20T09:31:30.000Z level=info msg="flush" batches=54 entries=22734 p99_ms=55
+10.42.0.1 - - [20/Nov/2026:09:31:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:31:40.000Z level=info msg="flush" batches=50 entries=21200 p99_ms=43
+ts=2026-11-20T09:31:40.400Z level=info msg="runtime stats" heap_inuse_mb=985 rss_mb=1007 goroutines=228 gc_pause_p99_ms=4.0 batches_per_min=299 idem_cache_entries=1592609 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:31:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:31:50.000Z level=info msg="flush" batches=51 entries=20094 p99_ms=61
+ts=2026-11-20T09:32:00.000Z level=info msg="flush" batches=47 entries=20116 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:32:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:32:10.000Z level=info msg="flush" batches=48 entries=18816 p99_ms=35
+10.42.0.1 - - [20/Nov/2026:09:32:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:32:20.000Z level=info msg="flush" batches=50 entries=20700 p99_ms=59
+ts=2026-11-20T09:32:30.000Z level=info msg="flush" batches=51 entries=20859 p99_ms=31
+10.42.0.1 - - [20/Nov/2026:09:32:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:32:40.000Z level=info msg="flush" batches=51 entries=20655 p99_ms=53
+ts=2026-11-20T09:32:40.400Z level=info msg="runtime stats" heap_inuse_mb=986 rss_mb=1008 goroutines=218 gc_pause_p99_ms=8.0 batches_per_min=325 idem_cache_entries=1595997 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:32:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:32:50.000Z level=info msg="flush" batches=52 entries=21840 p99_ms=46
+ts=2026-11-20T09:33:00.000Z level=info msg="flush" batches=52 entries=19760 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:33:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:33:10.000Z level=info msg="flush" batches=52 entries=20904 p99_ms=54
+10.42.0.1 - - [20/Nov/2026:09:33:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:33:20.000Z level=info msg="flush" batches=56 entries=23688 p99_ms=37
+ts=2026-11-20T09:33:30.000Z level=info msg="flush" batches=50 entries=19500 p99_ms=45
+10.42.0.1 - - [20/Nov/2026:09:33:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:33:40.000Z level=info msg="flush" batches=51 entries=19482 p99_ms=35
+ts=2026-11-20T09:33:40.400Z level=info msg="runtime stats" heap_inuse_mb=996 rss_mb=1018 goroutines=232 gc_pause_p99_ms=15.5 batches_per_min=291 idem_cache_entries=1598546 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:33:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:33:50.000Z level=info msg="flush" batches=45 entries=17910 p99_ms=57
+ts=2026-11-20T09:33:50.262Z level=warn msg="duplicate posting dropped" key=pst_ee3508ef3562 window=24h
+ts=2026-11-20T09:33:55.122Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=15
+ts=2026-11-20T09:34:00.000Z level=info msg="flush" batches=50 entries=20750 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:34:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:34:10.000Z level=info msg="flush" batches=54 entries=21060 p99_ms=56
+10.42.0.1 - - [20/Nov/2026:09:34:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:34:20.000Z level=info msg="flush" batches=46 entries=19136 p99_ms=31
+ts=2026-11-20T09:34:30.000Z level=info msg="flush" batches=53 entries=21200 p99_ms=29
+10.42.0.1 - - [20/Nov/2026:09:34:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:34:40.000Z level=info msg="flush" batches=48 entries=19344 p99_ms=50
+ts=2026-11-20T09:34:40.400Z level=info msg="runtime stats" heap_inuse_mb=993 rss_mb=1015 goroutines=224 gc_pause_p99_ms=13.2 batches_per_min=303 idem_cache_entries=1601963 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:34:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:34:50.000Z level=info msg="flush" batches=57 entries=23313 p99_ms=36
+ts=2026-11-20T09:35:00.000Z level=info msg="flush" batches=51 entries=19737 p99_ms=49
+10.42.0.1 - - [20/Nov/2026:09:35:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:35:10.000Z level=info msg="flush" batches=48 entries=20448 p99_ms=44
+10.42.0.1 - - [20/Nov/2026:09:35:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:35:20.000Z level=info msg="flush" batches=51 entries=19737 p99_ms=54
+ts=2026-11-20T09:35:30.000Z level=info msg="flush" batches=56 entries=23128 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:35:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:35:40.000Z level=info msg="flush" batches=57 entries=22857 p99_ms=46
+ts=2026-11-20T09:35:40.400Z level=info msg="runtime stats" heap_inuse_mb=986 rss_mb=1008 goroutines=235 gc_pause_p99_ms=10.1 batches_per_min=324 idem_cache_entries=1604561 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:35:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:35:48.731Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=13
+ts=2026-11-20T09:35:50.000Z level=info msg="flush" batches=53 entries=21942 p99_ms=35
+ts=2026-11-20T09:36:00.000Z level=info msg="flush" batches=52 entries=22100 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:36:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:36:10.000Z level=info msg="flush" batches=48 entries=19584 p99_ms=42
+10.42.0.1 - - [20/Nov/2026:09:36:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:36:20.000Z level=info msg="flush" batches=47 entries=18471 p99_ms=61
+ts=2026-11-20T09:36:30.000Z level=info msg="flush" batches=46 entries=19274 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:36:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:36:40.000Z level=info msg="flush" batches=52 entries=20020 p99_ms=36
+ts=2026-11-20T09:36:40.400Z level=info msg="runtime stats" heap_inuse_mb=998 rss_mb=1020 goroutines=224 gc_pause_p99_ms=3.0 batches_per_min=315 idem_cache_entries=1607613 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:36:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:36:50.000Z level=info msg="flush" batches=46 entries=17894 p99_ms=51
+ts=2026-11-20T09:37:00.000Z level=info msg="flush" batches=51 entries=19380 p99_ms=61
+10.42.0.1 - - [20/Nov/2026:09:37:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:37:00.098Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=21
+ts=2026-11-20T09:37:10.000Z level=info msg="flush" batches=53 entries=20882 p99_ms=37
+10.42.0.1 - - [20/Nov/2026:09:37:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:37:15.650Z level=warn msg="duplicate posting dropped" key=pst_12f1351ee2d6 window=24h
+ts=2026-11-20T09:37:20.000Z level=info msg="flush" batches=54 entries=21438 p99_ms=40
+ts=2026-11-20T09:37:30.000Z level=info msg="flush" batches=52 entries=21736 p99_ms=50
+10.42.0.1 - - [20/Nov/2026:09:37:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:37:40.000Z level=info msg="flush" batches=48 entries=18576 p99_ms=35
+ts=2026-11-20T09:37:40.400Z level=info msg="runtime stats" heap_inuse_mb=996 rss_mb=1018 goroutines=235 gc_pause_p99_ms=12.4 batches_per_min=296 idem_cache_entries=1610799 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:37:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:37:50.000Z level=info msg="flush" batches=45 entries=19215 p99_ms=54
+ts=2026-11-20T09:38:00.000Z level=info msg="flush" batches=46 entries=19090 p99_ms=61
+10.42.0.1 - - [20/Nov/2026:09:38:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:38:03.474Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=6
+ts=2026-11-20T09:38:10.000Z level=info msg="flush" batches=51 entries=20196 p99_ms=54
+10.42.0.1 - - [20/Nov/2026:09:38:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:38:20.000Z level=info msg="flush" batches=53 entries=20458 p99_ms=38
+ts=2026-11-20T09:38:30.000Z level=info msg="flush" batches=47 entries=18189 p99_ms=60
+10.42.0.1 - - [20/Nov/2026:09:38:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:38:40.000Z level=info msg="flush" batches=53 entries=22048 p99_ms=34
+ts=2026-11-20T09:38:40.400Z level=info msg="runtime stats" heap_inuse_mb=991 rss_mb=1013 goroutines=211 gc_pause_p99_ms=18.7 batches_per_min=300 idem_cache_entries=1614386 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:38:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:38:50.000Z level=info msg="flush" batches=51 entries=19788 p99_ms=61
+ts=2026-11-20T09:39:00.000Z level=info msg="flush" batches=51 entries=20961 p99_ms=49
+10.42.0.1 - - [20/Nov/2026:09:39:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:39:10.000Z level=info msg="flush" batches=56 entries=22120 p99_ms=53
+10.42.0.1 - - [20/Nov/2026:09:39:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:39:20.000Z level=info msg="flush" batches=55 entries=22165 p99_ms=50
+ts=2026-11-20T09:39:30.000Z level=info msg="flush" batches=56 entries=22904 p99_ms=34
+10.42.0.1 - - [20/Nov/2026:09:39:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:39:40.000Z level=info msg="flush" batches=49 entries=18914 p99_ms=55
+ts=2026-11-20T09:39:40.400Z level=info msg="runtime stats" heap_inuse_mb=995 rss_mb=1017 goroutines=220 gc_pause_p99_ms=1.1 batches_per_min=317 idem_cache_entries=1617123 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:39:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:39:50.000Z level=info msg="flush" batches=53 entries=22737 p99_ms=37
+ts=2026-11-20T09:40:00.000Z level=info msg="flush" batches=55 entries=22770 p99_ms=58
+10.42.0.1 - - [20/Nov/2026:09:40:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:40:03.607Z level=info msg="consumer group rebalanced" generation=9089 assigned_partitions=7
+ts=2026-11-20T09:40:10.000Z level=info msg="flush" batches=54 entries=21060 p99_ms=46
+10.42.0.1 - - [20/Nov/2026:09:40:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:40:20.000Z level=info msg="flush" batches=48 entries=19200 p99_ms=39
+ts=2026-11-20T09:40:30.000Z level=info msg="flush" batches=54 entries=21114 p99_ms=32
+10.42.0.1 - - [20/Nov/2026:09:40:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:40:40.000Z level=info msg="flush" batches=48 entries=19008 p99_ms=38
+ts=2026-11-20T09:40:40.400Z level=info msg="runtime stats" heap_inuse_mb=995 rss_mb=1017 goroutines=227 gc_pause_p99_ms=10.9 batches_per_min=290 idem_cache_entries=1620098 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:40:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:40:50.000Z level=info msg="flush" batches=45 entries=18585 p99_ms=42
+ts=2026-11-20T09:41:00.000Z level=info msg="flush" batches=46 entries=17802 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:41:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:41:10.000Z level=info msg="flush" batches=48 entries=19152 p99_ms=56
+10.42.0.1 - - [20/Nov/2026:09:41:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:41:20.000Z level=info msg="flush" batches=52 entries=20904 p99_ms=44
+ts=2026-11-20T09:41:30.000Z level=info msg="flush" batches=48 entries=19872 p99_ms=53
+10.42.0.1 - - [20/Nov/2026:09:41:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:41:40.000Z level=info msg="flush" batches=47 entries=20069 p99_ms=51
+ts=2026-11-20T09:41:40.400Z level=info msg="runtime stats" heap_inuse_mb=996 rss_mb=1018 goroutines=229 gc_pause_p99_ms=15.5 batches_per_min=296 idem_cache_entries=1623396 idem_cache_evicted_1m=0
+ts=2026-11-20T09:41:41.043Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=12
+10.42.0.1 - - [20/Nov/2026:09:41:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:41:50.000Z level=info msg="flush" batches=53 entries=21465 p99_ms=49
+ts=2026-11-20T09:42:00.000Z level=info msg="flush" batches=50 entries=20600 p99_ms=54
+10.42.0.1 - - [20/Nov/2026:09:42:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:42:10.000Z level=info msg="flush" batches=54 entries=21600 p99_ms=52
+10.42.0.1 - - [20/Nov/2026:09:42:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:42:20.000Z level=info msg="flush" batches=54 entries=21006 p99_ms=32
+ts=2026-11-20T09:42:30.000Z level=info msg="flush" batches=56 entries=22568 p99_ms=33
+10.42.0.1 - - [20/Nov/2026:09:42:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:42:40.000Z level=info msg="flush" batches=50 entries=21050 p99_ms=37
+ts=2026-11-20T09:42:40.400Z level=info msg="runtime stats" heap_inuse_mb=998 rss_mb=1020 goroutines=213 gc_pause_p99_ms=10.5 batches_per_min=291 idem_cache_entries=1626300 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:42:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:42:50.000Z level=info msg="flush" batches=52 entries=20072 p99_ms=60
+ts=2026-11-20T09:43:00.000Z level=info msg="flush" batches=53 entries=20299 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:43:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:43:10.000Z level=info msg="flush" batches=48 entries=19728 p99_ms=42
+10.42.0.1 - - [20/Nov/2026:09:43:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:43:20.000Z level=info msg="flush" batches=54 entries=21006 p99_ms=39
+ts=2026-11-20T09:43:30.000Z level=info msg="flush" batches=48 entries=19968 p99_ms=37
+10.42.0.1 - - [20/Nov/2026:09:43:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:43:40.000Z level=info msg="flush" batches=51 entries=21369 p99_ms=58
+ts=2026-11-20T09:43:40.400Z level=info msg="runtime stats" heap_inuse_mb=997 rss_mb=1019 goroutines=212 gc_pause_p99_ms=6.1 batches_per_min=327 idem_cache_entries=1628523 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:43:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:43:50.000Z level=info msg="flush" batches=47 entries=19599 p99_ms=41
+ts=2026-11-20T09:44:00.000Z level=info msg="flush" batches=57 entries=22629 p99_ms=54
+10.42.0.1 - - [20/Nov/2026:09:44:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:44:10.000Z level=info msg="flush" batches=49 entries=20678 p99_ms=38
+10.42.0.1 - - [20/Nov/2026:09:44:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:44:20.000Z level=info msg="flush" batches=48 entries=19920 p99_ms=42
+ts=2026-11-20T09:44:30.000Z level=info msg="flush" batches=48 entries=19056 p99_ms=42
+10.42.0.1 - - [20/Nov/2026:09:44:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:44:40.000Z level=info msg="flush" batches=54 entries=22356 p99_ms=60
+ts=2026-11-20T09:44:40.400Z level=info msg="runtime stats" heap_inuse_mb=1001 rss_mb=1023 goroutines=211 gc_pause_p99_ms=6.8 batches_per_min=316 idem_cache_entries=1631641 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:44:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:44:50.000Z level=info msg="flush" batches=53 entries=21624 p99_ms=44
+ts=2026-11-20T09:45:00.000Z level=info msg="flush" batches=47 entries=19693 p99_ms=46
+10.42.0.1 - - [20/Nov/2026:09:45:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:45:06.692Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=1
+ts=2026-11-20T09:45:10.000Z level=info msg="flush" batches=48 entries=20256 p99_ms=28
+10.42.0.1 - - [20/Nov/2026:09:45:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:45:20.000Z level=info msg="flush" batches=53 entries=22154 p99_ms=30
+ts=2026-11-20T09:45:30.000Z level=info msg="flush" batches=54 entries=22788 p99_ms=47
+10.42.0.1 - - [20/Nov/2026:09:45:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:45:40.000Z level=info msg="flush" batches=54 entries=23058 p99_ms=29
+ts=2026-11-20T09:45:40.400Z level=info msg="runtime stats" heap_inuse_mb=1007 rss_mb=1029 goroutines=214 gc_pause_p99_ms=8.1 batches_per_min=313 idem_cache_entries=1635056 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:45:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:45:50.000Z level=info msg="flush" batches=49 entries=18767 p99_ms=57
+ts=2026-11-20T09:46:00.000Z level=info msg="flush" batches=51 entries=19584 p99_ms=51
+10.42.0.1 - - [20/Nov/2026:09:46:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:46:10.000Z level=info msg="flush" batches=54 entries=21762 p99_ms=52
+10.42.0.1 - - [20/Nov/2026:09:46:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:46:20.000Z level=info msg="flush" batches=50 entries=21250 p99_ms=32
+ts=2026-11-20T09:46:30.000Z level=info msg="flush" batches=54 entries=22032 p99_ms=30
+10.42.0.1 - - [20/Nov/2026:09:46:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:46:40.000Z level=info msg="flush" batches=51 entries=21318 p99_ms=43
+ts=2026-11-20T09:46:40.400Z level=info msg="runtime stats" heap_inuse_mb=1009 rss_mb=1031 goroutines=224 gc_pause_p99_ms=14.7 batches_per_min=296 idem_cache_entries=1638324 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:46:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:46:50.000Z level=info msg="flush" batches=52 entries=21528 p99_ms=48
+ts=2026-11-20T09:46:51.239Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=16
+ts=2026-11-20T09:47:00.000Z level=info msg="flush" batches=55 entries=21615 p99_ms=42
+10.42.0.1 - - [20/Nov/2026:09:47:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:47:10.000Z level=info msg="flush" batches=55 entries=22110 p99_ms=36
+10.42.0.1 - - [20/Nov/2026:09:47:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:47:20.000Z level=info msg="flush" batches=52 entries=20852 p99_ms=31
+ts=2026-11-20T09:47:30.000Z level=info msg="flush" batches=50 entries=20650 p99_ms=56
+10.42.0.1 - - [20/Nov/2026:09:47:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:47:40.000Z level=info msg="flush" batches=55 entries=22935 p99_ms=47
+ts=2026-11-20T09:47:40.400Z level=info msg="runtime stats" heap_inuse_mb=1004 rss_mb=1026 goroutines=224 gc_pause_p99_ms=2.7 batches_per_min=328 idem_cache_entries=1641329 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:47:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:47:50.000Z level=info msg="flush" batches=50 entries=20250 p99_ms=53
+ts=2026-11-20T09:48:00.000Z level=info msg="flush" batches=51 entries=21777 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:48:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:48:10.000Z level=info msg="flush" batches=55 entries=21945 p99_ms=31
+10.42.0.1 - - [20/Nov/2026:09:48:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:48:20.000Z level=info msg="flush" batches=51 entries=19686 p99_ms=55
+ts=2026-11-20T09:48:30.000Z level=info msg="flush" batches=54 entries=22842 p99_ms=43
+10.42.0.1 - - [20/Nov/2026:09:48:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:48:40.000Z level=info msg="flush" batches=55 entries=22550 p99_ms=61
+ts=2026-11-20T09:48:40.400Z level=info msg="runtime stats" heap_inuse_mb=1002 rss_mb=1024 goroutines=236 gc_pause_p99_ms=18.6 batches_per_min=324 idem_cache_entries=1643666 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:48:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:48:50.000Z level=info msg="flush" batches=48 entries=20256 p99_ms=47
+ts=2026-11-20T09:49:00.000Z level=info msg="flush" batches=47 entries=19223 p99_ms=28
+10.42.0.1 - - [20/Nov/2026:09:49:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:49:10.000Z level=info msg="flush" batches=52 entries=20436 p99_ms=54
+10.42.0.1 - - [20/Nov/2026:09:49:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:49:20.000Z level=info msg="flush" batches=52 entries=21372 p99_ms=40
+ts=2026-11-20T09:49:30.000Z level=info msg="flush" batches=53 entries=20988 p99_ms=40
+10.42.0.1 - - [20/Nov/2026:09:49:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:49:40.000Z level=info msg="flush" batches=53 entries=21200 p99_ms=30
+ts=2026-11-20T09:49:40.400Z level=info msg="runtime stats" heap_inuse_mb=1012 rss_mb=1034 goroutines=227 gc_pause_p99_ms=6.9 batches_per_min=327 idem_cache_entries=1647288 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:49:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:49:50.000Z level=info msg="flush" batches=51 entries=21063 p99_ms=36
+ts=2026-11-20T09:50:00.000Z level=info msg="flush" batches=52 entries=19760 p99_ms=33
+10.42.0.1 - - [20/Nov/2026:09:50:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:50:10.000Z level=info msg="flush" batches=53 entries=21836 p99_ms=60
+10.42.0.1 - - [20/Nov/2026:09:50:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:50:20.000Z level=info msg="flush" batches=48 entries=20064 p99_ms=45
+ts=2026-11-20T09:50:30.000Z level=info msg="flush" batches=52 entries=21424 p99_ms=45
+10.42.0.1 - - [20/Nov/2026:09:50:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:50:38.720Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=1
+ts=2026-11-20T09:50:40.000Z level=info msg="flush" batches=52 entries=20540 p99_ms=34
+ts=2026-11-20T09:50:40.400Z level=info msg="runtime stats" heap_inuse_mb=1010 rss_mb=1032 goroutines=219 gc_pause_p99_ms=7.2 batches_per_min=312 idem_cache_entries=1650394 idem_cache_evicted_1m=0
+10.42.0.1 - - [20/Nov/2026:09:50:45 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:50:50.000Z level=info msg="flush" batches=49 entries=20433 p99_ms=28
+ts=2026-11-20T09:51:00.000Z level=info msg="flush" batches=51 entries=20400 p99_ms=43
+10.42.0.1 - - [20/Nov/2026:09:51:00 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:51:10.000Z level=info msg="flush" batches=48 entries=19296 p99_ms=35
+10.42.0.1 - - [20/Nov/2026:09:51:15 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:51:20.000Z level=info msg="flush" batches=46 entries=19504 p99_ms=43
+ts=2026-11-20T09:51:30.000Z level=info msg="flush" batches=50 entries=20450 p99_ms=35
+10.42.0.1 - - [20/Nov/2026:09:51:30 +0000] "GET /healthz HTTP/1.1" 200 2 "-" "kube-probe/1.31"
+ts=2026-11-20T09:51:35.174Z level=warn msg="commit retry" attempt=1 err="deadline exceeded after 2s" partition=7

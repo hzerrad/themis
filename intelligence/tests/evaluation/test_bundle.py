@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -51,9 +52,11 @@ def test_prompt_gives_nothing_away(b: Bundle) -> None:
     assert b.scenario not in prompt
     for marker in b.truth.must_not_say:
         assert marker not in prompt
-    # Every root cause is listed once, the answer no more than the rest.
+    # Every root cause is listed once, the answer no more than the rest. "other"
+    # is a plain word too, which evidence uses.
     for answer in b.truth.root_causes:
-        assert prompt.count(answer) == 1
+        word = rf"\b{answer}\b" if answer != "other" else r"^  - other:"
+        assert len(re.findall(word, prompt, re.M)) == 1
 
 
 def test_load_refuses_an_unknown_case_or_pack() -> None:
