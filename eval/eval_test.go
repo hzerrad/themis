@@ -35,6 +35,10 @@ func TestPacks(t *testing.T) {
 			continue
 		}
 		t.Run(e.Name(), func(t *testing.T) {
+			// Each pack reads and writes only its own folder: run them
+			// side by side, or the race detector takes longer than a
+			// test may.
+			t.Parallel()
 			r, err := eval.CheckPack(t.Context(), packs, e.Name(), *update)
 			if err != nil {
 				t.Fatal(err)

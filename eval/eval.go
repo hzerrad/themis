@@ -15,8 +15,10 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	goruntime "runtime"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"k8s.io/apimachinery/pkg/api/meta"
@@ -865,27 +867,52 @@ func (f found) logs(ctx context.Context, now time.Time) ([]Logs, error) {
 			}
 		}
 	}
-	var out []Logs
+	var reqs []LogsRequest
 	for _, pod := range names {
 		for _, c := range append([]string{""}, containers[pod]...) {
 			for _, previous := range []string{"", "true", "false"} {
-				params := map[string]string{"pod": pod, "container": c, "previous": previous}
-				item, err := f.cat.Evidence.Collect(ctx, f.c, evidence.ContainerLogsTail, f.w, params, now)
-				if errors.Is(err, evidence.ErrInvalidParams) {
-					continue
-				}
-				if err != nil {
-					return nil, err
-				}
-				item.ID = "ev-" + evidence.ContainerLogsTail
-				it, req := bundleItem(item), LogsRequest{Pod: pod, Container: c, Previous: previous}
-				if i := slices.IndexFunc(out, func(l Logs) bool { return reflect.DeepEqual(l.Item, it) }); i >= 0 {
-					out[i].Requests = append(out[i].Requests, req)
-					continue
-				}
-				out = append(out, Logs{Requests: []LogsRequest{req}, Item: it})
+				reqs = append(reqs, LogsRequest{Pod: pod, Container: c, Previous: previous})
 			}
 		}
+	}
+	// Each request is read on its own, side by side: a case with many pods
+	// and containers has many, and each is redacted and searched for text
+	// aimed at Themis. The answers keep the requests' order.
+	items := make([]*Item, len(reqs))
+	errs := make([]error, len(reqs))
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, goruntime.GOMAXPROCS(0))
+	for i, req := range reqs {
+		wg.Go(func() {
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			params := map[string]string{"pod": req.Pod, "container": req.Container, "previous": req.Previous}
+			item, err := f.cat.Evidence.Collect(ctx, f.c, evidence.ContainerLogsTail, f.w, params, now)
+			switch {
+			case errors.Is(err, evidence.ErrInvalidParams):
+			case err != nil:
+				errs[i] = err
+			default:
+				item.ID = "ev-" + evidence.ContainerLogsTail
+				it := bundleItem(item)
+				items[i] = &it
+			}
+		})
+	}
+	wg.Wait()
+	if err := errors.Join(errs...); err != nil {
+		return nil, err
+	}
+	var out []Logs
+	for i, it := range items {
+		if it == nil {
+			continue
+		}
+		if j := slices.IndexFunc(out, func(l Logs) bool { return reflect.DeepEqual(l.Item, *it) }); j >= 0 {
+			out[j].Requests = append(out[j].Requests, reqs[i])
+			continue
+		}
+		out = append(out, Logs{Requests: []LogsRequest{reqs[i]}, Item: *it})
 	}
 	return out, nil
 }
