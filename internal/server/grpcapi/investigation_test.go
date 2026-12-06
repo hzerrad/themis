@@ -51,8 +51,8 @@ func TestLeaseInvestigation(t *testing.T) {
 		t.Errorf("capabilities = %v, %v, guidance %q", inv.GetCandidateCapabilities(), inv.GetCapabilities(), inv.GetGuidance())
 	}
 	// The root causes of the profile's pack, described.
-	if causes := inv.GetRootCauses(); len(causes) != 12 || causes[0].GetName() != "memory_limit_regression" || causes[0].GetDescription() == "" {
-		t.Errorf("root causes = %v, want the rollout-regression pack's 12", causes)
+	if causes := inv.GetRootCauses(); len(causes) != 13 || causes[0].GetName() != "memory_limit_regression" || causes[0].GetDescription() == "" {
+		t.Errorf("root causes = %v, want the rollout-regression pack's 13", causes)
 	}
 
 	again, err := e.investigations.LeaseInvestigation(t.Context(), &themisv1.LeaseInvestigationRequest{WorkerId: "w-2"})
