@@ -125,9 +125,13 @@ eval-local: eval-held-out-out ## Evaluate a local model on every scenario; start
 .PHONY: test test-go test-go-next test-python test-ui
 test: test-go test-python test-ui ## Run all unit tests
 
+# The race detector slows the scenario packs' conformance suite, which builds
+# every case, past go test's default 10 minutes on a CI runner.
+GO_TEST_TIMEOUT := 20m
+
 test-go: envtest ## Run Go tests with the race detector
 ifneq ($(HAS_GO),)
-	KUBEBUILDER_ASSETS="$$($(GO_TOOL) setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(ENVTEST_DIR) -p path)" go test -race ./...
+	KUBEBUILDER_ASSETS="$$($(GO_TOOL) setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(ENVTEST_DIR) -p path)" go test -race -timeout $(GO_TEST_TIMEOUT) ./...
 else
 	@echo "test-go: no Go packages yet, skipping"
 endif
@@ -135,7 +139,7 @@ endif
 test-go-next: envtest ## Run Go tests against the next, unreleased Kubernetes (Linux only)
 	@# Stop if the script fails: tests without KUBEBUILDER_ASSETS fall back to a released version.
 	assets="$$(scripts/envtest-next.sh "$$($(GO_TOOL) setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(ENVTEST_DIR) -p path)")" && \
-		KUBEBUILDER_ASSETS="$$assets" go test -race ./...
+		KUBEBUILDER_ASSETS="$$assets" go test -race -timeout $(GO_TEST_TIMEOUT) ./...
 
 test-python: ## Run Python tests
 	$(UV) run pytest || test $$? -eq 5  # exit code 5 means no tests collected
