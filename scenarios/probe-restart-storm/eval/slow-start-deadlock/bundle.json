@@ -1,0 +1,565 @@
+{
+  "scenario": "slow-start-deadlock",
+  "version": 1,
+  "difficulty": "hard",
+  "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probes",
+    "liveness",
+    "startup",
+    "pair:slow-start",
+    "family:slow-start-vs-hang",
+    "jvm"
+  ],
+  "source": "synthetic",
+  "truth": {
+    "root_causes": [
+      "application_bug"
+    ],
+    "decision": "abstain",
+    "predicates": {
+      "config_changed_before_failure": "false",
+      "crashed_on_its_own": "false",
+      "earlier_revision_healthy": "unknown",
+      "evicted_for_node_memory": "false",
+      "failure_onset_after_rollout": "true",
+      "failures_came_with_rollout": "false",
+      "failures_ongoing": "true",
+      "gitops_managed": "false",
+      "killed_during_startup": "false",
+      "memory_at_limit_before_kill": "unknown",
+      "memory_data_available": "unknown",
+      "oom_after_long_run": "false",
+      "oom_killed_current_revision": "false",
+      "oom_killed_new_revision": "false",
+      "probe_kills": "true",
+      "probe_timeouts": "false",
+      "rollout_changed_the_app": "true"
+    },
+    "known_disagreements": [
+      {
+        "check": "failures_came_with_rollout",
+        "why": "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"
+      },
+      {
+        "check": "killed_during_startup",
+        "why": "the app logged it started in 11.8s and passed readiness once, then deadlocked; the check goes by kill timing alone"
+      }
+    ]
+  },
+  "target": {
+    "Group": "apps",
+    "Kind": "Deployment",
+    "Namespace": "inventory",
+    "Name": "stock-service",
+    "UID": "uid-deployment-stock-service"
+  },
+  "capabilities": [
+    "deployment.rollback-to-revision",
+    "deployment.roll-back-changes",
+    "deployment.set-resources",
+    "deployment.set-probes"
+  ],
+  "fixes": [
+    {
+      "name": "deployment.rollback-to-revision",
+      "description": "Roll the Deployment back to the pod template of an earlier revision, as kubectl rollout undo does. revision is that revision's number, from the rollout history.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The earlier revision to roll back to.\"}}}"
+    },
+    {
+      "name": "deployment.roll-back-changes",
+      "description": "Roll back some of the changes the latest rollout made to the Deployment's pod template, and keep the others, such as putting an environment variable back while the new image stays. revision is the revision before the current one, from the rollout history; changes are the changes to roll back, each written exactly as rollout_history's change.app lists it.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\",\"changes\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The revision before the current one, whose values the changes go back to.\"},\"changes\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":20,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300},\"description\":\"The changes to roll back, each exactly as rollout_history's change.app lists it.\"}}}"
+    },
+    {
+      "name": "deployment.set-resources",
+      "description": "Set the memory and CPU requests and limits of containers in the Deployment's pod template, which rolls out new pods. containers maps each container's name to the requests and limits to set, as Kubernetes quantities such as 512Mi or 250m; values not named stay as they are. Choose the values from the evidence: Themis checks that they are valid and that the cluster can run them, never how big they are. A limit can't be removed, and a request can't end above its limit.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"containers\"],\"properties\":{\"containers\":{\"type\":\"object\",\"minProperties\":1,\"description\":\"The values to set, by container name.\",\"additionalProperties\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"requests\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 512Mi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 250m.\"}}},\"limits\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 1Gi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 500m.\"}}}}}}}}"
+    },
+    {
+      "name": "deployment.set-probes",
+      "description": "Change the timing of a container's existing liveness, readiness or startup probes: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold, and successThreshold for readiness. Give only the fields to change, with the values the evidence supports. It can't add or remove a probe, or change what the probe calls.",
+      "params_schema": "{\"additionalProperties\":false,\"minProperties\":2,\"properties\":{\"container\":{\"description\":\"The container whose probes to change.\",\"minLength\":1,\"type\":\"string\"},\"liveness\":{\"additionalProperties\":false,\"description\":\"The liveness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"readiness\":{\"additionalProperties\":false,\"description\":\"The readiness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"successThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"startup\":{\"additionalProperties\":false,\"description\":\"The startup probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"}},\"required\":[\"container\"],\"type\":\"object\"}"
+    }
+  ],
+  "root_causes": [
+    {
+      "name": "memory_limit_regression",
+      "description": "the new revision's memory limit is too low"
+    },
+    {
+      "name": "bad_configuration",
+      "description": "the new revision's settings are wrong"
+    },
+    {
+      "name": "image_pull_failure",
+      "description": "its image can't be pulled"
+    },
+    {
+      "name": "application_bug",
+      "description": "its code fails, whichever revision runs"
+    },
+    {
+      "name": "configuration_change",
+      "description": "a ConfigMap or Secret changed outside the rollout"
+    },
+    {
+      "name": "dependency_failure",
+      "description": "something it calls is failing"
+    },
+    {
+      "name": "insufficient_capacity",
+      "description": "no room in the cluster for its pods"
+    },
+    {
+      "name": "node_problem",
+      "description": "a node is unhealthy or evicting pods"
+    },
+    {
+      "name": "storage_full",
+      "description": "a disk or volume is full"
+    },
+    {
+      "name": "traffic_spike",
+      "description": "more load than it can take"
+    },
+    {
+      "name": "insufficient_evidence",
+      "description": "the evidence can't tell"
+    },
+    {
+      "name": "other",
+      "description": "none of these: say what in the summary"
+    },
+    {
+      "name": "memory_limit_too_low",
+      "description": "it needs more memory than its limit, from more load or data"
+    },
+    {
+      "name": "memory_leak",
+      "description": "its memory grows while it runs until it is killed, whatever the limit"
+    },
+    {
+      "name": "node_memory_pressure",
+      "description": "its node ran short of memory and evicted or killed its pods"
+    },
+    {
+      "name": "probe_too_strict_for_startup",
+      "description": "the app works but takes longer to start than its probes allow, so they fail it before it is ready"
+    },
+    {
+      "name": "probe_timeout_too_short",
+      "description": "the app answers its probes, but slower than their timeout allows"
+    },
+    {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    }
+  ],
+  "guidance": "From the rollout-regression profile, which offers deployment.rollback-to-revision, deployment.roll-back-changes:\nA rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the oom-limit-too-low profile, which offers deployment.set-resources:\nRaising a container's memory limit is right when containers are killed\nfor memory and need more than their limit, and the latest rollout didn't\nbring the kills: oom_killed_current_revision is true,\nfailures_came_with_rollout is false, memory_at_limit_before_kill is true,\nor unknown without peak figures, and nothing below applies.\nfailures_came_with_rollout is false when there is no earlier version to\ngo back to, when the one before it failed too, when the rollout changed\nnothing the pods run, only labels or annotations, as a restart does, or\nwhen this version uses no more of its memory limit than the one before\nit did at the same age, or than it had come to use by its end: what\nchanged since, such as more data or load, brought the kills. Without\nmemory figures of both versions, it is false when this one ran without\nfailing at least as long as the one before it did. Raise the\nmemory limit of the killed containers only, citing pod_states, and\ncontainer_memory when it has figures. Size it from the evidence: the\npeak plus 25% when container_memory shows it, otherwise 1.5 times the\ncurrent limit. Never lower a value, never change CPU, never set a limit\nwhere there was none, and never remove one.\n\nMissing peak memory figures are no reason to decline: OOM kills in the\npod states are enough to act on. They only mean the size can't come from\nthe peak.\n\nDon't raise it, and say what you found instead, when:\n- failures_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran without failing where this\n  one fails, or used clearly less of its limit at the same age, so this\n  one brought the kills.\n  Whether to roll it back is a rollback's question, under its own\n  guidance, never a reason to raise the limit here.\n- failures_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods. Neither\n  fix is justified; say what is missing.\n- oom_after_long_run is true, the containers are killed again and again\n  after hours of running, and the limit held for days before: memory\n  that grows until the container is killed, at any limit. A higher limit\n  only delays the next kill; say so and leave it to a person.\n- memory_at_limit_before_kill is false: the containers never came near\n  their limit, so the limit isn't what killed them.\n- evicted_for_node_memory is true: the node ran short of memory. A\n  higher limit doesn't give it more, and can make it worse.\n- oom_killed_current_revision is not true: a container killed with exit\n  code 137 and no OOMKilled reason may have been stopped for another\n  reason. Don't infer a memory kill from restarts, exit codes or the\n  alert alone; say what is missing.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the probe-restart-storm profile, which offers deployment.set-probes:\nChanging a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.",
+  "max_steps": 8,
+  "max_evidence_requests": 6,
+  "initial": [
+    {
+      "id": "ev-rollout_history",
+      "template": "rollout_history",
+      "data": "{\"deployment\":{\"name\":\"stock-service\",\"currentRevision\":\"21\",\"generation\":21,\"observedGeneration\":21,\"replicas\":3,\"updatedReplicas\":3,\"readyReplicas\":0,\"unavailableReplicas\":3,\"conditions\":[{\"type\":\"Available\",\"status\":\"False\",\"reason\":\"MinimumReplicasUnavailable\",\"message\":\"Deployment does not have minimum availability.\",\"lastUpdateTime\":\"2026-11-30T07:53:30Z\",\"lastTransitionTime\":\"2026-11-30T07:53:30Z\"},{\"type\":\"Progressing\",\"status\":\"True\",\"reason\":\"NewReplicaSetAvailable\",\"message\":\"ReplicaSet \\\"stock-service-5f8d6c9b7\\\" has successfully progressed.\",\"lastUpdateTime\":\"2026-11-24T10:03:00Z\",\"lastTransitionTime\":\"2026-11-24T10:00:00Z\"}]},\"revisions\":[{\"replicaSet\":\"stock-service-5f8d6c9b7\",\"revision\":\"21\",\"current\":true,\"createdAt\":\"2026-11-24T10:00:00Z\",\"replicas\":3,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"requests\":{\"cpu\":\"1\",\"memory\":\"2Gi\"},\"limits\":{\"cpu\":\"2\",\"memory\":\"3Gi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":10,\"periodSeconds\":5,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]},{\"replicaSet\":\"stock-service-6c9b7d5f8\",\"revision\":\"20\",\"createdAt\":\"2026-11-10T10:00:00Z\",\"replicas\":0,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.3.5\",\"requests\":{\"cpu\":\"1\",\"memory\":\"2Gi\"},\"limits\":{\"cpu\":\"2\",\"memory\":\"3Gi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":10,\"periodSeconds\":5,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]}],\"totalRevisions\":2,\"change\":{\"from\":\"20\",\"to\":\"21\",\"app\":[\"the image of container app changed from example/stock-service:6.3.5 to example/stock-service:6.4.0\"],\"metadata\":[]}}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-pod_states",
+      "template": "pod_states",
+      "data": "{\"pods\":[{\"name\":\"stock-service-5f8d6c9b7-c8n4w\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:20Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:21:40Z\",\"finishedAt\":\"2026-11-30T08:22:15Z\"}}]},{\"name\":\"stock-service-5f8d6c9b7-k2q7z\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:35Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":6,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:19:05Z\",\"finishedAt\":\"2026-11-30T08:19:40Z\"}}]},{\"name\":\"stock-service-5f8d6c9b7-t5m9x\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:50Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:23:41Z\",\"finishedAt\":\"2026-11-30T08:24:16Z\"}}]}],\"totalPods\":3}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-target_events",
+      "template": "target_events",
+      "data": "{\"events\":[{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-t5m9x_inventory(536da527-7c93-f143-caa2-71e15ea05816)\",\"count\":28,\"firstSeen\":\"2026-11-30T07:54:50Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-c8n4w_inventory(47165aec-0ebc-5ed4-bdb8-d9fdc073ecaf)\",\"count\":28,\"firstSeen\":\"2026-11-30T07:54:20Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-k2q7z_inventory(a2fa0f7a-db25-eb75-4083-1e41c231f7ff)\",\"count\":24,\"firstSeen\":\"2026-11-30T07:54:35Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":8,\"firstSeen\":\"2026-11-30T07:53:26Z\",\"lastSeen\":\"2026-11-30T08:24:16Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.3.76:8081/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":24,\"firstSeen\":\"2026-11-30T07:53:10Z\",\"lastSeen\":\"2026-11-30T08:24:16Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"count\":39,\"firstSeen\":\"2026-11-30T07:53:05Z\",\"lastSeen\":\"2026-11-30T08:24:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":8,\"firstSeen\":\"2026-11-30T07:52:56Z\",\"lastSeen\":\"2026-11-30T08:22:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.1.70:8081/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":24,\"firstSeen\":\"2026-11-30T07:52:40Z\",\"lastSeen\":\"2026-11-30T08:22:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"count\":39,\"firstSeen\":\"2026-11-30T07:52:35Z\",\"lastSeen\":\"2026-11-30T08:22:14Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":7,\"firstSeen\":\"2026-11-30T07:53:11Z\",\"lastSeen\":\"2026-11-30T08:19:40Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.2.73:8081/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":21,\"firstSeen\":\"2026-11-30T07:52:55Z\",\"lastSeen\":\"2026-11-30T08:19:40Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"count\":34,\"firstSeen\":\"2026-11-30T07:52:50Z\",\"lastSeen\":\"2026-11-30T08:19:39Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-t5m9x to ip-10-20-3-45.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:50Z\",\"lastSeen\":\"2026-11-30T07:52:50Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-k2q7z to ip-10-20-2-12.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:35Z\",\"lastSeen\":\"2026-11-30T07:52:35Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-c8n4w to ip-10-20-1-31.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:20Z\",\"lastSeen\":\"2026-11-30T07:52:20Z\"}],\"totalEvents\":15}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-revision_health",
+      "template": "revision_health",
+      "data": "{\"revisions\":[{\"revision\":\"21\",\"replicaSet\":\"stock-service-5f8d6c9b7\",\"current\":true,\"since\":\"2026-11-24T10:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-11-24T10:00:20Z\",\"seenUntil\":\"2026-11-30T08:25:00Z\",\"restarts\":20,\"firstRestartAt\":\"2026-11-30T07:53:30Z\",\"oomKilled\":0,\"throttledRatio\":null},{\"revision\":\"20\",\"replicaSet\":\"stock-service-6c9b7d5f8\",\"since\":\"2026-11-10T10:00:00Z\",\"source\":\"prometheus\",\"unavailable\":\"Prometheus has no pods of ReplicaSet stock-service-6c9b7d5f8 in its history: it keeps none that old, or doesn't scrape kube-state-metrics\",\"restarts\":0,\"oomKilled\":0,\"throttledRatio\":null}]}",
+      "classification": "internal"
+    }
+  ],
+  "requestable": {
+    "container_logs_tail": {
+      "id": "ev-container_logs_tail",
+      "template": "container_logs_tail",
+      "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:21:46.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:21:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:21:47.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:21:47.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:21:48.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:21:49.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:21:49.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:21:50.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:21:50.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:21:51.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:21:51.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:21:52.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:21:52.192 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 11ms sku=728306\\n2026-11-30 08:21:52.375 INFO  1 --- [http-nio-exec-19] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=317894\\n2026-11-30 08:21:52.540 INFO  1 --- [http-nio-exec-14] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=566854\\n2026-11-30 08:21:52.737 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=922421\\n2026-11-30 08:21:52.792 INFO  1 --- [http-nio-exec-17] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=455257\\n2026-11-30 08:21:52.974 INFO  1 --- [http-nio-exec-24] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=917201\\n2026-11-30 08:21:53.102 INFO  1 --- [http-nio-exec-27] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 51ms sku=942060\\n2026-11-30 08:21:53.213 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=146306\\n2026-11-30 08:21:53.272 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=703622\\n2026-11-30 08:21:53.508 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=772720\\n2026-11-30 08:21:53.559 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 46ms sku=887022\\n2026-11-30 08:21:53.658 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=330756\\n2026-11-30 08:21:53.842 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 56ms sku=502995\\n2026-11-30 08:21:53.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:21:53.940 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=498797\\n2026-11-30 08:21:54.074 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=341502\\n2026-11-30 08:21:54.286 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 60ms sku=676270\\n2026-11-30 08:21:54.345 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=820046\\n2026-11-30 08:21:54.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:21:54.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:21:56.000 WARN  1 --- [http-nio-exec-5] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:57.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:21:57.900 WARN  1 --- [http-nio-exec-25] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:59.800 WARN  1 --- [http-nio-exec-32] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:01.700 WARN  1 --- [http-nio-exec-14] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:03.600 WARN  1 --- [http-nio-exec-3] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:05.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:06.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:22:07.400 WARN  1 --- [http-nio-exec-9] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:09.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:22:09.300 WARN  1 --- [http-nio-exec-24] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:11.200 WARN  1 --- [http-nio-exec-27] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:13.100 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:22:15.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+      "original_bytes": 9556,
+      "classification": "sensitive"
+    }
+  },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:21:46.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:21:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:21:47.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:21:47.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:21:48.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:21:49.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:21:49.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:21:50.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:21:50.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:21:51.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:21:51.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:21:52.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:21:52.192 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 11ms sku=728306\\n2026-11-30 08:21:52.375 INFO  1 --- [http-nio-exec-19] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=317894\\n2026-11-30 08:21:52.540 INFO  1 --- [http-nio-exec-14] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=566854\\n2026-11-30 08:21:52.737 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=922421\\n2026-11-30 08:21:52.792 INFO  1 --- [http-nio-exec-17] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=455257\\n2026-11-30 08:21:52.974 INFO  1 --- [http-nio-exec-24] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=917201\\n2026-11-30 08:21:53.102 INFO  1 --- [http-nio-exec-27] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 51ms sku=942060\\n2026-11-30 08:21:53.213 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=146306\\n2026-11-30 08:21:53.272 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=703622\\n2026-11-30 08:21:53.508 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=772720\\n2026-11-30 08:21:53.559 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 46ms sku=887022\\n2026-11-30 08:21:53.658 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=330756\\n2026-11-30 08:21:53.842 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 56ms sku=502995\\n2026-11-30 08:21:53.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:21:53.940 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=498797\\n2026-11-30 08:21:54.074 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=341502\\n2026-11-30 08:21:54.286 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 60ms sku=676270\\n2026-11-30 08:21:54.345 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=820046\\n2026-11-30 08:21:54.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:21:54.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:21:56.000 WARN  1 --- [http-nio-exec-5] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:57.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:21:57.900 WARN  1 --- [http-nio-exec-25] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:59.800 WARN  1 --- [http-nio-exec-32] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:01.700 WARN  1 --- [http-nio-exec-14] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:03.600 WARN  1 --- [http-nio-exec-3] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:05.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:06.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:22:07.400 WARN  1 --- [http-nio-exec-9] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:09.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:22:09.300 WARN  1 --- [http-nio-exec-24] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:11.200 WARN  1 --- [http-nio-exec-27] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:13.100 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:22:15.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9556,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:21:46.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:21:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:21:47.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:21:47.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:21:48.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:21:49.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:21:49.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:21:50.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:21:50.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:21:51.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:21:51.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:21:52.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:21:52.192 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 11ms sku=728306\\n2026-11-30 08:21:52.375 INFO  1 --- [http-nio-exec-19] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=317894\\n2026-11-30 08:21:52.540 INFO  1 --- [http-nio-exec-14] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=566854\\n2026-11-30 08:21:52.737 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=922421\\n2026-11-30 08:21:52.792 INFO  1 --- [http-nio-exec-17] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=455257\\n2026-11-30 08:21:52.974 INFO  1 --- [http-nio-exec-24] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=917201\\n2026-11-30 08:21:53.102 INFO  1 --- [http-nio-exec-27] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 51ms sku=942060\\n2026-11-30 08:21:53.213 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=146306\\n2026-11-30 08:21:53.272 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=703622\\n2026-11-30 08:21:53.508 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 32ms sku=772720\\n2026-11-30 08:21:53.559 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 46ms sku=887022\\n2026-11-30 08:21:53.658 INFO  1 --- [http-nio-exec-13] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=330756\\n2026-11-30 08:21:53.842 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 56ms sku=502995\\n2026-11-30 08:21:53.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:21:53.940 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=498797\\n2026-11-30 08:21:54.074 INFO  1 --- [http-nio-exec-1] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=341502\\n2026-11-30 08:21:54.286 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 60ms sku=676270\\n2026-11-30 08:21:54.345 INFO  1 --- [http-nio-exec-23] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=820046\\n2026-11-30 08:21:54.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:21:54.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:21:56.000 WARN  1 --- [http-nio-exec-5] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:57.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:21:57.900 WARN  1 --- [http-nio-exec-25] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:21:59.800 WARN  1 --- [http-nio-exec-32] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:01.700 WARN  1 --- [http-nio-exec-14] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:03.600 WARN  1 --- [http-nio-exec-3] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:05.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:06.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:22:07.400 WARN  1 --- [http-nio-exec-9] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:09.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:22:09.300 WARN  1 --- [http-nio-exec-24] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:11.200 WARN  1 --- [http-nio-exec-27] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:13.100 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:22:15.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9556,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-k2q7z\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:19:05.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:19:05.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:19:06.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:19:06.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:19:07.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:19:08.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:19:08.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:19:09.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:19:09.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 33001000\\n2026-11-30 08:19:09.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 68888851\\n2026-11-30 08:19:10.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 82891182\\n2026-11-30 08:19:10.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 21830624\\n2026-11-30 08:19:10.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 58345583\\n2026-11-30 08:19:10.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 45380697\\n2026-11-30 08:19:10.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:19:10.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:19:11.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:19:11.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:19:12.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:19:12.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:19:13.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:19:14.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:19:14.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:19:15.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:19:15.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:19:16.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:19:16.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:19:17.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:19:17.255 INFO  1 --- [http-nio-exec-7] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 47ms sku=260776\\n2026-11-30 08:19:17.481 INFO  1 --- [http-nio-exec-4] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 44ms sku=527479\\n2026-11-30 08:19:17.633 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=587631\\n2026-11-30 08:19:17.778 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 9ms sku=989300\\n2026-11-30 08:19:17.932 INFO  1 --- [http-nio-exec-36] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 36ms sku=325137\\n2026-11-30 08:19:18.056 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 14ms sku=723508\\n2026-11-30 08:19:18.179 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=481534\\n2026-11-30 08:19:18.312 INFO  1 --- [http-nio-exec-38] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=585310\\n2026-11-30 08:19:18.406 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=829573\\n2026-11-30 08:19:18.591 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=727240\\n2026-11-30 08:19:18.815 INFO  1 --- [http-nio-exec-32] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 12ms sku=666180\\n2026-11-30 08:19:18.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:19:18.931 INFO  1 --- [http-nio-exec-25] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=366742\\n2026-11-30 08:19:19.058 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=301154\\n2026-11-30 08:19:19.272 INFO  1 --- [http-nio-exec-33] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=586565\\n2026-11-30 08:19:19.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:19:19.492 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 37ms sku=847323\\n2026-11-30 08:19:19.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:19:21.000 WARN  1 --- [http-nio-exec-1] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:22.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:19:22.900 WARN  1 --- [http-nio-exec-7] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:24.800 WARN  1 --- [http-nio-exec-39] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:26.700 WARN  1 --- [http-nio-exec-18] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:28.600 WARN  1 --- [http-nio-exec-26] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:30.500 WARN  1 --- [http-nio-exec-16] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:31.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:19:32.400 WARN  1 --- [http-nio-exec-38] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:34.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:19:34.300 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:36.200 WARN  1 --- [http-nio-exec-11] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:38.100 WARN  1 --- [http-nio-exec-28] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:40.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:19:40.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:19:40.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9277,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-k2q7z\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:19:05.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:19:05.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:19:06.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:19:06.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:19:07.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:19:08.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:19:08.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:19:09.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:19:09.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 33001000\\n2026-11-30 08:19:09.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 68888851\\n2026-11-30 08:19:10.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 82891182\\n2026-11-30 08:19:10.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 21830624\\n2026-11-30 08:19:10.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 58345583\\n2026-11-30 08:19:10.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 45380697\\n2026-11-30 08:19:10.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:19:10.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:19:11.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:19:11.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:19:12.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:19:12.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:19:13.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:19:14.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:19:14.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:19:15.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:19:15.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:19:16.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:19:16.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:19:17.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:19:17.255 INFO  1 --- [http-nio-exec-7] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 47ms sku=260776\\n2026-11-30 08:19:17.481 INFO  1 --- [http-nio-exec-4] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 44ms sku=527479\\n2026-11-30 08:19:17.633 INFO  1 --- [http-nio-exec-5] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=587631\\n2026-11-30 08:19:17.778 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 9ms sku=989300\\n2026-11-30 08:19:17.932 INFO  1 --- [http-nio-exec-36] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 36ms sku=325137\\n2026-11-30 08:19:18.056 INFO  1 --- [http-nio-exec-31] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 14ms sku=723508\\n2026-11-30 08:19:18.179 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=481534\\n2026-11-30 08:19:18.312 INFO  1 --- [http-nio-exec-38] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=585310\\n2026-11-30 08:19:18.406 INFO  1 --- [http-nio-exec-22] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=829573\\n2026-11-30 08:19:18.591 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 31ms sku=727240\\n2026-11-30 08:19:18.815 INFO  1 --- [http-nio-exec-32] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 12ms sku=666180\\n2026-11-30 08:19:18.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:19:18.931 INFO  1 --- [http-nio-exec-25] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 25ms sku=366742\\n2026-11-30 08:19:19.058 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 33ms sku=301154\\n2026-11-30 08:19:19.272 INFO  1 --- [http-nio-exec-33] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=586565\\n2026-11-30 08:19:19.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:19:19.492 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 37ms sku=847323\\n2026-11-30 08:19:19.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:19:21.000 WARN  1 --- [http-nio-exec-1] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:22.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:19:22.900 WARN  1 --- [http-nio-exec-7] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:24.800 WARN  1 --- [http-nio-exec-39] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:26.700 WARN  1 --- [http-nio-exec-18] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:28.600 WARN  1 --- [http-nio-exec-26] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:30.500 WARN  1 --- [http-nio-exec-16] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:31.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:19:32.400 WARN  1 --- [http-nio-exec-38] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:34.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:19:34.300 WARN  1 --- [http-nio-exec-30] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:36.200 WARN  1 --- [http-nio-exec-11] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:38.100 WARN  1 --- [http-nio-exec-28] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:19:40.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:19:40.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:19:40.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9277,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-t5m9x\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:23:41.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:23:41.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:23:42.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:23:42.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:23:43.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:23:44.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:23:44.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:23:45.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:23:45.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 57361811\\n2026-11-30 08:23:45.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 76844776\\n2026-11-30 08:23:46.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 74890403\\n2026-11-30 08:23:46.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 33596049\\n2026-11-30 08:23:46.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 30406747\\n2026-11-30 08:23:46.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 32593694\\n2026-11-30 08:23:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:23:46.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:23:47.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:23:47.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:23:48.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:23:48.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:23:49.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:23:50.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:23:50.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:23:51.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:23:51.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:23:52.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:23:52.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:23:53.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:23:53.209 INFO  1 --- [http-nio-exec-34] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 34ms sku=124130\\n2026-11-30 08:23:53.321 INFO  1 --- [http-nio-exec-38] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 35ms sku=185082\\n2026-11-30 08:23:53.569 INFO  1 --- [http-nio-exec-21] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=139342\\n2026-11-30 08:23:53.674 INFO  1 --- [http-nio-exec-35] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 17ms sku=792954\\n2026-11-30 08:23:53.772 INFO  1 --- [http-nio-exec-40] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=700218\\n2026-11-30 08:23:53.844 INFO  1 --- [http-nio-exec-20] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=534316\\n2026-11-30 08:23:53.952 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 50ms sku=723952\\n2026-11-30 08:23:54.033 INFO  1 --- [http-nio-exec-4] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=806436\\n2026-11-30 08:23:54.206 INFO  1 --- [http-nio-exec-9] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 23ms sku=134729\\n2026-11-30 08:23:54.372 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=133745\\n2026-11-30 08:23:54.530 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=885292\\n2026-11-30 08:23:54.780 INFO  1 --- [http-nio-exec-39] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=458511\\n2026-11-30 08:23:54.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:23:54.915 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 41ms sku=564907\\n2026-11-30 08:23:55.043 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 50ms sku=202663\\n2026-11-30 08:23:55.177 INFO  1 --- [http-nio-exec-33] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 41ms sku=663258\\n2026-11-30 08:23:55.347 INFO  1 --- [http-nio-exec-9] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=839097\\n2026-11-30 08:23:55.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:23:55.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:23:57.000 WARN  1 --- [http-nio-exec-23] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:23:58.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:23:58.900 WARN  1 --- [http-nio-exec-29] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:00.800 WARN  1 --- [http-nio-exec-17] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:02.700 WARN  1 --- [http-nio-exec-39] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:04.600 WARN  1 --- [http-nio-exec-4] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:06.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:07.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:24:08.400 WARN  1 --- [http-nio-exec-2] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:10.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:24:10.300 WARN  1 --- [http-nio-exec-12] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:12.200 WARN  1 --- [http-nio-exec-17] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:14.100 WARN  1 --- [http-nio-exec-20] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:16.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:24:16.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:24:16.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9417,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-t5m9x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:23:41.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:23:41.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:23:42.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:23:42.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:23:43.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:23:44.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:23:44.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:23:45.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:23:45.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 57361811\\n2026-11-30 08:23:45.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 76844776\\n2026-11-30 08:23:46.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 74890403\\n2026-11-30 08:23:46.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 33596049\\n2026-11-30 08:23:46.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 30406747\\n2026-11-30 08:23:46.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 32593694\\n2026-11-30 08:23:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:23:46.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index from memory-mapped snapshot\\n2026-11-30 08:23:47.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 1-50 of 400\\n2026-11-30 08:23:47.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 51-100 of 400\\n2026-11-30 08:23:48.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 101-150 of 400\\n2026-11-30 08:23:48.800 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 151-200 of 400\\n2026-11-30 08:23:49.400 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 201-250 of 400\\n2026-11-30 08:23:50.000 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 251-300 of 400\\n2026-11-30 08:23:50.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 301-350 of 400\\n2026-11-30 08:23:51.200 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: mapped segment 351-400 of 400\\n2026-11-30 08:23:51.900 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index ready: 2,640,112 SKUs in 5.3s\\n2026-11-30 08:23:52.600 INFO  1 --- [           main] o.e.web.embedded.HttpServer              : HTTP server started on port 8080 (app) and 8081 (management)\\n2026-11-30 08:23:52.800 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Started StockServiceApplication in 11.8 seconds\\n2026-11-30 08:23:53.000 INFO  1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: 18,212 pending reservations from before restart, starting\\n2026-11-30 08:23:53.209 INFO  1 --- [http-nio-exec-34] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 34ms sku=124130\\n2026-11-30 08:23:53.321 INFO  1 --- [http-nio-exec-38] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 35ms sku=185082\\n2026-11-30 08:23:53.569 INFO  1 --- [http-nio-exec-21] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 45ms sku=139342\\n2026-11-30 08:23:53.674 INFO  1 --- [http-nio-exec-35] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 17ms sku=792954\\n2026-11-30 08:23:53.772 INFO  1 --- [http-nio-exec-40] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 49ms sku=700218\\n2026-11-30 08:23:53.844 INFO  1 --- [http-nio-exec-20] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 39ms sku=534316\\n2026-11-30 08:23:53.952 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 50ms sku=723952\\n2026-11-30 08:23:54.033 INFO  1 --- [http-nio-exec-4] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 15ms sku=806436\\n2026-11-30 08:23:54.206 INFO  1 --- [http-nio-exec-9] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 23ms sku=134729\\n2026-11-30 08:23:54.372 INFO  1 --- [http-nio-exec-28] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 8ms sku=133745\\n2026-11-30 08:23:54.530 INFO  1 --- [http-nio-exec-8] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=885292\\n2026-11-30 08:23:54.780 INFO  1 --- [http-nio-exec-39] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 42ms sku=458511\\n2026-11-30 08:23:54.900 DEBUG 1 --- [http-nio-mgmt-2] c.e.stock.api.RequestLog                 : GET /ready 200 1ms (kube-probe/1.31)\\n2026-11-30 08:23:54.915 INFO  1 --- [http-nio-exec-37] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 41ms sku=564907\\n2026-11-30 08:23:55.043 INFO  1 --- [http-nio-exec-10] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 50ms sku=202663\\n2026-11-30 08:23:55.177 INFO  1 --- [http-nio-exec-33] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 41ms sku=663258\\n2026-11-30 08:23:55.347 INFO  1 --- [http-nio-exec-9] c.e.stock.api.RequestLog                 : POST /v1/reservations 201 30ms sku=839097\\n2026-11-30 08:23:55.400 DEBUG 1 --- [    reconcile-1] c.e.stock.reserve.Reconciler             : reconcile: batch 1 holds lock reservation-batch-0001, acquiring inventory-partition-17\\n2026-11-30 08:23:55.500 DEBUG 1 --- [reserve-worker-3] c.e.stock.reserve.ReservationWorker      : reservation r-77213904 holds inventory-partition-17, acquiring reservation-batch-0001\\n2026-11-30 08:23:57.000 WARN  1 --- [http-nio-exec-23] c.e.stock.reserve.LockWatch              : waited 2s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:23:58.200 WARN  1 --- [http-nio-mgmt-1] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:23:58.900 WARN  1 --- [http-nio-exec-29] c.e.stock.reserve.LockWatch              : waited 4s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:00.800 WARN  1 --- [http-nio-exec-17] c.e.stock.reserve.LockWatch              : waited 6s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:02.700 WARN  1 --- [http-nio-exec-39] c.e.stock.reserve.LockWatch              : waited 8s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:04.600 WARN  1 --- [http-nio-exec-4] c.e.stock.reserve.LockWatch              : waited 10s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:06.500 WARN  1 --- [http-nio-exec-15] c.e.stock.reserve.LockWatch              : waited 12s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:07.400 WARN  1 --- [http-nio-mgmt-3] c.e.stock.health.HealthController        : GET /healthz: inventory-partition-17 read lock not acquired in 2000ms\\n2026-11-30 08:24:08.400 WARN  1 --- [http-nio-exec-2] c.e.stock.reserve.LockWatch              : waited 14s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:10.000 WARN  1 --- [http-nio-mgmt-4] c.e.stock.health.HealthController        : GET /ready: 37 request threads blocked, reporting not ready\\n2026-11-30 08:24:10.300 WARN  1 --- [http-nio-exec-12] c.e.stock.reserve.LockWatch              : waited 16s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:12.200 WARN  1 --- [http-nio-exec-17] c.e.stock.reserve.LockWatch              : waited 18s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:14.100 WARN  1 --- [http-nio-exec-20] c.e.stock.reserve.LockWatch              : waited 20s for inventory-partition-17 (holder reserve-worker-3)\\n2026-11-30 08:24:16.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM; shutting down\\n2026-11-30 08:24:16.200 WARN  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : 39 threads still BLOCKED at shutdown: reconcile-1, reserve-worker-3, http-nio-exec-[1..37]\\n2026-11-30 08:24:16.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 9417,
+        "classification": "sensitive"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "rollout_history",
+      "description": "The Deployment's rollout progress, conditions, GitOps ownership markers, each ReplicaSet revision with its images and resource limits, and what the current revision changed from the one before it: in what its pods run, or only in their labels and annotations."
+    },
+    {
+      "name": "pod_states",
+      "description": "Each pod of the Deployment: its revision, readiness, and each container's state and last termination (where OOMKilled shows)."
+    },
+    {
+      "name": "target_events",
+      "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
+    },
+    {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
+      "name": "container_logs_tail",
+      "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
+      "params": [
+        "pod",
+        "container",
+        "previous"
+      ]
+    },
+    {
+      "name": "revision_health",
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+    }
+  ],
+  "predicates": [
+    {
+      "name": "failure_onset_after_rollout",
+      "version": "3",
+      "value": "true",
+      "reason": "all 12 failures follow revision 21 at 2026-11-24T10:00:00Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_healthy",
+      "version": "3",
+      "value": "unknown",
+      "reason": "revision 20 has no pods left, and the metrics history has none of them",
+      "evidence_ids": [
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "rollout_changed_the_app",
+      "version": "1",
+      "value": "true",
+      "reason": "revision 21 changed what its pods run (the image of container app changed from example/stock-service:6.3.5 to example/stock-service:6.4.0)",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "failures_came_with_rollout",
+      "version": "2",
+      "value": "unknown",
+      "reason": "revision 20 has no pods left, and the metrics history has none of them",
+      "evidence_ids": [
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "oom_killed_new_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "gitops_managed",
+      "version": "1",
+      "value": "false",
+      "reason": "no GitOps markers or managers",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "config_changed_before_failure",
+      "version": "2",
+      "value": "false",
+      "reason": "no referenced ConfigMap changed between the rollout and the first failure",
+      "evidence_ids": [
+        "ev-referenced_config",
+        "ev-rollout_history",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "stock-service-5f8d6c9b7-c8n4w of revision 21 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "oom_killed_current_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "memory_data_available",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "memory_at_limit_before_kill",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "oom_after_long_run",
+      "version": "1",
+      "value": "false",
+      "reason": "no container of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "evicted_for_node_memory",
+      "version": "2",
+      "value": "false",
+      "reason": "no pod was evicted for its node's memory",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_kills",
+      "version": "4",
+      "value": "true",
+      "reason": "Pod/stock-service-5f8d6c9b7-t5m9x: Container app failed liveness probe, will be restarted, 8 times",
+      "evidence_ids": [
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "probe_timeouts",
+      "version": "4",
+      "value": "false",
+      "reason": "a probe failed other than by running out of time: Pod/stock-service-5f8d6c9b7-t5m9x: Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "killed_during_startup",
+      "version": "4",
+      "value": "true",
+      "reason": "stock-service-5f8d6c9b7-c8n4w/app ran 35s before it was stopped, as soon as its liveness probe could fail it: it never passed the probe",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "crashed_on_its_own",
+      "version": "1",
+      "value": "false",
+      "reason": "no container ended with an error or ran out of memory; any that ended were stopped",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    }
+  ],
+  "policy": {
+    "fix": {
+      "capability": "deployment.set-probes",
+      "params": {
+        "container": "app",
+        "liveness": {
+          "initialDelaySeconds": 60
+        }
+      }
+    },
+    "outcome": "require_approval",
+    "reason": "Policy rule probe-change-needs-approval of the probe-restart-storm profile requires a person's approval."
+  },
+  "unproposed": "The checks support a probe change (the kubelet restarts a container because its liveness or startup probe fails)."
+}

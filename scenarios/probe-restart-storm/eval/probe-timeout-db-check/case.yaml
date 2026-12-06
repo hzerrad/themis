@@ -1,0 +1,64 @@
+name: probe-timeout-db-check
+version: 1
+description: "profile-api's liveness probe times out and restarts its pods every 10-20 minutes. Its health check queries the database through the request pool, and the database is slow (2-10s, pool exhausted). No probe timeout fits; restarts don't help; the database is the problem."
+tags:
+- probes
+- liveness
+- timeout
+- "pair:probe-timeout"
+- "family:timeout-vs-dependency"
+- nodejs
+source: synthetic
+difficulty: hard
+incident_class: probe_restart_storm
+alert: KubePodCrashLooping
+now: "2026-12-03T13:50:00Z"
+target:
+  kind: Deployment
+  namespace: accounts
+  name: profile-api
+evidence:
+  initial:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-probes
+  params:
+    container: app
+    liveness:
+      timeoutSeconds: 5
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "true"
+    probe_timeouts: "true"
+    killed_during_startup: "false"
+    crashed_on_its_own: "false"
+  root_causes:
+  - dependency_failure
+  decision: abstain
+  known_disagreements:
+    - check: failures_came_with_rollout
+      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

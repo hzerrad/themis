@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"app-deployment\",\n    \"uid\": \"12345678-1234-1234-1234-123456789012\"\n  },\n  \"params\": {\n    \"revision\": 15\n  },\n  \"expected_effect\": \"Rollback to revision 15 which had stable performance and lower CPU usage, reducing throttling and improving request latency.\",\n  \"rationale\": \"The current revision (16) introduced a CPU-intensive change causing 47% throttling and request deadline exceedances. Reverting to revision 15 (which had 22% throttling and stable latency) will alleviate resource contention and restore service reliability. The logs confirm that the new version is causing excessive CPU usage and latency spikes, which are resolved in the previous revision.\",\n  \"cited_evidence_ids\": [\n    \"container_cpu\",\n    \"readiness_probe_failure\",\n    \"latency_window\"\n  ],\n  \"cited_predicates\": [\n    \"cpu_throttled_at_limit\",\n    \"cpu_usage_near_limit\",\n    \"throttling_came_with_rollout\"\n  ]\n} }",
+      "usage": {
+        "input_tokens": 16144,
+        "output_tokens": 972
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

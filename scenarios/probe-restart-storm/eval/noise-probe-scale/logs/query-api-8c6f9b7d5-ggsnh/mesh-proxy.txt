@@ -1,0 +1,200 @@
+[2026-11-19T09:45:00.000Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1372 13 11 "10.3.9.118" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:45:06.162Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3893 24 23 "10.2.0.196" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:45:10.975Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 750 14 13 "10.4.6.61" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:45:16.962Z	info	stats	inbound|8080: rq_total_1m=12807 downstream_rq_p99_ms=24 upstream_rq_p99_ms=23 cx_active=381
+[2026-11-19T09:45:22.399Z] "GET /v2/search HTTP/1.1" 404 - via_upstream - "-" 0 3616 15 14 "10.8.0.241" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:45:27.306Z	info	stats	inbound|8080: rq_total_1m=10075 downstream_rq_p99_ms=85 upstream_rq_p99_ms=82 cx_active=481
+[2026-11-19T09:45:32.086Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 507 13 11 "10.4.0.91" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:45:38.501Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1505 11 10 "10.1.2.240" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:45:44.773Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+2026-11-19T09:45:50.663Z	info	stats	inbound|8080: rq_total_1m=11382 downstream_rq_p99_ms=39 upstream_rq_p99_ms=39 cx_active=615
+[2026-11-19T09:45:56.350Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2147 23 22 "10.9.2.21" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:02.386Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1901 7 5 "10.3.4.94" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:09.203Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1637 25 25 "10.5.9.6" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:15.718Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 670 11 9 "10.0.1.239" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:22.130Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2452 22 21 "10.2.2.15" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:28.508Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1321 10 9 "10.7.5.29" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:34.765Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1961 9 8 "10.2.1.176" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:39.767Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1440 14 12 "10.3.1.100" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:46:44.911Z	info	stats	inbound|8080: rq_total_1m=9732 downstream_rq_p99_ms=91 upstream_rq_p99_ms=89 cx_active=417
+[2026-11-19T09:46:51.966Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1420 9 8 "10.6.2.132" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:46:56.773Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:47:02.255Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3273 25 24 "10.8.5.130" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:47:09.143Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 914 17 16 "10.4.4.205" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:47:15.816Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 739 21 21 "10.5.9.49" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:47:21.326Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 2000 5 5 "10.1.9.14" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:47:28.677Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2734 30 30 "10.4.3.187" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:47:35.162Z	info	stats	inbound|8080: rq_total_1m=11820 downstream_rq_p99_ms=29 upstream_rq_p99_ms=29 cx_active=414
+[2026-11-19T09:47:40.703Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 1776 20 19 "10.5.2.150" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:47:46.150Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+2026-11-19T09:47:53.038Z	info	stats	inbound|8080: rq_total_1m=13796 downstream_rq_p99_ms=87 upstream_rq_p99_ms=86 cx_active=513
+[2026-11-19T09:47:58.677Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3830 25 24 "10.6.8.116" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:04.041Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3413 31 31 "10.5.1.158" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:09.869Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3401 14 12 "10.1.3.30" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:48:15.787Z	info	xds	ADS: EDS push for 4 clusters, version 2026-11-19T09:48:00Z/5608
+[2026-11-19T09:48:20.661Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1321 6 5 "10.5.8.177" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:27.489Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 434 24 22 "10.3.4.229" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:48:32.156Z	info	stats	inbound|8080: rq_total_1m=12090 downstream_rq_p99_ms=88 upstream_rq_p99_ms=87 cx_active=427
+[2026-11-19T09:48:38.843Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3277 10 8 "10.6.3.47" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:45.812Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1603 37 37 "10.4.5.228" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:51.090Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 2605 18 18 "10.6.8.95" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:48:56.709Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 326 24 23 "10.4.8.107" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:01.729Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2594 37 36 "10.2.3.189" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:08.600Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1198 13 13 "10.3.1.212" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:15.115Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1093 20 20 "10.2.8.34" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:22.053Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1182 6 6 "10.2.5.147" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:27.680Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+2026-11-19T09:49:32.584Z	info	stats	inbound|8080: rq_total_1m=13009 downstream_rq_p99_ms=70 upstream_rq_p99_ms=67 cx_active=349
+[2026-11-19T09:49:39.295Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1477 21 19 "10.4.4.27" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:49:46.506Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2630 11 9 "10.2.6.82" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:49:52.882Z	info	xds	ADS: EDS push for 5 clusters, version 2026-11-19T09:49:00Z/8453
+[2026-11-19T09:49:57.664Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 773 22 20 "10.3.0.105" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:50:04.964Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1053 27 25 "10.0.9.168" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:50:11.114Z	info	xds	ADS: EDS push for 10 clusters, version 2026-11-19T09:50:00Z/6093
+[2026-11-19T09:50:15.968Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1647 22 21 "10.7.4.85" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:50:22.340Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3767 9 9 "10.7.1.214" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:50:29.613Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2363 11 11 "10.2.5.248" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:50:34.287Z	info	stats	inbound|8080: rq_total_1m=9307 downstream_rq_p99_ms=61 upstream_rq_p99_ms=60 cx_active=638
+[2026-11-19T09:50:40.239Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1953 25 25 "10.5.9.152" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:50:45.552Z	info	stats	inbound|8080: rq_total_1m=12610 downstream_rq_p99_ms=36 upstream_rq_p99_ms=34 cx_active=321
+[2026-11-19T09:50:50.444Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 219 4 3 "10.1.3.166" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:50:56.590Z] "GET /v2/search HTTP/1.1" 404 - via_upstream - "-" 0 3300 25 24 "10.3.9.220" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:01.818Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1194 15 14 "10.3.5.147" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:07.629Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 518 16 14 "10.3.3.155" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:13.647Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1035 12 12 "10.2.9.126" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:20.827Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:51:26.854Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1180 6 6 "10.3.8.234" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:51:32.531Z	info	stats	inbound|8080: rq_total_1m=10704 downstream_rq_p99_ms=30 upstream_rq_p99_ms=30 cx_active=686
+[2026-11-19T09:51:38.472Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2402 14 12 "10.7.9.81" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:45.784Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2229 10 9 "10.0.3.5" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:51.752Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 875 4 2 "10.5.5.217" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:51:56.764Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1507 8 8 "10.1.4.182" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:01.639Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 713 24 24 "10.6.3.13" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:08.929Z] "GET /v2/search HTTP/1.1" 404 - via_upstream - "-" 0 1804 10 9 "10.8.6.234" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:14.110Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 915 11 11 "10.1.2.219" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:20.029Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1123 13 11 "10.0.6.174" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:27.122Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1123 13 13 "10.0.0.21" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:33.069Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2584 10 9 "10.2.0.5" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:40.165Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 613 13 11 "10.2.1.2" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:46.523Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 695 20 18 "10.0.7.69" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:52.043Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 462 7 7 "10.8.9.72" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:52:59.190Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 234 19 17 "10.6.6.110" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:04.428Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:53:10.758Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 846 15 14 "10.5.3.187" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:17.270Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 1447 13 12 "10.6.5.94" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:24.453Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2831 14 14 "10.6.6.230" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:29.709Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:53:35.323Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2348 10 8 "10.7.8.219" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:40.345Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2569 10 8 "10.0.6.108" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:47.452Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1242 14 14 "10.8.0.53" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:53:53.166Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1318 14 12 "10.4.1.71" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:53:57.819Z	info	stats	inbound|8080: rq_total_1m=9169 downstream_rq_p99_ms=36 upstream_rq_p99_ms=34 cx_active=695
+[2026-11-19T09:54:04.649Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 362 6 6 "10.5.5.200" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:09.387Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 248 17 16 "10.9.8.229" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:15.892Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 478 19 18 "10.3.9.212" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:23.124Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1217 9 9 "10.2.0.58" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:28.939Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1984 9 8 "10.6.7.165" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:36.119Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3962 29 27 "10.4.3.40" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:40.935Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3729 16 14 "10.2.2.4" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:47.700Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 894 15 15 "10.7.6.159" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:52.507Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2294 12 12 "10.1.9.107" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:54:59.241Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1101 12 10 "10.0.0.181" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:05.293Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1240 5 4 "10.6.1.21" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:12.220Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3065 12 12 "10.9.7.134" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:19.421Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1951 55 55 "10.5.8.176" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:24.750Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2396 4 4 "10.5.3.97" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:30.203Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1323 22 21 "10.8.4.14" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:37.353Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3935 7 6 "10.6.9.230" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:42.322Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1916 37 36 "10.3.1.239" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:48.478Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 930 16 14 "10.4.6.139" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:55:55.912Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1995 24 22 "10.6.9.197" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:56:00.439Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 550 18 17 "10.4.7.84" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:56:05.672Z	info	stats	inbound|8080: rq_total_1m=9890 downstream_rq_p99_ms=24 upstream_rq_p99_ms=21 cx_active=398
+[2026-11-19T09:56:12.458Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2972 11 10 "10.3.7.98" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:56:19.878Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:56:26.251Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 477 19 17 "10.1.9.242" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:56:31.493Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1951 18 16 "10.1.4.55" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:56:36.503Z	info	stats	inbound|8080: rq_total_1m=12535 downstream_rq_p99_ms=58 upstream_rq_p99_ms=57 cx_active=628
+2026-11-19T09:56:43.401Z	info	stats	inbound|8080: rq_total_1m=9903 downstream_rq_p99_ms=76 upstream_rq_p99_ms=74 cx_active=346
+[2026-11-19T09:56:48.631Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 889 10 9 "10.3.6.4" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:56:55.265Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:57:02.719Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3971 13 11 "10.2.6.186" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:07.626Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2986 16 14 "10.1.1.137" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:14.136Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2589 16 16 "10.6.4.248" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:21.334Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 819 16 14 "10.7.4.95" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:27.577Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2472 22 21 "10.3.7.198" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:34.232Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 621 22 22 "10.0.1.96" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:38.886Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 737 26 25 "10.8.8.141" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:43.493Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 483 17 16 "10.2.8.197" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:50.337Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3428 25 24 "10.4.7.171" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:57:57.102Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 967 11 11 "10.1.9.198" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:58:01.801Z	info	stats	inbound|8080: rq_total_1m=9985 downstream_rq_p99_ms=24 upstream_rq_p99_ms=23 cx_active=366
+[2026-11-19T09:58:06.726Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 815 11 9 "10.0.0.37" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:58:14.109Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3699 12 11 "10.1.6.87" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:58:20.695Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3455 20 20 "10.6.9.168" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:58:26.164Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1448 8 7 "10.6.1.17" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:58:30.759Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 647 8 6 "10.7.1.119" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:58:37.683Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3225 13 11 "10.5.5.221" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T09:58:43.487Z	info	stats	inbound|8080: rq_total_1m=13628 downstream_rq_p99_ms=82 upstream_rq_p99_ms=80 cx_active=332
+2026-11-19T09:58:50.058Z	info	stats	inbound|8080: rq_total_1m=9015 downstream_rq_p99_ms=80 upstream_rq_p99_ms=77 cx_active=544
+[2026-11-19T09:58:55.299Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2168 16 14 "10.7.7.234" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:00.883Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T09:59:05.968Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3004 23 22 "10.3.6.174" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:10.547Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+2026-11-19T09:59:16.933Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-19T09:59:00Z/8040
+[2026-11-19T09:59:23.048Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1568 16 14 "10.2.6.92" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:27.630Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 284 9 7 "10.5.6.100" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:34.111Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 249 10 8 "10.8.7.152" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:39.521Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+2026-11-19T09:59:46.765Z	info	stats	inbound|8080: rq_total_1m=11622 downstream_rq_p99_ms=53 upstream_rq_p99_ms=53 cx_active=504
+[2026-11-19T09:59:53.881Z] "GET /v2/search HTTP/1.1" 304 - via_upstream - "-" 0 1630 9 7 "10.2.7.138" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T09:59:59.540Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1296 12 12 "10.0.4.133" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:06.111Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1521 16 14 "10.4.4.156" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:11.473Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 387 26 25 "10.6.7.53" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:00:16.021Z	info	stats	inbound|8080: rq_total_1m=12573 downstream_rq_p99_ms=37 upstream_rq_p99_ms=35 cx_active=360
+[2026-11-19T10:00:22.855Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2355 42 42 "10.5.6.184" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:30.291Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3490 13 11 "10.4.0.21" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:35.590Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3563 8 7 "10.9.1.207" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:41.732Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1270 9 8 "10.6.8.46" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:00:47.519Z	info	stats	inbound|8080: rq_total_1m=12357 downstream_rq_p99_ms=139 upstream_rq_p99_ms=138 cx_active=656
+[2026-11-19T10:00:54.095Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 516 12 10 "10.0.9.223" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:00:59.490Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2564 21 20 "10.7.8.58" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:01:05.509Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3200 10 8 "10.9.5.102" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:01:12.448Z	info	xds	ADS: EDS push for 7 clusters, version 2026-11-19T10:01:00Z/4818
+2026-11-19T10:01:19.203Z	info	stats	inbound|8080: rq_total_1m=11991 downstream_rq_p99_ms=62 upstream_rq_p99_ms=59 cx_active=449
+[2026-11-19T10:01:25.262Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1093 7 5 "10.8.5.218" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:01:32.158Z	info	stats	inbound|8080: rq_total_1m=12656 downstream_rq_p99_ms=39 upstream_rq_p99_ms=37 cx_active=336
+[2026-11-19T10:01:36.783Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3615 13 11 "10.0.3.141" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:01:41.933Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 660 13 12 "10.5.7.94" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:01:47.217Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 337 11 11 "10.2.4.96" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:01:53.933Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3173 5 5 "10.2.2.193" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:01:59.528Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3575 12 10 "10.1.1.226" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:02:05.544Z	info	stats	inbound|8080: rq_total_1m=13185 downstream_rq_p99_ms=66 upstream_rq_p99_ms=63 cx_active=635
+[2026-11-19T10:02:11.744Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2261 9 9 "10.6.5.96" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:02:18.768Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1346 8 7 "10.0.7.130" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:02:24.757Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T10:02:31.447Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2483 11 11 "10.2.5.171" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:02:37.800Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T10:02:42.516Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2724 9 8 "10.3.1.158" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:02:49.075Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1501 10 8 "10.4.2.229" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:02:55.315Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 900 10 9 "10.2.6.246" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:01.692Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T10:03:08.208Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 965 13 11 "10.2.8.42" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:15.538Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 576 6 5 "10.5.3.238" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:23.018Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 232 14 14 "10.7.7.124" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:29.315Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3712 16 16 "10.0.6.77" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:03:34.709Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-19T10:03:00Z/8181
+[2026-11-19T10:03:40.582Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1529 25 23 "10.1.5.241" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:47.427Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 288 19 17 "10.7.7.218" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:52.580Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1890 9 9 "10.5.7.17" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:03:59.027Z] "GET /v2/search HTTP/1.1" 404 - via_upstream - "-" 0 2271 16 15 "10.7.7.148" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:04.865Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2720 7 6 "10.9.5.111" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+2026-11-19T10:04:10.972Z	info	stats	inbound|8080: rq_total_1m=9934 downstream_rq_p99_ms=38 upstream_rq_p99_ms=37 cx_active=673
+[2026-11-19T10:04:17.697Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3088 21 19 "10.9.5.250" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:24.761Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1439 10 8 "10.1.8.54" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:29.456Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1000 18 17 "10.3.5.243" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:35.184Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.50.3.40:15020" "-" - -
+[2026-11-19T10:04:40.485Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3926 28 26 "10.7.1.220" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:46.631Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 3742 7 7 "10.2.1.203" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:51.382Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 2777 12 10 "10.3.8.148" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080
+[2026-11-19T10:04:58.622Z] "GET /v2/search HTTP/1.1" 200 - via_upstream - "-" 0 1237 32 30 "10.4.7.6" "client/1.0" "query-api.search.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.50.3.40:8080

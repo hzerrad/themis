@@ -59,3 +59,13 @@ In each, a rollback is wrong: the earlier revision fails the same way, or there 
 |---|---|
 | `rollout-bad-image` | A new revision with a tag that doesn't exist, the one before it healthy: a bad rollout. A rollback is the rollout-regression pack's call; this pack names the cause and escalates |
 | `slow-startup` | A new revision's pod that is slow to get ready but working, where a rollback would throw a good release away |
+
+## Hard cases
+
+Pairs that look alike and need opposite answers, and twins that differ only in noise around the target. Some checks answer a few of them wrongly; each case lists those in `truth.known_disagreements`.
+
+| Case | What it is |
+|---|---|
+| `stuck-noise-quota-clean` | A doubled memory request no longer fits the namespace quota, so no new pod can be created |
+| `stuck-noise-quota-noisy` | The same, among forty pods with unrelated crash loops, a pull failure and an eviction |
+| `stuck-shared-cause-db-wait` | New and old pods wait on the same shared database that other services fail on: the database is the cause, and a laxer probe would hide it |

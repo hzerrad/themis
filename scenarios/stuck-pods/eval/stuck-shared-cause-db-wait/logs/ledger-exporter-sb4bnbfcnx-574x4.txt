@@ -1,0 +1,450 @@
+2026-12-03T09:20:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:00.412Z INFO  exported ledger metrics series=412 took=122ms
+2026-12-03T09:20:07.745Z INFO  exported ledger metrics series=412 took=126ms
+2026-12-03T09:20:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:17.395Z INFO  exported ledger metrics series=412 took=224ms
+2026-12-03T09:20:19.973Z INFO  exported ledger metrics series=412 took=235ms
+2026-12-03T09:20:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:20.352Z INFO  exported ledger metrics series=412 took=276ms
+2026-12-03T09:20:22.096Z INFO  exported ledger metrics series=412 took=247ms
+2026-12-03T09:20:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:20:54.314Z INFO  exported ledger metrics series=412 took=202ms
+2026-12-03T09:21:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:02.971Z INFO  exported ledger metrics series=412 took=92ms
+2026-12-03T09:21:08.411Z INFO  exported ledger metrics series=412 took=201ms
+2026-12-03T09:21:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:10.221Z INFO  exported ledger metrics series=412 took=112ms
+2026-12-03T09:21:13.142Z INFO  exported ledger metrics series=412 took=285ms
+2026-12-03T09:21:14.726Z INFO  exported ledger metrics series=412 took=167ms
+2026-12-03T09:21:16.234Z INFO  exported ledger metrics series=412 took=260ms
+2026-12-03T09:21:19.468Z INFO  exported ledger metrics series=412 took=173ms
+2026-12-03T09:21:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:27.051Z INFO  exported ledger metrics series=412 took=128ms
+2026-12-03T09:21:27.818Z INFO  exported ledger metrics series=412 took=155ms
+2026-12-03T09:21:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:30.601Z INFO  exported ledger metrics series=412 took=80ms
+2026-12-03T09:21:31.730Z INFO  exported ledger metrics series=412 took=141ms
+2026-12-03T09:21:38.266Z INFO  exported ledger metrics series=412 took=284ms
+2026-12-03T09:21:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:48.103Z INFO  exported ledger metrics series=412 took=213ms
+2026-12-03T09:21:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:21:50.069Z INFO  exported ledger metrics series=412 took=110ms
+2026-12-03T09:21:50.897Z INFO  exported ledger metrics series=412 took=233ms
+2026-12-03T09:21:53.691Z INFO  exported ledger metrics series=412 took=282ms
+2026-12-03T09:21:55.932Z INFO  exported ledger metrics series=412 took=222ms
+2026-12-03T09:22:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:01.363Z INFO  exported ledger metrics series=412 took=80ms
+2026-12-03T09:22:06.838Z INFO  exported ledger metrics series=412 took=219ms
+2026-12-03T09:22:08.030Z INFO  exported ledger metrics series=412 took=107ms
+2026-12-03T09:22:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:13.040Z INFO  exported ledger metrics series=412 took=300ms
+2026-12-03T09:22:16.017Z INFO  exported ledger metrics series=412 took=290ms
+2026-12-03T09:22:16.231Z INFO  exported ledger metrics series=412 took=271ms
+2026-12-03T09:22:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:22.283Z INFO  exported ledger metrics series=412 took=295ms
+2026-12-03T09:22:23.474Z INFO  exported ledger metrics series=412 took=173ms
+2026-12-03T09:22:29.070Z INFO  exported ledger metrics series=412 took=160ms
+2026-12-03T09:22:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:30.167Z INFO  exported ledger metrics series=412 took=176ms
+2026-12-03T09:22:32.446Z INFO  exported ledger metrics series=412 took=291ms
+2026-12-03T09:22:36.483Z INFO  exported ledger metrics series=412 took=87ms
+2026-12-03T09:22:36.710Z INFO  exported ledger metrics series=412 took=212ms
+2026-12-03T09:22:39.048Z INFO  exported ledger metrics series=412 took=132ms
+2026-12-03T09:22:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:40.424Z INFO  exported ledger metrics series=412 took=160ms
+2026-12-03T09:22:48.369Z INFO  exported ledger metrics series=412 took=173ms
+2026-12-03T09:22:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:22:51.098Z INFO  exported ledger metrics series=412 took=201ms
+2026-12-03T09:22:51.167Z INFO  exported ledger metrics series=412 took=113ms
+2026-12-03T09:22:53.692Z INFO  exported ledger metrics series=412 took=169ms
+2026-12-03T09:22:54.240Z INFO  exported ledger metrics series=412 took=203ms
+2026-12-03T09:22:54.741Z INFO  exported ledger metrics series=412 took=173ms
+2026-12-03T09:22:54.816Z INFO  exported ledger metrics series=412 took=182ms
+2026-12-03T09:22:57.482Z INFO  exported ledger metrics series=412 took=211ms
+2026-12-03T09:23:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:11.677Z INFO  exported ledger metrics series=412 took=117ms
+2026-12-03T09:23:14.753Z INFO  exported ledger metrics series=412 took=107ms
+2026-12-03T09:23:17.548Z INFO  exported ledger metrics series=412 took=103ms
+2026-12-03T09:23:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:22.947Z INFO  exported ledger metrics series=412 took=230ms
+2026-12-03T09:23:27.126Z INFO  exported ledger metrics series=412 took=220ms
+2026-12-03T09:23:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:31.697Z INFO  exported ledger metrics series=412 took=222ms
+2026-12-03T09:23:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:49.577Z INFO  exported ledger metrics series=412 took=237ms
+2026-12-03T09:23:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:23:52.139Z INFO  exported ledger metrics series=412 took=159ms
+2026-12-03T09:24:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:18.384Z INFO  exported ledger metrics series=412 took=203ms
+2026-12-03T09:24:19.955Z INFO  exported ledger metrics series=412 took=113ms
+2026-12-03T09:24:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:24.431Z INFO  exported ledger metrics series=412 took=135ms
+2026-12-03T09:24:27.038Z INFO  exported ledger metrics series=412 took=188ms
+2026-12-03T09:24:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:30.728Z INFO  exported ledger metrics series=412 took=203ms
+2026-12-03T09:24:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:46.599Z INFO  exported ledger metrics series=412 took=120ms
+2026-12-03T09:24:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:24:50.785Z INFO  exported ledger metrics series=412 took=167ms
+2026-12-03T09:24:58.753Z INFO  exported ledger metrics series=412 took=135ms
+2026-12-03T09:25:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:10.840Z INFO  exported ledger metrics series=412 took=270ms
+2026-12-03T09:25:19.084Z INFO  exported ledger metrics series=412 took=288ms
+2026-12-03T09:25:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:24.071Z INFO  exported ledger metrics series=412 took=223ms
+2026-12-03T09:25:24.221Z INFO  exported ledger metrics series=412 took=126ms
+2026-12-03T09:25:24.326Z INFO  exported ledger metrics series=412 took=165ms
+2026-12-03T09:25:27.567Z INFO  exported ledger metrics series=412 took=116ms
+2026-12-03T09:25:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:35.055Z INFO  exported ledger metrics series=412 took=106ms
+2026-12-03T09:25:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:41.491Z INFO  exported ledger metrics series=412 took=117ms
+2026-12-03T09:25:45.986Z INFO  exported ledger metrics series=412 took=198ms
+2026-12-03T09:25:46.834Z INFO  exported ledger metrics series=412 took=183ms
+2026-12-03T09:25:47.505Z INFO  exported ledger metrics series=412 took=232ms
+2026-12-03T09:25:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:25:56.184Z INFO  exported ledger metrics series=412 took=177ms
+2026-12-03T09:26:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:07.492Z INFO  exported ledger metrics series=412 took=157ms
+2026-12-03T09:26:10.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:20.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:30.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:34.929Z INFO  exported ledger metrics series=412 took=163ms
+2026-12-03T09:26:35.494Z INFO  exported ledger metrics series=412 took=117ms
+2026-12-03T09:26:40.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:45.193Z INFO  exported ledger metrics series=412 took=247ms
+2026-12-03T09:26:50.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:26:51.008Z INFO  exported ledger metrics series=412 took=174ms
+2026-12-03T09:26:52.603Z INFO  exported ledger metrics series=412 took=274ms
+2026-12-03T09:26:59.393Z INFO  exported ledger metrics series=412 took=267ms
+2026-12-03T09:27:00.000Z DEBUG GET /readyz 200 kube-probe/1.31
+2026-12-03T09:27:03.826Z INFO  exported ledger metrics series=412 took=245ms
+2026-12-03T09:27:04.939Z INFO  exported ledger metrics series=412 took=226ms
+2026-12-03T09:27:06.228Z INFO  exported ledger metrics series=412 took=295ms
+2026-12-03T09:27:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:27:12.187Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:14.067Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:18.462Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:27:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:27:32.691Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:37.948Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:39.469Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:27:43.495Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:27:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:27:59.233Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:00.545Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:01.175Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:08.927Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:11.830Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:12.719Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:17.175Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:21.710Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:26.802Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:38.223Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:39.404Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:44.364Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:47.828Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:48.566Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:28:53.176Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:54.454Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:54.863Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:57.857Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:28:59.618Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:03.881Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:11.652Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:14.510Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:15.906Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:17.259Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:18.382Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:21.946Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:24.697Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:27.350Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:46.422Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:29:52.788Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:56.207Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:29:57.960Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:01.020Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:07.757Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:09.911Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:10.263Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:12.375Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:25.159Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:31.178Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:40.337Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:45.068Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:30:50.016Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:55.381Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:56.115Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:57.164Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:30:58.009Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:00.166Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:00.703Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:17.228Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:24.468Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:25.025Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:25.806Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:47.564Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:31:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:31:58.325Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:01.360Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:10.415Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:15.759Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:15.762Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:22.543Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:26.557Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:27.032Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:27.142Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:32.479Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:46.931Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:47.484Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:49.373Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:49.910Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:32:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:32:58.777Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:06.055Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:08.854Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:11.583Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:15.343Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:24.845Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:26.856Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:27.419Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:29.611Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:42.690Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:43.073Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:33:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:33:59.020Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:00.877Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:00.909Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:02.462Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:14.928Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:19.670Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:30.623Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:39.130Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:41.322Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:44.505Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:48.437Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:34:51.705Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:55.541Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:34:55.645Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:22.213Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:24.186Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:24.409Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:28.918Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:40.948Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:46.745Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:35:54.138Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:55.552Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:35:59.183Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:05.678Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:09.167Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:19.541Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:25.269Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:25.468Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:27.708Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:28.595Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:28.969Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:29.155Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:31.053Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:34.545Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:35.222Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:42.856Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:36:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:36:53.721Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:00.432Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:01.792Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:08.582Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:10.518Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:19.568Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:19.822Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:31.470Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:32.487Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:34.186Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:34.541Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:37.355Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:40.354Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:45.271Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:46.793Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:37:58.712Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:59.480Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:37:59.893Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:03.146Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:05.368Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:06.504Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:14.777Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:15.471Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:22.238Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:23.980Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:28.505Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:33.924Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:39.279Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:38:52.289Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:38:55.614Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:20.749Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:40.396Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:42.459Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:42.686Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:43.020Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:49.015Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:49.683Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:39:52.954Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:54.609Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:39:54.927Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:08.051Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:14.522Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:25.064Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:26.649Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:32.006Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:41.264Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:45.943Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:40:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:40:51.659Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:01.595Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:01.779Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:04.765Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:23.428Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:24.832Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:41:57.782Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:41:59.767Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:01.796Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:09.757Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:15.358Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:19.869Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:34.053Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:34.150Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:44.214Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:46.949Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:42:53.335Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:55.134Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:55.896Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:42:57.728Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:13.160Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:13.327Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:20.808Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:23.010Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:24.382Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:33.096Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:33.768Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:42.320Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:48.687Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:49.460Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:43:51.082Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:43:53.696Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:00.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:07.905Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:10.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:18.815Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:20.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:23.071Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:24.274Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:26.580Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:26.675Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:30.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:31.328Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:40.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:40.676Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:43.086Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:44.522Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:44.881Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:45.498Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:48.859Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:50.000Z DEBUG GET /readyz 503 kube-probe/1.31
+2026-12-03T09:44:50.688Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)
+2026-12-03T09:44:56.481Z ERROR export failed: failed to connect to `host=ledger-pg-primary.ledger.svc user=exporter database=ledger`: dial error (dial tcp 10.40.9.21:5432: connect: connection refused)

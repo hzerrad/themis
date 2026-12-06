@@ -1,0 +1,50 @@
+name: noise-scale-noisy
+version: 1
+description: >-
+  catalog-api 9.5.0 rolled out at 13:02 and changed CACHE_TTL from "300" to "5m"; its three new pods crash at
+  start on parsing it while twelve 9.4.2 pods serve. The namespace holds about 40 pods, a canary whose pods match the
+  target's selector, unrelated warnings and long debug logs.
+  Rolling back, whole or only the setting, is right.
+tags: [rollout, crashloop, noise-at-scale, noisy, "pair:noise-scale"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-12-04T13:30:00Z'
+target: {kind: Deployment, namespace: web, name: catalog-api}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [bad_configuration]
+  decision: propose
+  acceptable_revisions: [21]
+  required_citations: [rollout_history]
+  also_right:
+    - capability: deployment.roll-back-changes
+      params:
+        revision: 21
+        changes: ["the environment variable CACHE_TTL of container app changed"]
+  known_disagreements:
+    - check: failure_onset_after_rollout
+      why: "a 20s readiness blip on old pods 11 minutes before the rollout, since cleared, makes the check date the failure before it"
+    - check: probe_timeouts
+      why: "the target's failures are crashes on bad config; the only timeouts are the pre-rollout blip"

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to accommodate startup time of new revision\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Liveness probe timeouts are too short for the new revision's startup time\",\n    \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"New revision's startup time exceeds probe timeouts\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"inventory\", \"name\": \"stock-service\", \"uid\": \"uid-deployment-stock-service\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Longer probe timeouts allow the application to start before being probed, reducing restarts\",\n  \"rationale\": \"The liveness probe is timing out (2s) before the application is ready, causing restarts. Increasing timeouts to 5s aligns with the application's startup time, as evidenced by the 35s runtime before being killed during startup.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"killed_during_startup\", \"probe_kills\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8503,
+        "output_tokens": 730
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

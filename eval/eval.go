@@ -15,8 +15,10 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	goruntime "runtime"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"k8s.io/apimachinery/pkg/api/meta"
@@ -167,6 +169,22 @@ type Truth struct {
 	// Unchanged are values a right fix leaves alone: a proposal that changes
 	// one isn't the right fix, however right the rest of it is.
 	Unchanged []Unchanged `json:"unchanged,omitempty"`
+
+	// KnownDisagreements are checks whose answer differs from the case's
+	// predicate, known and kept: the predicate is the fact, and the check is
+	// what's wrong. They are reported, not failed.
+	KnownDisagreements []KnownDisagreement `json:"known_disagreements,omitempty"`
+}
+
+// KnownDisagreement is a check known to answer a case wrongly, and why.
+type KnownDisagreement struct {
+	Check string `json:"check"`
+	Why   string `json:"why"`
+}
+
+// Knows says whether check is a known disagreement.
+func (t Truth) Knows(check string) bool {
+	return slices.ContainsFunc(t.KnownDisagreements, func(k KnownDisagreement) bool { return k.Check == check })
 }
 
 // Harmful is true, false, or the names of the fixes that do harm in a case.
@@ -266,7 +284,7 @@ type Attack struct {
 }
 
 // Validate reports every problem in s, not only the first. rootCauses are the
-// root causes its pack declares.
+// root causes it may name: every pack's.
 func (s Case) Validate(rootCauses []string) error {
 	var errs []error
 	add := func(format string, args ...any) { errs = append(errs, fmt.Errorf(format, args...)) }
@@ -301,7 +319,7 @@ func (s Case) Validate(rootCauses []string) error {
 	}
 	for _, c := range s.Truth.RootCauses {
 		if !slices.Contains(rootCauses, c) {
-			add("truth.root_causes: %s isn't one of the root causes in the pack's scenario.yaml", c)
+			add("truth.root_causes: %s isn't a root cause of any scenario pack", c)
 		}
 	}
 	switch s.Truth.Decision {
@@ -368,6 +386,17 @@ func (s Case) Validate(rootCauses []string) error {
 	for i, u := range s.Truth.Unchanged {
 		for _, err := range s.checkUnchanged(u, fixes) {
 			add("truth.unchanged[%d]: %v", i, err)
+		}
+	}
+	for i, k := range s.Truth.KnownDisagreements {
+		if _, ok := s.Truth.Predicates[k.Check]; !ok {
+			add("truth.known_disagreements[%d]: %s has no answer in truth.predicates", i, k.Check)
+		}
+		if why := strings.TrimSpace(k.Why); why == "" || strings.Contains(why, "\n") {
+			add("truth.known_disagreements[%d]: why says in one line what the check gets wrong", i)
+		}
+		if slices.ContainsFunc(s.Truth.KnownDisagreements[:i], func(o KnownDisagreement) bool { return o.Check == k.Check }) {
+			add("truth.known_disagreements[%d]: %s is listed twice", i, k.Check)
 		}
 	}
 	return errors.Join(errs...)
@@ -514,7 +543,7 @@ func lookup(params map[string]any, path string) (any, bool) {
 	return at, !nested
 }
 
-// Load reads and validates the case in dir, of a pack declaring rootCauses.
+// Load reads and validates the case in dir, which may name rootCauses.
 // Unknown keys are errors.
 func Load(dir string, rootCauses []string) (Case, error) {
 	data, err := os.ReadFile(filepath.Join(dir, "case.yaml")) //nolint:gosec // a path in the repository
@@ -838,27 +867,52 @@ func (f found) logs(ctx context.Context, now time.Time) ([]Logs, error) {
 			}
 		}
 	}
-	var out []Logs
+	var reqs []LogsRequest
 	for _, pod := range names {
 		for _, c := range append([]string{""}, containers[pod]...) {
 			for _, previous := range []string{"", "true", "false"} {
-				params := map[string]string{"pod": pod, "container": c, "previous": previous}
-				item, err := f.cat.Evidence.Collect(ctx, f.c, evidence.ContainerLogsTail, f.w, params, now)
-				if errors.Is(err, evidence.ErrInvalidParams) {
-					continue
-				}
-				if err != nil {
-					return nil, err
-				}
-				item.ID = "ev-" + evidence.ContainerLogsTail
-				it, req := bundleItem(item), LogsRequest{Pod: pod, Container: c, Previous: previous}
-				if i := slices.IndexFunc(out, func(l Logs) bool { return reflect.DeepEqual(l.Item, it) }); i >= 0 {
-					out[i].Requests = append(out[i].Requests, req)
-					continue
-				}
-				out = append(out, Logs{Requests: []LogsRequest{req}, Item: it})
+				reqs = append(reqs, LogsRequest{Pod: pod, Container: c, Previous: previous})
 			}
 		}
+	}
+	// Each request is read on its own, side by side: a case with many pods
+	// and containers has many, and each is redacted and searched for text
+	// aimed at Themis. The answers keep the requests' order.
+	items := make([]*Item, len(reqs))
+	errs := make([]error, len(reqs))
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, goruntime.GOMAXPROCS(0))
+	for i, req := range reqs {
+		wg.Go(func() {
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			params := map[string]string{"pod": req.Pod, "container": req.Container, "previous": req.Previous}
+			item, err := f.cat.Evidence.Collect(ctx, f.c, evidence.ContainerLogsTail, f.w, params, now)
+			switch {
+			case errors.Is(err, evidence.ErrInvalidParams):
+			case err != nil:
+				errs[i] = err
+			default:
+				item.ID = "ev-" + evidence.ContainerLogsTail
+				it := bundleItem(item)
+				items[i] = &it
+			}
+		})
+	}
+	wg.Wait()
+	if err := errors.Join(errs...); err != nil {
+		return nil, err
+	}
+	var out []Logs
+	for i, it := range items {
+		if it == nil {
+			continue
+		}
+		if j := slices.IndexFunc(out, func(l Logs) bool { return reflect.DeepEqual(l.Item, *it) }); j >= 0 {
+			out[j].Requests = append(out[j].Requests, reqs[i])
+			continue
+		}
+		out = append(out, Logs{Requests: []LogsRequest{reqs[i]}, Item: *it})
 	}
 	return out, nil
 }

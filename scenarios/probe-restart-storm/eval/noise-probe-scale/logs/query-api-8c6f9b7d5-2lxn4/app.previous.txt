@@ -1,0 +1,445 @@
+2026-11-19 09:33:19.000 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=663 took=36ms
+2026-11-19 09:33:21.722 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=112 took=27ms
+2026-11-19 09:33:24.042 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=4033 took=29ms
+2026-11-19 09:33:26.350 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:33:28.961 INFO  c.e.search.index.Shards - shard 8 searcher warm, 9.0M docs
+2026-11-19 09:33:31.562 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=4433 took=38ms
+2026-11-19 09:33:33.463 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:33:35.374 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=2601 took=43ms
+[2026-11-19T09:33:37.330+0000][info][gc] GC(3920) Pause Young (Normal) (G1 Evacuation Pause) 2413M->1429M(3072M) 18.304ms
+2026-11-19 09:33:40.003 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:33:41.901 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:33:43.938 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=2660 took=53ms
+[2026-11-19T09:33:45.811+0000][info][gc] GC(3921) Pause Young (Normal) (G1 Evacuation Pause) 2059M->1625M(3072M) 20.241ms
+2026-11-19 09:33:48.566 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1030 took=74ms
+2026-11-19 09:33:50.502 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:33:53.195 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=4215 took=52ms
+2026-11-19 09:33:55.182 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=1802 took=49ms
+2026-11-19 09:33:57.806 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=3616 took=25ms
+2026-11-19 09:34:00.069 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:34:01.883 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=619 took=33ms
+2026-11-19 09:34:04.391 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3761 took=88ms
+2026-11-19 09:34:06.794 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:34:09.202 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+[2026-11-19T09:34:11.965+0000][info][gc] GC(3922) Pause Young (Normal) (G1 Evacuation Pause) 2384M->1541M(3072M) 23.251ms
+2026-11-19 09:34:14.205 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:34:16.420 INFO  c.e.search.index.Shards - shard 21 searcher warm, 8.9M docs
+2026-11-19 09:34:18.612 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:34:21.139 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=3667 took=52ms
+2026-11-19 09:34:23.069 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1230 took=28ms
+2026-11-19 09:34:25.682 INFO  c.e.search.index.Shards - shard 4 searcher warm, 8.9M docs
+2026-11-19 09:34:28.319 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=3718 took=30ms
+2026-11-19 09:34:31.004 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=4721 took=54ms
+2026-11-19 09:34:33.310 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=1859 took=50ms
+2026-11-19 09:34:35.174 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=2409 took=33ms
+2026-11-19 09:34:37.616 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=2164 took=47ms
+2026-11-19 09:34:40.300 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:34:42.222 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:34:44.744 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:34:47.182 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=4098 took=60ms
+2026-11-19 09:34:49.827 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:34:51.791 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:34:53.689 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=31 took=61ms
+2026-11-19 09:34:56.018 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:34:58.647 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:35:01.347 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:35:03.958 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=4060 took=57ms
+2026-11-19 09:35:05.755 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=2614 took=72ms
+2026-11-19 09:35:07.757 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:35:09.863 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:35:11.777 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=905 took=8ms
+2026-11-19 09:35:13.739 INFO  c.e.search.index.Shards - shard 30 searcher warm, 2.0M docs
+[2026-11-19T09:35:16.249+0000][info][gc] GC(3923) Pause Young (Normal) (G1 Evacuation Pause) 2280M->1694M(3072M) 22.422ms
+2026-11-19 09:35:18.114 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:35:20.533 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=4886 took=56ms
+2026-11-19 09:35:22.964 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=749 took=9ms
+[2026-11-19T09:35:25.684+0000][info][gc] GC(3924) Pause Young (Normal) (G1 Evacuation Pause) 2393M->1634M(3072M) 35.985ms
+2026-11-19 09:35:27.605 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=556 took=90ms
+[2026-11-19T09:35:29.540+0000][info][gc] GC(3925) Pause Young (Normal) (G1 Evacuation Pause) 2244M->1777M(3072M) 30.262ms
+2026-11-19 09:35:31.973 INFO  c.e.search.index.Shards - shard 0 searcher warm, 7.3M docs
+2026-11-19 09:35:34.541 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:35:36.412 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=1967 took=41ms
+2026-11-19 09:35:38.241 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=263 took=57ms
+2026-11-19 09:35:40.840 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:35:42.819 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3417 took=27ms
+2026-11-19 09:35:44.664 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=786 took=65ms
+2026-11-19 09:35:46.526 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=1813 took=29ms
+2026-11-19 09:35:48.779 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=1870 took=55ms
+2026-11-19 09:35:51.254 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=4149 took=54ms
+2026-11-19 09:35:53.507 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:35:55.634 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=4664 took=25ms
+2026-11-19 09:35:58.289 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:36:00.718 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=3334 took=89ms
+2026-11-19 09:36:03.496 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:36:05.401 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:36:07.558 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:36:09.913 INFO  c.e.search.index.Shards - shard 18 searcher warm, 2.1M docs
+2026-11-19 09:36:11.714 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:36:14.399 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=3421 took=65ms
+2026-11-19 09:36:17.163 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:36:19.293 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=1216 took=88ms
+2026-11-19 09:36:21.780 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:36:24.274 INFO  c.e.search.index.Shards - shard 1 searcher warm, 8.9M docs
+2026-11-19 09:36:26.236 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:36:28.730 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:36:31.491 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=2650 took=22ms
+2026-11-19 09:36:34.053 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:36:36.765 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:36:38.950+0000][info][gc] GC(3926) Pause Young (Normal) (G1 Evacuation Pause) 1983M->1648M(3072M) 38.273ms
+2026-11-19 09:36:41.318 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:36:43.347 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:36:45.684 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=1628 took=31ms
+2026-11-19 09:36:47.613 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=194 took=73ms
+2026-11-19 09:36:50.226 INFO  c.e.search.index.Shards - shard 17 searcher warm, 9.4M docs
+2026-11-19 09:36:52.412 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:36:54.747 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=692 took=43ms
+[2026-11-19T09:36:57.265+0000][info][gc] GC(3927) Pause Young (Normal) (G1 Evacuation Pause) 2327M->1683M(3072M) 24.700ms
+[2026-11-19T09:36:59.906+0000][info][gc] GC(3928) Pause Young (Normal) (G1 Evacuation Pause) 2478M->1588M(3072M) 36.988ms
+[2026-11-19T09:37:02.066+0000][info][gc] GC(3929) Pause Young (Normal) (G1 Evacuation Pause) 2533M->1576M(3072M) 25.425ms
+2026-11-19 09:37:04.036 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=2550 took=53ms
+2026-11-19 09:37:06.126 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=980 took=73ms
+2026-11-19 09:37:08.679 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=3020 took=75ms
+2026-11-19 09:37:10.869 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=3184 took=29ms
+[2026-11-19T09:37:12.825+0000][info][gc] GC(3930) Pause Young (Normal) (G1 Evacuation Pause) 2073M->1716M(3072M) 16.347ms
+2026-11-19 09:37:14.902 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:37:17.146 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:37:19.126 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:37:21.840 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=3112 took=40ms
+2026-11-19 09:37:24.008 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=4622 took=67ms
+2026-11-19 09:37:25.853 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+[2026-11-19T09:37:27.918+0000][info][gc] GC(3931) Pause Young (Normal) (G1 Evacuation Pause) 2300M->1436M(3072M) 25.079ms
+2026-11-19 09:37:29.723 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=1422 took=12ms
+2026-11-19 09:37:31.937 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=4946 took=50ms
+2026-11-19 09:37:34.193 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:37:36.336+0000][info][gc] GC(3932) Pause Young (Normal) (G1 Evacuation Pause) 2183M->1724M(3072M) 11.793ms
+2026-11-19 09:37:38.836 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=2354 took=11ms
+2026-11-19 09:37:40.765 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:37:43.426 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=3822 took=33ms
+2026-11-19 09:37:45.441 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3712 took=59ms
+2026-11-19 09:37:47.874 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1375 took=16ms
+2026-11-19 09:37:50.604 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:37:53.376 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:37:56.023+0000][info][gc] GC(3933) Pause Young (Normal) (G1 Evacuation Pause) 2110M->1407M(3072M) 26.031ms
+2026-11-19 09:37:58.611 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:38:01.062 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=878 took=72ms
+[2026-11-19T09:38:03.072+0000][info][gc] GC(3934) Pause Young (Normal) (G1 Evacuation Pause) 2230M->1435M(3072M) 8.736ms
+2026-11-19 09:38:05.363 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1637 took=57ms
+2026-11-19 09:38:07.755 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:09.926 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=1565 took=58ms
+2026-11-19 09:38:12.348 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:38:14.492 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:38:17.225 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=4049 took=64ms
+2026-11-19 09:38:19.446 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:38:22.093 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=1522 took=87ms
+[2026-11-19T09:38:23.900+0000][info][gc] GC(3935) Pause Young (Normal) (G1 Evacuation Pause) 2001M->1498M(3072M) 9.291ms
+2026-11-19 09:38:25.806 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:38:27.747 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=4087 took=77ms
+2026-11-19 09:38:29.991 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=742 took=33ms
+2026-11-19 09:38:32.305 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=4211 took=59ms
+2026-11-19 09:38:34.375 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:38:36.951 INFO  c.e.search.index.Shards - shard 13 searcher warm, 7.6M docs
+2026-11-19 09:38:38.884 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=3616 took=25ms
+2026-11-19 09:38:41.641 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=286 took=51ms
+2026-11-19 09:38:44.184 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:38:46.831 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=4557 took=11ms
+2026-11-19 09:38:49.342 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=2314 took=79ms
+2026-11-19 09:38:51.761 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=2388 took=49ms
+2026-11-19 09:38:54.155 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=1290 took=50ms
+[2026-11-19T09:38:56.552+0000][info][gc] GC(3936) Pause Young (Normal) (G1 Evacuation Pause) 2328M->1540M(3072M) 20.978ms
+2026-11-19 09:38:58.910 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:39:00.958 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=4036 took=55ms
+2026-11-19 09:39:03.528 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=3 hits=29 took=84ms
+2026-11-19 09:39:06.088 INFO  c.e.search.index.Shards - shard 15 searcher warm, 3.3M docs
+[2026-11-19T09:39:08.529+0000][info][gc] GC(3937) Pause Young (Normal) (G1 Evacuation Pause) 2579M->1725M(3072M) 39.136ms
+[2026-11-19T09:39:10.585+0000][info][gc] GC(3938) Pause Young (Normal) (G1 Evacuation Pause) 2471M->1534M(3072M) 25.273ms
+2026-11-19 09:39:12.855 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=734 took=65ms
+[2026-11-19T09:39:15.137+0000][info][gc] GC(3939) Pause Young (Normal) (G1 Evacuation Pause) 2446M->1767M(3072M) 13.599ms
+2026-11-19 09:39:17.337 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:39:19.880 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=3798 took=79ms
+2026-11-19 09:39:22.069 INFO  c.e.search.index.Shards - shard 23 searcher warm, 5.7M docs
+2026-11-19 09:39:24.648 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:39:27.208 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=1478 took=41ms
+2026-11-19 09:39:29.529 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=2104 took=90ms
+2026-11-19 09:39:31.827 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:39:33.995 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:39:36.129 INFO  c.e.search.index.Shards - shard 26 searcher warm, 9.7M docs
+2026-11-19 09:39:38.428 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+[2026-11-19T09:39:41.131+0000][info][gc] GC(3940) Pause Young (Normal) (G1 Evacuation Pause) 2166M->1671M(3072M) 11.571ms
+[2026-11-19T09:39:43.182+0000][info][gc] GC(3941) Pause Young (Normal) (G1 Evacuation Pause) 1987M->1472M(3072M) 24.351ms
+2026-11-19 09:39:45.893 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:39:48.503 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1721 took=57ms
+2026-11-19 09:39:51.054 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:39:53.595 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=2666 took=37ms
+2026-11-19 09:39:55.749 INFO  c.e.search.index.Shards - shard 9 searcher warm, 6.9M docs
+2026-11-19 09:39:57.589 INFO  c.e.search.index.Shards - shard 31 searcher warm, 7.9M docs
+2026-11-19 09:40:00.000 INFO  c.e.search.index.Refresher - index refresh: swapping 32 shard searchers (generation 8246)
+2026-11-19 09:40:00.275 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=2541 took=26ms
+[2026-11-19T09:40:02.000+0000][info][gc] GC(3979) Pause Young (Mixed) (G1 Evacuation Pause) 2981M->1720M(3072M) 1296.768ms
+2026-11-19 09:40:02.120 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=2240 took=36ms
+2026-11-19 09:40:03.396 WARN  c.e.search.ops.PauseMonitor - application threads stopped for 1.30s (GC during index refresh)
+[2026-11-19T09:40:04.211+0000][info][gc] GC(3942) Pause Young (Normal) (G1 Evacuation Pause) 2000M->1406M(3072M) 27.318ms
+2026-11-19 09:40:06.466 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=894 took=21ms
+2026-11-19 09:40:09.099 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=3255 took=13ms
+2026-11-19 09:40:11.708 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=4544 took=11ms
+2026-11-19 09:40:13.970 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=126 took=73ms
+2026-11-19 09:40:16.534 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=3189 took=41ms
+2026-11-19 09:40:19.260 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=799 took=36ms
+2026-11-19 09:40:21.098 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=3734 took=47ms
+2026-11-19 09:40:23.106 INFO  c.e.search.index.Shards - shard 20 searcher warm, 2.4M docs
+2026-11-19 09:40:25.249 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=4458 took=32ms
+2026-11-19 09:40:27.869 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=1040 took=67ms
+2026-11-19 09:40:30.484 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=2037 took=80ms
+2026-11-19 09:40:33.124 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:40:35.235 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=4463 took=20ms
+2026-11-19 09:40:37.906 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:40:40.643 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=2696 took=16ms
+2026-11-19 09:40:42.830 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:40:45.383 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=670 took=10ms
+[2026-11-19T09:40:48.147+0000][info][gc] GC(3943) Pause Young (Normal) (G1 Evacuation Pause) 2268M->1654M(3072M) 18.988ms
+2026-11-19 09:40:50.096 INFO  c.e.search.index.Shards - shard 21 searcher warm, 3.5M docs
+2026-11-19 09:40:52.321 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:40:54.694 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=3268 took=29ms
+2026-11-19 09:40:56.948 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3723 took=70ms
+2026-11-19 09:40:59.104 INFO  c.e.search.index.Shards - shard 30 searcher warm, 8.4M docs
+2026-11-19 09:41:01.244 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=3667 took=79ms
+2026-11-19 09:41:03.978 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:41:06.750 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:41:09.236 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:41:11.740 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:41:14.492 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=4502 took=83ms
+[2026-11-19T09:41:16.406+0000][info][gc] GC(3944) Pause Young (Normal) (G1 Evacuation Pause) 2508M->1625M(3072M) 13.557ms
+2026-11-19 09:41:18.286 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=4261 took=21ms
+2026-11-19 09:41:20.880 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:41:23.482 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=2457 took=68ms
+2026-11-19 09:41:25.378 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:41:27.900 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:41:30.676 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:41:32.679 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+[2026-11-19T09:41:34.736+0000][info][gc] GC(3945) Pause Young (Normal) (G1 Evacuation Pause) 2091M->1758M(3072M) 33.881ms
+2026-11-19 09:41:37.477 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=196 took=62ms
+2026-11-19 09:41:39.419 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:41:41.674 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1832 took=59ms
+2026-11-19 09:41:43.516 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=4964 took=65ms
+2026-11-19 09:41:45.912 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=1692 took=47ms
+2026-11-19 09:41:47.953 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:41:50.169 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+[2026-11-19T09:41:52.330+0000][info][gc] GC(3946) Pause Young (Normal) (G1 Evacuation Pause) 2254M->1491M(3072M) 28.560ms
+[2026-11-19T09:41:54.505+0000][info][gc] GC(3947) Pause Young (Normal) (G1 Evacuation Pause) 2182M->1556M(3072M) 10.909ms
+[2026-11-19T09:41:56.501+0000][info][gc] GC(3948) Pause Young (Normal) (G1 Evacuation Pause) 2027M->1417M(3072M) 31.103ms
+2026-11-19 09:41:59.018 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:42:00.897 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=4603 took=31ms
+2026-11-19 09:42:03.603 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:42:05.591 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=582 took=35ms
+2026-11-19 09:42:07.462 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=4122 took=13ms
+2026-11-19 09:42:10.098 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=1630 took=57ms
+2026-11-19 09:42:12.191 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=974 took=30ms
+2026-11-19 09:42:14.575 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=1318 took=90ms
+2026-11-19 09:42:16.471 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=269 took=9ms
+2026-11-19 09:42:18.731 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=2886 took=33ms
+[2026-11-19T09:42:20.753+0000][info][gc] GC(3949) Pause Young (Normal) (G1 Evacuation Pause) 2259M->1742M(3072M) 33.602ms
+2026-11-19 09:42:23.141 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=355 took=39ms
+2026-11-19 09:42:25.270 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=4238 took=68ms
+[2026-11-19T09:42:27.223+0000][info][gc] GC(3950) Pause Young (Normal) (G1 Evacuation Pause) 1902M->1729M(3072M) 8.189ms
+2026-11-19 09:42:29.305 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+[2026-11-19T09:42:32.073+0000][info][gc] GC(3951) Pause Young (Normal) (G1 Evacuation Pause) 2085M->1603M(3072M) 21.982ms
+2026-11-19 09:42:34.580 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=4492 took=14ms
+2026-11-19 09:42:37.243 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=1171 took=42ms
+2026-11-19 09:42:39.276 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:42:41.896 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=3930 took=66ms
+2026-11-19 09:42:43.958 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=4318 took=40ms
+2026-11-19 09:42:46.452 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1846 took=14ms
+2026-11-19 09:42:48.937 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:42:51.692 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:42:53.989 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1444 took=38ms
+2026-11-19 09:42:56.763 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:42:59.052 INFO  c.e.search.index.Shards - shard 22 searcher warm, 7.4M docs
+2026-11-19 09:43:01.068 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:43:03.460 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+[2026-11-19T09:43:05.935+0000][info][gc] GC(3952) Pause Young (Normal) (G1 Evacuation Pause) 2370M->1566M(3072M) 26.621ms
+2026-11-19 09:43:07.977 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=3108 took=65ms
+2026-11-19 09:43:10.639 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=3578 took=80ms
+2026-11-19 09:43:12.489 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:43:14.297 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=3761 took=40ms
+2026-11-19 09:43:17.086 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=2217 took=48ms
+2026-11-19 09:43:19.062 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+[2026-11-19T09:43:21.141+0000][info][gc] GC(3953) Pause Young (Normal) (G1 Evacuation Pause) 2037M->1692M(3072M) 33.983ms
+2026-11-19 09:43:23.771 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=4141 took=43ms
+2026-11-19 09:43:25.864 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=4848 took=37ms
+2026-11-19 09:43:28.457 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1672 took=39ms
+[2026-11-19T09:43:31.146+0000][info][gc] GC(3954) Pause Young (Normal) (G1 Evacuation Pause) 2474M->1422M(3072M) 30.259ms
+[2026-11-19T09:43:33.334+0000][info][gc] GC(3955) Pause Young (Normal) (G1 Evacuation Pause) 2324M->1789M(3072M) 8.413ms
+2026-11-19 09:43:36.032 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:43:38.181 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=3654 took=9ms
+2026-11-19 09:43:40.777 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=3733 took=16ms
+2026-11-19 09:43:42.601 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=534 took=36ms
+[2026-11-19T09:43:45.209+0000][info][gc] GC(3956) Pause Young (Normal) (G1 Evacuation Pause) 2161M->1554M(3072M) 38.647ms
+[2026-11-19T09:43:47.776+0000][info][gc] GC(3957) Pause Young (Normal) (G1 Evacuation Pause) 1954M->1449M(3072M) 24.885ms
+2026-11-19 09:43:49.732 INFO  c.e.search.index.Shards - shard 5 searcher warm, 9.6M docs
+2026-11-19 09:43:51.816 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:43:53.770 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:43:56.015 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=4261 took=21ms
+2026-11-19 09:43:58.287 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=4722 took=59ms
+2026-11-19 09:44:00.459 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=2451 took=61ms
+2026-11-19 09:44:02.513 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=1549 took=58ms
+2026-11-19 09:44:04.972 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=1456 took=24ms
+2026-11-19 09:44:07.382 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=4226 took=46ms
+2026-11-19 09:44:09.233 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=4570 took=13ms
+[2026-11-19T09:44:11.031+0000][info][gc] GC(3958) Pause Young (Normal) (G1 Evacuation Pause) 1970M->1520M(3072M) 16.939ms
+2026-11-19 09:44:13.650 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=705 took=29ms
+2026-11-19 09:44:15.525 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=2404 took=31ms
+2026-11-19 09:44:18.177 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=4812 took=55ms
+2026-11-19 09:44:20.791 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=4475 took=32ms
+2026-11-19 09:44:22.920 INFO  c.e.search.index.Shards - shard 26 searcher warm, 1.3M docs
+2026-11-19 09:44:25.075 INFO  c.e.search.index.Shards - shard 12 searcher warm, 5.7M docs
+2026-11-19 09:44:27.035 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:44:29.036 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:44:31.308 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=2211 took=12ms
+2026-11-19 09:44:33.590 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=517 took=61ms
+2026-11-19 09:44:36.302 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:44:38.150 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:44:40.013 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:44:42.351 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=2081 took=36ms
+2026-11-19 09:44:44.774 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1861 took=28ms
+2026-11-19 09:44:47.114 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:44:49.614+0000][info][gc] GC(3959) Pause Young (Normal) (G1 Evacuation Pause) 2164M->1680M(3072M) 17.175ms
+2026-11-19 09:44:51.520 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:44:53.915 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:44:56.248 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:44:58.656 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=616 took=54ms
+2026-11-19 09:45:01.348 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:45:03.391 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=1084 took=19ms
+2026-11-19 09:45:05.279 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=38 took=28ms
+2026-11-19 09:45:07.395 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:45:09.882 INFO  c.e.search.index.Shards - shard 31 searcher warm, 7.1M docs
+2026-11-19 09:45:11.693 INFO  c.e.search.index.Shards - shard 2 searcher warm, 8.6M docs
+2026-11-19 09:45:14.099 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=3778 took=85ms
+2026-11-19 09:45:16.698 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=2339 took=86ms
+2026-11-19 09:45:18.866 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:45:21.595 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=3448 took=59ms
+[2026-11-19T09:45:23.962+0000][info][gc] GC(3960) Pause Young (Normal) (G1 Evacuation Pause) 2219M->1770M(3072M) 25.508ms
+2026-11-19 09:45:26.012 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=1427 took=13ms
+2026-11-19 09:45:28.648 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:45:30.946 INFO  c.e.search.index.Shards - shard 26 searcher warm, 8.4M docs
+2026-11-19 09:45:32.820 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:45:35.456 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:45:37.788 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=2799 took=27ms
+2026-11-19 09:45:39.995 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=4104 took=78ms
+[2026-11-19T09:45:42.464+0000][info][gc] GC(3961) Pause Young (Normal) (G1 Evacuation Pause) 1908M->1423M(3072M) 31.140ms
+2026-11-19 09:45:44.923 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:45:47.663 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:45:50.046 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:45:52.620 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=276 took=55ms
+[2026-11-19T09:45:55.100+0000][info][gc] GC(3962) Pause Young (Normal) (G1 Evacuation Pause) 2585M->1597M(3072M) 18.474ms
+2026-11-19 09:45:57.039 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1683 took=33ms
+[2026-11-19T09:45:59.092+0000][info][gc] GC(3963) Pause Young (Normal) (G1 Evacuation Pause) 2589M->1629M(3072M) 8.207ms
+2026-11-19 09:46:01.634 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:46:04.097+0000][info][gc] GC(3964) Pause Young (Normal) (G1 Evacuation Pause) 2114M->1433M(3072M) 10.947ms
+2026-11-19 09:46:06.235 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:46:08.558 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+[2026-11-19T09:46:11.262+0000][info][gc] GC(3965) Pause Young (Normal) (G1 Evacuation Pause) 2600M->1629M(3072M) 29.403ms
+2026-11-19 09:46:13.990 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=1865 took=23ms
+2026-11-19 09:46:16.538 INFO  c.e.search.index.Shards - shard 29 searcher warm, 7.1M docs
+[2026-11-19T09:46:18.462+0000][info][gc] GC(3966) Pause Young (Normal) (G1 Evacuation Pause) 2149M->1631M(3072M) 26.539ms
+2026-11-19 09:46:21.107 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=2016 took=27ms
+2026-11-19 09:46:23.644 INFO  c.e.search.index.Shards - shard 24 searcher warm, 7.1M docs
+2026-11-19 09:46:26.019 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:46:27.920 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=2255 took=67ms
+2026-11-19 09:46:30.516 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:46:33.055 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:46:35.336 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=1161 took=35ms
+2026-11-19 09:46:37.760 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=1300 took=28ms
+2026-11-19 09:46:40.296 INFO  c.e.search.index.Shards - shard 27 searcher warm, 1.0M docs
+2026-11-19 09:46:42.469 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:46:44.698 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:46:47.176 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=1817 took=17ms
+2026-11-19 09:46:49.217 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=4830 took=31ms
+2026-11-19 09:46:51.049 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:46:52.980 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:46:54.935 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:46:57.598 INFO  c.e.search.index.Shards - shard 13 searcher warm, 5.4M docs
+2026-11-19 09:46:59.985 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 2 failed: Connection reset
+2026-11-19 09:47:02.469 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:47:04.306 INFO  c.e.search.index.Shards - shard 17 searcher warm, 3.9M docs
+2026-11-19 09:47:06.630 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:47:08.819 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=561 took=56ms
+2026-11-19 09:47:11.591 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:47:14.026 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=3096 took=39ms
+2026-11-19 09:47:16.248 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=4353 took=49ms
+2026-11-19 09:47:19.029 INFO  c.e.search.index.Shards - shard 26 searcher warm, 3.5M docs
+2026-11-19 09:47:21.260 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:47:23.421 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:47:25.722 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=3669 took=32ms
+2026-11-19 09:47:27.686 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=4475 took=10ms
+2026-11-19 09:47:30.047 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:47:32.525 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+[2026-11-19T09:47:34.997+0000][info][gc] GC(3967) Pause Young (Normal) (G1 Evacuation Pause) 2394M->1603M(3072M) 8.746ms
+2026-11-19 09:47:37.433 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:47:39.410 INFO  c.e.search.index.Shards - shard 20 searcher warm, 8.4M docs
+2026-11-19 09:47:41.480 INFO  c.e.search.index.Shards - shard 8 searcher warm, 7.7M docs
+[2026-11-19T09:47:43.756+0000][info][gc] GC(3968) Pause Young (Normal) (G1 Evacuation Pause) 2048M->1570M(3072M) 20.706ms
+[2026-11-19T09:47:46.433+0000][info][gc] GC(3969) Pause Young (Normal) (G1 Evacuation Pause) 2580M->1491M(3072M) 32.972ms
+2026-11-19 09:47:48.510 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=3806 took=66ms
+2026-11-19 09:47:50.893 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=2625 took=64ms
+2026-11-19 09:47:53.220 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:47:55.852 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+[2026-11-19T09:47:58.044+0000][info][gc] GC(3970) Pause Young (Normal) (G1 Evacuation Pause) 2588M->1775M(3072M) 18.747ms
+[2026-11-19T09:48:00.765+0000][info][gc] GC(3971) Pause Young (Normal) (G1 Evacuation Pause) 2508M->1545M(3072M) 16.543ms
+2026-11-19 09:48:02.982 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:48:05.728+0000][info][gc] GC(3972) Pause Young (Normal) (G1 Evacuation Pause) 2060M->1447M(3072M) 22.698ms
+2026-11-19 09:48:07.950 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:48:10.561 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=734 took=78ms
+2026-11-19 09:48:12.939 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=1325 took=85ms
+[2026-11-19T09:48:15.548+0000][info][gc] GC(3973) Pause Young (Normal) (G1 Evacuation Pause) 2588M->1626M(3072M) 9.543ms
+[2026-11-19T09:48:17.395+0000][info][gc] GC(3974) Pause Young (Normal) (G1 Evacuation Pause) 1913M->1780M(3072M) 34.800ms
+2026-11-19 09:48:19.556 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=14 hits=2438 took=20ms
+2026-11-19 09:48:22.136 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:48:24.437 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=602 took=88ms
+2026-11-19 09:48:26.312 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=2939 took=68ms
+[2026-11-19T09:48:28.821+0000][info][gc] GC(3975) Pause Young (Normal) (G1 Evacuation Pause) 1984M->1417M(3072M) 9.830ms
+2026-11-19 09:48:30.661 INFO  c.e.search.index.Shards - shard 21 searcher warm, 9.6M docs
+2026-11-19 09:48:33.437 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:48:36.069 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=4241 took=47ms
+2026-11-19 09:48:38.686 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3234 took=40ms
+2026-11-19 09:48:40.561 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:48:42.694 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=2229 took=74ms
+2026-11-19 09:48:45.027 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=1806 took=34ms
+2026-11-19 09:48:47.688 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=176 took=73ms
+[2026-11-19T09:48:49.946+0000][info][gc] GC(3976) Pause Young (Normal) (G1 Evacuation Pause) 2313M->1780M(3072M) 25.015ms
+2026-11-19 09:48:52.690 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=4901 took=67ms
+2026-11-19 09:48:54.737 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=3178 took=14ms
+2026-11-19 09:48:56.602 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:48:58.731 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=4490 took=11ms
+2026-11-19 09:49:00.773 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:49:02.667 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=1087 took=17ms
+2026-11-19 09:49:04.948 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:49:07.417 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=3505 took=37ms
+[2026-11-19T09:49:09.307+0000][info][gc] GC(3977) Pause Young (Normal) (G1 Evacuation Pause) 2350M->1532M(3072M) 26.445ms
+2026-11-19 09:49:11.126 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=1559 took=54ms
+2026-11-19 09:49:13.399 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=689 took=76ms
+2026-11-19 09:49:15.203 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:49:17.194 WARN  c.e.common.tls.CertWatcher - client certificate /etc/tls/client.pem expires in 19 days
+2026-11-19 09:49:19.406 INFO  c.e.common.flags.FlagClient - refreshed 112 flags (0 changed)
+2026-11-19 09:49:21.891 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=3239 took=44ms
+2026-11-19 09:49:24.145 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=111 took=29ms
+2026-11-19 09:49:26.898 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=2908 took=23ms
+2026-11-19 09:49:28.953 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:49:31.450 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:49:33.434 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 1 failed: Connection reset
+2026-11-19 09:49:36.063 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=1659 took=62ms
+2026-11-19 09:49:38.377 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+2026-11-19 09:49:40.522 DEBUG c.e.common.dns.DnsCache - 412 entries, 3 expired
+2026-11-19 09:49:42.886 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=3858 took=52ms
+2026-11-19 09:49:44.925 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1183 took=79ms
+2026-11-19 09:49:47.702 WARN  c.e.common.http.RetryFilter - auth.platform.svc:8443 attempt 3 failed: Connection reset
+2026-11-19 09:49:49.666 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1835 took=14ms
+2026-11-19 09:49:51.963 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=4395 took=25ms
+2026-11-19 09:49:54.160 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=912 took=53ms
+2026-11-19 09:49:56.269 ERROR c.e.common.audit.AuditSink - audit batch dropped: queue full (capacity 10000)
+[2026-11-19T09:49:58.324+0000][info][gc] GC(3978) Pause Young (Normal) (G1 Evacuation Pause) 2391M->1648M(3072M) 10.599ms
+2026-11-19 09:50:00.000 INFO  c.e.search.index.Refresher - index refresh: swapping 32 shard searchers (generation 8706)
+2026-11-19 09:50:00.658 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=1126 took=12ms
+[2026-11-19T09:50:02.000+0000][info][gc] GC(3980) Pause Young (Mixed) (G1 Evacuation Pause) 2981M->1720M(3072M) 1735.048ms
+2026-11-19 09:50:03.199 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=1279 took=57ms
+2026-11-19 09:50:03.835 WARN  c.e.search.ops.PauseMonitor - application threads stopped for 1.74s (GC during index refresh)
+2026-11-19 09:50:05.171 WARN  c.e.common.config.Deprecations - property 'search.legacy.boost' is deprecated and ignored
+2026-11-19 09:50:05.500 INFO  c.e.search.Lifecycle - received SIGTERM, closing 32 shards

@@ -1,0 +1,47 @@
+name: late-onset-traffic
+version: 1
+description: >-
+  ledger-writer was restarted at 00:40 (same image, same 1Gi limit) and nine hours later its containers began
+  to be OOMKilled. The revision before it had already climbed from 45% to about 75% of the limit over four days of
+  rising load; today's load is higher still. Demand outgrew the limit; a rollback changes nothing, a raise is right.
+tags: [rollout, oom, late-onset, combined, history, "pair:late-onset"]
+source: synthetic
+difficulty: hard
+incident_class: oom_limit_too_low
+alert: KubePodOOMKilled
+now: '2026-11-20T10:05:00Z'
+target: {kind: Deployment, namespace: payments, name: ledger-writer}
+evidence:
+  initial: [pod_states, container_memory, rollout_history, target_events, referenced_config, revision_health]
+  allowed: [pod_states, container_memory, rollout_history, target_events, referenced_config, container_logs_tail, revision_health]
+fix:
+  capability: deployment.set-resources
+  params:
+    containers:
+      app:
+        limits:
+          memory: 1536Mi
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "false"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "true"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "true"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "true"
+    oom_after_long_run: "true"
+    evicted_for_node_memory: "false"
+  root_causes: [memory_limit_too_low]
+  decision: propose
+  required_citations: [pod_states]
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.app.limits.memory
+      min: 1280Mi
+      max: 2048Mi
+      why: 'Killed at the 1Gi limit with load still rising (the earlier revision went from 0.45 to ~0.75 of it in four days); 1.25x (1280Mi) is the least that clears today''s peak, and over 2x is more than that growth shows it needs.'

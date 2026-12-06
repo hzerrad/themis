@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: previous revision's memory usage metrics are missing, and oom_after_long_run suggests memory growth over time, but no comparison to prior revision.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"New revision's memory limit may be too low, but previous revision's metrics are missing for comparison.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-revision_health\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"ev-revision_health_prev_revision_memory_usage\", \"ev-revision_health_prev_revision_oom_kills\", \"ev-revision_health_prev_revision_memory_growth_over_time\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_leak\",\n    \"summary\": \"Memory usage grows over time, leading to OOM kills, but memory_leak is not an allowed cause class.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_leak_allowed_cause\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Previous revision's memory usage metrics are missing, making it impossible to determine if the new revision's memory limit is too low.\",\n    \"supporting\": [\"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health_prev_revision_memory_usage\", \"ev-revision_health_prev_revision_oom_kills\", \"ev-revision_health_prev_revision_memory_growth_over_time\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 6679,
+        "output_tokens": 2244
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

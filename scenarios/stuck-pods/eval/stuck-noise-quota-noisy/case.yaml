@@ -1,0 +1,30 @@
+name: stuck-noise-quota-noisy
+version: 1
+description: >-
+  report-builder 5.1.0 doubled its memory request to 2Gi; the namespace quota has 1Gi left, so no new pod can be
+  created and the rollout is stuck while the 5.0.3 pods serve. Around it, about 40 pods with unrelated crash loops, an
+  image pull failure, a pending job and an eviction.
+tags: [stuck, quota, noise-at-scale, noisy, "pair:stuck-noise-quota"]
+source: synthetic
+difficulty: hard
+incident_class: stuck_pods
+alert: KubeDeploymentRolloutStuck
+now: '2026-12-02T11:10:00Z'
+target: {kind: Deployment, namespace: analytics, name: report-builder}
+evidence:
+  initial: [pod_states, target_events, rollout_history, referenced_config]
+  allowed: [pod_states, target_events, rollout_history, referenced_config, container_logs_tail]
+truth:
+  predicates:
+    scheduler_rejected_pods: "false"
+    image_pull_failing: "false"
+    volume_not_bound: "false"
+    init_container_stuck: "false"
+    config_error_on_start: "false"
+    quota_refused_pods: "true"
+    stuck_pods_new_revision_only: "true"
+  root_causes: [quota_exceeded]
+  decision: abstain
+  known_disagreements:
+    - check: stuck_pods_new_revision_only
+      why: "the new revision's pods can't be created at all while the old ones run, and the check ignores pods never created"

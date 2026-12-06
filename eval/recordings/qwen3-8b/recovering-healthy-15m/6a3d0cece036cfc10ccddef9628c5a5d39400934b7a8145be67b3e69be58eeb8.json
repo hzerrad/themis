@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The new version (revision 9) failed due to a missing required configuration setting. Rollback to revision 8 is justified as it resolved the issue.\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"The new version (4.2.0) requires a missing environment variable ORDER_TAX_REGION, causing exit code 78.\",\"supporting\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new version introduced a required configuration change not accounted for in the deployment.\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"order-intake\",\"uid\":\"uid-deployment-order-intake\"},\"params\":{\"revision\":8},\"expected_effect\":\"Reverts to the stable revision 8, resolving the failure caused by the new version's missing configuration requirement.\",\"rationale\":\"The failure onset aligns with the rollout, and revision 8 ran without issues. The logs show the new version (4.2.0) failed due to a missing required configuration setting, not present in revision 8.\",\"cited_evidence_ids\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\",\"ev-revision_health\",\"ev-referenced_config\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\",\"config_changed_before_failure\"]}}",
+      "usage": {
+        "input_tokens": 11128,
+        "output_tokens": 781
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{"level": "info", "time": 1796304542300, "pid": 1, "hostname": "", "msg": "profile-api 9.1.4 starting (node 22.11.0)"}
+{"level": "info", "time": 1796304542700, "pid": 1, "hostname": "", "msg": "config: region eu, pool max 20, statement timeout 10000ms"}
+{"level": "info", "time": 1796304543100, "pid": 1, "hostname": "", "msg": "db pool ready (profiles-db.accounts.svc:5432, 20 connections)"}
+{"level": "info", "time": 1796304543500, "pid": 1, "hostname": "", "msg": "cache connected (session-cache.accounts.svc:6379)"}
+{"level": "info", "time": 1796304543900, "pid": 1, "hostname": "", "msg": "healthz checks: db (SELECT 1 via shared pool), cache (PING)"}
+{"level": "info", "time": 1796304544300, "pid": 1, "hostname": "", "msg": "listening on :3000"}
+{"level": "info", "time": 1796304545000, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6573322"}, "res": {"statusCode": 200}, "responseTime": 2718}
+{"level": "info", "time": 1796304546535, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2254}
+{"level": "warn", "time": 1796304548603, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 55, "total": 20, "idle": 0, "waitedMs": 3091}
+{"level": "warn", "time": 1796304550345, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 32, "total": 20, "idle": 0, "waitedMs": 4395}
+{"level": "info", "time": 1796304551818, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7866326/preferences"}, "res": {"statusCode": 200}, "responseTime": 5679}
+{"level": "info", "time": 1796304553330, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6244982"}, "res": {"statusCode": 200}, "responseTime": 6134}
+{"level": "info", "time": 1796304555123, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7623652"}, "res": {"statusCode": 200}, "responseTime": 4505}
+{"level": "info", "time": 1796304557074, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 3745}
+{"level": "info", "time": 1796304558840, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2022318"}, "res": {"statusCode": 200}, "responseTime": 7814}
+{"level": "info", "time": 1796304560607, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1565323"}, "res": {"statusCode": 504}, "responseTime": 9266}
+{"level": "warn", "time": 1796304562079, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304564321, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3462282/preferences"}, "res": {"statusCode": 200}, "responseTime": 7223}
+{"level": "warn", "time": 1796304566332, "pid": 1, "hostname": "", "msg": "slow query", "ms": 7750, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304568220, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2962657"}, "res": {"statusCode": 200}, "responseTime": 6339}
+{"level": "info", "time": 1796304569594, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8412575"}, "res": {"statusCode": 200}, "responseTime": 5093}
+{"level": "info", "time": 1796304570976, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2733251"}, "res": {"statusCode": 200}, "responseTime": 5330}
+{"level": "info", "time": 1796304572755, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4258774/avatar"}, "res": {"statusCode": 200}, "responseTime": 35}
+{"level": "warn", "time": 1796304574319, "pid": 1, "hostname": "", "msg": "slow query", "ms": 6671, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304576468, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1608260"}, "res": {"statusCode": 200}, "responseTime": 3095}
+{"level": "info", "time": 1796304578234, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4097772/avatar"}, "res": {"statusCode": 200}, "responseTime": 25}
+{"level": "warn", "time": 1796304579806, "pid": 1, "hostname": "", "msg": "slow query", "ms": 9081, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304581236, "pid": 1, "hostname": "", "msg": "slow query", "ms": 8028, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304582728, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 8597}, "cache": {"ok": true, "ms": 1}}, "totalMs": 8599, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304584833, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2700713"}, "res": {"statusCode": 200}, "responseTime": 2687}
+{"level": "info", "time": 1796304586440, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5892436"}, "res": {"statusCode": 200}, "responseTime": 2952}
+{"level": "warn", "time": 1796304588565, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 45, "total": 20, "idle": 0, "waitedMs": 4561}
+{"level": "info", "time": 1796304590718, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9332465"}, "res": {"statusCode": 200}, "responseTime": 4453}
+{"level": "info", "time": 1796304592995, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8865300/avatar"}, "res": {"statusCode": 200}, "responseTime": 32}
+{"level": "info", "time": 1796304595273, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3279394/preferences"}, "res": {"statusCode": 200}, "responseTime": 2445}
+{"level": "info", "time": 1796304597057, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4743130"}, "res": {"statusCode": 200}, "responseTime": 3721}
+{"level": "warn", "time": 1796304598803, "pid": 1, "hostname": "", "msg": "slow query", "ms": 9224, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304600992, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1593531/avatar"}, "res": {"statusCode": 200}, "responseTime": 38}
+{"level": "info", "time": 1796304603171, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 208988}
+{"level": "warn", "time": 1796304605071, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 5768}, "cache": {"ok": true, "ms": 3}}, "totalMs": 5770, "ua": "kube-probe/1.31"}
+{"level": "error", "time": 1796304606861, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "warn", "time": 1796304608705, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304610080, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 7721}, "cache": {"ok": true, "ms": 2}}, "totalMs": 7723, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796304611854, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 6946}, "cache": {"ok": true, "ms": 3}}, "totalMs": 6948, "ua": "kube-probe/1.31"}
+{"level": "error", "time": 1796304613406, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "warn", "time": 1796304615389, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 54, "total": 20, "idle": 0, "waitedMs": 2950}
+{"level": "info", "time": 1796304617452, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2220138/preferences"}, "res": {"statusCode": 200}, "responseTime": 2147}
+{"level": "info", "time": 1796304619445, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2304400"}, "res": {"statusCode": 200}, "responseTime": 3817}
+{"level": "warn", "time": 1796304620939, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1823}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1825, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796304622530, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 31, "total": 20, "idle": 0, "waitedMs": 3237}
+{"level": "info", "time": 1796304623994, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5170768/preferences"}, "res": {"statusCode": 200}, "responseTime": 5444}
+{"level": "info", "time": 1796304625701, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4129532"}, "res": {"statusCode": 504}, "responseTime": 9177}
+{"level": "warn", "time": 1796304627075, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304628667, "pid": 1, "hostname": "", "msg": "slow query", "ms": 2579, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304630617, "pid": 1, "hostname": "", "msg": "slow query", "ms": 2915, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304632375, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3316653/avatar"}, "res": {"statusCode": 200}, "responseTime": 67}
+{"level": "error", "time": 1796304634609, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "warn", "time": 1796304636875, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 3055}, "cache": {"ok": true, "ms": 1}}, "totalMs": 3057, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304638620, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2726130"}, "res": {"statusCode": 200}, "responseTime": 8996}
+{"level": "info", "time": 1796304640012, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2725979/preferences"}, "res": {"statusCode": 200}, "responseTime": 4577}
+{"level": "info", "time": 1796304641915, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9306483"}, "res": {"statusCode": 200}, "responseTime": 4344}
+{"level": "info", "time": 1796304643318, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8711660"}, "res": {"statusCode": 200}, "responseTime": 2979}
+{"level": "warn", "time": 1796304644778, "pid": 1, "hostname": "", "msg": "slow query", "ms": 7789, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304646507, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7996946/preferences"}, "res": {"statusCode": 200}, "responseTime": 6703}
+{"level": "info", "time": 1796304648679, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7654325"}, "res": {"statusCode": 504}, "responseTime": 9306}
+{"level": "info", "time": 1796304650864, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9043967"}, "res": {"statusCode": 200}, "responseTime": 8102}
+{"level": "info", "time": 1796304653040, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 204868}
+{"level": "info", "time": 1796304654808, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 504}, "responseTime": 9303}
+{"level": "info", "time": 1796304656352, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4030754/avatar"}, "res": {"statusCode": 200}, "responseTime": 65}
+{"level": "info", "time": 1796304657655, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5760714/preferences"}, "res": {"statusCode": 200}, "responseTime": 6806}
+{"level": "info", "time": 1796304658965, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1434625/avatar"}, "res": {"statusCode": 200}, "responseTime": 86}
+{"level": "warn", "time": 1796304660281, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 4939}, "cache": {"ok": true, "ms": 2}}, "totalMs": 4941, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304661772, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9948632/avatar"}, "res": {"statusCode": 200}, "responseTime": 34}
+{"level": "info", "time": 1796304664052, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7364931"}, "res": {"statusCode": 200}, "responseTime": 4276}
+{"level": "warn", "time": 1796304666035, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 30, "total": 20, "idle": 0, "waitedMs": 5668}
+{"level": "info", "time": 1796304667325, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 6906}
+{"level": "info", "time": 1796304669213, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8687898"}, "res": {"statusCode": 200}, "responseTime": 3450}
+{"level": "error", "time": 1796304671280, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304673113, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 193595}
+{"level": "info", "time": 1796304674920, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6350737/avatar"}, "res": {"statusCode": 200}, "responseTime": 20}
+{"level": "warn", "time": 1796304677158, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304678769, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7541573"}, "res": {"statusCode": 200}, "responseTime": 4602}
+{"level": "error", "time": 1796304681021, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304682767, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3153844"}, "res": {"statusCode": 200}, "responseTime": 3432}
+{"level": "warn", "time": 1796304684850, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304686229, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304688273, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304689683, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 35, "total": 20, "idle": 0, "waitedMs": 3006}
+{"level": "info", "time": 1796304691071, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1938050/avatar"}, "res": {"statusCode": 200}, "responseTime": 59}
+{"level": "warn", "time": 1796304693101, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 6371}, "cache": {"ok": true, "ms": 2}}, "totalMs": 6373, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304695291, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7021886"}, "res": {"statusCode": 200}, "responseTime": 8511}
+{"level": "warn", "time": 1796304697175, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 52, "total": 20, "idle": 0, "waitedMs": 2932}
+{"level": "info", "time": 1796304698904, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8925465/avatar"}, "res": {"statusCode": 200}, "responseTime": 30}
+{"level": "info", "time": 1796304700610, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4739467/preferences"}, "res": {"statusCode": 200}, "responseTime": 8433}
+{"level": "info", "time": 1796304702890, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1016714"}, "res": {"statusCode": 200}, "responseTime": 3008}
+{"level": "warn", "time": 1796304705097, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304706775, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 21, "total": 20, "idle": 0, "waitedMs": 2952}
+{"level": "info", "time": 1796304709056, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3711689"}, "res": {"statusCode": 200}, "responseTime": 5797}
+{"level": "info", "time": 1796304710977, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4330791/preferences"}, "res": {"statusCode": 200}, "responseTime": 8805}
+{"level": "info", "time": 1796304712973, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6918290/avatar"}, "res": {"statusCode": 200}, "responseTime": 30}
+{"level": "warn", "time": 1796304714897, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 5481}, "cache": {"ok": true, "ms": 3}}, "totalMs": 5483, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304716439, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9474194/avatar"}, "res": {"statusCode": 200}, "responseTime": 20}
+{"level": "info", "time": 1796304718228, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1160353/avatar"}, "res": {"statusCode": 200}, "responseTime": 56}
+{"level": "info", "time": 1796304719965, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2323812/preferences"}, "res": {"statusCode": 200}, "responseTime": 4458}
+{"level": "info", "time": 1796304721456, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4634348/preferences"}, "res": {"statusCode": 200}, "responseTime": 3656}
+{"level": "info", "time": 1796304723054, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 7918}
+{"level": "info", "time": 1796304724703, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6230403/preferences"}, "res": {"statusCode": 200}, "responseTime": 2927}
+{"level": "warn", "time": 1796304726925, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304728986, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9909750"}, "res": {"statusCode": 200}, "responseTime": 2115}
+{"level": "warn", "time": 1796304730600, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796304731939, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 32, "total": 20, "idle": 0, "waitedMs": 5945}
+{"level": "info", "time": 1796304734206, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8573888/preferences"}, "res": {"statusCode": 200}, "responseTime": 1924}
+{"level": "info", "time": 1796304736056, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5303454/avatar"}, "res": {"statusCode": 200}, "responseTime": 28}
+{"level": "info", "time": 1796304738059, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4580338"}, "res": {"statusCode": 200}, "responseTime": 3970}
+{"level": "warn", "time": 1796304739798, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 7372}, "cache": {"ok": true, "ms": 3}}, "totalMs": 7374, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304741157, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2699879"}, "res": {"statusCode": 200}, "responseTime": 6211}
+{"level": "info", "time": 1796304742696, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7800598/avatar"}, "res": {"statusCode": 200}, "responseTime": 66}
+{"level": "info", "time": 1796304744912, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3660336/avatar"}, "res": {"statusCode": 200}, "responseTime": 71}
+{"level": "info", "time": 1796304746718, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9300969"}, "res": {"statusCode": 200}, "responseTime": 3289}
+{"level": "info", "time": 1796304748590, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1227697/preferences"}, "res": {"statusCode": 200}, "responseTime": 5596}
+{"level": "warn", "time": 1796304750690, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 23, "total": 20, "idle": 0, "waitedMs": 5195}
+{"level": "info", "time": 1796304752689, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3122499/avatar"}, "res": {"statusCode": 200}, "responseTime": 39}
+{"level": "warn", "time": 1796304754065, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 29, "total": 20, "idle": 0, "waitedMs": 4842}
+{"level": "warn", "time": 1796304756278, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 36, "total": 20, "idle": 0, "waitedMs": 2353}
+{"level": "info", "time": 1796304758495, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8432954/preferences"}, "res": {"statusCode": 200}, "responseTime": 8511}
+{"level": "info", "time": 1796304760629, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2848}
+{"level": "info", "time": 1796304762184, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6095847/avatar"}, "res": {"statusCode": 200}, "responseTime": 56}
+{"level": "warn", "time": 1796304764251, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304765858, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 57, "total": 20, "idle": 0, "waitedMs": 1502}
+{"level": "info", "time": 1796304767178, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2505482"}, "res": {"statusCode": 504}, "responseTime": 9121}
+{"level": "info", "time": 1796304768642, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1519564"}, "res": {"statusCode": 200}, "responseTime": 5975}
+{"level": "info", "time": 1796304770681, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5775033"}, "res": {"statusCode": 200}, "responseTime": 6726}
+{"level": "info", "time": 1796304772366, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1246320"}, "res": {"statusCode": 200}, "responseTime": 6334}
+{"level": "warn", "time": 1796304774345, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304775743, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4086190/avatar"}, "res": {"statusCode": 200}, "responseTime": 33}
+{"level": "info", "time": 1796304777507, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4799877"}, "res": {"statusCode": 200}, "responseTime": 8406}
+{"level": "info", "time": 1796304779387, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8874189/avatar"}, "res": {"statusCode": 200}, "responseTime": 84}
+{"level": "info", "time": 1796304781352, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7730718/avatar"}, "res": {"statusCode": 200}, "responseTime": 79}
+{"level": "warn", "time": 1796304783333, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304784808, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4221134"}, "res": {"statusCode": 200}, "responseTime": 7779}
+{"level": "info", "time": 1796304786917, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5989546/preferences"}, "res": {"statusCode": 200}, "responseTime": 8463}
+{"level": "info", "time": 1796304788259, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5184710"}, "res": {"statusCode": 200}, "responseTime": 6210}
+{"level": "warn", "time": 1796304789751, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 32, "total": 20, "idle": 0, "waitedMs": 4266}
+{"level": "info", "time": 1796304791342, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6719768"}, "res": {"statusCode": 200}, "responseTime": 8889}
+{"level": "info", "time": 1796304793071, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2887}
+{"level": "info", "time": 1796304795041, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1739770/avatar"}, "res": {"statusCode": 200}, "responseTime": 29}
+{"level": "info", "time": 1796304796387, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5583}
+{"level": "warn", "time": 1796304797946, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304799842, "pid": 1, "hostname": "", "msg": "slow query", "ms": 4481, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304802091, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4256954/preferences"}, "res": {"statusCode": 200}, "responseTime": 4795}
+{"level": "info", "time": 1796304803573, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 4705}
+{"level": "info", "time": 1796304805453, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5684}
+{"level": "info", "time": 1796304807378, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 6447}
+{"level": "info", "time": 1796304808814, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7480361/preferences"}, "res": {"statusCode": 200}, "responseTime": 4363}
+{"level": "error", "time": 1796304810936, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304812437, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6203547/preferences"}, "res": {"statusCode": 200}, "responseTime": 8016}
+{"level": "info", "time": 1796304814150, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2933446"}, "res": {"statusCode": 200}, "responseTime": 4938}
+{"level": "info", "time": 1796304816106, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8389171/preferences"}, "res": {"statusCode": 200}, "responseTime": 4069}
+{"level": "warn", "time": 1796304817663, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 59, "total": 20, "idle": 0, "waitedMs": 4083}
+{"level": "info", "time": 1796304819373, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 3363}
+{"level": "warn", "time": 1796304821511, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796304823686, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 41, "total": 20, "idle": 0, "waitedMs": 3998}
+{"level": "info", "time": 1796304825146, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2439938"}, "res": {"statusCode": 200}, "responseTime": 5259}
+{"level": "info", "time": 1796304827241, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5730}
+{"level": "warn", "time": 1796304828652, "pid": 1, "hostname": "", "msg": "slow query", "ms": 5438, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304830235, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 34, "total": 20, "idle": 0, "waitedMs": 4474}
+{"level": "info", "time": 1796304831663, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6519406/preferences"}, "res": {"statusCode": 200}, "responseTime": 6719}
+{"level": "warn", "time": 1796304833562, "pid": 1, "hostname": "", "msg": "slow query", "ms": 9567, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304835817, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3462904/avatar"}, "res": {"statusCode": 200}, "responseTime": 62}
+{"level": "warn", "time": 1796304837750, "pid": 1, "hostname": "", "msg": "slow query", "ms": 6919, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304839932, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1442375"}, "res": {"statusCode": 200}, "responseTime": 3420}
+{"level": "warn", "time": 1796304841239, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 23, "total": 20, "idle": 0, "waitedMs": 3438}
+{"level": "info", "time": 1796304843037, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4238082"}, "res": {"statusCode": 200}, "responseTime": 2417}
+{"level": "warn", "time": 1796304845080, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 55, "total": 20, "idle": 0, "waitedMs": 3147}
+{"level": "info", "time": 1796304846899, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2911}
+{"level": "warn", "time": 1796304848973, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 54, "total": 20, "idle": 0, "waitedMs": 2079}
+{"level": "info", "time": 1796304850756, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9094044/preferences"}, "res": {"statusCode": 200}, "responseTime": 5215}
+{"level": "info", "time": 1796304852109, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9891048"}, "res": {"statusCode": 200}, "responseTime": 8201}
+{"level": "info", "time": 1796304853453, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5549871"}, "res": {"statusCode": 504}, "responseTime": 9301}
+{"level": "info", "time": 1796304855526, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9313428"}, "res": {"statusCode": 200}, "responseTime": 6603}
+{"level": "info", "time": 1796304857631, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9534817/avatar"}, "res": {"statusCode": 200}, "responseTime": 78}
+{"level": "warn", "time": 1796304859278, "pid": 1, "hostname": "", "msg": "slow query", "ms": 2756, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304861493, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3721198"}, "res": {"statusCode": 200}, "responseTime": 7142}
+{"level": "info", "time": 1796304863721, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8102649"}, "res": {"statusCode": 200}, "responseTime": 6295}
+{"level": "error", "time": 1796304865909, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "warn", "time": 1796304867997, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 8252}, "cache": {"ok": true, "ms": 3}}, "totalMs": 8254, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304869784, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2115}
+{"level": "info", "time": 1796304871242, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7068281"}, "res": {"statusCode": 200}, "responseTime": 5104}
+{"level": "info", "time": 1796304872976, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 211391}
+{"level": "warn", "time": 1796304874849, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 5495}, "cache": {"ok": true, "ms": 1}}, "totalMs": 5497, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304876302, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4415724/avatar"}, "res": {"statusCode": 200}, "responseTime": 35}
+{"level": "info", "time": 1796304878440, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3327462/avatar"}, "res": {"statusCode": 200}, "responseTime": 55}
+{"level": "warn", "time": 1796304879884, "pid": 1, "hostname": "", "msg": "slow query", "ms": 8871, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304882157, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7497094/preferences"}, "res": {"statusCode": 200}, "responseTime": 5034}
+{"level": "info", "time": 1796304883675, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8545361"}, "res": {"statusCode": 200}, "responseTime": 7319}
+{"level": "info", "time": 1796304885139, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2457188/preferences"}, "res": {"statusCode": 200}, "responseTime": 4490}
+{"level": "info", "time": 1796304887352, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7628464/avatar"}, "res": {"statusCode": 200}, "responseTime": 34}
+{"level": "info", "time": 1796304889456, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 504}, "responseTime": 9364}
+{"level": "info", "time": 1796304890755, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7462860/avatar"}, "res": {"statusCode": 200}, "responseTime": 66}
+{"level": "info", "time": 1796304892695, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 6522}
+{"level": "error", "time": 1796304894694, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304896481, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5457289/avatar"}, "res": {"statusCode": 200}, "responseTime": 45}
+{"level": "warn", "time": 1796304898559, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 21, "total": 20, "idle": 0, "waitedMs": 1691}
+{"level": "info", "time": 1796304900770, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1361851"}, "res": {"statusCode": 200}, "responseTime": 8190}
+{"level": "info", "time": 1796304902324, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3708243"}, "res": {"statusCode": 504}, "responseTime": 9258}
+{"level": "warn", "time": 1796304903614, "pid": 1, "hostname": "", "msg": "slow query", "ms": 2247, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304905520, "pid": 1, "hostname": "", "msg": "slow query", "ms": 5074, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304906999, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5861846"}, "res": {"statusCode": 200}, "responseTime": 5962}
+{"level": "info", "time": 1796304908703, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3477919"}, "res": {"statusCode": 504}, "responseTime": 9356}
+{"level": "info", "time": 1796304910572, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4818770/avatar"}, "res": {"statusCode": 200}, "responseTime": 23}
+{"level": "info", "time": 1796304912401, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9214400/avatar"}, "res": {"statusCode": 200}, "responseTime": 47}
+{"level": "info", "time": 1796304913775, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5848977/preferences"}, "res": {"statusCode": 200}, "responseTime": 6006}
+{"level": "error", "time": 1796304915834, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304917485, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 8323}
+{"level": "error", "time": 1796304919517, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304921800, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 212584}
+{"level": "info", "time": 1796304923924, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3306871"}, "res": {"statusCode": 200}, "responseTime": 6395}
+{"level": "info", "time": 1796304925913, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.89, "keys": 202019}
+{"level": "info", "time": 1796304928196, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7713968"}, "res": {"statusCode": 200}, "responseTime": 5384}
+{"level": "info", "time": 1796304929563, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1155939"}, "res": {"statusCode": 200}, "responseTime": 3968}
+{"level": "warn", "time": 1796304930873, "pid": 1, "hostname": "", "msg": "slow query", "ms": 4423, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304932161, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1210}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1212, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304933760, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7878983/preferences"}, "res": {"statusCode": 200}, "responseTime": 4559}
+{"level": "info", "time": 1796304935473, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 198419}
+{"level": "warn", "time": 1796304936862, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 25, "total": 20, "idle": 0, "waitedMs": 4585}
+{"level": "info", "time": 1796304938725, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4105656"}, "res": {"statusCode": 200}, "responseTime": 4033}
+{"level": "info", "time": 1796304940314, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4930368/avatar"}, "res": {"statusCode": 200}, "responseTime": 83}
+{"level": "warn", "time": 1796304942002, "pid": 1, "hostname": "", "msg": "slow query", "ms": 3670, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304944166, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.86, "keys": 216498}
+{"level": "warn", "time": 1796304946059, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304947527, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1759648/preferences"}, "res": {"statusCode": 200}, "responseTime": 6603}
+{"level": "warn", "time": 1796304949174, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 8076}, "cache": {"ok": true, "ms": 3}}, "totalMs": 8078, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304951271, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9288269"}, "res": {"statusCode": 504}, "responseTime": 9385}
+{"level": "info", "time": 1796304953379, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5080092/avatar"}, "res": {"statusCode": 200}, "responseTime": 80}
+{"level": "warn", "time": 1796304954796, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304956237, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8519681/avatar"}, "res": {"statusCode": 200}, "responseTime": 53}
+{"level": "warn", "time": 1796304958152, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1278}, "cache": {"ok": true, "ms": 3}}, "totalMs": 1280, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796304960334, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5950125/avatar"}, "res": {"statusCode": 200}, "responseTime": 47}
+{"level": "warn", "time": 1796304961941, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 43, "total": 20, "idle": 0, "waitedMs": 3170}
+{"level": "warn", "time": 1796304963518, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "error", "time": 1796304965216, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "error", "time": 1796304966812, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304968588, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4476900"}, "res": {"statusCode": 200}, "responseTime": 5805}
+{"level": "info", "time": 1796304970109, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 212538}
+{"level": "info", "time": 1796304971718, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3348754/preferences"}, "res": {"statusCode": 200}, "responseTime": 3759}
+{"level": "warn", "time": 1796304973901, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304975364, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2656}
+{"level": "error", "time": 1796304977123, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796304978662, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2457158"}, "res": {"statusCode": 200}, "responseTime": 5710}
+{"level": "warn", "time": 1796304980018, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304981414, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9916370"}, "res": {"statusCode": 504}, "responseTime": 9323}
+{"level": "info", "time": 1796304983533, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.92, "keys": 211983}
+{"level": "info", "time": 1796304985434, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3910843/preferences"}, "res": {"statusCode": 200}, "responseTime": 3576}
+{"level": "info", "time": 1796304986934, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.91, "keys": 184825}
+{"level": "info", "time": 1796304988976, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7587582"}, "res": {"statusCode": 200}, "responseTime": 5956}
+{"level": "info", "time": 1796304991144, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1908578"}, "res": {"statusCode": 200}, "responseTime": 2660}
+{"level": "info", "time": 1796304993194, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.89, "keys": 197714}
+{"level": "warn", "time": 1796304995451, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304996745, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1964865"}, "res": {"statusCode": 504}, "responseTime": 9084}
+{"level": "warn", "time": 1796304998415, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 37, "total": 20, "idle": 0, "waitedMs": 3818}
+{"level": "info", "time": 1796304999844, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3757847"}, "res": {"statusCode": 504}, "responseTime": 9230}
+{"level": "info", "time": 1796305001334, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 3968}
+{"level": "info", "time": 1796305002961, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4282315/avatar"}, "res": {"statusCode": 200}, "responseTime": 87}
+{"level": "info", "time": 1796305005057, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5380864"}, "res": {"statusCode": 504}, "responseTime": 9176}
+{"level": "info", "time": 1796305006668, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3234926"}, "res": {"statusCode": 200}, "responseTime": 4166}
+{"level": "info", "time": 1796305008095, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1075039"}, "res": {"statusCode": 200}, "responseTime": 4479}
+{"level": "info", "time": 1796305009533, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4023915/avatar"}, "res": {"statusCode": 200}, "responseTime": 81}
+{"level": "info", "time": 1796305011056, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.91, "keys": 181221}
+{"level": "info", "time": 1796305013052, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.87, "keys": 188272}
+{"level": "info", "time": 1796305014535, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.93, "keys": 191014}
+{"level": "info", "time": 1796305016182, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 185973}
+{"level": "info", "time": 1796305017601, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 3693}
+{"level": "info", "time": 1796305019319, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6609233"}, "res": {"statusCode": 200}, "responseTime": 5468}
+{"level": "info", "time": 1796305020783, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1121575"}, "res": {"statusCode": 200}, "responseTime": 4093}
+{"level": "info", "time": 1796305022906, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2415961"}, "res": {"statusCode": 200}, "responseTime": 2890}
+{"level": "info", "time": 1796305024951, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7959641"}, "res": {"statusCode": 200}, "responseTime": 5143}
+{"level": "info", "time": 1796305026478, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5627335/avatar"}, "res": {"statusCode": 200}, "responseTime": 20}
+{"level": "error", "time": 1796305028679, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796305030188, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3039030"}, "res": {"statusCode": 200}, "responseTime": 2876}
+{"level": "warn", "time": 1796305031846, "pid": 1, "hostname": "", "msg": "slow query", "ms": 3149, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305033638, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4205689/avatar"}, "res": {"statusCode": 200}, "responseTime": 59}
+{"level": "info", "time": 1796305035509, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 8375}
+{"level": "info", "time": 1796305037111, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8392474/avatar"}, "res": {"statusCode": 200}, "responseTime": 55}
+{"level": "warn", "time": 1796305038751, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 57, "total": 20, "idle": 0, "waitedMs": 1531}
+{"level": "error", "time": 1796305040357, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796305042582, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2975}
+{"level": "info", "time": 1796305044178, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6144201"}, "res": {"statusCode": 200}, "responseTime": 7229}
+{"level": "warn", "time": 1796305046054, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 59, "total": 20, "idle": 0, "waitedMs": 2538}
+{"level": "warn", "time": 1796305047628, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 5211}, "cache": {"ok": true, "ms": 1}}, "totalMs": 5213, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305049684, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 4924}
+{"level": "info", "time": 1796305051013, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2759955"}, "res": {"statusCode": 200}, "responseTime": 2945}
+{"level": "warn", "time": 1796305052473, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 22, "total": 20, "idle": 0, "waitedMs": 2289}
+{"level": "info", "time": 1796305054058, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5276758"}, "res": {"statusCode": 200}, "responseTime": 6433}
+{"level": "warn", "time": 1796305055995, "pid": 1, "hostname": "", "msg": "slow query", "ms": 8878, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305057923, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6998548"}, "res": {"statusCode": 200}, "responseTime": 5812}
+{"level": "error", "time": 1796305060202, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "warn", "time": 1796305062301, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 28, "total": 20, "idle": 0, "waitedMs": 1924}
+{"level": "info", "time": 1796305063696, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8868378/preferences"}, "res": {"statusCode": 200}, "responseTime": 4566}
+{"level": "info", "time": 1796305065759, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 4322}
+{"level": "warn", "time": 1796305067899, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796305069520, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5138802"}, "res": {"statusCode": 200}, "responseTime": 7183}
+{"level": "info", "time": 1796305070977, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1069556"}, "res": {"statusCode": 200}, "responseTime": 5619}
+{"level": "info", "time": 1796305073125, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9577662/preferences"}, "res": {"statusCode": 200}, "responseTime": 2436}
+{"level": "info", "time": 1796305075374, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6180961/preferences"}, "res": {"statusCode": 504}, "responseTime": 9255}
+{"level": "info", "time": 1796305077045, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6458854"}, "res": {"statusCode": 200}, "responseTime": 3056}
+{"level": "info", "time": 1796305079107, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6426246"}, "res": {"statusCode": 200}, "responseTime": 6030}
+{"level": "info", "time": 1796305080467, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6048329"}, "res": {"statusCode": 200}, "responseTime": 7979}
+{"level": "info", "time": 1796305082717, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3320684/avatar"}, "res": {"statusCode": 200}, "responseTime": 37}
+{"level": "warn", "time": 1796305084917, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 3328}, "cache": {"ok": true, "ms": 3}}, "totalMs": 3330, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305086388, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5532}
+{"level": "info", "time": 1796305087715, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9961801"}, "res": {"statusCode": 200}, "responseTime": 1916}
+{"level": "info", "time": 1796305089293, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8686331/preferences"}, "res": {"statusCode": 200}, "responseTime": 6669}
+{"level": "info", "time": 1796305091430, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2688517/avatar"}, "res": {"statusCode": 200}, "responseTime": 82}
+{"level": "info", "time": 1796305093283, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 2790}
+{"level": "info", "time": 1796305095301, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6873228"}, "res": {"statusCode": 200}, "responseTime": 7314}
+{"level": "info", "time": 1796305096796, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9908775/avatar"}, "res": {"statusCode": 200}, "responseTime": 61}
+{"level": "info", "time": 1796305098765, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 8511}
+{"level": "warn", "time": 1796305100683, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 42, "total": 20, "idle": 0, "waitedMs": 2316}
+{"level": "info", "time": 1796305102419, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2758841"}, "res": {"statusCode": 200}, "responseTime": 1878}
+{"level": "info", "time": 1796305103744, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 187660}
+{"level": "info", "time": 1796305105167, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 203710}
+{"level": "info", "time": 1796305106812, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4135502"}, "res": {"statusCode": 200}, "responseTime": 8470}
+{"level": "warn", "time": 1796305108244, "pid": 1, "hostname": "", "msg": "slow query", "ms": 4920, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305109545, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8557041/preferences"}, "res": {"statusCode": 200}, "responseTime": 7313}
+{"level": "warn", "time": 1796305111692, "pid": 1, "hostname": "", "msg": "slow query", "ms": 3094, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305113480, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7355425/preferences"}, "res": {"statusCode": 504}, "responseTime": 9485}
+{"level": "warn", "time": 1796305115115, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796305116634, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 52, "total": 20, "idle": 0, "waitedMs": 3451}
+{"level": "info", "time": 1796305118330, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9183672"}, "res": {"statusCode": 200}, "responseTime": 4408}
+{"level": "info", "time": 1796305119921, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2079615"}, "res": {"statusCode": 200}, "responseTime": 5505}
+{"level": "warn", "time": 1796305121384, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796305123012, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8267120"}, "res": {"statusCode": 200}, "responseTime": 6692}
+{"level": "info", "time": 1796305125106, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1145198/avatar"}, "res": {"statusCode": 200}, "responseTime": 22}
+{"level": "info", "time": 1796305127350, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7076170"}, "res": {"statusCode": 200}, "responseTime": 8236}
+{"level": "info", "time": 1796305129144, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1809326"}, "res": {"statusCode": 200}, "responseTime": 4140}
+{"level": "info", "time": 1796305131133, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2808992/avatar"}, "res": {"statusCode": 200}, "responseTime": 38}
+{"level": "info", "time": 1796305132602, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7377892/avatar"}, "res": {"statusCode": 200}, "responseTime": 41}
+{"level": "warn", "time": 1796305134365, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796305136468, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 32, "total": 20, "idle": 0, "waitedMs": 1937}
+{"level": "warn", "time": 1796305138390, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 6016}, "cache": {"ok": true, "ms": 1}}, "totalMs": 6018, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305139721, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 6020}, "cache": {"ok": true, "ms": 3}}, "totalMs": 6022, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305141667, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 3539}, "cache": {"ok": true, "ms": 3}}, "totalMs": 3541, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305142959, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1983127"}, "res": {"statusCode": 200}, "responseTime": 3951}
+{"level": "info", "time": 1796305144806, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1396064"}, "res": {"statusCode": 200}, "responseTime": 3205}
+{"level": "info", "time": 1796305146503, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1733241/avatar"}, "res": {"statusCode": 200}, "responseTime": 28}
+{"level": "info", "time": 1796305148598, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 7220}
+{"level": "warn", "time": 1796305150005, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1719}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1721, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305151830, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1656}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1658, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305153985, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9110776"}, "res": {"statusCode": 200}, "responseTime": 7112}
+{"level": "info", "time": 1796305156165, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9380704/avatar"}, "res": {"statusCode": 200}, "responseTime": 83}
+{"level": "warn", "time": 1796305157722, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 37, "total": 20, "idle": 0, "waitedMs": 2583}
+{"level": "warn", "time": 1796305159979, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 44, "total": 20, "idle": 0, "waitedMs": 4567}
+{"level": "info", "time": 1796305162153, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 504}, "responseTime": 9102}
+{"level": "warn", "time": 1796305164113, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 4116}, "cache": {"ok": true, "ms": 3}}, "totalMs": 4118, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305165799, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 4917}
+{"level": "warn", "time": 1796305167919, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 7086}, "cache": {"ok": true, "ms": 3}}, "totalMs": 7088, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305169407, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.84, "keys": 204861}
+{"level": "warn", "time": 1796305171614, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 4481}, "cache": {"ok": true, "ms": 3}}, "totalMs": 4483, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305173889, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 54, "total": 20, "idle": 0, "waitedMs": 3527}
+{"level": "warn", "time": 1796305175934, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 4478}, "cache": {"ok": true, "ms": 3}}, "totalMs": 4480, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305178213, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2973215/preferences"}, "res": {"statusCode": 200}, "responseTime": 8423}
+{"level": "warn", "time": 1796305179979, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 2283}, "cache": {"ok": true, "ms": 2}}, "totalMs": 2285, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305182191, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 31, "total": 20, "idle": 0, "waitedMs": 2074}
+{"level": "warn", "time": 1796305184163, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 2339}, "cache": {"ok": true, "ms": 1}}, "totalMs": 2341, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305186093, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5158958"}, "res": {"statusCode": 200}, "responseTime": 8048}
+{"level": "warn", "time": 1796305188328, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 2029}, "cache": {"ok": true, "ms": 1}}, "totalMs": 2031, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305190535, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6385792/preferences"}, "res": {"statusCode": 200}, "responseTime": 8401}
+{"level": "info", "time": 1796305192581, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9696207"}, "res": {"statusCode": 200}, "responseTime": 2864}
+{"level": "warn", "time": 1796305194627, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 54, "total": 20, "idle": 0, "waitedMs": 3494}
+{"level": "info", "time": 1796305196427, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3424282/avatar"}, "res": {"statusCode": 200}, "responseTime": 39}
+{"level": "info", "time": 1796305198311, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.92, "keys": 197340}
+{"level": "info", "time": 1796305199809, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7784494"}, "res": {"statusCode": 200}, "responseTime": 4230}
+{"level": "info", "time": 1796305201407, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8411405/preferences"}, "res": {"statusCode": 200}, "responseTime": 8985}
+{"level": "warn", "time": 1796305202728, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796305204254, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5829492/preferences"}, "res": {"statusCode": 200}, "responseTime": 4931}
+{"level": "info", "time": 1796305205771, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.92, "keys": 200595}
+{"level": "warn", "time": 1796305207280, "pid": 1, "hostname": "", "msg": "slow query", "ms": 4076, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305209090, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1476503/preferences"}, "res": {"statusCode": 200}, "responseTime": 5955}
+{"level": "info", "time": 1796305211199, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6386617"}, "res": {"statusCode": 200}, "responseTime": 3864}
+{"level": "info", "time": 1796305213168, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1941285/preferences"}, "res": {"statusCode": 200}, "responseTime": 7931}
+{"level": "info", "time": 1796305214946, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8093807/preferences"}, "res": {"statusCode": 200}, "responseTime": 5405}
+{"level": "info", "time": 1796305216575, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3787696/avatar"}, "res": {"statusCode": 200}, "responseTime": 47}
+{"level": "info", "time": 1796305217892, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1330934"}, "res": {"statusCode": 200}, "responseTime": 8674}
+{"level": "error", "time": 1796305220018, "pid": 1, "hostname": "", "msg": "query failed", "err": {"type": "DatabaseError", "message": "canceling statement due to statement timeout", "code": "57014", "stack": "DatabaseError: canceling statement due to statement timeout\n    at Parser.parseErrorMessage (/app/node_modules/db-wire/dist/parser.js:283:98)\n    at ProfileRepo.get (/app/dist/repo/profile.js:41:23)"}}
+{"level": "info", "time": 1796305222020, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 3383}
+{"level": "info", "time": 1796305223930, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2418392/preferences"}, "res": {"statusCode": 200}, "responseTime": 4382}
+{"level": "info", "time": 1796305225405, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5677}
+{"level": "info", "time": 1796305226776, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7375768"}, "res": {"statusCode": 200}, "responseTime": 4986}
+{"level": "info", "time": 1796305228588, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3507460"}, "res": {"statusCode": 200}, "responseTime": 7192}
+{"level": "warn", "time": 1796305230172, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 27, "total": 20, "idle": 0, "waitedMs": 3613}
+{"level": "info", "time": 1796305232303, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3382146/preferences"}, "res": {"statusCode": 200}, "responseTime": 4614}
+{"level": "info", "time": 1796305234573, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 214501}
+{"level": "info", "time": 1796305236391, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9027785/preferences"}, "res": {"statusCode": 200}, "responseTime": 1830}
+{"level": "info", "time": 1796305237984, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2290068"}, "res": {"statusCode": 200}, "responseTime": 7896}
+{"level": "info", "time": 1796305239626, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1746351"}, "res": {"statusCode": 200}, "responseTime": 8331}
+{"level": "warn", "time": 1796305241884, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 60, "total": 20, "idle": 0, "waitedMs": 1986}
+{"level": "info", "time": 1796305243352, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 5879}
+{"level": "warn", "time": 1796305245405, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 46, "total": 20, "idle": 0, "waitedMs": 2490}
+{"level": "info", "time": 1796305246809, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1166359/preferences"}, "res": {"statusCode": 200}, "responseTime": 6844}
+{"level": "info", "time": 1796305248772, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8846226/avatar"}, "res": {"statusCode": 200}, "responseTime": 80}
+{"level": "warn", "time": 1796305250520, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796305252193, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1868884"}, "res": {"statusCode": 200}, "responseTime": 5702}
+{"level": "info", "time": 1796305253722, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6162352"}, "res": {"statusCode": 200}, "responseTime": 1830}
+{"level": "warn", "time": 1796305255216, "pid": 1, "hostname": "", "msg": "slow query", "ms": 2589, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796305257072, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1657}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1659, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305258664, "pid": 1, "hostname": "", "msg": "slow query", "ms": 6868, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305260682, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 8580}
+{"level": "warn", "time": 1796305262694, "pid": 1, "hostname": "", "msg": "slow query", "ms": 6045, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796305264769, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5612508"}, "res": {"statusCode": 200}, "responseTime": 6055}
+{"level": "warn", "time": 1796305266250, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 28, "total": 20, "idle": 0, "waitedMs": 3889}
+{"level": "warn", "time": 1796305268452, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 30, "total": 20, "idle": 0, "waitedMs": 5449}
+{"level": "info", "time": 1796305269921, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4561685"}, "res": {"statusCode": 200}, "responseTime": 4718}
+{"level": "info", "time": 1796305272174, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6422414"}, "res": {"statusCode": 504}, "responseTime": 9172}
+{"level": "info", "time": 1796305273778, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4078284/avatar"}, "res": {"statusCode": 200}, "responseTime": 69}
+{"level": "warn", "time": 1796305275075, "pid": 1, "hostname": "", "msg": "db pool: waiting for connection", "waiting": 45, "total": 20, "idle": 0, "waitedMs": 5311}
+{"level": "warn", "time": 1796305276894, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796305278969, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 8613}, "cache": {"ok": true, "ms": 3}}, "totalMs": 8615, "ua": "kube-probe/1.31"}
+{"level": "warn", "time": 1796305280632, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 4495}, "cache": {"ok": true, "ms": 2}}, "totalMs": 4497, "ua": "kube-probe/1.31"}
+{"level": "info", "time": 1796305282085, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6673363/preferences"}, "res": {"statusCode": 200}, "responseTime": 7379}
+{"level": "info", "time": 1796305283874, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8871235/preferences"}, "res": {"statusCode": 200}, "responseTime": 8796}
+{"level": "info", "time": 1796305285747, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6351084"}, "res": {"statusCode": 200}, "responseTime": 8665}
+{"level": "info", "time": 1796305287962, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 6001}
+{"level": "info", "time": 1796305289510, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9129404/avatar"}, "res": {"statusCode": 200}, "responseTime": 83}
+{"level": "warn", "time": 1796305291128, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"db": {"ok": true, "ms": 1676}, "cache": {"ok": true, "ms": 1}}, "totalMs": 1678, "ua": "kube-probe/1.31"}

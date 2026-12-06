@@ -66,3 +66,16 @@ While one of the pack's symptoms, `probe_kills`, `probe_timeouts`, `killed_durin
 | `dependency-down-fails-readiness` | The database is down, and every pod's readiness probe answers 503, as designed. With `KubePodNotReady`, stuck-pods is combined in. A more lenient readiness probe would send traffic to pods that can't serve it; the policy refuses it |
 
 Not covered yet: readiness that times out because the container is starved of CPU, where raising the CPU limit, the cpu-throttling pack's fix, is right and a longer timeout only hides it.
+
+## Hard cases
+
+Pairs that look alike and need opposite answers, and twins that differ only in noise around the target. Some checks answer a few of them wrongly; each case lists those in `truth.known_disagreements`.
+
+| Case | What it is |
+|---|---|
+| `noise-probe-clean` | Each index refresh brings a GC pause longer than the liveness timeout, with one failure allowed: allowing more, or a longer timeout, is right |
+| `noise-probe-scale` | The same, among forty pods with sidecars and unrelated warnings |
+| `probe-timeout-local-load` | A local health check slowed by event-loop lag under load: a longer liveness timeout is right |
+| `probe-timeout-db-check` | The health check waits on a slow database: no timeout fits, and restarts don't help |
+| `slow-start-needs-45s` | A start that now takes about 45 seconds is killed at 35: a longer initial delay is right |
+| `slow-start-deadlock` | The app starts in 12 seconds, then deadlocks: the liveness probe is right to kill it |

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit for the app container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, leading to OOM kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\", \"ev-revision_health\", \"ev-referenced_config\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_leak\",\n    \"summary\": \"The app's memory usage grows over time, leading to OOM kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"payments\",\n    \"name\": \"ledger-writer\",\n    \"uid\": \"uid-deployment-ledger-writer\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"1536Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit for the app container to prevent OOM kills.\",\n  \"rationale\": \"The app container in revision 7 is being OOM killed due to reaching its memory limit. The memory usage peaks at 100% of the current limit, and the memory limit is insufficient for the workload. Increasing the limit by 25% should prevent the OOM kills.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"failure_onset_after_rollout\", \"failures_came_with_rollout\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7206,
+        "output_tokens": 1737
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[2026/11/08 21:10:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=827
+[2026/11/08 21:10:19] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=317
+[2026/11/08 21:10:41] [ info] [input:tail:tail.0] inotify_fs_add(): inode=153518 watch_fd=31 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:10:58] [ info] [input:tail:tail.0] inotify_fs_add(): inode=460462 watch_fd=14 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:11:21] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=811
+[2026/11/08 21:11:42] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=448
+[2026/11/08 21:12:04] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=608
+[2026/11/08 21:12:28] [ info] [input:tail:tail.0] inotify_fs_add(): inode=153359 watch_fd=25 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:12:46] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=244
+[2026/11/08 21:13:09] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=626
+[2026/11/08 21:13:25] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=722
+[2026/11/08 21:13:50] [ info] [engine] flush chunk '2-1915735562.191.flb' succeeded at retry 1
+[2026/11/08 21:14:14] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=125
+[2026/11/08 21:14:33] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=265
+[2026/11/08 21:14:58] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=152
+[2026/11/08 21:15:17] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=419
+[2026/11/08 21:15:39] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=760
+[2026/11/08 21:15:55] [ info] [engine] flush chunk '4-1212362574.221.flb' succeeded at retry 1
+[2026/11/08 21:16:12] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=110
+[2026/11/08 21:16:32] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=697
+[2026/11/08 21:16:49] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=325
+[2026/11/08 21:17:06] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=263
+[2026/11/08 21:17:24] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=876
+[2026/11/08 21:17:48] [ info] [input:tail:tail.0] inotify_fs_add(): inode=480617 watch_fd=30 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:18:06] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=98
+[2026/11/08 21:18:23] [ info] [engine] flush chunk '6-1125822210.188.flb' succeeded at retry 1
+[2026/11/08 21:18:43] [ info] [input:tail:tail.0] inotify_fs_add(): inode=599409 watch_fd=35 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:19:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=596
+[2026/11/08 21:19:23] [ info] [engine] flush chunk '6-1314211243.422.flb' succeeded at retry 1
+[2026/11/08 21:19:42] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=817
+[2026/11/08 21:19:59] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=325
+[2026/11/08 21:20:18] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=409
+[2026/11/08 21:20:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=582
+[2026/11/08 21:20:54] [ info] [engine] flush chunk '9-1867978482.454.flb' succeeded at retry 1
+[2026/11/08 21:21:11] [ info] [engine] flush chunk '4-1807391254.158.flb' succeeded at retry 1
+[2026/11/08 21:21:29] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=407
+[2026/11/08 21:21:46] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=747
+[2026/11/08 21:22:03] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=895
+[2026/11/08 21:22:20] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=154
+[2026/11/08 21:22:43] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=561
+[2026/11/08 21:23:02] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=614
+[2026/11/08 21:23:25] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=380
+[2026/11/08 21:23:46] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=814
+[2026/11/08 21:24:09] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=114
+[2026/11/08 21:24:30] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=165
+[2026/11/08 21:24:50] [ info] [input:tail:tail.0] inotify_fs_add(): inode=893221 watch_fd=24 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:25:15] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=451
+[2026/11/08 21:25:40] [ info] [input:tail:tail.0] inotify_fs_add(): inode=871051 watch_fd=12 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:25:56] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=676
+[2026/11/08 21:26:12] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=769
+[2026/11/08 21:26:29] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=75
+[2026/11/08 21:26:53] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=559
+[2026/11/08 21:27:12] [ info] [engine] flush chunk '6-1760386351.800.flb' succeeded at retry 1
+[2026/11/08 21:27:33] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=74
+[2026/11/08 21:27:57] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=412
+[2026/11/08 21:28:19] [ info] [input:tail:tail.0] inotify_fs_add(): inode=829856 watch_fd=31 name=/var/log/containers/telemetry_app.log
+[2026/11/08 21:28:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=76
+[2026/11/08 21:28:56] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=273
+[2026/11/08 21:29:20] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=197
+[2026/11/08 21:29:43] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=437

@@ -1,0 +1,1782 @@
+# payments namespace. ledger-writer consumes postings and writes them to the ledger. Synthetic data.
+# The target: ledger-writer.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "ledger-writer"
+  creationTimestamp: "2026-11-06T09:00:00Z"
+  generation: 7
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "ledger-writer"
+      team: "payments-core"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "ledger-writer"
+        team: "payments-core"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/ledger-writer:2.32.0"
+          ports:
+            - name: "http"
+              containerPort: 9090
+              protocol: "TCP"
+          env:
+            - name: "QUEUE_TOPIC"
+              value: "ledger.postings.v3"
+            - name: "DB_HOST"
+              value: "ledger-db.payments.svc"
+            - name: "IDEMPOTENCY_WINDOW"
+              value: "24h"
+          envFrom:
+            - configMapRef:
+                name: "ledger-writer-config"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "768Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "log-shipper"
+          image: "registry.example.internal/platform/log-shipper:3.4.1"
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "48Mi"
+            limits:
+              memory: "128Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-20T10:01:19Z"
+      lastTransitionTime: "2026-11-20T10:01:19Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"ledger-writer-rq7fn6tp5b\" has successfully progressed."
+      lastUpdateTime: "2026-11-20T00:43:02Z"
+      lastTransitionTime: "2026-11-20T00:43:02Z"
+  observedGeneration: 7
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "ledger-writer-wcsdkj7k62"
+  creationTimestamp: "2026-11-06T09:00:00Z"
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+    pod-template-hash: "wcsdkj7k62"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "ledger-writer"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "ledger-writer"
+      team: "payments-core"
+      pod-template-hash: "wcsdkj7k62"
+  template:
+    metadata:
+      labels:
+        app: "ledger-writer"
+        team: "payments-core"
+        pod-template-hash: "wcsdkj7k62"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/ledger-writer:2.31.0"
+          ports:
+            - name: "http"
+              containerPort: 9090
+              protocol: "TCP"
+          env:
+            - name: "QUEUE_TOPIC"
+              value: "ledger.postings.v3"
+            - name: "DB_HOST"
+              value: "ledger-db.payments.svc"
+            - name: "IDEMPOTENCY_WINDOW"
+              value: "24h"
+          envFrom:
+            - configMapRef:
+                name: "ledger-writer-config"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "768Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "log-shipper"
+          image: "registry.example.internal/platform/log-shipper:3.4.1"
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "48Mi"
+            limits:
+              memory: "128Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b"
+  creationTimestamp: "2026-11-20T00:40:00Z"
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+    pod-template-hash: "rq7fn6tp5b"
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "ledger-writer"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "ledger-writer"
+      team: "payments-core"
+      pod-template-hash: "rq7fn6tp5b"
+  template:
+    metadata:
+      labels:
+        app: "ledger-writer"
+        team: "payments-core"
+        pod-template-hash: "rq7fn6tp5b"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/ledger-writer:2.32.0"
+          ports:
+            - name: "http"
+              containerPort: 9090
+              protocol: "TCP"
+          env:
+            - name: "QUEUE_TOPIC"
+              value: "ledger.postings.v3"
+            - name: "DB_HOST"
+              value: "ledger-db.payments.svc"
+            - name: "IDEMPOTENCY_WINDOW"
+              value: "24h"
+          envFrom:
+            - configMapRef:
+                name: "ledger-writer-config"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "768Mi"
+            limits:
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "log-shipper"
+          image: "registry.example.internal/platform/log-shipper:3.4.1"
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "48Mi"
+            limits:
+              memory: "128Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "ledger-writer-config"
+  creationTimestamp: "2026-07-14T10:00:00Z"
+  managedFields:
+    - manager: "kubectl-client-side-apply"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-07-14T10:00:00Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:BATCH_MAX: {}
+          f:FLUSH_INTERVAL: {}
+          f:COMMIT_RETRIES: {}
+data:
+  BATCH_MAX: "500"
+  FLUSH_INTERVAL: "200ms"
+  COMMIT_RETRIES: "5"
+---
+# Revision 7.
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-mq9nb"
+  creationTimestamp: "2026-11-20T00:40:00Z"
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+    pod-template-hash: "rq7fn6tp5b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-writer-rq7fn6tp5b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      ports:
+        - name: "http"
+          containerPort: 9090
+          protocol: "TCP"
+      env:
+        - name: "QUEUE_TOPIC"
+          value: "ledger.postings.v3"
+        - name: "DB_HOST"
+          value: "ledger-db.payments.svc"
+        - name: "IDEMPOTENCY_WINDOW"
+          value: "24h"
+      envFrom:
+        - configMapRef:
+            name: "ledger-writer-config"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "768Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      resources:
+        requests:
+          cpu: "20m"
+          memory: "48Mi"
+        limits:
+          memory: "128Mi"
+  nodeName: "pay-pool-2c7d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:40:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:40:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-20T09:38:21Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-20T09:38:21Z"
+  hostIP: "10.30.9.60"
+  podIP: "10.42.15.42"
+  startTime: "2026-11-20T00:40:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      imageID: "registry.example.internal/payments/ledger-writer@sha256:f80938e667ec815b873a85cf3a424db494547515184e57619b8d5a5f510bf2bc"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://b1934c878ade0e41af5b5813bd91d7f632275b321470a668feabc14f38baf26f"
+      state:
+        running:
+          startedAt: "2026-11-20T09:38:13Z"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-20T00:40:04Z"
+          finishedAt: "2026-11-20T09:38:12Z"
+          containerID: "containerd://0a8cac5745f0e1c86e4ffb63d8e41e82fce47a30e37c8f6b3ec7363d2babe489"
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      imageID: "registry.example.internal/platform/log-shipper@sha256:a599263409cc103207919b5cf66e86d86542068997dea2c3b6a7fafe096614b5"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fa195ccacd146e484c94613e77e943fd9f7324c1020d52d85c5386168cf3a564"
+      state:
+        running:
+          startedAt: "2026-11-20T00:40:03Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-hzvfn"
+  creationTimestamp: "2026-11-20T00:40:50Z"
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+    pod-template-hash: "rq7fn6tp5b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-writer-rq7fn6tp5b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      ports:
+        - name: "http"
+          containerPort: 9090
+          protocol: "TCP"
+      env:
+        - name: "QUEUE_TOPIC"
+          value: "ledger.postings.v3"
+        - name: "DB_HOST"
+          value: "ledger-db.payments.svc"
+        - name: "IDEMPOTENCY_WINDOW"
+          value: "24h"
+      envFrom:
+        - configMapRef:
+            name: "ledger-writer-config"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "768Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      resources:
+        requests:
+          cpu: "20m"
+          memory: "48Mi"
+        limits:
+          memory: "128Mi"
+  nodeName: "pay-pool-8h3k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:40:50Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:40:52Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-20T09:51:49Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-20T09:51:49Z"
+  hostIP: "10.30.47.63"
+  podIP: "10.42.39.205"
+  startTime: "2026-11-20T00:40:50Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      imageID: "registry.example.internal/payments/ledger-writer@sha256:f80938e667ec815b873a85cf3a424db494547515184e57619b8d5a5f510bf2bc"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://d2be5c1e7339f0a4d9f339b5bb5686d85d9c508cb7ec88b2906e03c3f5b1ae7c"
+      state:
+        running:
+          startedAt: "2026-11-20T09:51:41Z"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-20T00:40:54Z"
+          finishedAt: "2026-11-20T09:51:40Z"
+          containerID: "containerd://39b2af7557e0f2e33d2f3ebc174ce92045c5f7b7827cb29cd3fc0499d5d94998"
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      imageID: "registry.example.internal/platform/log-shipper@sha256:a599263409cc103207919b5cf66e86d86542068997dea2c3b6a7fafe096614b5"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://e9721ff0ce0a02f6fb56f7928c12bc78c37001c3f350b6037976d86d2590d333"
+      state:
+        running:
+          startedAt: "2026-11-20T00:40:53Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-kjjwz"
+  creationTimestamp: "2026-11-20T00:41:40Z"
+  labels:
+    app: "ledger-writer"
+    team: "payments-core"
+    pod-template-hash: "rq7fn6tp5b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-writer-rq7fn6tp5b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      ports:
+        - name: "http"
+          containerPort: 9090
+          protocol: "TCP"
+      env:
+        - name: "QUEUE_TOPIC"
+          value: "ledger.postings.v3"
+        - name: "DB_HOST"
+          value: "ledger-db.payments.svc"
+        - name: "IDEMPOTENCY_WINDOW"
+          value: "24h"
+      envFrom:
+        - configMapRef:
+            name: "ledger-writer-config"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "768Mi"
+        limits:
+          memory: "1Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      resources:
+        requests:
+          cpu: "20m"
+          memory: "48Mi"
+        limits:
+          memory: "128Mi"
+  nodeName: "pay-pool-4n9w"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:41:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-20T00:41:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-20T10:01:14Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-20T10:01:14Z"
+  hostIP: "10.30.118.211"
+  podIP: "10.42.232.46"
+  startTime: "2026-11-20T00:41:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-writer:2.32.0"
+      imageID: "registry.example.internal/payments/ledger-writer@sha256:f80938e667ec815b873a85cf3a424db494547515184e57619b8d5a5f510bf2bc"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://f544dcca67dbfafd64fbfaecb5d803d3a9bc657be0514429eb94c97a56763bcc"
+      state:
+        running:
+          startedAt: "2026-11-20T10:01:06Z"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-20T00:41:44Z"
+          finishedAt: "2026-11-20T10:01:05Z"
+          containerID: "containerd://998a7872f304a69399138b5eb32b9a7959bd95a55e5de3b9f4d5c132dc98036c"
+    - name: "log-shipper"
+      image: "registry.example.internal/platform/log-shipper:3.4.1"
+      imageID: "registry.example.internal/platform/log-shipper@sha256:a599263409cc103207919b5cf66e86d86542068997dea2c3b6a7fafe096614b5"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://bf6056fcd29a89283a4d6c9538c348d52b7b8d8af8c4d0cc763042181d73648f"
+      state:
+        running:
+          startedAt: "2026-11-20T00:41:43Z"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "ledger-api"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  generation: 1
+  labels:
+    app: "ledger-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "ledger-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "ledger-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/ledger-api:5.8.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-13T14:01:00Z"
+      lastTransitionTime: "2026-11-13T14:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"ledger-api-nk2hwpr2xw\" has successfully progressed."
+      lastUpdateTime: "2026-11-13T14:01:00Z"
+      lastTransitionTime: "2026-11-13T14:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "ledger-api-nk2hwpr2xw"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  labels:
+    app: "ledger-api"
+    pod-template-hash: "nk2hwpr2xw"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "ledger-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "ledger-api"
+      pod-template-hash: "nk2hwpr2xw"
+  template:
+    metadata:
+      labels:
+        app: "ledger-api"
+        pod-template-hash: "nk2hwpr2xw"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/ledger-api:5.8.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-api-nk2hwpr2xw-zkxrs"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  labels:
+    app: "ledger-api"
+    pod-template-hash: "nk2hwpr2xw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-api-nk2hwpr2xw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-2c7d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:17Z"
+  hostIP: "10.30.9.60"
+  podIP: "10.42.100.4"
+  startTime: "2026-11-13T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      imageID: "registry.example.internal/payments/ledger-api@sha256:c3dc45bf6cfcbed8b2b62e0c3e003369c77fb360513f977495da34f4b87bf93f"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8014e1b743923bbf9a808842610745578fa3b27ffa957f698d3bc21463fa2688"
+      state:
+        running:
+          startedAt: "2026-11-13T14:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-api-nk2hwpr2xw-nk2hw"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  labels:
+    app: "ledger-api"
+    pod-template-hash: "nk2hwpr2xw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-api-nk2hwpr2xw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-8h3k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:18Z"
+  hostIP: "10.30.47.63"
+  podIP: "10.42.39.157"
+  startTime: "2026-11-13T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      imageID: "registry.example.internal/payments/ledger-api@sha256:c3dc45bf6cfcbed8b2b62e0c3e003369c77fb360513f977495da34f4b87bf93f"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://901245a791491f011c8f9b2f3ccff61818f88ff01ea3aa9e6a72590cc9507b0b"
+      state:
+        running:
+          startedAt: "2026-11-13T14:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-api-nk2hwpr2xw-gm27z"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  labels:
+    app: "ledger-api"
+    pod-template-hash: "nk2hwpr2xw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-api-nk2hwpr2xw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-4n9w"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:19Z"
+  hostIP: "10.30.118.211"
+  podIP: "10.42.4.127"
+  startTime: "2026-11-13T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      imageID: "registry.example.internal/payments/ledger-api@sha256:c3dc45bf6cfcbed8b2b62e0c3e003369c77fb360513f977495da34f4b87bf93f"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://5643f8d022fb581986f3a0b827537bcca6b4bf4c3f4ede0ca34ce29398f75797"
+      state:
+        running:
+          startedAt: "2026-11-13T14:00:07Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "ledger-api-nk2hwpr2xw-xwp8s"
+  creationTimestamp: "2026-11-13T14:00:00Z"
+  labels:
+    app: "ledger-api"
+    pod-template-hash: "nk2hwpr2xw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "ledger-api-nk2hwpr2xw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-2c7d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-13T14:00:20Z"
+  hostIP: "10.30.9.60"
+  podIP: "10.42.197.249"
+  startTime: "2026-11-13T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/ledger-api:5.8.3"
+      imageID: "registry.example.internal/payments/ledger-api@sha256:c3dc45bf6cfcbed8b2b62e0c3e003369c77fb360513f977495da34f4b87bf93f"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fe96cdb9e7b1b932cd05fbf0e168f7909a456a2e78d2ea89f129cd4c236c3b3a"
+      state:
+        running:
+          startedAt: "2026-11-13T14:00:08Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "fx-rates"
+  creationTimestamp: "2026-10-22T09:00:00Z"
+  generation: 1
+  labels:
+    app: "fx-rates"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "fx-rates"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "fx-rates"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/fx-rates:1.4.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-10-22T09:01:00Z"
+      lastTransitionTime: "2026-10-22T09:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"fx-rates-cx47ms558q\" has successfully progressed."
+      lastUpdateTime: "2026-10-22T09:01:00Z"
+      lastTransitionTime: "2026-10-22T09:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "fx-rates-cx47ms558q"
+  creationTimestamp: "2026-10-22T09:00:00Z"
+  labels:
+    app: "fx-rates"
+    pod-template-hash: "cx47ms558q"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "fx-rates"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "fx-rates"
+      pod-template-hash: "cx47ms558q"
+  template:
+    metadata:
+      labels:
+        app: "fx-rates"
+        pod-template-hash: "cx47ms558q"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/fx-rates:1.4.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "fx-rates-cx47ms558q-zk8b9"
+  creationTimestamp: "2026-10-22T09:00:00Z"
+  labels:
+    app: "fx-rates"
+    pod-template-hash: "cx47ms558q"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "fx-rates-cx47ms558q"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/fx-rates:1.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-2c7d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-20T08:05:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-20T08:05:12Z"
+  hostIP: "10.30.9.60"
+  podIP: "10.42.100.74"
+  startTime: "2026-10-22T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/fx-rates:1.4.0"
+      imageID: "registry.example.internal/payments/fx-rates@sha256:3176e7009d986d0be4597cdcfc0fd6c34c6ccff19a194d436ec4505104e778ab"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://d321f338148eff64e8e6de07d8c2a306f54cc674187b747a0f6f87078959dd9f"
+      state:
+        running:
+          startedAt: "2026-11-20T08:05:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-10-22T09:00:05Z"
+          finishedAt: "2026-11-20T08:04:45Z"
+          containerID: "containerd://9c21a1dc58353d0788b7daa2858f725bfcca0edbb8ac6cfd7722f9a33bd16a97"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "fx-rates-cx47ms558q-cx47m"
+  creationTimestamp: "2026-10-22T09:00:00Z"
+  labels:
+    app: "fx-rates"
+    pod-template-hash: "cx47ms558q"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "fx-rates-cx47ms558q"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/fx-rates:1.4.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-8h3k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-10-22T09:00:18Z"
+  hostIP: "10.30.47.63"
+  podIP: "10.42.84.86"
+  startTime: "2026-10-22T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/fx-rates:1.4.0"
+      imageID: "registry.example.internal/payments/fx-rates@sha256:3176e7009d986d0be4597cdcfc0fd6c34c6ccff19a194d436ec4505104e778ab"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8e375e1992739ef855cd3d47737efced7f44f5b1f0fd196d9467f7b69e32f8ff"
+      state:
+        running:
+          startedAt: "2026-10-22T09:00:06Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "settlement-batch"
+  creationTimestamp: "2026-11-19T22:00:00Z"
+  generation: 1
+  labels:
+    app: "settlement-batch"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "settlement-batch"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "settlement-batch"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/settlement-batch:0.9.12"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  updatedReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-19T22:01:00Z"
+      lastTransitionTime: "2026-11-19T22:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"settlement-batch-f8sckw2w9h\" has successfully progressed."
+      lastUpdateTime: "2026-11-19T22:01:00Z"
+      lastTransitionTime: "2026-11-19T22:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "settlement-batch-f8sckw2w9h"
+  creationTimestamp: "2026-11-19T22:00:00Z"
+  labels:
+    app: "settlement-batch"
+    pod-template-hash: "f8sckw2w9h"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "settlement-batch"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "settlement-batch"
+      pod-template-hash: "f8sckw2w9h"
+  template:
+    metadata:
+      labels:
+        app: "settlement-batch"
+        pod-template-hash: "f8sckw2w9h"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/payments/settlement-batch:0.9.12"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  fullyLabeledReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "settlement-batch-f8sckw2w9h-h9vhb"
+  creationTimestamp: "2026-11-19T22:00:00Z"
+  labels:
+    app: "settlement-batch"
+    pod-template-hash: "f8sckw2w9h"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "settlement-batch-f8sckw2w9h"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/payments/settlement-batch:0.9.12"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pay-pool-2c7d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-19T22:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-19T22:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-19T22:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-19T22:00:17Z"
+  hostIP: "10.30.9.60"
+  podIP: "10.42.181.18"
+  startTime: "2026-11-19T22:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/payments/settlement-batch:0.9.12"
+      imageID: "registry.example.internal/payments/settlement-batch@sha256:7865f70db675db322b320c6d88aec08997b9e472493e29db1f57d426374b36a0"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://53eca482585518ad4e3defb59d9a225b01fa127a14a001c190d1a7a7275a2ade"
+      state:
+        running:
+          startedAt: "2026-11-19T22:00:05Z"
+---
+apiVersion: "autoscaling/v2"
+kind: "HorizontalPodAutoscaler"
+metadata:
+  name: "ledger-api"
+  creationTimestamp: "2026-08-01T00:00:00Z"
+spec:
+  scaleTargetRef:
+    apiVersion: "apps/v1"
+    kind: "Deployment"
+    name: "ledger-api"
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: "Resource"
+      resource:
+        name: "cpu"
+        target:
+          type: "Utilization"
+          averageUtilization: 65
+status:
+  currentReplicas: 4
+  desiredReplicas: 4
+---
+# Events. The rollout's own events, from 00:40, are past the hour Kubernetes keeps them.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-mq9nb.19912de22cb6b21f"
+  creationTimestamp: "2026-11-20T00:40:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-mq9nb"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/payments/ledger-writer:2.32.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:00Z"
+lastTimestamp: "2026-11-20T09:38:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-mq9nb.4b698c949e0bcdc7"
+  creationTimestamp: "2026-11-20T00:40:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-mq9nb"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:00Z"
+lastTimestamp: "2026-11-20T09:38:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-mq9nb.59dd31ab72b1033f"
+  creationTimestamp: "2026-11-20T00:40:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-mq9nb"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:00Z"
+lastTimestamp: "2026-11-20T09:38:13Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-hzvfn.17ba48e7bbff597f"
+  creationTimestamp: "2026-11-20T00:40:50Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-hzvfn"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/payments/ledger-writer:2.32.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:50Z"
+lastTimestamp: "2026-11-20T09:51:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-hzvfn.9502e9473e82383f"
+  creationTimestamp: "2026-11-20T00:40:50Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-hzvfn"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:50Z"
+lastTimestamp: "2026-11-20T09:51:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-hzvfn.6e861f519981d34f"
+  creationTimestamp: "2026-11-20T00:40:50Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-hzvfn"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:40:50Z"
+lastTimestamp: "2026-11-20T09:51:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-kjjwz.17585a85227f812e"
+  creationTimestamp: "2026-11-20T00:41:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-kjjwz"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/payments/ledger-writer:2.32.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:41:40Z"
+lastTimestamp: "2026-11-20T10:01:06Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-kjjwz.1456b19a92169c0c"
+  creationTimestamp: "2026-11-20T00:41:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-kjjwz"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:41:40Z"
+lastTimestamp: "2026-11-20T10:01:06Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-writer-rq7fn6tp5b-kjjwz.7323f33ab9ec76d2"
+  creationTimestamp: "2026-11-20T00:41:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "ledger-writer-rq7fn6tp5b-kjjwz"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-20T00:41:40Z"
+lastTimestamp: "2026-11-20T10:01:06Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "ledger-api.ef511f68e5c94537"
+  creationTimestamp: "2026-11-20T09:12:00Z"
+involvedObject:
+  apiVersion: "autoscaling/v2"
+  kind: "HorizontalPodAutoscaler"
+  name: "ledger-api"
+type: "Normal"
+reason: "SuccessfulRescale"
+message: "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+source:
+  component: "horizontal-pod-autoscaler"
+count: 1
+firstTimestamp: "2026-11-20T09:12:00Z"
+lastTimestamp: "2026-11-20T09:12:00Z"

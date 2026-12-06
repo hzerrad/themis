@@ -1,0 +1,427 @@
+{"level": "info", "time": 1796303535300, "pid": 1, "hostname": "", "msg": "profile-api 9.1.4 starting (node 22.11.0)"}
+{"level": "info", "time": 1796303535700, "pid": 1, "hostname": "", "msg": "config: region eu, pool max 20, statement timeout 10000ms"}
+{"level": "info", "time": 1796303536100, "pid": 1, "hostname": "", "msg": "db pool ready (profiles-db.accounts.svc:5432, 20 connections)"}
+{"level": "info", "time": 1796303536500, "pid": 1, "hostname": "", "msg": "cache connected (session-cache.accounts.svc:6379)"}
+{"level": "info", "time": 1796303536900, "pid": 1, "hostname": "", "msg": "healthz checks: process (event loop delay, heap); dependencies reported on /readyz only"}
+{"level": "info", "time": 1796303537300, "pid": 1, "hostname": "", "msg": "listening on :3000"}
+{"level": "info", "time": 1796303538000, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1391}
+{"level": "info", "time": 1796303540833, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2922301/preferences"}, "res": {"statusCode": 200}, "responseTime": 1189}
+{"level": "warn", "time": 1796303543282, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1150}, "heap": {"ok": true, "usedMb": 418}}, "totalMs": 1153, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303545822, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8832846"}, "res": {"statusCode": 200}, "responseTime": 243}
+{"level": "warn", "time": 1796303548341, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 665, "p99Ms": 1217, "maxMs": 1700, "rps": 370}
+{"level": "info", "time": 1796303551629, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1380534"}, "res": {"statusCode": 200}, "responseTime": 879}
+{"level": "info", "time": 1796303554914, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 400, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303557646, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1499102"}, "res": {"statusCode": 200}, "responseTime": 1298}
+{"level": "info", "time": 1796303559953, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 197058}
+{"level": "info", "time": 1796303562533, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5905200"}, "res": {"statusCode": 200}, "responseTime": 377}
+{"level": "info", "time": 1796303565572, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 288}
+{"level": "info", "time": 1796303568185, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 989}
+{"level": "info", "time": 1796303571238, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 406, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303574482, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2493497"}, "res": {"statusCode": 200}, "responseTime": 449}
+{"level": "info", "time": 1796303576902, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1571600"}, "res": {"statusCode": 200}, "responseTime": 318}
+{"level": "info", "time": 1796303579454, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4528378/avatar"}, "res": {"statusCode": 200}, "responseTime": 960}
+{"level": "info", "time": 1796303582741, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1006486/avatar"}, "res": {"statusCode": 200}, "responseTime": 1041}
+{"level": "warn", "time": 1796303585066, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 688, "p99Ms": 1395, "maxMs": 1855, "rps": 398}
+{"level": "warn", "time": 1796303588333, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796303590687, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2906912/avatar"}, "res": {"statusCode": 200}, "responseTime": 242}
+{"level": "info", "time": 1796303593352, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3389809"}, "res": {"statusCode": 200}, "responseTime": 188}
+{"level": "info", "time": 1796303596605, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4004675"}, "res": {"statusCode": 200}, "responseTime": 1390}
+{"level": "debug", "time": 1796303598984, "pid": 1, "hostname": "", "msg": "query", "ms": 9, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796303601999, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796303604668, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1359}
+{"level": "info", "time": 1796303607530, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4273488"}, "res": {"statusCode": 200}, "responseTime": 1339}
+{"level": "info", "time": 1796303610167, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3797115/avatar"}, "res": {"statusCode": 200}, "responseTime": 1256}
+{"level": "info", "time": 1796303613421, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5344140"}, "res": {"statusCode": 200}, "responseTime": 1409}
+{"level": "info", "time": 1796303616199, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3921880"}, "res": {"statusCode": 200}, "responseTime": 1278}
+{"level": "debug", "time": 1796303618540, "pid": 1, "hostname": "", "msg": "query", "ms": 7, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796303620856, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7493611/preferences"}, "res": {"statusCode": 200}, "responseTime": 1266}
+{"level": "info", "time": 1796303623874, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1467428/preferences"}, "res": {"statusCode": 200}, "responseTime": 1016}
+{"level": "info", "time": 1796303627099, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 151, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303629497, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 838}
+{"level": "info", "time": 1796303632541, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 398, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303635241, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1851173/preferences"}, "res": {"statusCode": 200}, "responseTime": 1016}
+{"level": "info", "time": 1796303637709, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2615568"}, "res": {"statusCode": 200}, "responseTime": 782}
+{"level": "info", "time": 1796303640047, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1904512/preferences"}, "res": {"statusCode": 200}, "responseTime": 759}
+{"level": "info", "time": 1796303643305, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7662393"}, "res": {"statusCode": 200}, "responseTime": 1499}
+{"level": "info", "time": 1796303646402, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6362579/avatar"}, "res": {"statusCode": 200}, "responseTime": 1244}
+{"level": "info", "time": 1796303649073, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 661}
+{"level": "info", "time": 1796303651417, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2737911/avatar"}, "res": {"statusCode": 200}, "responseTime": 306}
+{"level": "warn", "time": 1796303653760, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796303656281, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6414819"}, "res": {"statusCode": 200}, "responseTime": 1266}
+{"level": "info", "time": 1796303659346, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 519}
+{"level": "warn", "time": 1796303661911, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1670}, "heap": {"ok": true, "usedMb": 400}}, "totalMs": 1673, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303664702, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1241}
+{"level": "info", "time": 1796303667719, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9470284"}, "res": {"statusCode": 200}, "responseTime": 1276}
+{"level": "info", "time": 1796303670210, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 200181}
+{"level": "info", "time": 1796303673009, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3714670/preferences"}, "res": {"statusCode": 200}, "responseTime": 708}
+{"level": "info", "time": 1796303676266, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9629295/preferences"}, "res": {"statusCode": 200}, "responseTime": 671}
+{"level": "info", "time": 1796303678987, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3550696/preferences"}, "res": {"statusCode": 200}, "responseTime": 789}
+{"level": "info", "time": 1796303681782, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4140884/avatar"}, "res": {"statusCode": 200}, "responseTime": 1082}
+{"level": "info", "time": 1796303684923, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 274}
+{"level": "warn", "time": 1796303687471, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 329, "p99Ms": 1216, "maxMs": 1680, "rps": 400}
+{"level": "warn", "time": 1796303690766, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1275}, "heap": {"ok": true, "usedMb": 410}}, "totalMs": 1278, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303694027, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 941}
+{"level": "info", "time": 1796303697077, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3155434"}, "res": {"statusCode": 200}, "responseTime": 629}
+{"level": "info", "time": 1796303699813, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1024596/avatar"}, "res": {"statusCode": 200}, "responseTime": 230}
+{"level": "info", "time": 1796303702410, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 256, "note": "image resize on main thread"}
+{"level": "warn", "time": 1796303705643, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796303708144, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1432}, "heap": {"ok": true, "usedMb": 411}}, "totalMs": 1435, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303711182, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 272, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303713600, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 198168}
+{"level": "warn", "time": 1796303716165, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1759}, "heap": {"ok": true, "usedMb": 415}}, "totalMs": 1762, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303718889, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 809}
+{"level": "warn", "time": 1796303721188, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1100}, "heap": {"ok": true, "usedMb": 466}}, "totalMs": 1103, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303724383, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2418581"}, "res": {"statusCode": 200}, "responseTime": 246}
+{"level": "warn", "time": 1796303726841, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1488}, "heap": {"ok": true, "usedMb": 411}}, "totalMs": 1491, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303730010, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9735915"}, "res": {"statusCode": 200}, "responseTime": 693}
+{"level": "warn", "time": 1796303733238, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 549, "p99Ms": 1359, "maxMs": 1770, "rps": 369}
+{"level": "warn", "time": 1796303735946, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 347, "p99Ms": 1308, "maxMs": 1891, "rps": 370}
+{"level": "info", "time": 1796303738816, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7724266/avatar"}, "res": {"statusCode": 200}, "responseTime": 695}
+{"level": "info", "time": 1796303741313, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 214166}
+{"level": "info", "time": 1796303744099, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8378303/preferences"}, "res": {"statusCode": 200}, "responseTime": 778}
+{"level": "info", "time": 1796303746571, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1093}
+{"level": "info", "time": 1796303749500, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2547960"}, "res": {"statusCode": 200}, "responseTime": 475}
+{"level": "warn", "time": 1796303752300, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1657}, "heap": {"ok": true, "usedMb": 468}}, "totalMs": 1660, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303754952, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1068}
+{"level": "info", "time": 1796303757350, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5622930"}, "res": {"statusCode": 200}, "responseTime": 277}
+{"level": "info", "time": 1796303759995, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 189437}
+{"level": "debug", "time": 1796303762515, "pid": 1, "hostname": "", "msg": "query", "ms": 6, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796303765373, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 595, "p99Ms": 1156, "maxMs": 1751, "rps": 369}
+{"level": "info", "time": 1796303768272, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3824408"}, "res": {"statusCode": 200}, "responseTime": 698}
+{"level": "info", "time": 1796303770697, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 610}
+{"level": "debug", "time": 1796303773972, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796303777203, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6501935/avatar"}, "res": {"statusCode": 200}, "responseTime": 1524}
+{"level": "debug", "time": 1796303780085, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796303783180, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.92, "keys": 191780}
+{"level": "info", "time": 1796303786464, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8379059/preferences"}, "res": {"statusCode": 200}, "responseTime": 973}
+{"level": "warn", "time": 1796303789306, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1893}, "heap": {"ok": true, "usedMb": 440}}, "totalMs": 1896, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303792392, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8850932"}, "res": {"statusCode": 200}, "responseTime": 1253}
+{"level": "info", "time": 1796303795461, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6657716"}, "res": {"statusCode": 200}, "responseTime": 787}
+{"level": "warn", "time": 1796303798020, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 549, "p99Ms": 1170, "maxMs": 1655, "rps": 398}
+{"level": "info", "time": 1796303800429, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6796057/avatar"}, "res": {"statusCode": 200}, "responseTime": 1284}
+{"level": "info", "time": 1796303803401, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5348401/avatar"}, "res": {"statusCode": 200}, "responseTime": 431}
+{"level": "warn", "time": 1796303806278, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1055}, "heap": {"ok": true, "usedMb": 457}}, "totalMs": 1058, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303808636, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 203, "note": "image resize on main thread"}
+{"level": "warn", "time": 1796303811113, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 444, "p99Ms": 1307, "maxMs": 1712, "rps": 383}
+{"level": "info", "time": 1796303814125, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 194, "note": "image resize on main thread"}
+{"level": "warn", "time": 1796303817289, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 541, "p99Ms": 1081, "maxMs": 1790, "rps": 419}
+{"level": "info", "time": 1796303820243, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2172467"}, "res": {"statusCode": 200}, "responseTime": 1574}
+{"level": "debug", "time": 1796303823192, "pid": 1, "hostname": "", "msg": "query", "ms": 9, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796303825526, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3431138"}, "res": {"statusCode": 200}, "responseTime": 1458}
+{"level": "info", "time": 1796303827949, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3730849/preferences"}, "res": {"statusCode": 200}, "responseTime": 923}
+{"level": "info", "time": 1796303830256, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 315}
+{"level": "info", "time": 1796303833045, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6925870/preferences"}, "res": {"statusCode": 200}, "responseTime": 389}
+{"level": "info", "time": 1796303835501, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2545459/avatar"}, "res": {"statusCode": 200}, "responseTime": 652}
+{"level": "info", "time": 1796303838585, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2778227"}, "res": {"statusCode": 200}, "responseTime": 910}
+{"level": "warn", "time": 1796303840892, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 649, "p99Ms": 1263, "maxMs": 1823, "rps": 387}
+{"level": "info", "time": 1796303843391, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1220727"}, "res": {"statusCode": 200}, "responseTime": 1182}
+{"level": "info", "time": 1796303846327, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1675939"}, "res": {"statusCode": 200}, "responseTime": 1578}
+{"level": "warn", "time": 1796303849549, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1150}, "heap": {"ok": true, "usedMb": 452}}, "totalMs": 1153, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "debug", "time": 1796303852786, "pid": 1, "hostname": "", "msg": "query", "ms": 5, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796303855479, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 521, "p99Ms": 1383, "maxMs": 1549, "rps": 387}
+{"level": "warn", "time": 1796303858674, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 583, "p99Ms": 1324, "maxMs": 1863, "rps": 393}
+{"level": "info", "time": 1796303861678, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6023014"}, "res": {"statusCode": 200}, "responseTime": 1259}
+{"level": "warn", "time": 1796303864753, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1796}, "heap": {"ok": true, "usedMb": 454}}, "totalMs": 1799, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303867703, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 709}
+{"level": "info", "time": 1796303870517, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2825985"}, "res": {"statusCode": 200}, "responseTime": 1102}
+{"level": "info", "time": 1796303873119, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 267}
+{"level": "warn", "time": 1796303875546, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 603, "p99Ms": 1114, "maxMs": 1840, "rps": 408}
+{"level": "info", "time": 1796303878584, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6922776/avatar"}, "res": {"statusCode": 200}, "responseTime": 1224}
+{"level": "info", "time": 1796303881551, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1764695/preferences"}, "res": {"statusCode": 200}, "responseTime": 266}
+{"level": "info", "time": 1796303884769, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3081214/avatar"}, "res": {"statusCode": 200}, "responseTime": 190}
+{"level": "info", "time": 1796303887957, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 621}
+{"level": "info", "time": 1796303890429, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1099992/preferences"}, "res": {"statusCode": 200}, "responseTime": 701}
+{"level": "info", "time": 1796303893299, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7379475/avatar"}, "res": {"statusCode": 200}, "responseTime": 649}
+{"level": "warn", "time": 1796303896060, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796303898419, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 219322}
+{"level": "info", "time": 1796303901420, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7939115"}, "res": {"statusCode": 200}, "responseTime": 1461}
+{"level": "info", "time": 1796303904546, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 191695}
+{"level": "warn", "time": 1796303907217, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 381, "p99Ms": 1352, "maxMs": 1768, "rps": 419}
+{"level": "info", "time": 1796303910468, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 290}
+{"level": "warn", "time": 1796303913553, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796303916397, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.84, "keys": 213868}
+{"level": "info", "time": 1796303919209, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1331}
+{"level": "info", "time": 1796303921938, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1561114/preferences"}, "res": {"statusCode": 200}, "responseTime": 661}
+{"level": "warn", "time": 1796303924586, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 596, "p99Ms": 1215, "maxMs": 1689, "rps": 408}
+{"level": "warn", "time": 1796303927247, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796303929718, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4341369"}, "res": {"statusCode": 200}, "responseTime": 1295}
+{"level": "warn", "time": 1796303932987, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 560, "p99Ms": 1059, "maxMs": 1797, "rps": 372}
+{"level": "warn", "time": 1796303935584, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1087}, "heap": {"ok": true, "usedMb": 398}}, "totalMs": 1090, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "debug", "time": 1796303938714, "pid": 1, "hostname": "", "msg": "query", "ms": 8, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796303941310, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2161122"}, "res": {"statusCode": 200}, "responseTime": 825}
+{"level": "info", "time": 1796303944463, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4402406"}, "res": {"statusCode": 200}, "responseTime": 1050}
+{"level": "info", "time": 1796303947281, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1029586/preferences"}, "res": {"statusCode": 200}, "responseTime": 571}
+{"level": "info", "time": 1796303950476, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1081458"}, "res": {"statusCode": 200}, "responseTime": 853}
+{"level": "info", "time": 1796303953140, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2240340/preferences"}, "res": {"statusCode": 200}, "responseTime": 1180}
+{"level": "info", "time": 1796303955798, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8213523/avatar"}, "res": {"statusCode": 200}, "responseTime": 718}
+{"level": "warn", "time": 1796303958329, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1873}, "heap": {"ok": true, "usedMb": 425}}, "totalMs": 1876, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796303961500, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 631}
+{"level": "warn", "time": 1796303964497, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 457, "p99Ms": 1403, "maxMs": 1834, "rps": 405}
+{"level": "info", "time": 1796303966822, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1212}
+{"level": "info", "time": 1796303969362, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 206577}
+{"level": "info", "time": 1796303972169, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7433661"}, "res": {"statusCode": 200}, "responseTime": 1405}
+{"level": "info", "time": 1796303975156, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9946201"}, "res": {"statusCode": 200}, "responseTime": 983}
+{"level": "info", "time": 1796303977992, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 333, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303981239, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 318, "note": "image resize on main thread"}
+{"level": "info", "time": 1796303983784, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4217607"}, "res": {"statusCode": 200}, "responseTime": 505}
+{"level": "info", "time": 1796303986201, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9525492"}, "res": {"statusCode": 200}, "responseTime": 1199}
+{"level": "info", "time": 1796303988955, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7739534"}, "res": {"statusCode": 200}, "responseTime": 1292}
+{"level": "info", "time": 1796303992196, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2330377"}, "res": {"statusCode": 200}, "responseTime": 785}
+{"level": "info", "time": 1796303994833, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 479}
+{"level": "warn", "time": 1796303997983, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 462, "p99Ms": 1105, "maxMs": 1526, "rps": 394}
+{"level": "warn", "time": 1796304001221, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 666, "p99Ms": 1129, "maxMs": 1743, "rps": 419}
+{"level": "debug", "time": 1796304004403, "pid": 1, "hostname": "", "msg": "query", "ms": 9, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304007400, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 509, "p99Ms": 1326, "maxMs": 1559, "rps": 391}
+{"level": "warn", "time": 1796304010488, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304013556, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 670, "p99Ms": 1095, "maxMs": 1591, "rps": 384}
+{"level": "info", "time": 1796304016464, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8977983/preferences"}, "res": {"statusCode": 200}, "responseTime": 363}
+{"level": "info", "time": 1796304018861, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 202808}
+{"level": "info", "time": 1796304021311, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4318478/avatar"}, "res": {"statusCode": 200}, "responseTime": 207}
+{"level": "info", "time": 1796304024596, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.87, "keys": 190090}
+{"level": "warn", "time": 1796304027362, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 491, "p99Ms": 1129, "maxMs": 1561, "rps": 394}
+{"level": "warn", "time": 1796304030566, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304033615, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5740431/avatar"}, "res": {"statusCode": 200}, "responseTime": 1426}
+{"level": "warn", "time": 1796304036343, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1777}, "heap": {"ok": true, "usedMb": 466}}, "totalMs": 1780, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304039370, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6470940/preferences"}, "res": {"statusCode": 200}, "responseTime": 831}
+{"level": "warn", "time": 1796304041769, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1748}, "heap": {"ok": true, "usedMb": 386}}, "totalMs": 1751, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304044810, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4304885/avatar"}, "res": {"statusCode": 200}, "responseTime": 254}
+{"level": "info", "time": 1796304047433, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9156111"}, "res": {"statusCode": 200}, "responseTime": 636}
+{"level": "info", "time": 1796304050084, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3739687/avatar"}, "res": {"statusCode": 200}, "responseTime": 413}
+{"level": "info", "time": 1796304053300, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1811394"}, "res": {"statusCode": 200}, "responseTime": 551}
+{"level": "info", "time": 1796304055829, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6887318/avatar"}, "res": {"statusCode": 200}, "responseTime": 1435}
+{"level": "warn", "time": 1796304058145, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304061351, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1551}
+{"level": "debug", "time": 1796304064466, "pid": 1, "hostname": "", "msg": "query", "ms": 9, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304066846, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8163929"}, "res": {"statusCode": 200}, "responseTime": 825}
+{"level": "warn", "time": 1796304069853, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304072259, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1670475/avatar"}, "res": {"statusCode": 200}, "responseTime": 1222}
+{"level": "warn", "time": 1796304075220, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1650}, "heap": {"ok": true, "usedMb": 424}}, "totalMs": 1653, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304078256, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1254}
+{"level": "info", "time": 1796304080908, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4533597"}, "res": {"statusCode": 200}, "responseTime": 808}
+{"level": "info", "time": 1796304083853, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1032}
+{"level": "warn", "time": 1796304086491, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 374, "p99Ms": 1092, "maxMs": 1847, "rps": 418}
+{"level": "info", "time": 1796304089251, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 824}
+{"level": "warn", "time": 1796304091917, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1294}, "heap": {"ok": true, "usedMb": 447}}, "totalMs": 1297, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304094740, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4014949/avatar"}, "res": {"statusCode": 200}, "responseTime": 1241}
+{"level": "warn", "time": 1796304097525, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304100693, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7403606"}, "res": {"statusCode": 200}, "responseTime": 482}
+{"level": "info", "time": 1796304103220, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.91, "keys": 191618}
+{"level": "warn", "time": 1796304105545, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304108635, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4815910/avatar"}, "res": {"statusCode": 200}, "responseTime": 1147}
+{"level": "warn", "time": 1796304111712, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1204}, "heap": {"ok": true, "usedMb": 470}}, "totalMs": 1207, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304114956, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4302226/avatar"}, "res": {"statusCode": 200}, "responseTime": 1450}
+{"level": "info", "time": 1796304118062, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1768541"}, "res": {"statusCode": 200}, "responseTime": 1221}
+{"level": "debug", "time": 1796304120695, "pid": 1, "hostname": "", "msg": "query", "ms": 8, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304123991, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1522028/preferences"}, "res": {"statusCode": 200}, "responseTime": 1456}
+{"level": "debug", "time": 1796304126360, "pid": 1, "hostname": "", "msg": "query", "ms": 9, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304129522, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 458, "p99Ms": 1262, "maxMs": 1853, "rps": 368}
+{"level": "warn", "time": 1796304131933, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 459, "p99Ms": 1052, "maxMs": 1700, "rps": 400}
+{"level": "info", "time": 1796304134231, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6950798/preferences"}, "res": {"statusCode": 200}, "responseTime": 1085}
+{"level": "info", "time": 1796304137291, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 320, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304139839, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5388554/preferences"}, "res": {"statusCode": 200}, "responseTime": 1340}
+{"level": "info", "time": 1796304142528, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8661147"}, "res": {"statusCode": 200}, "responseTime": 885}
+{"level": "info", "time": 1796304145340, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1537}
+{"level": "info", "time": 1796304148608, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6804363"}, "res": {"statusCode": 200}, "responseTime": 469}
+{"level": "info", "time": 1796304151888, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5697861"}, "res": {"statusCode": 200}, "responseTime": 248}
+{"level": "info", "time": 1796304154210, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2131438/avatar"}, "res": {"statusCode": 200}, "responseTime": 1573}
+{"level": "info", "time": 1796304157455, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.87, "keys": 219123}
+{"level": "warn", "time": 1796304160434, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 992}, "heap": {"ok": true, "usedMb": 410}}, "totalMs": 995, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304163463, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1463274"}, "res": {"statusCode": 200}, "responseTime": 711}
+{"level": "warn", "time": 1796304166353, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304168827, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 226, "note": "image resize on main thread"}
+{"level": "warn", "time": 1796304171331, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1437}, "heap": {"ok": true, "usedMb": 404}}, "totalMs": 1440, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304174125, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2899976/avatar"}, "res": {"statusCode": 200}, "responseTime": 578}
+{"level": "warn", "time": 1796304177271, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1556}, "heap": {"ok": true, "usedMb": 444}}, "totalMs": 1559, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304179593, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7198531/preferences"}, "res": {"statusCode": 200}, "responseTime": 707}
+{"level": "info", "time": 1796304182024, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3206660/preferences"}, "res": {"statusCode": 200}, "responseTime": 640}
+{"level": "info", "time": 1796304185144, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5909534"}, "res": {"statusCode": 200}, "responseTime": 420}
+{"level": "warn", "time": 1796304187514, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1207}, "heap": {"ok": true, "usedMb": 465}}, "totalMs": 1210, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304190101, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6085749"}, "res": {"statusCode": 200}, "responseTime": 505}
+{"level": "warn", "time": 1796304192492, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1633}, "heap": {"ok": true, "usedMb": 437}}, "totalMs": 1636, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304195397, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 205}
+{"level": "info", "time": 1796304198004, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8942906"}, "res": {"statusCode": 200}, "responseTime": 697}
+{"level": "info", "time": 1796304200966, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7758619/avatar"}, "res": {"statusCode": 200}, "responseTime": 405}
+{"level": "info", "time": 1796304203284, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 275, "note": "image resize on main thread"}
+{"level": "warn", "time": 1796304206521, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 603, "p99Ms": 1285, "maxMs": 1624, "rps": 365}
+{"level": "warn", "time": 1796304209292, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1805}, "heap": {"ok": true, "usedMb": 418}}, "totalMs": 1808, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304212277, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2553290/preferences"}, "res": {"statusCode": 200}, "responseTime": 1241}
+{"level": "info", "time": 1796304215392, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1567}
+{"level": "info", "time": 1796304218026, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7364791"}, "res": {"statusCode": 200}, "responseTime": 1387}
+{"level": "debug", "time": 1796304221272, "pid": 1, "hostname": "", "msg": "query", "ms": 4, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304223794, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6453348/preferences"}, "res": {"statusCode": 200}, "responseTime": 947}
+{"level": "info", "time": 1796304227059, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6188936/avatar"}, "res": {"statusCode": 200}, "responseTime": 448}
+{"level": "warn", "time": 1796304229525, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 917}, "heap": {"ok": true, "usedMb": 467}}, "totalMs": 920, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304232384, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5943113"}, "res": {"statusCode": 200}, "responseTime": 1260}
+{"level": "warn", "time": 1796304235383, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1696}, "heap": {"ok": true, "usedMb": 412}}, "totalMs": 1699, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304238594, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3032336/preferences"}, "res": {"statusCode": 200}, "responseTime": 969}
+{"level": "warn", "time": 1796304241371, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1769}, "heap": {"ok": true, "usedMb": 443}}, "totalMs": 1772, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "debug", "time": 1796304244414, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304247286, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9517712"}, "res": {"statusCode": 200}, "responseTime": 1058}
+{"level": "info", "time": 1796304250515, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1899524/preferences"}, "res": {"statusCode": 200}, "responseTime": 397}
+{"level": "info", "time": 1796304253247, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3740088"}, "res": {"statusCode": 200}, "responseTime": 1167}
+{"level": "info", "time": 1796304255547, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6862061"}, "res": {"statusCode": 200}, "responseTime": 938}
+{"level": "warn", "time": 1796304258098, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 680, "p99Ms": 1364, "maxMs": 1545, "rps": 366}
+{"level": "info", "time": 1796304260802, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1363598"}, "res": {"statusCode": 200}, "responseTime": 1541}
+{"level": "info", "time": 1796304263338, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1119}
+{"level": "info", "time": 1796304265742, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7493280/avatar"}, "res": {"statusCode": 200}, "responseTime": 313}
+{"level": "info", "time": 1796304268043, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 561}
+{"level": "info", "time": 1796304270767, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9404775/preferences"}, "res": {"statusCode": 200}, "responseTime": 1501}
+{"level": "warn", "time": 1796304273395, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1594}, "heap": {"ok": true, "usedMb": 418}}, "totalMs": 1597, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304276118, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3465995/preferences"}, "res": {"statusCode": 200}, "responseTime": 198}
+{"level": "info", "time": 1796304279204, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1548838"}, "res": {"statusCode": 200}, "responseTime": 1050}
+{"level": "debug", "time": 1796304281680, "pid": 1, "hostname": "", "msg": "query", "ms": 4, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304284461, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 870}
+{"level": "info", "time": 1796304287180, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8985846"}, "res": {"statusCode": 200}, "responseTime": 291}
+{"level": "warn", "time": 1796304290010, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1061}, "heap": {"ok": true, "usedMb": 385}}, "totalMs": 1064, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304292398, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 406}
+{"level": "info", "time": 1796304295622, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1868461/avatar"}, "res": {"statusCode": 200}, "responseTime": 258}
+{"level": "info", "time": 1796304297969, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1795828"}, "res": {"statusCode": 200}, "responseTime": 1487}
+{"level": "info", "time": 1796304300860, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2995139"}, "res": {"statusCode": 200}, "responseTime": 543}
+{"level": "debug", "time": 1796304304158, "pid": 1, "hostname": "", "msg": "query", "ms": 4, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304306618, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 645, "p99Ms": 1167, "maxMs": 1823, "rps": 392}
+{"level": "warn", "time": 1796304309139, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304311739, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1494}, "heap": {"ok": true, "usedMb": 399}}, "totalMs": 1497, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "warn", "time": 1796304314716, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304317854, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3436506/avatar"}, "res": {"statusCode": 200}, "responseTime": 1014}
+{"level": "info", "time": 1796304321013, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8415050"}, "res": {"statusCode": 200}, "responseTime": 639}
+{"level": "info", "time": 1796304323776, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5744027/avatar"}, "res": {"statusCode": 200}, "responseTime": 183}
+{"level": "info", "time": 1796304326255, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 264, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304329271, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9051940/avatar"}, "res": {"statusCode": 200}, "responseTime": 459}
+{"level": "info", "time": 1796304332547, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1873285"}, "res": {"statusCode": 200}, "responseTime": 1040}
+{"level": "warn", "time": 1796304335633, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1749}, "heap": {"ok": true, "usedMb": 419}}, "totalMs": 1752, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304338151, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2574496"}, "res": {"statusCode": 200}, "responseTime": 610}
+{"level": "info", "time": 1796304340534, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9204680"}, "res": {"statusCode": 200}, "responseTime": 1584}
+{"level": "info", "time": 1796304343786, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8426479"}, "res": {"statusCode": 200}, "responseTime": 1586}
+{"level": "info", "time": 1796304346359, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7436677"}, "res": {"statusCode": 200}, "responseTime": 271}
+{"level": "info", "time": 1796304348779, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.93, "keys": 193874}
+{"level": "info", "time": 1796304351709, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5333704"}, "res": {"statusCode": 200}, "responseTime": 1098}
+{"level": "info", "time": 1796304354662, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9120904"}, "res": {"statusCode": 200}, "responseTime": 999}
+{"level": "info", "time": 1796304357763, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4627112/avatar"}, "res": {"statusCode": 200}, "responseTime": 1116}
+{"level": "info", "time": 1796304360877, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1876277/preferences"}, "res": {"statusCode": 200}, "responseTime": 378}
+{"level": "info", "time": 1796304363868, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2204520/preferences"}, "res": {"statusCode": 200}, "responseTime": 1057}
+{"level": "warn", "time": 1796304366622, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304369717, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 389, "p99Ms": 1218, "maxMs": 1747, "rps": 369}
+{"level": "info", "time": 1796304372241, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3471361"}, "res": {"statusCode": 200}, "responseTime": 391}
+{"level": "info", "time": 1796304374936, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3805974/avatar"}, "res": {"statusCode": 200}, "responseTime": 478}
+{"level": "info", "time": 1796304377603, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9570161/preferences"}, "res": {"statusCode": 200}, "responseTime": 280}
+{"level": "info", "time": 1796304380128, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7269195/preferences"}, "res": {"statusCode": 200}, "responseTime": 697}
+{"level": "info", "time": 1796304383173, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8350857/preferences"}, "res": {"statusCode": 200}, "responseTime": 645}
+{"level": "info", "time": 1796304386075, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 362, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304388888, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7835728"}, "res": {"statusCode": 200}, "responseTime": 1209}
+{"level": "warn", "time": 1796304391500, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1522}, "heap": {"ok": true, "usedMb": 470}}, "totalMs": 1525, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304394236, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6645387"}, "res": {"statusCode": 200}, "responseTime": 622}
+{"level": "info", "time": 1796304396564, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8501097/avatar"}, "res": {"statusCode": 200}, "responseTime": 327}
+{"level": "debug", "time": 1796304399103, "pid": 1, "hostname": "", "msg": "query", "ms": 8, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304401525, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7962935"}, "res": {"statusCode": 200}, "responseTime": 315}
+{"level": "warn", "time": 1796304404310, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 564, "p99Ms": 1426, "maxMs": 1779, "rps": 415}
+{"level": "warn", "time": 1796304407079, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 367, "p99Ms": 1266, "maxMs": 1529, "rps": 373}
+{"level": "info", "time": 1796304409858, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8229167/avatar"}, "res": {"statusCode": 200}, "responseTime": 1557}
+{"level": "warn", "time": 1796304412189, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1519}, "heap": {"ok": true, "usedMb": 390}}, "totalMs": 1522, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304415243, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 205}
+{"level": "info", "time": 1796304417904, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1999989/preferences"}, "res": {"statusCode": 200}, "responseTime": 829}
+{"level": "warn", "time": 1796304420231, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 445, "p99Ms": 1160, "maxMs": 1660, "rps": 378}
+{"level": "info", "time": 1796304423147, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 386}
+{"level": "info", "time": 1796304425747, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3030986"}, "res": {"statusCode": 200}, "responseTime": 1144}
+{"level": "info", "time": 1796304428057, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1198895/avatar"}, "res": {"statusCode": 200}, "responseTime": 1392}
+{"level": "warn", "time": 1796304430474, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 696, "p99Ms": 1447, "maxMs": 1626, "rps": 414}
+{"level": "info", "time": 1796304432893, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 958}
+{"level": "info", "time": 1796304435907, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8024070/preferences"}, "res": {"statusCode": 200}, "responseTime": 467}
+{"level": "info", "time": 1796304438324, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 427}
+{"level": "debug", "time": 1796304440800, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304443633, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7314401"}, "res": {"statusCode": 200}, "responseTime": 482}
+{"level": "info", "time": 1796304446837, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7965723"}, "res": {"statusCode": 200}, "responseTime": 529}
+{"level": "warn", "time": 1796304449208, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304452344, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4118086"}, "res": {"statusCode": 200}, "responseTime": 801}
+{"level": "info", "time": 1796304455272, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3190356"}, "res": {"statusCode": 200}, "responseTime": 524}
+{"level": "warn", "time": 1796304458319, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 555, "p99Ms": 1308, "maxMs": 1667, "rps": 413}
+{"level": "info", "time": 1796304460675, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5582447/preferences"}, "res": {"statusCode": 200}, "responseTime": 1520}
+{"level": "info", "time": 1796304463731, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6751867/avatar"}, "res": {"statusCode": 200}, "responseTime": 1320}
+{"level": "warn", "time": 1796304466393, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1245}, "heap": {"ok": true, "usedMb": 386}}, "totalMs": 1248, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "warn", "time": 1796304469165, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "info", "time": 1796304471687, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7239048"}, "res": {"statusCode": 200}, "responseTime": 1183}
+{"level": "info", "time": 1796304474019, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7065911/preferences"}, "res": {"statusCode": 200}, "responseTime": 992}
+{"level": "warn", "time": 1796304477298, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 330, "p99Ms": 1196, "maxMs": 1801, "rps": 394}
+{"level": "info", "time": 1796304480048, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2767839/avatar"}, "res": {"statusCode": 200}, "responseTime": 1448}
+{"level": "warn", "time": 1796304482728, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796304485382, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1834}, "heap": {"ok": true, "usedMb": 391}}, "totalMs": 1837, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304487838, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7619445/avatar"}, "res": {"statusCode": 200}, "responseTime": 1038}
+{"level": "info", "time": 1796304490438, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9938818"}, "res": {"statusCode": 200}, "responseTime": 693}
+{"level": "debug", "time": 1796304493186, "pid": 1, "hostname": "", "msg": "query", "ms": 5, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304495948, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2061496/avatar"}, "res": {"statusCode": 200}, "responseTime": 537}
+{"level": "warn", "time": 1796304499142, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 544, "p99Ms": 1241, "maxMs": 1852, "rps": 383}
+{"level": "info", "time": 1796304502174, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1697557"}, "res": {"statusCode": 200}, "responseTime": 1166}
+{"level": "info", "time": 1796304504830, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2857048"}, "res": {"statusCode": 200}, "responseTime": 1002}
+{"level": "info", "time": 1796304507323, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1004}
+{"level": "debug", "time": 1796304510055, "pid": 1, "hostname": "", "msg": "query", "ms": 7, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304512685, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4532863/preferences"}, "res": {"statusCode": 200}, "responseTime": 358}
+{"level": "info", "time": 1796304515804, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 247, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304518683, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1628203/preferences"}, "res": {"statusCode": 200}, "responseTime": 480}
+{"level": "debug", "time": 1796304521072, "pid": 1, "hostname": "", "msg": "query", "ms": 6, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304523617, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2219401"}, "res": {"statusCode": 200}, "responseTime": 517}
+{"level": "info", "time": 1796304526901, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4331235/avatar"}, "res": {"statusCode": 200}, "responseTime": 1582}
+{"level": "warn", "time": 1796304530135, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "warn", "time": 1796304532794, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1024}, "heap": {"ok": true, "usedMb": 441}}, "totalMs": 1027, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304535248, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 369, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304538042, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/8379686/avatar"}, "res": {"statusCode": 200}, "responseTime": 590}
+{"level": "warn", "time": 1796304540514, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 345, "p99Ms": 1180, "maxMs": 1665, "rps": 414}
+{"level": "info", "time": 1796304542900, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 774}
+{"level": "info", "time": 1796304546175, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9390744"}, "res": {"statusCode": 200}, "responseTime": 1377}
+{"level": "debug", "time": 1796304548698, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304551236, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3287105/preferences"}, "res": {"statusCode": 200}, "responseTime": 952}
+{"level": "info", "time": 1796304553895, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2856034"}, "res": {"statusCode": 200}, "responseTime": 1120}
+{"level": "info", "time": 1796304556752, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 381, "note": "image resize on main thread"}
+{"level": "debug", "time": 1796304559255, "pid": 1, "hostname": "", "msg": "query", "ms": 8, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304562113, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 657, "p99Ms": 1299, "maxMs": 1640, "rps": 402}
+{"level": "info", "time": 1796304565233, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.91, "keys": 194900}
+{"level": "warn", "time": 1796304567892, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 651, "p99Ms": 1234, "maxMs": 1882, "rps": 361}
+{"level": "info", "time": 1796304571029, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7326285/preferences"}, "res": {"statusCode": 200}, "responseTime": 1328}
+{"level": "info", "time": 1796304573806, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5717995"}, "res": {"statusCode": 200}, "responseTime": 836}
+{"level": "warn", "time": 1796304576543, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 372, "p99Ms": 1316, "maxMs": 1726, "rps": 372}
+{"level": "info", "time": 1796304579024, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2221294"}, "res": {"statusCode": 200}, "responseTime": 221}
+{"level": "info", "time": 1796304581828, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.85, "keys": 198312}
+{"level": "info", "time": 1796304584165, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2859687/preferences"}, "res": {"statusCode": 200}, "responseTime": 618}
+{"level": "info", "time": 1796304587162, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7179101/avatar"}, "res": {"statusCode": 200}, "responseTime": 398}
+{"level": "warn", "time": 1796304589996, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 434, "p99Ms": 1085, "maxMs": 1763, "rps": 415}
+{"level": "info", "time": 1796304592408, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3544050/preferences"}, "res": {"statusCode": 200}, "responseTime": 1214}
+{"level": "info", "time": 1796304594882, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7298259"}, "res": {"statusCode": 200}, "responseTime": 700}
+{"level": "info", "time": 1796304597413, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/5185563/avatar"}, "res": {"statusCode": 200}, "responseTime": 1383}
+{"level": "info", "time": 1796304600489, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4411974"}, "res": {"statusCode": 200}, "responseTime": 1347}
+{"level": "info", "time": 1796304603321, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3088159/preferences"}, "res": {"statusCode": 200}, "responseTime": 494}
+{"level": "info", "time": 1796304606070, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 193168}
+{"level": "warn", "time": 1796304609209, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1016}, "heap": {"ok": true, "usedMb": 462}}, "totalMs": 1019, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "info", "time": 1796304611599, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1035}
+{"level": "info", "time": 1796304614616, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/6274247/avatar"}, "res": {"statusCode": 200}, "responseTime": 1234}
+{"level": "warn", "time": 1796304617105, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 432, "p99Ms": 1059, "maxMs": 1856, "rps": 371}
+{"level": "warn", "time": 1796304619465, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 398, "p99Ms": 1252, "maxMs": 1740, "rps": 371}
+{"level": "warn", "time": 1796304622264, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 598, "p99Ms": 1360, "maxMs": 1645, "rps": 380}
+{"level": "warn", "time": 1796304625089, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 584, "p99Ms": 1226, "maxMs": 1765, "rps": 387}
+{"level": "info", "time": 1796304628242, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.89, "keys": 213336}
+{"level": "info", "time": 1796304631508, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 198605}
+{"level": "info", "time": 1796304634455, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/1568111/preferences"}, "res": {"statusCode": 200}, "responseTime": 750}
+{"level": "info", "time": 1796304637051, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/2853408/preferences"}, "res": {"statusCode": 200}, "responseTime": 299}
+{"level": "info", "time": 1796304640268, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 219120}
+{"level": "info", "time": 1796304643460, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4228994/preferences"}, "res": {"statusCode": 200}, "responseTime": 898}
+{"level": "info", "time": 1796304646471, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 604}
+{"level": "info", "time": 1796304649490, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/search"}, "res": {"statusCode": 200}, "responseTime": 1266}
+{"level": "debug", "time": 1796304651871, "pid": 1, "hostname": "", "msg": "query", "ms": 6, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304654931, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1318}, "heap": {"ok": true, "usedMb": 454}}, "totalMs": 1321, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "warn", "time": 1796304658005, "pid": 1, "hostname": "", "msg": "healthz", "checks": {"eventLoop": {"ok": true, "delayMs": 1750}, "heap": {"ok": true, "usedMb": 391}}, "totalMs": 1753, "ua": "kube-probe/1.31", "note": "handler queued behind request work"}
+{"level": "debug", "time": 1796304660323, "pid": 1, "hostname": "", "msg": "query", "ms": 2, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "warn", "time": 1796304662758, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "ios-5.2"}
+{"level": "info", "time": 1796304665466, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3521985"}, "res": {"statusCode": 200}, "responseTime": 653}
+{"level": "info", "time": 1796304667848, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4990570/preferences"}, "res": {"statusCode": 200}, "responseTime": 1590}
+{"level": "info", "time": 1796304670968, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/3108116/avatar"}, "res": {"statusCode": 200}, "responseTime": 424}
+{"level": "warn", "time": 1796304673582, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 433, "p99Ms": 1195, "maxMs": 1607, "rps": 382}
+{"level": "info", "time": 1796304676187, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4011537/avatar"}, "res": {"statusCode": 200}, "responseTime": 463}
+{"level": "warn", "time": 1796304679033, "pid": 1, "hostname": "", "msg": "deprecated header", "header": "X-Client-Version", "client": "android-5.1"}
+{"level": "warn", "time": 1796304681483, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 392, "p99Ms": 1286, "maxMs": 1826, "rps": 403}
+{"level": "info", "time": 1796304683864, "pid": 1, "hostname": "", "msg": "render avatar", "sizes": [64, 128, 256], "ms": 331, "note": "image resize on main thread"}
+{"level": "info", "time": 1796304686554, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 191066}
+{"level": "info", "time": 1796304689583, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/7213524"}, "res": {"statusCode": 200}, "responseTime": 404}
+{"level": "warn", "time": 1796304692002, "pid": 1, "hostname": "", "msg": "event loop delay", "p50Ms": 428, "p99Ms": 1334, "maxMs": 1609, "rps": 385}
+{"level": "debug", "time": 1796304695297, "pid": 1, "hostname": "", "msg": "query", "ms": 6, "sql": "SELECT p.*, pr.* FROM profiles p JOIN preferences pr ON ... WHERE p.id = $1"}
+{"level": "info", "time": 1796304698242, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.83, "keys": 181469}
+{"level": "info", "time": 1796304701082, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/9053764"}, "res": {"statusCode": 200}, "responseTime": 1000}
+{"level": "info", "time": 1796304703726, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.9, "keys": 202145}
+{"level": "info", "time": 1796304706108, "pid": 1, "hostname": "", "msg": "session cache", "hitRatio": 0.87, "keys": 213149}
+{"level": "info", "time": 1796304709290, "pid": 1, "hostname": "", "msg": "request completed", "req": {"method": "GET", "url": "/v2/profiles/4101401/preferences"}, "res": {"statusCode": 200}, "responseTime": 701}

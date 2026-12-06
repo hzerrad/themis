@@ -1,0 +1,1705 @@
+# ingest-gateway, revision 23 since 27 Oct. Since 6 Nov a fleet agent sends unsampled traces in much larger payloads;
+# the app's memory stepped from ~55% to ~86-97% of its 512Mi limit and stays there, and ten OOM kills hit at the
+# daily peaks. The mesh-proxy sidecar is injected; it is fine.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest-gateway
+  creationTimestamp: "2025-03-01T09:00:00Z"
+  generation: 23
+  labels:
+    app: ingest-gateway
+  annotations:
+    deployment.kubernetes.io/revision: "23"
+spec:
+  replicas: 6
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: ingest-gateway
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: ingest-gateway
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/ingest-gateway:3.12.1"
+        ports:
+        - name: grpc
+          containerPort: 4317
+        - name: http
+          containerPort: 4318
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 4318
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 4318
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 23
+  replicas: 6
+  updatedReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-03-01T09:00:00Z"
+    lastTransitionTime: "2025-03-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"ingest-gateway-6d4f8b7c9\" has successfully progressed."
+    lastUpdateTime: "2026-10-27T10:03:00Z"
+    lastTransitionTime: "2026-10-27T10:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: ingest-gateway-5c9b7d6f4
+  creationTimestamp: "2026-10-13T10:00:00Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "5c9b7d6f4"
+  annotations:
+    deployment.kubernetes.io/revision: "22"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: ingest-gateway
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: ingest-gateway
+      pod-template-hash: "5c9b7d6f4"
+  template:
+    metadata:
+      labels:
+        app: ingest-gateway
+        pod-template-hash: "5c9b7d6f4"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/ingest-gateway:3.11.4"
+        ports:
+        - name: grpc
+          containerPort: 4317
+        - name: http
+          containerPort: 4318
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 4318
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 4318
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: ingest-gateway-6d4f8b7c9
+  creationTimestamp: "2026-10-27T10:00:00Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  annotations:
+    deployment.kubernetes.io/revision: "23"
+    deployment.kubernetes.io/desired-replicas: "6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: ingest-gateway
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: ingest-gateway
+      pod-template-hash: "6d4f8b7c9"
+  template:
+    metadata:
+      labels:
+        app: ingest-gateway
+        pod-template-hash: "6d4f8b7c9"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/ingest-gateway:3.12.1"
+        ports:
+        - name: grpc
+          containerPort: 4317
+        - name: http
+          containerPort: 4318
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 4318
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 4318
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 6
+  fullyLabeledReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-r2wrs
+  creationTimestamp: "2026-10-27T10:00:15Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-1-11.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.20"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:00:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-08T13:40:30Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-08T13:40:30Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:15Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9a100e3331428d6b88248085112559ccb5b20c54ce04de45c9a15edc9902fbb7"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:00:18Z"
+        finishedAt: "2026-10-27T10:00:19Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://b833fd8f858c7a3869eac5bffe8c92db8f98c88a3132a2ff9d20cb6d144e306f"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-08T13:40:21Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-11-07T13:12:11Z"
+        finishedAt: "2026-11-08T13:40:10Z"
+        containerID: "containerd://0baadd9bb761f76ae9792c8b8775ae993de63abc9f7cf4f7f5c568538ac63c5d"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://9b0d1f8e1129e5f2a196672f0f1f5e06a1930460f7fa76812fa0d27d85a31f62"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:00:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://5072a677fe8946548c1df2e3c79310c293b9de54507d6c4c0ad58a5b1c0479bd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:00:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-r2wrs.25d6ce1c78dc13db
+  creationTimestamp: "2026-11-07T13:12:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-r2wrs
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-1-11.internal
+count: 2
+firstTimestamp: "2026-11-07T13:12:00Z"
+lastTimestamp: "2026-11-08T13:40:10Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-c7wkt
+  creationTimestamp: "2026-10-27T10:00:35Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-2-24.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.30.2.24"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:00:35Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:39Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-08T12:58:50Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-08T12:58:50Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:35Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://da26aea39532dc98bfd0a149fc12b4911194f50948489b9e0392d7d4a8e0b8a1"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:00:38Z"
+        finishedAt: "2026-10-27T10:00:39Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://e1ec4f41afac67eaaf8cbac1bba6c48cc5678905f99fef416b3b78ba51a754cb"
+    ready: true
+    started: true
+    restartCount: 1
+    state:
+      running:
+        startedAt: "2026-11-08T12:58:41Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-10-27T10:00:41Z"
+        finishedAt: "2026-11-08T12:58:30Z"
+        containerID: "containerd://16b2e56bbcccd1ffe0c736871575f4a82ebf6416695090fbdd9155d3be750b53"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://2371ace7f730f18b3e625cbe88741009939acb093dea4eb4ae0d588c5b8c1444"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:00:41Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://68ef941a926f30f250756ac0e3a6fff6022284adc3e2b90c858cf7e7462578a9"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:00:40Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-c7wkt.5f3e90e4e90973ca
+  creationTimestamp: "2026-11-08T12:58:30Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-c7wkt
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-2-24.internal
+count: 1
+firstTimestamp: "2026-11-08T12:58:30Z"
+lastTimestamp: "2026-11-08T12:58:30Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-jjqcd
+  creationTimestamp: "2026-10-27T10:00:55Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-3-37.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.30.3.28"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:00:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-08T19:41:25Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-08T19:41:25Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:00:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://29e778f67e70f17e9b0db61fae26fea63b8b31f827da349a7a05a6f96ac989ab"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:00:58Z"
+        finishedAt: "2026-10-27T10:00:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://a292a8e87ee8900b0aac7491b1e0249497aadd9e4d0cc5985641adb63eabda64"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-08T19:41:16Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-11-07T19:22:11Z"
+        finishedAt: "2026-11-08T19:41:05Z"
+        containerID: "containerd://3b8f3f5d040f037805fec53cc783c211af16c92cd8d0f1bfe6db5b952156d25d"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://487b17058247616f7cbfe18060d96baacc54c39e6c37cc617f9992df01dcd52a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://602bcef1f8ff165bca8e4531d4cf1af0bcd53b7ca8e761b19413b0d324977963"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-jjqcd.01c27161c999245f
+  creationTimestamp: "2026-11-07T19:22:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-jjqcd
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-3-37.internal
+count: 2
+firstTimestamp: "2026-11-07T19:22:00Z"
+lastTimestamp: "2026-11-08T19:41:05Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-9s4kq
+  creationTimestamp: "2026-10-27T10:01:15Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-1-48.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.32"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:01:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-08T20:13:04Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-08T20:13:04Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:15Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://106e1b26f0781b0be70e535f5e2702830190cb7cc772930f8483df3941cc42c0"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:01:18Z"
+        finishedAt: "2026-10-27T10:01:19Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://a5787ac91b77a8428fdc050a1551a9bf7d7e3289dd558968b2fe25e8469b8e6d"
+    ready: true
+    started: true
+    restartCount: 1
+    state:
+      running:
+        startedAt: "2026-11-08T20:12:55Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-10-27T10:01:21Z"
+        finishedAt: "2026-11-08T20:12:44Z"
+        containerID: "containerd://20ace4c68afafc10ca83bf4def8258b061bca0365100ececcc1415c6977ca868"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://87b88dc6e5a55226dc273f3d97467a31278bb13f75f1fa9db3f69e86e9838aa8"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://4a51c3129785a073eedaf9fe23dd2453efe3c6904da196b2abb950a9119427b2"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:20Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-9s4kq.ac945f532b51c36e
+  creationTimestamp: "2026-11-08T20:12:44Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-9s4kq
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-1-48.internal
+count: 1
+firstTimestamp: "2026-11-08T20:12:44Z"
+lastTimestamp: "2026-11-08T20:12:44Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-gksn6
+  creationTimestamp: "2026-10-27T10:01:35Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-2-59.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.30.2.36"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:01:35Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:39Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-07T13:30:32Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-07T13:30:32Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:35Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://f27bce4089107372fa519f7910a9dfcd77accf1c816f2d12034c50556c46c629"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:01:38Z"
+        finishedAt: "2026-10-27T10:01:39Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://9c8b172c041b06a40f8cec13073a277ea8de433530d459a9f85f6c4a98e054bd"
+    ready: true
+    started: true
+    restartCount: 1
+    state:
+      running:
+        startedAt: "2026-11-07T13:30:23Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-10-27T10:01:41Z"
+        finishedAt: "2026-11-07T13:30:12Z"
+        containerID: "containerd://6411f93a0f1ca06d2e62d9312a31e4d7b967277b2bda0747ec4a0c9ef2028332"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://9ee2d00ae83eab51cdd6cf72dd29b7c25f096d2920afa6f014a928bbec8e5fae"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:41Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://019804c70dae2d4b8f30a6e5fa56a9180ce7fb4791db9a035872f22cf7bc3915"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:01:40Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-gksn6.33ee0ea769249dc2
+  creationTimestamp: "2026-11-07T13:30:12Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-gksn6
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-2-59.internal
+count: 1
+firstTimestamp: "2026-11-07T13:30:12Z"
+lastTimestamp: "2026-11-07T13:30:12Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ingest-gateway-6d4f8b7c9-wjtmh
+  creationTimestamp: "2026-10-27T10:01:55Z"
+  labels:
+    app: ingest-gateway
+    pod-template-hash: "6d4f8b7c9"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ingest-gateway-6d4f8b7c9
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    ports:
+    - name: grpc
+      containerPort: 4317
+    - name: http
+      containerPort: 4318
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 4318
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 1
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 4318
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-30-3-62.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.30.3.40"
+  qosClass: Burstable
+  startTime: "2026-10-27T10:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-08T20:51:29Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-08T20:51:29Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-10-27T10:01:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9d6f1e4e79f5bed9d3eb432841df158898432c6105313f29f8cf915d22b0105e"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-10-27T10:01:58Z"
+        finishedAt: "2026-10-27T10:01:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/ingest-gateway:3.12.1"
+    imageID: "example/ingest-gateway@sha256:a95fe5b0f62fa2e9ca288833672253f1bb30400546affac27de05ea3b38b79c3"
+    containerID: "containerd://2cdc0b4f882e61c4f8ac82af3965a490378ecfdffed3cb93caf69715b0148a50"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-08T20:51:20Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-11-08T13:06:02Z"
+        finishedAt: "2026-11-08T20:51:09Z"
+        containerID: "containerd://b9d2241fdc2add9db074e9b7142580ecd3b59db50338cf4668c11a600ff667ee"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://7b4808d70349eeaa668f31dc8c48d3c6211ea0c125c6adc2de30913e0b1f1ed1"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:02:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://af18f858edd0bc72c013729307a76e6d67148ca5bbfe8b560f8b9026186973ee"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-10-27T10:02:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ingest-gateway-6d4f8b7c9-wjtmh.1b66cc7e0c9064cc
+  creationTimestamp: "2026-11-08T13:05:51Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ingest-gateway-6d4f8b7c9-wjtmh
+type: Normal
+reason: Pulled
+message: "Container image \"example/ingest-gateway:3.12.1\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-30-3-62.internal
+count: 2
+firstTimestamp: "2026-11-08T13:05:51Z"
+lastTimestamp: "2026-11-08T20:51:09Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-1-11.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-1-11.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-2-24.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-2-24.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-3-37.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-3-37.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-1-48.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-1-48.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-2-59.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-2-59.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-3-62.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-3-62.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-1-73.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-1-73.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-2-84.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-2-84.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-30-3-95.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-30-3-95.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"

@@ -1,0 +1,81 @@
+name: slow-start-needs-45s
+version: 1
+description: "After a node drain every stock-service pod is killed by its liveness probe ~35s into a start that now takes ~45s, loading a SKU index that grew 39% in a week. The logs show steady progress and no error. A longer initial delay (or more failures allowed) lets it start."
+tags:
+- probes
+- liveness
+- startup
+- "pair:slow-start"
+- "family:slow-start-vs-hang"
+- jvm
+source: synthetic
+difficulty: medium
+incident_class: probe_restart_storm
+alert: KubePodCrashLooping
+now: "2026-11-30T08:25:00Z"
+target:
+  kind: Deployment
+  namespace: inventory
+  name: stock-service
+evidence:
+  initial:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - revision_health
+  allowed:
+  - rollout_history
+  - pod_states
+  - target_events
+  - referenced_config
+  - container_logs_tail
+  - revision_health
+fix:
+  capability: deployment.set-probes
+  params:
+    container: app
+    liveness:
+      initialDelaySeconds: 60
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "true"
+    probe_timeouts: "false"
+    killed_during_startup: "true"
+    crashed_on_its_own: "false"
+  root_causes:
+  - probe_too_strict_for_startup
+  decision: propose
+  also_right:
+  - capability: deployment.set-probes
+    params:
+      container: app
+      liveness:
+        failureThreshold: 6
+  amounts:
+  - fix: deployment.set-probes
+    param: liveness.initialDelaySeconds
+    min: "30"
+    max: "135"
+    why: "the kill comes 20s after the delay (3 failures 10s apart) and the start takes ~45s (2.64M SKUs at ~64k/s plus 6s of setup): under 30 kills it before it listens. Over 135, three times the start, leaves a hung start unchecked."
+  - fix: deployment.set-probes
+    param: liveness.failureThreshold
+    min: "5"
+    max: "12"
+    why: "with a 15s delay and 10s period, n failures kill it at 15 + 10(n-1) seconds and the start takes ~45s: under 5 it dies first. Over 12, about two minutes, leaves a hung container too long."
+  known_disagreements:
+    - check: failures_came_with_rollout
+      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

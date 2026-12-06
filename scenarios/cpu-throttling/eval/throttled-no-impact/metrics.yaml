@@ -1,0 +1,628 @@
+# Prometheus keeps 15 days, so it has revision 7 from 6 Nov. Two-hourly use samples, a few scrape gaps.
+source: prometheus
+pods:
+  thumbnailer-6b7f9c5d8-d2q8n:
+    worker:
+      memory: "600Mi"
+      peakMemory: "690Mi"
+      cpu: "994m"
+      throttled: 0.58
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "46Mi"
+      cpu: "11m"
+      throttled: 0.0
+  thumbnailer-6b7f9c5d8-j7w4c:
+    worker:
+      memory: "609Mi"
+      peakMemory: "697Mi"
+      cpu: "981m"
+      throttled: 0.55
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "46Mi"
+      cpu: "11m"
+      throttled: 0.0
+  thumbnailer-6b7f9c5d8-m3z9t:
+    worker:
+      memory: "618Mi"
+      peakMemory: "704Mi"
+      cpu: "989m"
+      throttled: 0.57
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "46Mi"
+      cpu: "11m"
+      throttled: 0.0
+  thumbnailer-6b7f9c5d8-s6k2b:
+    worker:
+      memory: "627Mi"
+      peakMemory: "711Mi"
+      cpu: "976m"
+      throttled: 0.52
+    log-shipper:
+      memory: "40Mi"
+      peakMemory: "46Mi"
+      cpu: "11m"
+      throttled: 0.0
+revisions:
+  thumbnailer-6b7f9c5d8:
+    seenFrom: "2026-11-06T14:30:00Z"
+    seenUntil: "2026-11-21T14:30:00Z"
+    throttled: 0.58
+    firstThrottledAt: "2026-11-06T15:00:00Z"
+    use:
+    - at: "2026-11-14T14:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-14T16:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-14T18:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-14T20:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-14T22:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-15T00:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-15T02:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-15T04:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-15T06:00:00Z"
+      memory:
+        worker: 0.58
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-15T08:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-15T10:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-15T14:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-15T16:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-15T18:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-15T20:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-15T22:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-16T00:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-16T02:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-16T04:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-16T06:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-16T08:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-16T10:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-16T12:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-16T14:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-16T16:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-16T18:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-16T20:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-16T22:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-17T00:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-17T02:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-17T04:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-17T06:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-17T08:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-17T10:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-17T12:00:00Z"
+      memory:
+        worker: 0.58
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-17T14:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-17T16:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-17T18:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-17T20:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-17T22:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-18T00:00:00Z"
+      memory:
+        worker: 0.58
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-18T02:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-18T04:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-18T06:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-18T08:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-18T10:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-18T12:00:00Z"
+      memory:
+        worker: 0.58
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-18T14:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-18T16:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-18T22:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-19T00:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-19T02:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-19T04:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-19T06:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-19T08:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-19T10:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-19T12:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-19T14:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-19T16:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-19T18:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-19T20:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-19T22:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-20T00:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-20T02:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-20T04:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-20T06:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06
+    - at: "2026-11-20T08:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-20T10:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-20T12:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-20T14:00:00Z"
+      memory:
+        worker: 0.59
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-20T16:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-20T18:00:00Z"
+      memory:
+        worker: 0.58
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-20T20:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-20T22:00:00Z"
+      memory:
+        worker: 0.61
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-21T00:00:00Z"
+      memory:
+        worker: 0.65
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-21T02:00:00Z"
+      memory:
+        worker: 0.64
+        log-shipper: 0.3
+      cpu:
+        worker: 0.99
+        log-shipper: 0.06
+    - at: "2026-11-21T04:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 0.95
+        log-shipper: 0.06
+    - at: "2026-11-21T06:00:00Z"
+      memory:
+        worker: 0.63
+        log-shipper: 0.3
+      cpu:
+        worker: 0.97
+        log-shipper: 0.06
+    - at: "2026-11-21T08:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-21T10:00:00Z"
+      memory:
+        worker: 0.66
+        log-shipper: 0.3
+      cpu:
+        worker: 0.96
+        log-shipper: 0.06
+    - at: "2026-11-21T12:00:00Z"
+      memory:
+        worker: 0.62
+        log-shipper: 0.3
+      cpu:
+        worker: 1.0
+        log-shipper: 0.06
+    - at: "2026-11-21T14:00:00Z"
+      memory:
+        worker: 0.6
+        log-shipper: 0.3
+      cpu:
+        worker: 0.98
+        log-shipper: 0.06

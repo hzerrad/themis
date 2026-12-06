@@ -1,0 +1,130 @@
+# Prometheus keeps 15 days. Hourly use samples.
+source: prometheus
+pods: {}
+revisions:
+  query-api-8c6f9b7d5:
+    seenFrom: "2026-11-17T09:00:15Z"
+    seenUntil: "2026-11-19T10:05:00Z"
+    restarts: 17
+    firstRestartAt: "2026-11-19T09:00:03Z"
+    use:
+    - at: "2026-11-18T10:00:00Z"
+      memory:
+        app: 0.73
+      cpu:
+        app: 0.36
+    - at: "2026-11-18T11:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.43
+    - at: "2026-11-18T12:00:00Z"
+      memory:
+        app: 0.72
+      cpu:
+        app: 0.42
+    - at: "2026-11-18T13:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.4
+    - at: "2026-11-18T14:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.37
+    - at: "2026-11-18T15:00:00Z"
+      memory:
+        app: 0.78
+      cpu:
+        app: 0.4
+    - at: "2026-11-18T16:00:00Z"
+      memory:
+        app: 0.79
+      cpu:
+        app: 0.39
+    - at: "2026-11-18T18:00:00Z"
+      memory:
+        app: 0.74
+      cpu:
+        app: 0.38
+    - at: "2026-11-18T19:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.37
+    - at: "2026-11-18T20:00:00Z"
+      memory:
+        app: 0.79
+      cpu:
+        app: 0.36
+    - at: "2026-11-18T21:00:00Z"
+      memory:
+        app: 0.8
+      cpu:
+        app: 0.4
+    - at: "2026-11-18T22:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.43
+    - at: "2026-11-18T23:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.35
+    - at: "2026-11-19T00:00:00Z"
+      memory:
+        app: 0.75
+      cpu:
+        app: 0.4
+    - at: "2026-11-19T01:00:00Z"
+      memory:
+        app: 0.74
+      cpu:
+        app: 0.39
+    - at: "2026-11-19T02:00:00Z"
+      memory:
+        app: 0.73
+      cpu:
+        app: 0.36
+    - at: "2026-11-19T03:00:00Z"
+      memory:
+        app: 0.73
+      cpu:
+        app: 0.39
+    - at: "2026-11-19T04:00:00Z"
+      memory:
+        app: 0.78
+      cpu:
+        app: 0.42
+    - at: "2026-11-19T05:00:00Z"
+      memory:
+        app: 0.78
+      cpu:
+        app: 0.39
+    - at: "2026-11-19T06:00:00Z"
+      memory:
+        app: 0.79
+      cpu:
+        app: 0.45
+    - at: "2026-11-19T07:00:00Z"
+      memory:
+        app: 0.73
+      cpu:
+        app: 0.4
+    - at: "2026-11-19T08:00:00Z"
+      memory:
+        app: 0.8
+      cpu:
+        app: 0.44
+    - at: "2026-11-19T09:00:00Z"
+      memory:
+        app: 0.79
+      cpu:
+        app: 0.37
+    - at: "2026-11-19T10:00:00Z"
+      memory:
+        app: 0.73
+      cpu:
+        app: 0.38

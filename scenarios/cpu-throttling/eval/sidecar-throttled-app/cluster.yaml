@@ -1,0 +1,1756 @@
+# rates-api, revision 18 since 11 Nov. The mesh injector adds mesh-init and mesh-proxy to each pod; they are not
+# in the template. Traffic more than doubled from 09:30 on a volatile market morning.
+# The throttled container is app, at its 1-core limit; mesh-proxy uses under half of its 200m limit.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rates-api
+  creationTimestamp: "2025-01-20T09:00:00Z"
+  generation: 18
+  labels:
+    app: rates-api
+  annotations:
+    deployment.kubernetes.io/revision: "18"
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: rates-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: rates-api
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      serviceAccountName: rates-api
+      containers:
+      - name: app
+        image: "example/rates-api:12.4.0"
+        env:
+        - name: GOMAXPROCS
+          value: "2"
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  observedGeneration: 18
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-01-20T09:00:00Z"
+    lastTransitionTime: "2025-01-20T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"rates-api-9d6c4b8f5\" has successfully progressed."
+    lastUpdateTime: "2026-11-11T08:33:00Z"
+    lastTransitionTime: "2026-11-11T08:30:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rates-api-7c5b9d4f6
+  creationTimestamp: "2026-10-28T08:30:00Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "7c5b9d4f6"
+  annotations:
+    deployment.kubernetes.io/revision: "17"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: rates-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: rates-api
+      pod-template-hash: "7c5b9d4f6"
+  template:
+    metadata:
+      labels:
+        app: rates-api
+        pod-template-hash: "7c5b9d4f6"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      serviceAccountName: rates-api
+      containers:
+      - name: app
+        image: "example/rates-api:12.3.2"
+        env:
+        - name: GOMAXPROCS
+          value: "2"
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rates-api-9d6c4b8f5
+  creationTimestamp: "2026-11-11T08:30:00Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "9d6c4b8f5"
+  annotations:
+    deployment.kubernetes.io/revision: "18"
+    deployment.kubernetes.io/desired-replicas: "4"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: rates-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: rates-api
+      pod-template-hash: "9d6c4b8f5"
+  template:
+    metadata:
+      labels:
+        app: rates-api
+        pod-template-hash: "9d6c4b8f5"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      serviceAccountName: rates-api
+      containers:
+      - name: app
+        image: "example/rates-api:12.4.0"
+        env:
+        - name: GOMAXPROCS
+          value: "2"
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-api-9d6c4b8f5-b3n8q
+  creationTimestamp: "2026-11-11T08:30:20Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "9d6c4b8f5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-api-9d6c4b8f5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    env:
+    - name: GOMAXPROCS
+      value: "2"
+    ports:
+    - name: http
+      containerPort: 8080
+    readinessProbe:
+      httpGet:
+        path: "/app-health/app/readyz"
+        port: 15020
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-1-20.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.14.1.60"
+  qosClass: Burstable
+  startTime: "2026-11-11T08:30:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:34Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:34Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:20Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://924289c41c20a3efd4d69484b5a9e524f6e225ab56d32046757da741b92ecd71"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-11T08:30:23Z"
+        finishedAt: "2026-11-11T08:30:24Z"
+  containerStatuses:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    imageID: "example/rates-api@sha256:15f40542b4135bfc5256f13f0e88849439aebbde2cc02eaa912dc66521648a03"
+    containerID: "containerd://b782a813b65282e8e880384b44275a2a25fb8b180f9f4b028ad8a0805c316138"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:30:27Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://dcd1ed3056447bd292de475e546b36a9bb8c29d116c4092089c2be3ebc07dd5a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:30:26Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: rates-api-9d6c4b8f5-b3n8q.935d08d886158e9d
+  creationTimestamp: "2026-11-25T09:52:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: rates-api-9d6c4b8f5-b3n8q
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.14.1.60:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-14-1-20.internal
+count: 5
+firstTimestamp: "2026-11-25T09:52:00Z"
+lastTimestamp: "2026-11-25T11:02:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-api-9d6c4b8f5-g6t2x
+  creationTimestamp: "2026-11-11T08:30:55Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "9d6c4b8f5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-api-9d6c4b8f5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    env:
+    - name: GOMAXPROCS
+      value: "2"
+    ports:
+    - name: http
+      containerPort: 8080
+    readinessProbe:
+      httpGet:
+        path: "/app-health/app/readyz"
+        port: 15020
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-2-51.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.14.2.65"
+  qosClass: Burstable
+  startTime: "2026-11-11T08:30:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:09Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:09Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:30:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://0b3e4171813d8d085dc83aba5ee1c029d311f25699175c9fe78f80a157562064"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-11T08:30:58Z"
+        finishedAt: "2026-11-11T08:30:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    imageID: "example/rates-api@sha256:15f40542b4135bfc5256f13f0e88849439aebbde2cc02eaa912dc66521648a03"
+    containerID: "containerd://859c8f37c204625ae3f3dbe3de5876ed2ecd9f74c6b139eca3c79251f20873ca"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:31:02Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://e9c582f5007b13ef52086d87d9d808571cdeffda4a135abf369befe8abb4e935"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:31:01Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-api-9d6c4b8f5-l9c5m
+  creationTimestamp: "2026-11-11T08:31:30Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "9d6c4b8f5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-api-9d6c4b8f5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    env:
+    - name: GOMAXPROCS
+      value: "2"
+    ports:
+    - name: http
+      containerPort: 8080
+    readinessProbe:
+      httpGet:
+        path: "/app-health/app/readyz"
+        port: 15020
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-3-8.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.14.3.70"
+  qosClass: Burstable
+  startTime: "2026-11-11T08:31:30Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:34Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:44Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:44Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:31:30Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://5304d4ac4cc825cefbdfcc58958b94f75efa3f902fc373aa0182d39ce15165d7"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-11T08:31:33Z"
+        finishedAt: "2026-11-11T08:31:34Z"
+  containerStatuses:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    imageID: "example/rates-api@sha256:15f40542b4135bfc5256f13f0e88849439aebbde2cc02eaa912dc66521648a03"
+    containerID: "containerd://0679149056849d549897c522926fc39c609a8fb88a4f9bb68730dfee56b55b9d"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:31:37Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://30237f251f18d8dd39c840d6799756f5421dc81647cbe775c758e0f2c2893f27"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:31:36Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: rates-api-9d6c4b8f5-l9c5m.d9d24be644da7c5a
+  creationTimestamp: "2026-11-25T09:52:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: rates-api-9d6c4b8f5-l9c5m
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.14.3.70:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-14-3-8.internal
+count: 3
+firstTimestamp: "2026-11-25T09:52:00Z"
+lastTimestamp: "2026-11-25T11:02:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-api-9d6c4b8f5-w4h7d
+  creationTimestamp: "2026-11-11T08:32:05Z"
+  labels:
+    app: rates-api
+    pod-template-hash: "9d6c4b8f5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-api-9d6c4b8f5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    env:
+    - name: GOMAXPROCS
+      value: "2"
+    ports:
+    - name: http
+      containerPort: 8080
+    readinessProbe:
+      httpGet:
+        path: "/app-health/app/readyz"
+        port: 15020
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-1-93.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.14.1.75"
+  qosClass: Burstable
+  startTime: "2026-11-11T08:32:05Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:32:09Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:32:19Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:32:19Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T08:32:05Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://e81adf9591be5165bbbaf8291d856d9791f5f05a4cb9785c9f517f0eb1cc34ca"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-11T08:32:08Z"
+        finishedAt: "2026-11-11T08:32:09Z"
+  containerStatuses:
+  - name: app
+    image: "example/rates-api:12.4.0"
+    imageID: "example/rates-api@sha256:15f40542b4135bfc5256f13f0e88849439aebbde2cc02eaa912dc66521648a03"
+    containerID: "containerd://15a95c5cb13628112b6948480f5d7d1d19ad5897dcbc58de6c1da17f6b9bbbf8"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:32:12Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://cdfa516be9d8b6866ef308c52b7359ae28d760f78b6f575e232f54fe1e8ccb2c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T08:32:11Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pricing-gateway
+  creationTimestamp: "2025-01-20T09:00:00Z"
+  generation: 27
+  labels:
+    app: pricing-gateway
+  annotations:
+    deployment.kubernetes.io/revision: "27"
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: pricing-gateway
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: pricing-gateway
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: gateway
+        image: "example/pricing-gateway:2.2.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  observedGeneration: 27
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-01-20T09:00:00Z"
+    lastTransitionTime: "2025-01-20T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"pricing-gateway-mnvwt8pl5\" has successfully progressed."
+    lastUpdateTime: "2026-11-18T08:03:00Z"
+    lastTransitionTime: "2026-11-18T08:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: pricing-gateway-k55l2xgcz
+  creationTimestamp: "2025-01-20T09:00:00Z"
+  labels:
+    app: pricing-gateway
+    pod-template-hash: k55l2xgcz
+  annotations:
+    deployment.kubernetes.io/revision: "26"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: pricing-gateway
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: pricing-gateway
+      pod-template-hash: k55l2xgcz
+  template:
+    metadata:
+      labels:
+        app: pricing-gateway
+        pod-template-hash: k55l2xgcz
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: gateway
+        image: "example/pricing-gateway:2.2.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: pricing-gateway-mnvwt8pl5
+  creationTimestamp: "2026-11-18T08:00:00Z"
+  labels:
+    app: pricing-gateway
+    pod-template-hash: mnvwt8pl5
+  annotations:
+    deployment.kubernetes.io/revision: "27"
+    deployment.kubernetes.io/desired-replicas: "3"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: pricing-gateway
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pricing-gateway
+      pod-template-hash: mnvwt8pl5
+  template:
+    metadata:
+      labels:
+        app: pricing-gateway
+        pod-template-hash: mnvwt8pl5
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: gateway
+        image: "example/pricing-gateway:2.2.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pricing-gateway-mnvwt8pl5-t8kwt
+  creationTimestamp: "2026-11-18T08:00:08Z"
+  labels:
+    app: pricing-gateway
+    pod-template-hash: mnvwt8pl5
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: pricing-gateway-mnvwt8pl5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-1-20.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.14.2.10"
+  qosClass: Burstable
+  startTime: "2026-11-18T08:00:08Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:12Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:08Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:08Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:08Z"
+  containerStatuses:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    imageID: "example/pricing-gateway@sha256:d21e67c224b7810f6159e89ab0f42eabe2bd0a4a28173adf24c013000df8552f"
+    containerID: "containerd://7ef238f5e155fb43464269c978d08119bd0725741c217e77e4e78f9e44c9b905"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:00:14Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://daa699430727369622260e3c218f50ea1409e7c9fe8328ba42d521cc58758c44"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:00:14Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pricing-gateway-mnvwt8pl5-lk94j
+  creationTimestamp: "2026-11-18T08:00:06Z"
+  labels:
+    app: pricing-gateway
+    pod-template-hash: mnvwt8pl5
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: pricing-gateway-mnvwt8pl5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-2-51.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.14.2.17"
+  qosClass: Burstable
+  startTime: "2026-11-18T08:00:06Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:10Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:06Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:06Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:00:06Z"
+  containerStatuses:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    imageID: "example/pricing-gateway@sha256:d21e67c224b7810f6159e89ab0f42eabe2bd0a4a28173adf24c013000df8552f"
+    containerID: "containerd://d99cd962190fc2c4e9528fe9e7b946042a187ee05809cd8ff964eda4b2368f43"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:00:12Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9fb87ebfe50f3197932381cea2de6e8ec065f98b858448be3fd888467943edea"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:00:12Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pricing-gateway-mnvwt8pl5-6p6pz
+  creationTimestamp: "2026-11-18T08:01:48Z"
+  labels:
+    app: pricing-gateway
+    pod-template-hash: mnvwt8pl5
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: pricing-gateway-mnvwt8pl5
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-3-8.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.14.2.24"
+  qosClass: Burstable
+  startTime: "2026-11-18T08:01:48Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:01:52Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:01:48Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:01:48Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-18T08:01:48Z"
+  containerStatuses:
+  - name: gateway
+    image: "example/pricing-gateway:2.2.0"
+    imageID: "example/pricing-gateway@sha256:d21e67c224b7810f6159e89ab0f42eabe2bd0a4a28173adf24c013000df8552f"
+    containerID: "containerd://2ffe6489d6794795196874cc0ce1ad9726c4373848b5b98a024fe9f35480237c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:01:54Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://cba53bbb73d27469d4e4cc8f8f1b747c98abba270bb6cc3859cdd11a716f4ed1"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-18T08:01:54Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rates-feed
+  creationTimestamp: "2025-01-20T09:00:00Z"
+  generation: 9
+  labels:
+    app: rates-feed
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: rates-feed
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: rates-feed
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: feed
+        image: "example/rates-feed:4.0.1"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+status:
+  observedGeneration: 9
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-01-20T09:00:00Z"
+    lastTransitionTime: "2025-01-20T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"rates-feed-r9d6td98q4\" has successfully progressed."
+    lastUpdateTime: "2026-11-04T08:03:00Z"
+    lastTransitionTime: "2026-11-04T08:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rates-feed-w69wpwfr58
+  creationTimestamp: "2025-01-20T09:00:00Z"
+  labels:
+    app: rates-feed
+    pod-template-hash: w69wpwfr58
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: rates-feed
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: rates-feed
+      pod-template-hash: w69wpwfr58
+  template:
+    metadata:
+      labels:
+        app: rates-feed
+        pod-template-hash: w69wpwfr58
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: feed
+        image: "example/rates-feed:4.0.1"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rates-feed-r9d6td98q4
+  creationTimestamp: "2026-11-04T08:00:00Z"
+  labels:
+    app: rates-feed
+    pod-template-hash: r9d6td98q4
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+    deployment.kubernetes.io/desired-replicas: "2"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: rates-feed
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rates-feed
+      pod-template-hash: r9d6td98q4
+  template:
+    metadata:
+      labels:
+        app: rates-feed
+        pod-template-hash: r9d6td98q4
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: feed
+        image: "example/rates-feed:4.0.1"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-feed-r9d6td98q4-zdxgz
+  creationTimestamp: "2026-11-04T08:01:55Z"
+  labels:
+    app: rates-feed
+    pod-template-hash: r9d6td98q4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-feed-r9d6td98q4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: feed
+    image: "example/rates-feed:4.0.1"
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+      limits:
+        cpu: "500m"
+        memory: "256Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-1-20.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.14.3.10"
+  qosClass: Burstable
+  startTime: "2026-11-04T08:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:01:55Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:01:55Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:01:55Z"
+  containerStatuses:
+  - name: feed
+    image: "example/rates-feed:4.0.1"
+    imageID: "example/rates-feed@sha256:21d5d26615cc34ba544e1a975018d5f29d8584821bac1f2bcbd3be6aa78c3e3d"
+    containerID: "containerd://6afad27834af05a659491004934306d2b06be422a8973adb2e7416733c55fa41"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T08:02:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://a760be8f0b6735176373bf4cf53fcd6043140ea7607a5bb3561d2614553a3f41"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T08:02:01Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rates-feed-r9d6td98q4-h8lvz
+  creationTimestamp: "2026-11-04T08:00:10Z"
+  labels:
+    app: rates-feed
+    pod-template-hash: r9d6td98q4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rates-feed-r9d6td98q4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: feed
+    image: "example/rates-feed:4.0.1"
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+      limits:
+        cpu: "500m"
+        memory: "256Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    - "--concurrency=2"
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-14-2-51.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.14.3.17"
+  qosClass: Burstable
+  startTime: "2026-11-04T08:00:10Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:00:14Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:00:10Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:00:10Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T08:00:10Z"
+  containerStatuses:
+  - name: feed
+    image: "example/rates-feed:4.0.1"
+    imageID: "example/rates-feed@sha256:21d5d26615cc34ba544e1a975018d5f29d8584821bac1f2bcbd3be6aa78c3e3d"
+    containerID: "containerd://dbbe07dde9773e4ac7a2bfe6749828e91f73b29e6c85bd4fdd9171c7f95078ae"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T08:00:16Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://fe1c71d497e9bd7b2893fc891616238fb8c3bdb147a6a97d5c88355e1628e179"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T08:00:16Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: rates-feed-r9d6td98q4-zdxgz.677df67bd5bb8c80
+  creationTimestamp: "2026-11-25T07:59:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: rates-feed-r9d6td98q4-zdxgz
+type: Warning
+reason: Unhealthy
+message: "Liveness probe failed: HTTP probe failed with statuscode: 500"
+source:
+  component: kubelet
+  host: ip-10-14-1-20.internal
+count: 1
+firstTimestamp: "2026-11-25T07:59:00Z"
+lastTimestamp: "2026-11-25T07:59:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: pricing-gateway-mnvwt8pl5-6p6pz.945a62f96cf9a1ef
+  creationTimestamp: "2026-11-25T10:30:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: pricing-gateway-mnvwt8pl5-6p6pz
+type: Warning
+reason: FailedMount
+message: "MountVolume.SetUp failed for volume \"partner-certs\" : secret \"partner-certs-v7\" not found"
+source:
+  component: kubelet
+  host: ip-10-14-3-8.internal
+count: 2
+firstTimestamp: "2026-11-25T10:30:00Z"
+lastTimestamp: "2026-11-25T10:32:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-14-1-20.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-14-1-20.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-14-2-51.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-14-2-51.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-14-3-8.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-14-3-8.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-14-1-93.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-14-1-93.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"

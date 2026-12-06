@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 12 to resolve the crash loop caused by the new image version.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image version (3.8.1) introduced a crash issue, as revision 12 ran without failures.\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"The new version's code has a bug causing exit code 2 crashes, as seen in pod_states and events.\",\n    \"supporting\": [\"crashed_on_its_own\", \"failure_onset_after_rollout\", \"rollout_changed_the_app\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"catalog\",\n    \"name\": \"pricing-api\",\n    \"uid\": \"uid-deployment-pricing-api\"\n  },\n  \"params\": {\n    \"revision\": 12\n  },\n  \"expected_effect\": \"Reverts to the stable revision 12, resolving the crash loop and exit code 2 errors.\",\n  \"rationale\": \"The new revision (13) introduced a crash issue, as evidenced by exit code 2, BackOff events, and the fact that revision 12 ran without failures. Rolling back to revision 12 restores stability without changing the app's functionality.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13499,
+        "output_tokens": 1172
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

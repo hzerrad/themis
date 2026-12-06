@@ -1,0 +1,3178 @@
+# A storefront namespace with several workloads. cart-api is mid-rollout from 5.12.0 to 5.13.0.
+# Synthetic data.
+# The target: cart-api.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "cart-api"
+  creationTimestamp: "2026-11-02T09:14:00Z"
+  generation: 5
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: "cart-api"
+      app.kubernetes.io/part-of: "storefront"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  minReadySeconds: 120
+  template:
+    metadata:
+      labels:
+        app: "cart-api"
+        app.kubernetes.io/part-of: "storefront"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/cart-api:5.13.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "REDIS_ADDR"
+              value: "session-redis.storefront.svc:6379"
+            - name: "LOG_FORMAT"
+              value: "json"
+            - name: "HTTP_PORT"
+              value: "8080"
+          envFrom:
+            - configMapRef:
+                name: "cart-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 7
+  updatedReplicas: 4
+  readyReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 7
+  conditions:
+    - type: "Available"
+      status: "False"
+      reason: "MinimumReplicasUnavailable"
+      message: "Deployment does not have minimum availability."
+      lastUpdateTime: "2026-11-18T10:18:40Z"
+      lastTransitionTime: "2026-11-18T10:18:40Z"
+    - type: "Progressing"
+      status: "False"
+      reason: "ProgressDeadlineExceeded"
+      message: "ReplicaSet \"cart-api-lgmg4896jf\" has timed out progressing."
+      lastUpdateTime: "2026-11-18T10:27:00Z"
+      lastTransitionTime: "2026-11-18T10:27:00Z"
+  observedGeneration: 5
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "cart-api-brsqxthvfw"
+  creationTimestamp: "2026-11-02T09:14:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "brsqxthvfw"
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "cart-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "cart-api"
+      app.kubernetes.io/part-of: "storefront"
+      pod-template-hash: "brsqxthvfw"
+  template:
+    metadata:
+      labels:
+        app: "cart-api"
+        app.kubernetes.io/part-of: "storefront"
+        pod-template-hash: "brsqxthvfw"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/cart-api:5.12.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "REDIS_ADDR"
+              value: "session-redis.storefront.svc:6379"
+            - name: "LOG_FORMAT"
+              value: "json"
+            - name: "HTTP_PORT"
+              value: "8080"
+          envFrom:
+            - configMapRef:
+                name: "cart-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "cart-api-lgmg4896jf"
+  creationTimestamp: "2026-11-18T10:08:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "lgmg4896jf"
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "cart-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "cart-api"
+      app.kubernetes.io/part-of: "storefront"
+      pod-template-hash: "lgmg4896jf"
+  template:
+    metadata:
+      labels:
+        app: "cart-api"
+        app.kubernetes.io/part-of: "storefront"
+        pod-template-hash: "lgmg4896jf"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/cart-api:5.13.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "REDIS_ADDR"
+              value: "session-redis.storefront.svc:6379"
+            - name: "LOG_FORMAT"
+              value: "json"
+            - name: "HTTP_PORT"
+              value: "8080"
+          envFrom:
+            - configMapRef:
+                name: "cart-api-config"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "cart-api-config"
+  creationTimestamp: "2026-09-01T12:00:00Z"
+  managedFields:
+    - manager: "kubectl-client-side-apply"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-09-01T12:00:00Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:CART_TTL: {}
+          f:MAX_ITEMS: {}
+          f:SESSION_PREFIX: {}
+data:
+  CART_TTL: "72h"
+  MAX_ITEMS: "200"
+  SESSION_PREFIX: "cart:"
+---
+# Revision 5 (5.13.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks"
+  creationTimestamp: "2026-11-18T10:08:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "lgmg4896jf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-lgmg4896jf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-a-3f9c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:08:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:08:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:36Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:36Z"
+  hostIP: "10.30.192.151"
+  podIP: "10.42.174.181"
+  startTime: "2026-11-18T10:08:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:11927f8657a385422e6373797e0b3e3911cc17d476490619b29369f23ddef0f4"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://8f99affe93a5ce3fde8390cea1448783cd452478ca30a9ce26c691133cd6e4f9"
+      state:
+        running:
+          startedAt: "2026-11-18T10:08:06Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6ca5131edeb0810fac52a78d6840fa1e437c12de51fe3b71e4eec64512488467"
+      state:
+        running:
+          startedAt: "2026-11-18T10:08:05Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp"
+  creationTimestamp: "2026-11-18T10:11:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "lgmg4896jf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-lgmg4896jf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-a-7k2m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:11:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:11:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:39Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:39Z"
+  hostIP: "10.30.176.12"
+  podIP: "10.42.148.41"
+  startTime: "2026-11-18T10:11:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:11927f8657a385422e6373797e0b3e3911cc17d476490619b29369f23ddef0f4"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://2f26c80e9c12c0a1e659e531508b37eafec94cef17a929e4fa4e159071552f27"
+      state:
+        running:
+          startedAt: "2026-11-18T10:11:06Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://874c844334cfbdfc2137ec967adc0605097b56129b1e230a5054afab129dc401"
+      state:
+        running:
+          startedAt: "2026-11-18T10:11:05Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z"
+  creationTimestamp: "2026-11-18T10:14:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "lgmg4896jf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-lgmg4896jf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-b-1x8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:14:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:14:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:34Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:34Z"
+  hostIP: "10.30.15.245"
+  podIP: "10.42.30.49"
+  startTime: "2026-11-18T10:14:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:11927f8657a385422e6373797e0b3e3911cc17d476490619b29369f23ddef0f4"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://54e33f8338b74e4e3f6ed88e97b6cf9cad400b6c081b26f9beb9718987937bdd"
+      state:
+        running:
+          startedAt: "2026-11-18T10:14:06Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://84e95cf6a23c1ba8f7b14c8dfef899de1085b069f5aae713d5f90c755a9a6d18"
+      state:
+        running:
+          startedAt: "2026-11-18T10:14:05Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2"
+  creationTimestamp: "2026-11-18T10:17:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "lgmg4896jf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-lgmg4896jf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-b-5q4r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:17:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T10:17:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:41Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:41Z"
+  hostIP: "10.30.54.56"
+  podIP: "10.42.238.139"
+  startTime: "2026-11-18T10:17:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.13.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:11927f8657a385422e6373797e0b3e3911cc17d476490619b29369f23ddef0f4"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://0bcce3c947b46e469d4737454b502760ba22155f6cc3f36a775ebb651379f405"
+      state:
+        running:
+          startedAt: "2026-11-18T10:17:06Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://0cb9fb78ea6fe93e045b9dc1de9ed1500f8a32cbec961ef4687d95e310a7317a"
+      state:
+        running:
+          startedAt: "2026-11-18T10:17:05Z"
+  qosClass: "Burstable"
+---
+# Revision 4 (5.12.0), still serving while the rollout is held.
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-brsqxthvfw-79qkg"
+  creationTimestamp: "2026-11-02T09:14:00Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "brsqxthvfw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-brsqxthvfw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-a-7k2m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:35Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:35Z"
+  hostIP: "10.30.176.12"
+  podIP: "10.42.208.15"
+  startTime: "2026-11-02T09:14:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:ce959def55f49da8ccbadcbbadc2366f9b48ec1bc42e50115395559114e345c5"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://743691871c4f541d85869afe9eb0bc29f509039ef44d4b664ac6165a6525b624"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:07Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://c0ce80e2983dfcb8d6ab428292cabef7e393297ab8b4cd0d298788857bf4d781"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:06Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-brsqxthvfw-mhgld"
+  creationTimestamp: "2026-11-02T09:14:20Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "brsqxthvfw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-brsqxthvfw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-b-1x8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:22Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:38Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:38Z"
+  hostIP: "10.30.15.245"
+  podIP: "10.42.82.246"
+  startTime: "2026-11-02T09:14:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:ce959def55f49da8ccbadcbbadc2366f9b48ec1bc42e50115395559114e345c5"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://541bf56a31bb07286e8678b79a0b690655c1e3b4f5e5cb728a7279d683572d38"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:27Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://0da99cc0b0d383e406db3afdfdf5173b8f6d7cf21fa06512ff75734a506aeb38"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:26Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "cart-api-brsqxthvfw-s9mvd"
+  creationTimestamp: "2026-11-02T09:14:40Z"
+  labels:
+    app: "cart-api"
+    app.kubernetes.io/part-of: "storefront"
+    pod-template-hash: "brsqxthvfw"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "cart-api-brsqxthvfw"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "REDIS_ADDR"
+          value: "session-redis.storefront.svc:6379"
+        - name: "LOG_FORMAT"
+          value: "json"
+        - name: "HTTP_PORT"
+          value: "8080"
+      envFrom:
+        - configMapRef:
+            name: "cart-api-config"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "384Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "pool-b-5q4r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T09:14:42Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:42Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:42Z"
+  hostIP: "10.30.54.56"
+  podIP: "10.42.238.81"
+  startTime: "2026-11-02T09:14:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/cart-api:5.12.0"
+      imageID: "registry.example.internal/storefront/cart-api@sha256:ce959def55f49da8ccbadcbbadc2366f9b48ec1bc42e50115395559114e345c5"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://b8a8f916f4b1dc4be255ca3399caabe17975b9cf7eb16ef8552fd4165afc425d"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:47Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://73424faa507335db1329763c9deb6ba6f399926014cba56d8a6cd64401c3be39"
+      state:
+        running:
+          startedAt: "2026-11-02T09:14:46Z"
+  qosClass: "Burstable"
+---
+# Other workloads in the namespace.
+apiVersion: "apps/v1"
+kind: "StatefulSet"
+metadata:
+  name: "session-redis"
+  creationTimestamp: "2026-06-11T08:00:00Z"
+  labels:
+    app: "session-redis"
+spec:
+  replicas: 1
+  serviceName: "session-redis"
+  selector:
+    matchLabels:
+      app: "session-redis"
+  template:
+    metadata:
+      labels:
+        app: "session-redis"
+    spec:
+      containers:
+        - name: "kv"
+          image: "registry.example.internal/platform/kv-store:6.2.14"
+          ports:
+            - name: "http"
+              containerPort: 6379
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "1Gi"
+            limits:
+              memory: "2Gi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  readyReplicas: 0
+  currentReplicas: 1
+  updatedReplicas: 1
+  availableReplicas: 0
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "session-redis-0"
+  creationTimestamp: "2026-10-30T02:11:00Z"
+  labels:
+    app: "session-redis"
+    statefulset.kubernetes.io/pod-name: "session-redis-0"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "StatefulSet"
+      name: "session-redis"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "kv"
+      image: "registry.example.internal/platform/kv-store:6.2.14"
+      ports:
+        - name: "http"
+          containerPort: 6379
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "200m"
+          memory: "1Gi"
+        limits:
+          memory: "2Gi"
+  nodeName: "pool-b-5q4r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-10-30T02:11:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-10-30T02:11:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:02Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:02Z"
+  hostIP: "10.30.54.56"
+  podIP: "10.42.3.213"
+  startTime: "2026-10-30T02:11:00Z"
+  containerStatuses:
+    - name: "kv"
+      image: "registry.example.internal/platform/kv-store:6.2.14"
+      imageID: "registry.example.internal/platform/kv-store@sha256:eb1f190c7b99d4591ddad7f6adeb7734ef239c9b5bb5c3c9be6fc4a98213ea6e"
+      ready: false
+      started: false
+      restartCount: 6
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=kv pod=session-redis-0"
+      containerID: "containerd://8581fdde80d2d13322fe9cbc50bd9f3299c88e67f5405eefd0ffe515dfc49731"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-18T10:29:12Z"
+          finishedAt: "2026-11-18T10:29:13Z"
+          containerID: "containerd://8581fdde80d2d13322fe9cbc50bd9f3299c88e67f5405eefd0ffe515dfc49731"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "checkout-web"
+  creationTimestamp: "2026-11-10T15:00:00Z"
+  generation: 1
+  labels:
+    app: "checkout-web"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "checkout-web"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "checkout-web"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/checkout-web:2.40.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 0
+  availableReplicas: 0
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-10T15:01:00Z"
+      lastTransitionTime: "2026-11-10T15:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"checkout-web-84wj5l9bjj\" has successfully progressed."
+      lastUpdateTime: "2026-11-10T15:01:00Z"
+      lastTransitionTime: "2026-11-10T15:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "checkout-web-84wj5l9bjj"
+  creationTimestamp: "2026-11-10T15:00:00Z"
+  labels:
+    app: "checkout-web"
+    pod-template-hash: "84wj5l9bjj"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "checkout-web"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "checkout-web"
+      pod-template-hash: "84wj5l9bjj"
+  template:
+    metadata:
+      labels:
+        app: "checkout-web"
+        pod-template-hash: "84wj5l9bjj"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/checkout-web:2.40.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "checkout-web-84wj5l9bjj-jvcqj"
+  creationTimestamp: "2026-11-10T15:00:00Z"
+  labels:
+    app: "checkout-web"
+    pod-template-hash: "84wj5l9bjj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "checkout-web-84wj5l9bjj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-3f9c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-10T15:00:17Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:31Z"
+  hostIP: "10.30.192.151"
+  podIP: "10.42.164.227"
+  startTime: "2026-11-10T15:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      imageID: "registry.example.internal/storefront/checkout-web@sha256:e7b82025ad1fab50283859d07e03388e64f22bb3374d641c1b312fa0fd1dc7d8"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://f693b3f62fe29241abd71bae2d4969f040e55eacac0fe8511d57209c360a6ab6"
+      state:
+        running:
+          startedAt: "2026-11-10T15:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "checkout-web-84wj5l9bjj-84wj5"
+  creationTimestamp: "2026-11-10T15:00:00Z"
+  labels:
+    app: "checkout-web"
+    pod-template-hash: "84wj5l9bjj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "checkout-web-84wj5l9bjj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-7k2m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-10T15:00:18Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:31Z"
+  hostIP: "10.30.176.12"
+  podIP: "10.42.100.16"
+  startTime: "2026-11-10T15:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      imageID: "registry.example.internal/storefront/checkout-web@sha256:e7b82025ad1fab50283859d07e03388e64f22bb3374d641c1b312fa0fd1dc7d8"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://bd6ba98bc7188994e2dda4a384b87ff82c911c4bcc722abecfcd6ea4653aa54c"
+      state:
+        running:
+          startedAt: "2026-11-10T15:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "checkout-web-84wj5l9bjj-dnvhd"
+  creationTimestamp: "2026-11-10T15:00:00Z"
+  labels:
+    app: "checkout-web"
+    pod-template-hash: "84wj5l9bjj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "checkout-web-84wj5l9bjj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-b-1x8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-10T15:00:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-10T15:00:19Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-18T10:18:31Z"
+  hostIP: "10.30.15.245"
+  podIP: "10.42.168.89"
+  startTime: "2026-11-10T15:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/checkout-web:2.40.1"
+      imageID: "registry.example.internal/storefront/checkout-web@sha256:e7b82025ad1fab50283859d07e03388e64f22bb3374d641c1b312fa0fd1dc7d8"
+      ready: false
+      started: true
+      restartCount: 0
+      containerID: "containerd://ebdddd2084d46ee0d741b5844f79e57108359ddeb2952fdfb90043c1f709e833"
+      state:
+        running:
+          startedAt: "2026-11-10T15:00:07Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "catalog-api"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  generation: 1
+  labels:
+    app: "catalog-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "catalog-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "catalog-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/catalog-api:9.4.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-12T11:21:00Z"
+      lastTransitionTime: "2026-11-12T11:21:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"catalog-api-4ws5hhpt4b\" has successfully progressed."
+      lastUpdateTime: "2026-11-12T11:21:00Z"
+      lastTransitionTime: "2026-11-12T11:21:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "catalog-api-4ws5hhpt4b"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  labels:
+    app: "catalog-api"
+    pod-template-hash: "4ws5hhpt4b"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "catalog-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "catalog-api"
+      pod-template-hash: "4ws5hhpt4b"
+  template:
+    metadata:
+      labels:
+        app: "catalog-api"
+        pod-template-hash: "4ws5hhpt4b"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/catalog-api:9.4.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-4ws5hhpt4b-xb5pm"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  labels:
+    app: "catalog-api"
+    pod-template-hash: "4ws5hhpt4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-4ws5hhpt4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-3f9c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:17Z"
+  hostIP: "10.30.192.151"
+  podIP: "10.42.221.79"
+  startTime: "2026-11-12T11:20:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      imageID: "registry.example.internal/storefront/catalog-api@sha256:6f5daa623b49c5297db239b9351791b33f0970e3590b8250343653349ba3f9c6"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b13a0bdbfbc9234a02e136da4361f96035019368f6a63932c27a79209f6c60d9"
+      state:
+        running:
+          startedAt: "2026-11-12T11:20:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-4ws5hhpt4b-4ws5h"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  labels:
+    app: "catalog-api"
+    pod-template-hash: "4ws5hhpt4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-4ws5hhpt4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-7k2m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:18Z"
+  hostIP: "10.30.176.12"
+  podIP: "10.42.150.202"
+  startTime: "2026-11-12T11:20:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      imageID: "registry.example.internal/storefront/catalog-api@sha256:6f5daa623b49c5297db239b9351791b33f0970e3590b8250343653349ba3f9c6"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://fbc45b0b2327cbb418ec690fbb3da459eecec3dbd766b705daf96bec260aa0b1"
+      state:
+        running:
+          startedAt: "2026-11-12T11:20:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-4ws5hhpt4b-gj8g8"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  labels:
+    app: "catalog-api"
+    pod-template-hash: "4ws5hhpt4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-4ws5hhpt4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-b-1x8d"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:19Z"
+  hostIP: "10.30.15.245"
+  podIP: "10.42.224.56"
+  startTime: "2026-11-12T11:20:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      imageID: "registry.example.internal/storefront/catalog-api@sha256:6f5daa623b49c5297db239b9351791b33f0970e3590b8250343653349ba3f9c6"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8bf288c02d2b6283d96dd4e901985c297239566788c8b0b50c4c85632515183d"
+      state:
+        running:
+          startedAt: "2026-11-12T11:20:07Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-api-4ws5hhpt4b-hm8wl"
+  creationTimestamp: "2026-11-12T11:20:00Z"
+  labels:
+    app: "catalog-api"
+    pod-template-hash: "4ws5hhpt4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-api-4ws5hhpt4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-b-5q4r"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-12T11:20:20Z"
+  hostIP: "10.30.54.56"
+  podIP: "10.42.56.215"
+  startTime: "2026-11-12T11:20:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/catalog-api:9.4.2"
+      imageID: "registry.example.internal/storefront/catalog-api@sha256:6f5daa623b49c5297db239b9351791b33f0970e3590b8250343653349ba3f9c6"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://195927b3f304039fc5e47c1014e8ed206e49e9b724d5d752df65184d29919e98"
+      state:
+        running:
+          startedAt: "2026-11-12T11:20:08Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "recommendations"
+  creationTimestamp: "2026-11-16T07:45:00Z"
+  generation: 1
+  labels:
+    app: "recommendations"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "recommendations"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "recommendations"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/recommendations:0.31.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-16T07:46:00Z"
+      lastTransitionTime: "2026-11-16T07:46:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"recommendations-4tzdtcgdbm\" has successfully progressed."
+      lastUpdateTime: "2026-11-16T07:46:00Z"
+      lastTransitionTime: "2026-11-16T07:46:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "recommendations-4tzdtcgdbm"
+  creationTimestamp: "2026-11-16T07:45:00Z"
+  labels:
+    app: "recommendations"
+    pod-template-hash: "4tzdtcgdbm"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "recommendations"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "recommendations"
+      pod-template-hash: "4tzdtcgdbm"
+  template:
+    metadata:
+      labels:
+        app: "recommendations"
+        pod-template-hash: "4tzdtcgdbm"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/storefront/recommendations:0.31.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "recommendations-4tzdtcgdbm-48rnd"
+  creationTimestamp: "2026-11-16T07:45:00Z"
+  labels:
+    app: "recommendations"
+    pod-template-hash: "4tzdtcgdbm"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "recommendations-4tzdtcgdbm"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/recommendations:0.31.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-3f9c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:17Z"
+  hostIP: "10.30.192.151"
+  podIP: "10.42.121.171"
+  startTime: "2026-11-16T07:45:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/recommendations:0.31.0"
+      imageID: "registry.example.internal/storefront/recommendations@sha256:35c1c7d1f73727b8fa269a71edfeeaee7b73c91a7ea13fee286523a2db17dee5"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8f83745eba64de854b4fc286972f87d9526e8428ee8868c8607e3cf90aede628"
+      state:
+        running:
+          startedAt: "2026-11-16T07:45:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "recommendations-4tzdtcgdbm-4tzdt"
+  creationTimestamp: "2026-11-16T07:45:00Z"
+  labels:
+    app: "recommendations"
+    pod-template-hash: "4tzdtcgdbm"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "recommendations-4tzdtcgdbm"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/storefront/recommendations:0.31.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "pool-a-7k2m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-16T07:45:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-18T07:32:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-18T07:32:12Z"
+  hostIP: "10.30.176.12"
+  podIP: "10.42.166.11"
+  startTime: "2026-11-16T07:45:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/storefront/recommendations:0.31.0"
+      imageID: "registry.example.internal/storefront/recommendations@sha256:35c1c7d1f73727b8fa269a71edfeeaee7b73c91a7ea13fee286523a2db17dee5"
+      ready: true
+      started: true
+      restartCount: 2
+      containerID: "containerd://2b2e03ba8b74eb9c98d10abee7c5de2b35a628d00114e8db4708251cb7d46718"
+      state:
+        running:
+          startedAt: "2026-11-18T07:32:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-16T07:45:05Z"
+          finishedAt: "2026-11-18T07:31:45Z"
+          containerID: "containerd://2bc8ee2a51c2b312a01f4e4d22979165d38d415b5cbcecf022770913b68f466b"
+---
+apiVersion: "autoscaling/v2"
+kind: "HorizontalPodAutoscaler"
+metadata:
+  name: "catalog-api"
+  creationTimestamp: "2026-08-01T00:00:00Z"
+spec:
+  scaleTargetRef:
+    apiVersion: "apps/v1"
+    kind: "Deployment"
+    name: "catalog-api"
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: "Resource"
+      resource:
+        name: "cpu"
+        target:
+          type: "Utilization"
+          averageUtilization: 70
+status:
+  currentReplicas: 4
+  desiredReplicas: 4
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.9c7203ba24fe129e"
+  creationTimestamp: "2026-11-18T10:08:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set cart-api-lgmg4896jf from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:08:00Z"
+lastTimestamp: "2026-11-18T10:08:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.2bb5002c98e28edb"
+  creationTimestamp: "2026-11-18T10:11:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set cart-api-brsqxthvfw from 6 to 5"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:11:00Z"
+lastTimestamp: "2026-11-18T10:11:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.39830ea370c02d6b"
+  creationTimestamp: "2026-11-18T10:11:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set cart-api-lgmg4896jf from 1 to 2"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:11:00Z"
+lastTimestamp: "2026-11-18T10:11:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.80f76afb81a4749e"
+  creationTimestamp: "2026-11-18T10:14:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set cart-api-brsqxthvfw from 5 to 4"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:14:00Z"
+lastTimestamp: "2026-11-18T10:14:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.e66b455ad151b0c4"
+  creationTimestamp: "2026-11-18T10:14:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set cart-api-lgmg4896jf from 2 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:14:00Z"
+lastTimestamp: "2026-11-18T10:14:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.56fd518e966cfe74"
+  creationTimestamp: "2026-11-18T10:17:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set cart-api-brsqxthvfw from 4 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:17:00Z"
+lastTimestamp: "2026-11-18T10:17:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api.3f51eda2a207910a"
+  creationTimestamp: "2026-11-18T10:17:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "cart-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set cart-api-lgmg4896jf from 3 to 4"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-18T10:17:00Z"
+lastTimestamp: "2026-11-18T10:17:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.df1a863204b218f0"
+  creationTimestamp: "2026-11-18T10:08:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned storefront/cart-api-lgmg4896jf-7qhks to pool-a-3f9c"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-11-18T10:08:00Z"
+lastTimestamp: "2026-11-18T10:08:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.6d8ec93957c1be5f"
+  creationTimestamp: "2026-11-18T10:08:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Pulling"
+message: "Pulling image \"registry.example.internal/storefront/cart-api:5.13.0\""
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:01Z"
+lastTimestamp: "2026-11-18T10:08:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.a1cd307ab075e3ac"
+  creationTimestamp: "2026-11-18T10:08:04Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Pulled"
+message: "Successfully pulled image \"registry.example.internal/storefront/cart-api:5.13.0\" in 2.814s (2.814s including waiting). Image size: 48213377 bytes."
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:04Z"
+lastTimestamp: "2026-11-18T10:08:04Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.751dee1ca26ad872"
+  creationTimestamp: "2026-11-18T10:08:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:05Z"
+lastTimestamp: "2026-11-18T10:08:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.7bb553d8a92e00d3"
+  creationTimestamp: "2026-11-18T10:08:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:05Z"
+lastTimestamp: "2026-11-18T10:08:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.428eba6debd4fbca"
+  creationTimestamp: "2026-11-18T10:08:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:01Z"
+lastTimestamp: "2026-11-18T10:08:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.bf4773fe4f9db38f"
+  creationTimestamp: "2026-11-18T10:08:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:05Z"
+lastTimestamp: "2026-11-18T10:08:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.1a89255b4650d962"
+  creationTimestamp: "2026-11-18T10:08:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:08:05Z"
+lastTimestamp: "2026-11-18T10:08:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-7qhks.92f997e06982be68"
+  creationTimestamp: "2026-11-18T10:18:21Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-7qhks"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 81
+firstTimestamp: "2026-11-18T10:18:21Z"
+lastTimestamp: "2026-11-18T10:31:56Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.9b272775ce7f73df"
+  creationTimestamp: "2026-11-18T10:11:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned storefront/cart-api-lgmg4896jf-rplqp to pool-a-7k2m"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-11-18T10:11:00Z"
+lastTimestamp: "2026-11-18T10:11:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.54db97accef44446"
+  creationTimestamp: "2026-11-18T10:11:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/storefront/cart-api:5.13.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:01Z"
+lastTimestamp: "2026-11-18T10:11:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.0bde1f3aceb9509b"
+  creationTimestamp: "2026-11-18T10:11:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:05Z"
+lastTimestamp: "2026-11-18T10:11:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.73bc4899e88d4a98"
+  creationTimestamp: "2026-11-18T10:11:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:05Z"
+lastTimestamp: "2026-11-18T10:11:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.61b81d50ceab89a7"
+  creationTimestamp: "2026-11-18T10:11:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:01Z"
+lastTimestamp: "2026-11-18T10:11:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.0c2057a63f562a06"
+  creationTimestamp: "2026-11-18T10:11:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:05Z"
+lastTimestamp: "2026-11-18T10:11:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.e29d5f9f08381dfd"
+  creationTimestamp: "2026-11-18T10:11:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:11:05Z"
+lastTimestamp: "2026-11-18T10:11:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-rplqp.3d470e934e474cf1"
+  creationTimestamp: "2026-11-18T10:18:24Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-rplqp"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 81
+firstTimestamp: "2026-11-18T10:18:24Z"
+lastTimestamp: "2026-11-18T10:31:56Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.61f1fd6237b53959"
+  creationTimestamp: "2026-11-18T10:14:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned storefront/cart-api-lgmg4896jf-tzz2z to pool-b-1x8d"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-11-18T10:14:00Z"
+lastTimestamp: "2026-11-18T10:14:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.ffd4a09c1c42e9ac"
+  creationTimestamp: "2026-11-18T10:14:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/storefront/cart-api:5.13.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:01Z"
+lastTimestamp: "2026-11-18T10:14:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.6efb6dd307047cd2"
+  creationTimestamp: "2026-11-18T10:14:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:05Z"
+lastTimestamp: "2026-11-18T10:14:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.02ba6356120e3343"
+  creationTimestamp: "2026-11-18T10:14:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:05Z"
+lastTimestamp: "2026-11-18T10:14:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.85c46aacb83a6f9d"
+  creationTimestamp: "2026-11-18T10:14:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:01Z"
+lastTimestamp: "2026-11-18T10:14:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.702052b4faae257d"
+  creationTimestamp: "2026-11-18T10:14:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:05Z"
+lastTimestamp: "2026-11-18T10:14:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.cfc44af7d58b1597"
+  creationTimestamp: "2026-11-18T10:14:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:14:05Z"
+lastTimestamp: "2026-11-18T10:14:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-tzz2z.02d1d53054418093"
+  creationTimestamp: "2026-11-18T10:18:19Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-tzz2z"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 82
+firstTimestamp: "2026-11-18T10:18:19Z"
+lastTimestamp: "2026-11-18T10:31:56Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.d8585f40406ac0b9"
+  creationTimestamp: "2026-11-18T10:17:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned storefront/cart-api-lgmg4896jf-bckn2 to pool-b-5q4r"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-11-18T10:17:00Z"
+lastTimestamp: "2026-11-18T10:17:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.7f38c99a6eeca9a9"
+  creationTimestamp: "2026-11-18T10:17:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/storefront/cart-api:5.13.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:01Z"
+lastTimestamp: "2026-11-18T10:17:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.52aec3d91021400d"
+  creationTimestamp: "2026-11-18T10:17:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:05Z"
+lastTimestamp: "2026-11-18T10:17:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.881931a27cb9080b"
+  creationTimestamp: "2026-11-18T10:17:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:05Z"
+lastTimestamp: "2026-11-18T10:17:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.9d6c9b1d086e8fc1"
+  creationTimestamp: "2026-11-18T10:17:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:01Z"
+lastTimestamp: "2026-11-18T10:17:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.6b6230f34c82ec87"
+  creationTimestamp: "2026-11-18T10:17:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:05Z"
+lastTimestamp: "2026-11-18T10:17:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.45a20be0c6ccaed3"
+  creationTimestamp: "2026-11-18T10:17:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-18T10:17:05Z"
+lastTimestamp: "2026-11-18T10:17:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-lgmg4896jf-bckn2.441c1ef214a37b93"
+  creationTimestamp: "2026-11-18T10:18:26Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-lgmg4896jf-bckn2"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 81
+firstTimestamp: "2026-11-18T10:18:26Z"
+lastTimestamp: "2026-11-18T10:31:56Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-brsqxthvfw-79qkg.5c6a3fa74f69ab82"
+  creationTimestamp: "2026-11-18T10:18:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-brsqxthvfw-79qkg"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 82
+firstTimestamp: "2026-11-18T10:18:20Z"
+lastTimestamp: "2026-11-18T10:31:53Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-brsqxthvfw-mhgld.6af863f815e0ec88"
+  creationTimestamp: "2026-11-18T10:18:23Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-brsqxthvfw-mhgld"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 81
+firstTimestamp: "2026-11-18T10:18:23Z"
+lastTimestamp: "2026-11-18T10:31:53Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "cart-api-brsqxthvfw-s9mvd.1390dc7f529e6b3f"
+  creationTimestamp: "2026-11-18T10:18:27Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "cart-api-brsqxthvfw-s9mvd"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 81
+firstTimestamp: "2026-11-18T10:18:27Z"
+lastTimestamp: "2026-11-18T10:31:53Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "catalog-api.df7474dd951fe6cd"
+  creationTimestamp: "2026-11-18T09:58:00Z"
+involvedObject:
+  apiVersion: "autoscaling/v2"
+  kind: "HorizontalPodAutoscaler"
+  name: "catalog-api"
+type: "Normal"
+reason: "SuccessfulRescale"
+message: "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+source:
+  component: "horizontal-pod-autoscaler"
+count: 1
+firstTimestamp: "2026-11-18T09:58:00Z"
+lastTimestamp: "2026-11-18T09:58:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "recommendations-4tzdtcgdbm-4tzdt.8f90779abaa829ff"
+  creationTimestamp: "2026-11-18T08:31:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "recommendations-4tzdtcgdbm-4tzdt"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app"
+source:
+  component: "kubelet"
+count: 2
+firstTimestamp: "2026-11-18T08:31:00Z"
+lastTimestamp: "2026-11-18T08:31:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "session-redis-0.63b9c144aaebd7ca"
+  creationTimestamp: "2026-11-18T10:18:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "session-redis-0"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container kv in pod session-redis-0_storefront(uid-pod-session-redis-0)"
+source:
+  component: "kubelet"
+count: 31
+firstTimestamp: "2026-11-18T10:18:40Z"
+lastTimestamp: "2026-11-18T10:31:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "checkout-web-84wj5l9bjj-jvcqj.86fa15273dddefc3"
+  creationTimestamp: "2026-11-18T10:18:21Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "checkout-web-84wj5l9bjj-jvcqj"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 82
+firstTimestamp: "2026-11-18T10:18:21Z"
+lastTimestamp: "2026-11-18T10:31:57Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "checkout-web-84wj5l9bjj-84wj5.8132b0906a2b944c"
+  creationTimestamp: "2026-11-18T10:18:21Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "checkout-web-84wj5l9bjj-84wj5"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 82
+firstTimestamp: "2026-11-18T10:18:21Z"
+lastTimestamp: "2026-11-18T10:31:57Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "checkout-web-84wj5l9bjj-dnvhd.9e61fd818606e2a5"
+  creationTimestamp: "2026-11-18T10:18:21Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "checkout-web-84wj5l9bjj-dnvhd"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: "kubelet"
+count: 82
+firstTimestamp: "2026-11-18T10:18:21Z"
+lastTimestamp: "2026-11-18T10:31:57Z"

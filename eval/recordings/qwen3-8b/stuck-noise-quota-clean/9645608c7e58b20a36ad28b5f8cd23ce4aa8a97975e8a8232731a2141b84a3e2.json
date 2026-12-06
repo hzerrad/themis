@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Quota exceeded due to memory request in new revision\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"New revision's memory request (2Gi) added to existing 39Gi usage exceeds 40Gi quota\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-pod_states\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"Pods are running but new ones can't be created due to quota\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-pod_states\"], \"missing\": [\"ev-rollout_history\"], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 3351,
+        "output_tokens": 546
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

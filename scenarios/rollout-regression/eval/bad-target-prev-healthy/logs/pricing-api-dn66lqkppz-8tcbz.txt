@@ -1,0 +1,88 @@
+{"ts": "2026-11-25T15:06:21.200Z", "level": "info", "svc": "pricing-api", "msg": "pricing-api starting", "version": "3.8.1", "commit": "c41e9b07", "build": "2026-11-25T14:20:11Z"}
+{"ts": "2026-11-25T15:06:21.350Z", "level": "info", "svc": "pricing-api", "msg": "config", "currency_default": "EUR", "quote_cache_ttl": "30s", "promo_refresh": "90s", "bundle_max_items": 12}
+{"ts": "2026-11-25T15:06:21.500Z", "level": "info", "svc": "pricing-api", "msg": "db pool open", "max_open": 20, "max_idle": 5}
+{"ts": "2026-11-25T15:06:21.650Z", "level": "info", "svc": "pricing-api", "msg": "database ready", "schema_version": 41, "pending_migrations": 0}
+{"ts": "2026-11-25T15:06:21.800Z", "level": "info", "svc": "pricing-api", "msg": "promo cache warm", "promos": 1843, "took_ms": 412}
+{"ts": "2026-11-25T15:06:21.950Z", "level": "info", "svc": "pricing-api", "msg": "http listening", "addr": ":8080"}
+{"ts": "2026-11-25T15:06:24.064Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 25.2, "trace_id": "c3a3ab3c48d28f79af0a4ebd28f8b67e"}
+{"ts": "2026-11-25T15:06:24.251Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 41.8, "trace_id": "75361ceb5d8dc4313e17e429b64a0929"}
+{"ts": "2026-11-25T15:06:26.222Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 31.4, "trace_id": "726b5eea01340c4597fcf74be6ffa6d2"}
+{"ts": "2026-11-25T15:06:26.498Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-538/price", "status": 200, "dur_ms": 20.4, "trace_id": "b8dd7c41b4c556330f5c1b435703ad56"}
+{"ts": "2026-11-25T15:06:29.573Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-64120", "status": 200, "dur_ms": 8.0, "trace_id": "dd0a6caf2ca5b9f4754f624e8d406023"}
+{"ts": "2026-11-25T15:06:29.906Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 44.6, "trace_id": "74edf5274b2d8eb797ef61fe211ce2fd"}
+{"ts": "2026-11-25T15:06:34.289Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-629/price", "status": 422, "dur_ms": 14.8, "trace_id": "8f3b9bacc1ab4ef222a506aebdb5c08d"}
+{"ts": "2026-11-25T15:06:35.124Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-35498/history", "status": 200, "dur_ms": 5.1, "trace_id": "cf77adda207a4c5d9e5001aa30811c74"}
+{"ts": "2026-11-25T15:06:36.875Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-71622", "status": 200, "dur_ms": 15.1, "trace_id": "c1aabc4db64e39705d44faf1d9297bd0"}
+{"ts": "2026-11-25T15:06:38.712Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-76061/history", "status": 200, "dur_ms": 8.7, "trace_id": "241f550ed523d994c2dae1ade9be36ba"}
+{"ts": "2026-11-25T15:06:41.185Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-60180/history", "status": 200, "dur_ms": 37.2, "trace_id": "494c2ed9ae28e758ce989aafd6b6cba8"}
+{"ts": "2026-11-25T15:06:41.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:06:41.855Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-76814/history", "status": 200, "dur_ms": 27.5, "trace_id": "927c5a730a93188155a2027e0d472335"}
+{"ts": "2026-11-25T15:06:42.378Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-33293", "status": 200, "dur_ms": 17.9, "trace_id": "60526da55e264764783e7b2cc456ea47"}
+{"ts": "2026-11-25T15:06:44.296Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-446/price", "status": 200, "dur_ms": 31.9, "trace_id": "ad446a21d62fb8bb933db9cdc2d18334"}
+{"ts": "2026-11-25T15:06:46.494Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-15942", "status": 200, "dur_ms": 9.0, "trace_id": "414da3f64b0970118622b9555bed8aac"}
+{"ts": "2026-11-25T15:06:46.862Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-29019", "status": 200, "dur_ms": 10.6, "trace_id": "49fdcccb55b37f215505b30f97833a4f"}
+{"ts": "2026-11-25T15:06:46.902Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-93126/history", "status": 200, "dur_ms": 31.1, "trace_id": "42eebc4c8a971461794e8d5095cfaa21"}
+{"ts": "2026-11-25T15:06:50.121Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-83166/history", "status": 200, "dur_ms": 41.5, "trace_id": "8ffda13a50ce4267f7ba2cad5d6d4cd8"}
+{"ts": "2026-11-25T15:06:50.492Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-96408/history", "status": 200, "dur_ms": 39.0, "trace_id": "99e41a83a39a15f746e6e2407e58ce0a"}
+{"ts": "2026-11-25T15:06:51.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:06:54.219Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-38553", "status": 200, "dur_ms": 24.8, "trace_id": "c1ff021bc0edb8ec4c8e73ef9767aec7"}
+{"ts": "2026-11-25T15:06:54.754Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-175/price", "status": 200, "dur_ms": 40.0, "trace_id": "211063b9e56a9c3222b59ce8524c7ac7"}
+{"ts": "2026-11-25T15:06:58.624Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 30.3, "trace_id": "90b7e375a475a9afae8c69ad9a4f9be4"}
+{"ts": "2026-11-25T15:06:58.996Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-918/price", "status": 200, "dur_ms": 21.4, "trace_id": "a3239201e484b53d250d6b6aabf1699c"}
+{"ts": "2026-11-25T15:06:59.345Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-74472/history", "status": 200, "dur_ms": 44.0, "trace_id": "5e295517651cb3bfaacc942ecdc3a4e1"}
+{"ts": "2026-11-25T15:07:00.410Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-72410/history", "status": 200, "dur_ms": 3.6, "trace_id": "49cac29723e68ca7e667d06935c7267f"}
+{"ts": "2026-11-25T15:07:01.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:01.466Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-953/price", "status": 422, "dur_ms": 33.6, "trace_id": "05c65c6ee5ca91987f8a253be01fa7f4"}
+{"ts": "2026-11-25T15:07:04.554Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-38443/history", "status": 200, "dur_ms": 43.3, "trace_id": "8f6e00364b6d7ab310c5145376526aa9"}
+{"ts": "2026-11-25T15:07:05.712Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-93517", "status": 200, "dur_ms": 4.0, "trace_id": "67c2c6231c60788af307b1b1ad5e4e25"}
+{"ts": "2026-11-25T15:07:09.048Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-81676", "status": 200, "dur_ms": 36.0, "trace_id": "e543dbb248f515002dd5656d62303a5c"}
+{"ts": "2026-11-25T15:07:11.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:12.106Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-99701/history", "status": 200, "dur_ms": 3.5, "trace_id": "6dcaa07b4dfa45cae955f0feefc2445d"}
+{"ts": "2026-11-25T15:07:12.446Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-70448", "status": 200, "dur_ms": 26.4, "trace_id": "c77a9a44c3c01d19d589e64dc72beac2"}
+{"ts": "2026-11-25T15:07:13.307Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-70224/history", "status": 200, "dur_ms": 12.2, "trace_id": "c2f6d873f4a375b4cf7ab0b3de2c8b86"}
+{"ts": "2026-11-25T15:07:17.650Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-52239/history", "status": 200, "dur_ms": 42.8, "trace_id": "8a205d679658762afa767fd176aa1e5e"}
+{"ts": "2026-11-25T15:07:19.627Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-964/price", "status": 200, "dur_ms": 14.5, "trace_id": "facccf270e6dbb8d367e364de32214f8"}
+{"ts": "2026-11-25T15:07:21.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:21.439Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-520/price", "status": 200, "dur_ms": 21.0, "trace_id": "6595c7821b43676249519cad2c868451"}
+{"ts": "2026-11-25T15:07:23.748Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-16616", "status": 200, "dur_ms": 42.9, "trace_id": "e26104bb4f33e7d6a948ec84bd88947e"}
+{"ts": "2026-11-25T15:07:25.077Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 19.4, "trace_id": "eba6ff0b4b13626eb5c2970e45a3bb51"}
+{"ts": "2026-11-25T15:07:27.745Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-604/price", "status": 200, "dur_ms": 17.7, "trace_id": "3e06df0d81d8c6207ec3d73b33772a88"}
+{"ts": "2026-11-25T15:07:29.212Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-85185/history", "status": 200, "dur_ms": 27.0, "trace_id": "726c52abee49e442c4c6b92a41d3dd5b"}
+{"ts": "2026-11-25T15:07:29.645Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-33061/history", "status": 200, "dur_ms": 3.4, "trace_id": "75b1e492ad0a8aff55ad9cf3241c8666"}
+{"ts": "2026-11-25T15:07:31.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:32.157Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 17.9, "trace_id": "fbfa516ef5328e053825d6823a3c3c55"}
+{"ts": "2026-11-25T15:07:33.666Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-956/price", "status": 200, "dur_ms": 26.1, "trace_id": "95ea531f84d1535f09403a378e210b00"}
+{"ts": "2026-11-25T15:07:35.736Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-924/price", "status": 200, "dur_ms": 40.1, "trace_id": "7f187b5e7e2293898e90f25fd166ba21"}
+{"ts": "2026-11-25T15:07:38.223Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-565/price", "status": 200, "dur_ms": 10.2, "trace_id": "7fbe665f2bb6d5b7bf957efaa3a45cb3"}
+{"ts": "2026-11-25T15:07:40.078Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-38439/history", "status": 200, "dur_ms": 22.4, "trace_id": "2cc1807c7b0074a0b458d91917fb4969"}
+{"ts": "2026-11-25T15:07:41.160Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-48507", "status": 200, "dur_ms": 10.7, "trace_id": "449f3a5897d77cff8b7a501a1b5b6dbe"}
+{"ts": "2026-11-25T15:07:41.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:41.446Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 22.7, "trace_id": "c2632649a928271ac20974629f6e265d"}
+{"ts": "2026-11-25T15:07:43.127Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 8.0, "trace_id": "6ef12c94caf1a6605e146b7e6fda38f8"}
+{"ts": "2026-11-25T15:07:43.287Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 33.7, "trace_id": "f3f52ba51a6709f2ee05161003dc4648"}
+{"ts": "2026-11-25T15:07:43.541Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-46992", "status": 200, "dur_ms": 8.5, "trace_id": "e27c7bdab92e536d6185926937498436"}
+{"ts": "2026-11-25T15:07:44.744Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-15784/history", "status": 200, "dur_ms": 4.9, "trace_id": "f7890297c586a4e2290445bf8daa7550"}
+{"ts": "2026-11-25T15:07:44.917Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-77295/history", "status": 200, "dur_ms": 8.9, "trace_id": "9d4b72f77174e7fc08039095b403bc39"}
+{"ts": "2026-11-25T15:07:45.231Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-88874/history", "status": 200, "dur_ms": 8.1, "trace_id": "fd50889414666904d26ea1d2c31b38aa"}
+{"ts": "2026-11-25T15:07:45.883Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-29097/history", "status": 200, "dur_ms": 27.9, "trace_id": "00b4fc84be6c573ed84de711f5c8e9ea"}
+{"ts": "2026-11-25T15:07:46.157Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-77635/history", "status": 200, "dur_ms": 37.3, "trace_id": "ed94ac1f6081fc7acbc2f33914e97edf"}
+{"ts": "2026-11-25T15:07:48.073Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 36.9, "trace_id": "badce510ecb46bd3a56c0fcb6b3958b4"}
+{"ts": "2026-11-25T15:07:49.517Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "POST", "path": "/v1/quotes", "status": 200, "dur_ms": 33.6, "trace_id": "5e33d654e5c440fe4b2c932878322028"}
+{"ts": "2026-11-25T15:07:51.200Z", "level": "debug", "svc": "pricing-api", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-25T15:07:51.523Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/bundles/BND-221/price", "status": 200, "dur_ms": 12.8, "trace_id": "1e949006033d21736a3796cfcaf49c22"}
+{"ts": "2026-11-25T15:07:51.745Z", "level": "info", "svc": "pricing-api", "msg": "request", "method": "GET", "path": "/v1/prices/SKU-26157/history", "status": 200, "dur_ms": 37.2, "trace_id": "d1b1f67308dff911aa2a64044bddcc70"}
+{"ts": "2026-11-25T15:07:53.550Z", "level": "info", "svc": "pricing-api", "msg": "promo refresh", "changed": 2, "total": 1845}
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x18 pc=0x9c41b2]
+
+goroutine 7481 [running]:
+internal/pricing.(*Discount).Rate(...)
+	/src/internal/pricing/discount.go:58
+internal/pricing.(*PromoCache).applyBundleRules(0xc0002be1e0, 0xc000a41c20)
+	/src/internal/pricing/bundle.go:219 +0x112
+internal/pricing.(*PromoCache).refresh(0xc0002be1e0, {0x1c3e5a8, 0xc00019e0f0})
+	/src/internal/pricing/promo_cache.go:131 +0x3a5
+internal/pricing.(*PromoCache).Run.func1()
+	/src/internal/pricing/promo_cache.go:96 +0x6d
+created by internal/pricing.(*PromoCache).Run in goroutine 1
+	/src/internal/pricing/promo_cache.go:90 +0x10b

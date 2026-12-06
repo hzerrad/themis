@@ -1,0 +1,1529 @@
+# thumbnailer, a queue worker, revision 7 since 2 Nov. Its worker container has run at its 1-core CPU limit,
+# throttled in ~55% of periods, for two weeks. Today an upload surge raised the enqueue rate to 27/s while the four
+# workers drain 20.8/s; the backfill has paused, the live backlog is 18k and 41 minutes old, and lag alerts fire.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thumbnailer
+  creationTimestamp: "2025-06-01T08:00:00Z"
+  generation: 7
+  labels:
+    app: thumbnailer
+    component: worker
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: thumbnailer
+      component: worker
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: thumbnailer
+        component: worker
+    spec:
+      containers:
+      - name: worker
+        image: "example/thumbnailer:3.2.0"
+        env:
+        - name: WORKERS
+          value: "2"
+        - name: PREFETCH
+          value: "96"
+        - name: LAG_ALERT_SECONDS
+          value: "300"
+        - name: BACKFILL
+          value: low-priority
+        ports:
+        - name: health
+          containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 7
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-06-01T08:00:00Z"
+    lastTransitionTime: "2025-06-01T08:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"thumbnailer-6b7f9c5d8\" has successfully progressed."
+    lastUpdateTime: "2026-11-02T09:03:00Z"
+    lastTransitionTime: "2026-11-02T09:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: thumbnailer-58d4b7c6f
+  creationTimestamp: "2026-10-12T09:00:00Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "58d4b7c6f"
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: thumbnailer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: thumbnailer
+      component: worker
+      pod-template-hash: "58d4b7c6f"
+  template:
+    metadata:
+      labels:
+        app: thumbnailer
+        component: worker
+        pod-template-hash: "58d4b7c6f"
+    spec:
+      containers:
+      - name: worker
+        image: "example/thumbnailer:3.1.7"
+        env:
+        - name: WORKERS
+          value: "2"
+        - name: PREFETCH
+          value: "96"
+        - name: LAG_ALERT_SECONDS
+          value: "300"
+        - name: BACKFILL
+          value: low-priority
+        ports:
+        - name: health
+          containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: thumbnailer-6b7f9c5d8
+  creationTimestamp: "2026-11-02T09:00:00Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "6b7f9c5d8"
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+    deployment.kubernetes.io/desired-replicas: "4"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: thumbnailer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: thumbnailer
+      component: worker
+      pod-template-hash: "6b7f9c5d8"
+  template:
+    metadata:
+      labels:
+        app: thumbnailer
+        component: worker
+        pod-template-hash: "6b7f9c5d8"
+    spec:
+      containers:
+      - name: worker
+        image: "example/thumbnailer:3.2.0"
+        env:
+        - name: WORKERS
+          value: "2"
+        - name: PREFETCH
+          value: "96"
+        - name: LAG_ALERT_SECONDS
+          value: "300"
+        - name: BACKFILL
+          value: low-priority
+        ports:
+        - name: health
+          containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: thumbnailer-6b7f9c5d8-d2q8n
+  creationTimestamp: "2026-11-02T09:00:25Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "6b7f9c5d8"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: thumbnailer-6b7f9c5d8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    env:
+    - name: WORKERS
+      value: "2"
+    - name: PREFETCH
+      value: "96"
+    - name: LAG_ALERT_SECONDS
+      value: "300"
+    - name: BACKFILL
+      value: low-priority
+    ports:
+    - name: health
+      containerPort: 8000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8000
+      initialDelaySeconds: 15
+      periodSeconds: 20
+      timeoutSeconds: 5
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.9.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-02T09:00:25Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:29Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:45Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:45Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:25Z"
+  containerStatuses:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    imageID: "example/thumbnailer@sha256:c3b9504ae78861951efacfd193db2e8488baa4c9eaace5e69506f2bb5c1a37d3"
+    containerID: "containerd://9c88b3b3e5b3b7d4613db129c81578fa7a00b8d915162b0d85146ece919297cf"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:00:31Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://ae3f02cab93b1edd6df376f77616ab7ededddfa0ca401063cd608b1c7eec6356"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:00:31Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: thumbnailer-6b7f9c5d8-j7w4c
+  creationTimestamp: "2026-11-02T09:00:55Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "6b7f9c5d8"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: thumbnailer-6b7f9c5d8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    env:
+    - name: WORKERS
+      value: "2"
+    - name: PREFETCH
+      value: "96"
+    - name: LAG_ALERT_SECONDS
+      value: "300"
+    - name: BACKFILL
+      value: low-priority
+    ports:
+    - name: health
+      containerPort: 8000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8000
+      initialDelaySeconds: 15
+      periodSeconds: 20
+      timeoutSeconds: 5
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-2-40.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.9.2.40"
+  qosClass: Burstable
+  startTime: "2026-11-02T09:00:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:00:55Z"
+  containerStatuses:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    imageID: "example/thumbnailer@sha256:c3b9504ae78861951efacfd193db2e8488baa4c9eaace5e69506f2bb5c1a37d3"
+    containerID: "containerd://586a4f2c87fed2ab507a4f1655ebefa50484ed0a303af859dca9341680e16dbd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:01:01Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://d3097c4ab1ada40b710c330d69dbb36d7f77f24fc77150f9c02208f70cbf7555"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:01:01Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: thumbnailer-6b7f9c5d8-m3z9t
+  creationTimestamp: "2026-11-02T09:01:25Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "6b7f9c5d8"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: thumbnailer-6b7f9c5d8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    env:
+    - name: WORKERS
+      value: "2"
+    - name: PREFETCH
+      value: "96"
+    - name: LAG_ALERT_SECONDS
+      value: "300"
+    - name: BACKFILL
+      value: low-priority
+    ports:
+    - name: health
+      containerPort: 8000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8000
+      initialDelaySeconds: 15
+      periodSeconds: 20
+      timeoutSeconds: 5
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-3-27.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.9.3.49"
+  qosClass: Burstable
+  startTime: "2026-11-02T09:01:25Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:29Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:45Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:45Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:25Z"
+  containerStatuses:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    imageID: "example/thumbnailer@sha256:c3b9504ae78861951efacfd193db2e8488baa4c9eaace5e69506f2bb5c1a37d3"
+    containerID: "containerd://0a8ba67ea35c017951eb71f675e8eec44aa1714334a477b77f34ea3256e0d470"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:01:31Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://80ab513f6fea543d6be6c524cc0b0c48ec38c7ab183451462a8805d79b5fe7fe"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:01:31Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: thumbnailer-6b7f9c5d8-s6k2b
+  creationTimestamp: "2026-11-02T09:01:55Z"
+  labels:
+    app: thumbnailer
+    component: worker
+    pod-template-hash: "6b7f9c5d8"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: thumbnailer-6b7f9c5d8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    env:
+    - name: WORKERS
+      value: "2"
+    - name: PREFETCH
+      value: "96"
+    - name: LAG_ALERT_SECONDS
+      value: "300"
+    - name: BACKFILL
+      value: low-priority
+    ports:
+    - name: health
+      containerPort: 8000
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8000
+      initialDelaySeconds: 15
+      periodSeconds: 20
+      timeoutSeconds: 5
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-1-66.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.9.1.58"
+  qosClass: Burstable
+  startTime: "2026-11-02T09:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:02:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:02:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-02T09:01:55Z"
+  containerStatuses:
+  - name: worker
+    image: "example/thumbnailer:3.2.0"
+    imageID: "example/thumbnailer@sha256:c3b9504ae78861951efacfd193db2e8488baa4c9eaace5e69506f2bb5c1a37d3"
+    containerID: "containerd://7b8747b99831bb6b9043b5e0a4a01ed8d43e438339615576fbd8135f4d4b23fa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:02:01Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://34571b161692845d23fd2c2064d4cbb54c34b84bcd387889f5c3af19ab8ed613"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-02T09:02:01Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: media-api
+  creationTimestamp: "2025-06-01T08:00:00Z"
+  generation: 44
+  labels:
+    app: media-api
+  annotations:
+    deployment.kubernetes.io/revision: "44"
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: media-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: media-api
+    spec:
+      containers:
+      - name: api
+        image: "example/media-api:8.1.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 44
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-06-01T08:00:00Z"
+    lastTransitionTime: "2025-06-01T08:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"media-api-f6497kbsc4\" has successfully progressed."
+    lastUpdateTime: "2026-11-19T12:03:00Z"
+    lastTransitionTime: "2026-11-19T12:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: media-api-jr4tsn6rfw
+  creationTimestamp: "2025-06-01T08:00:00Z"
+  labels:
+    app: media-api
+    pod-template-hash: jr4tsn6rfw
+  annotations:
+    deployment.kubernetes.io/revision: "43"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: media-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: media-api
+      pod-template-hash: jr4tsn6rfw
+  template:
+    metadata:
+      labels:
+        app: media-api
+        pod-template-hash: jr4tsn6rfw
+    spec:
+      containers:
+      - name: api
+        image: "example/media-api:8.1.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: media-api-f6497kbsc4
+  creationTimestamp: "2026-11-19T12:00:00Z"
+  labels:
+    app: media-api
+    pod-template-hash: f6497kbsc4
+  annotations:
+    deployment.kubernetes.io/revision: "44"
+    deployment.kubernetes.io/desired-replicas: "3"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: media-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: media-api
+      pod-template-hash: f6497kbsc4
+  template:
+    metadata:
+      labels:
+        app: media-api
+        pod-template-hash: f6497kbsc4
+    spec:
+      containers:
+      - name: api
+        image: "example/media-api:8.1.0"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: media-api-f6497kbsc4-lmk4h
+  creationTimestamp: "2026-11-19T12:03:54Z"
+  labels:
+    app: media-api
+    pod-template-hash: f6497kbsc4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: media-api-f6497kbsc4
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/media-api:8.1.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.9.2.10"
+  qosClass: Burstable
+  startTime: "2026-11-19T12:03:54Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:58Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:54Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:54Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:54Z"
+  containerStatuses:
+  - name: api
+    image: "example/media-api:8.1.0"
+    imageID: "example/media-api@sha256:a9e896c8cdc04ff6a394e2627253dad41361a0332b90e69ce2501acf139eb306"
+    containerID: "containerd://17375a4b1e0d570af73c4c6a29a9ca7e4b57bfe4a1b178aa88be1aaff02b8cef"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:04:00Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://27bfebb101a26f04a1c22534e4a627b5f15daa4f5f1de3d0eea4f014af7b3805"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:04:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: media-api-f6497kbsc4-kgpm4
+  creationTimestamp: "2026-11-19T12:02:49Z"
+  labels:
+    app: media-api
+    pod-template-hash: f6497kbsc4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: media-api-f6497kbsc4
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/media-api:8.1.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-2-40.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.9.2.17"
+  qosClass: Burstable
+  startTime: "2026-11-19T12:02:49Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:02:53Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:02:49Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:02:49Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:02:49Z"
+  containerStatuses:
+  - name: api
+    image: "example/media-api:8.1.0"
+    imageID: "example/media-api@sha256:a9e896c8cdc04ff6a394e2627253dad41361a0332b90e69ce2501acf139eb306"
+    containerID: "containerd://6dca09fa7e13e8f472d9bc417bfbb2f7dd62e82ce676ad09ddd6e63c6455ca8f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:02:55Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://30b2180f8179e12cc02ee6ec7368a7c087bf7370f2af3dab16605b5f5417df8f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:02:55Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: media-api-f6497kbsc4-844xj
+  creationTimestamp: "2026-11-19T12:03:34Z"
+  labels:
+    app: media-api
+    pod-template-hash: f6497kbsc4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: media-api-f6497kbsc4
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: api
+    image: "example/media-api:8.1.0"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "2"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  nodeName: ip-10-9-3-27.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.9.2.24"
+  qosClass: Burstable
+  startTime: "2026-11-19T12:03:34Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:38Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:34Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:34Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-19T12:03:34Z"
+  containerStatuses:
+  - name: api
+    image: "example/media-api:8.1.0"
+    imageID: "example/media-api@sha256:a9e896c8cdc04ff6a394e2627253dad41361a0332b90e69ce2501acf139eb306"
+    containerID: "containerd://8f794f4259436b0980e69d759ab18798d492c617d44e7a2e3d1d3b3ffcd9f987"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:03:40Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://73d8bb2d9c70ca1a1899f3275849af579902fd1a60a04e8a97e557b79a227db3"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-19T12:03:40Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transcoder
+  creationTimestamp: "2025-06-01T08:00:00Z"
+  generation: 9
+  labels:
+    app: transcoder
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: transcoder
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: transcoder
+    spec:
+      containers:
+      - name: transcoder
+        image: "example/transcoder:5.0.2"
+        resources:
+          requests:
+            cpu: "2"
+            memory: "2Gi"
+          limits:
+            cpu: "4"
+            memory: "3Gi"
+status:
+  observedGeneration: 9
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-06-01T08:00:00Z"
+    lastTransitionTime: "2025-06-01T08:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"transcoder-mb7qrltcw8\" has successfully progressed."
+    lastUpdateTime: "2026-11-14T12:03:00Z"
+    lastTransitionTime: "2026-11-14T12:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: transcoder-rqfxt4jsjk
+  creationTimestamp: "2025-06-01T08:00:00Z"
+  labels:
+    app: transcoder
+    pod-template-hash: rqfxt4jsjk
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: transcoder
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: transcoder
+      pod-template-hash: rqfxt4jsjk
+  template:
+    metadata:
+      labels:
+        app: transcoder
+        pod-template-hash: rqfxt4jsjk
+    spec:
+      containers:
+      - name: transcoder
+        image: "example/transcoder:5.0.2"
+        resources:
+          requests:
+            cpu: "2"
+            memory: "2Gi"
+          limits:
+            cpu: "4"
+            memory: "3Gi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: transcoder-mb7qrltcw8
+  creationTimestamp: "2026-11-14T12:00:00Z"
+  labels:
+    app: transcoder
+    pod-template-hash: mb7qrltcw8
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+    deployment.kubernetes.io/desired-replicas: "2"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: transcoder
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: transcoder
+      pod-template-hash: mb7qrltcw8
+  template:
+    metadata:
+      labels:
+        app: transcoder
+        pod-template-hash: mb7qrltcw8
+    spec:
+      containers:
+      - name: transcoder
+        image: "example/transcoder:5.0.2"
+        resources:
+          requests:
+            cpu: "2"
+            memory: "2Gi"
+          limits:
+            cpu: "4"
+            memory: "3Gi"
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: transcoder-mb7qrltcw8-drcd4
+  creationTimestamp: "2026-11-14T12:01:56Z"
+  labels:
+    app: transcoder
+    pod-template-hash: mb7qrltcw8
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: transcoder-mb7qrltcw8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: transcoder
+    image: "example/transcoder:5.0.2"
+    resources:
+      requests:
+        cpu: "2"
+        memory: "2Gi"
+      limits:
+        cpu: "4"
+        memory: "3Gi"
+  nodeName: ip-10-9-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.9.3.10"
+  qosClass: Burstable
+  startTime: "2026-11-14T12:01:56Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:02:00Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:01:56Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:01:56Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:01:56Z"
+  containerStatuses:
+  - name: transcoder
+    image: "example/transcoder:5.0.2"
+    imageID: "example/transcoder@sha256:16c09d962e5672629c068892b4715da4cdf272aecf6dcf28eb2ded210575daa3"
+    containerID: "containerd://78f19f4b4644ca2c2f9dd32733aef3800b19eea750ef39c1a36ae4a6b8b9c057"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-14T12:02:02Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: transcoder-mb7qrltcw8-tqr5q
+  creationTimestamp: "2026-11-14T12:02:24Z"
+  labels:
+    app: transcoder
+    pod-template-hash: mb7qrltcw8
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: transcoder-mb7qrltcw8
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: transcoder
+    image: "example/transcoder:5.0.2"
+    resources:
+      requests:
+        cpu: "2"
+        memory: "2Gi"
+      limits:
+        cpu: "4"
+        memory: "3Gi"
+  nodeName: ip-10-9-2-40.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.9.3.17"
+  qosClass: Burstable
+  startTime: "2026-11-14T12:02:24Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:02:28Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:02:24Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:02:24Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-14T12:02:24Z"
+  containerStatuses:
+  - name: transcoder
+    image: "example/transcoder:5.0.2"
+    imageID: "example/transcoder@sha256:16c09d962e5672629c068892b4715da4cdf272aecf6dcf28eb2ded210575daa3"
+    containerID: "containerd://58b028c91c3f4cfe130865f26022fa51d32bf6cf86e7f51217362c9e96bb0713"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-14T12:02:30Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: transcoder-mb7qrltcw8-tqr5q.45b778c4b3a14a16
+  creationTimestamp: "2026-11-21T13:41:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: transcoder-mb7qrltcw8-tqr5q
+type: Warning
+reason: BackOff
+message: "Back-off restarting failed container transcoder in pod transcoder-mb7qrltcw8-tqr5q_media(9a8b7c6d-1e2f-4a3b-8c9d-0e1f2a3b4c5d)"
+source:
+  component: kubelet
+  host: ip-10-9-3-27.internal
+count: 3
+firstTimestamp: "2026-11-21T13:41:00Z"
+lastTimestamp: "2026-11-21T13:44:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: transcoder-mb7qrltcw8-tqr5q.59b7bde5c637cac9
+  creationTimestamp: "2026-11-21T13:40:51Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: transcoder-mb7qrltcw8-tqr5q
+type: Normal
+reason: Killing
+message: "Stopping container transcoder"
+source:
+  component: kubelet
+  host: ip-10-9-3-27.internal
+count: 1
+firstTimestamp: "2026-11-21T13:40:51Z"
+lastTimestamp: "2026-11-21T13:40:51Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: media-api-f6497kbsc4-lmk4h.e030a80ebacaa7fe
+  creationTimestamp: "2026-11-19T12:00:20Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: media-api-f6497kbsc4-lmk4h
+type: Normal
+reason: Pulled
+message: "Container image \"example/media-api:8.1.0\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-9-1-12.internal
+count: 1
+firstTimestamp: "2026-11-19T12:00:20Z"
+lastTimestamp: "2026-11-19T12:00:20Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-9-1-12.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-9-1-12.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-9-2-40.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-9-2-40.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-9-3-27.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-9-3-27.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-9-1-66.internal
+  creationTimestamp: "2026-10-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-9-1-66.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "8"
+    memory: "32Gi"
+    pods: "110"
+  allocatable:
+    cpu: "7910m"
+    memory: "30310Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-10-01T06:00:00Z"
+    lastTransitionTime: "2026-10-01T06:00:00Z"

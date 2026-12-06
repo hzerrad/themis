@@ -1,0 +1,421 @@
+{"ts": "2026-11-08T17:42:44.000Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 342, "rss_mb": 403, "batches_in_flight": 51, "queue_mb": 180.0}
+{"ts": "2026-11-08T17:43:05.655Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 65.9, "items": 592, "dur_ms": 8.0}
+{"ts": "2026-11-08T17:43:27.779Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 348, "rss_mb": 410, "batches_in_flight": 58, "queue_mb": 180.6}
+{"ts": "2026-11-08T17:43:49.141Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 97.3, "items": 875, "dur_ms": 12.0}
+{"ts": "2026-11-08T17:44:10.422Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 352, "rss_mb": 414, "batches_in_flight": 40, "queue_mb": 181.2}
+{"ts": "2026-11-08T17:44:32.154Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T17:44:54.193Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 179.2, "items": 1612, "dur_ms": 5.8}
+{"ts": "2026-11-08T17:45:14.735Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T17:45:36.941Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 25.3, "items": 227, "dur_ms": 5.5}
+{"ts": "2026-11-08T17:45:59.146Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 347, "rss_mb": 408, "batches_in_flight": 39, "queue_mb": 182.6}
+{"ts": "2026-11-08T17:46:19.920Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 522, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T17:46:40.603Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 16.8, "items": 151, "dur_ms": 6.8}
+{"ts": "2026-11-08T17:47:02.741Z", "level": "info", "msg": "audit event flushed", "events": 229, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T17:47:24.091Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1233, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T17:47:45.354Z", "level": "debug", "msg": "dns cache", "entries": 587, "ttl_s": 30}
+{"ts": "2026-11-08T17:48:06.381Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T17:48:28.412Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 354, "rss_mb": 417, "batches_in_flight": 53, "queue_mb": 184.6}
+{"ts": "2026-11-08T17:48:50.314Z", "level": "info", "msg": "audit event flushed", "events": 136, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T17:49:12.194Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8689, "dur_ms": 190}
+{"ts": "2026-11-08T17:49:32.762Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T17:49:53.268Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T17:50:15.462Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 346, "rss_mb": 407, "batches_in_flight": 41, "queue_mb": 186.0}
+{"ts": "2026-11-08T17:50:36.545Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 352, "rss_mb": 414, "batches_in_flight": 41, "queue_mb": 186.3}
+{"ts": "2026-11-08T17:50:58.115Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 16.8, "items": 151, "dur_ms": 2.7}
+{"ts": "2026-11-08T17:51:18.546Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 37.4, "items": 336, "dur_ms": 3.9}
+{"ts": "2026-11-08T17:51:40.364Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 350, "rss_mb": 411, "batches_in_flight": 31, "queue_mb": 187.2}
+{"ts": "2026-11-08T17:52:00.856Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T17:52:22.694Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-08T17:52:44.512Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 35.7, "items": 321, "dur_ms": 4.1}
+{"ts": "2026-11-08T17:53:05.707Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 57.5, "items": 517, "dur_ms": 6.3}
+{"ts": "2026-11-08T17:53:27.703Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 349, "rss_mb": 410, "batches_in_flight": 35, "queue_mb": 188.6}
+{"ts": "2026-11-08T17:53:49.569Z", "level": "info", "msg": "audit event flushed", "events": 368, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T17:54:10.174Z", "level": "debug", "msg": "dns cache", "entries": 890, "ttl_s": 30}
+{"ts": "2026-11-08T17:54:31.819Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 231.5, "items": 2083, "dur_ms": 13.5}
+{"ts": "2026-11-08T17:54:53.311Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 16.9, "items": 152, "dur_ms": 7.5}
+{"ts": "2026-11-08T17:55:15.368Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 477, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T17:55:37.082Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 939, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T17:55:59.162Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 65.9, "items": 592, "dur_ms": 6.9}
+{"ts": "2026-11-08T17:56:21.121Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 16.8, "items": 151, "dur_ms": 6.6}
+{"ts": "2026-11-08T17:56:42.020Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 31.5, "items": 283, "dur_ms": 5.2}
+{"ts": "2026-11-08T17:57:02.666Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T17:57:24.034Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T17:57:46.284Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 19.1, "items": 171, "dur_ms": 7.6}
+{"ts": "2026-11-08T17:58:08.509Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T17:58:30.705Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1696, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T17:58:51.292Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T17:59:13.009Z", "level": "info", "msg": "audit event flushed", "events": 178, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T17:59:34.382Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 80.8, "items": 727, "dur_ms": 5.8}
+{"ts": "2026-11-08T17:59:55.500Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 13.8, "items": 124, "dur_ms": 3.7}
+{"ts": "2026-11-08T18:00:16.449Z", "level": "info", "msg": "audit event flushed", "events": 31, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:00:36.957Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 36.5, "items": 328, "dur_ms": 7.2}
+{"ts": "2026-11-08T18:00:58.945Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 14.0, "items": 125, "dur_ms": 4.6}
+{"ts": "2026-11-08T18:01:19.509Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 82.6, "items": 742, "dur_ms": 20.3}
+{"ts": "2026-11-08T18:01:40.059Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 348, "rss_mb": 410, "batches_in_flight": 47, "queue_mb": 195.1}
+{"ts": "2026-11-08T18:02:01.957Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 884, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:02:23.999Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:02:45.553Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7167, "dur_ms": 288}
+{"ts": "2026-11-08T18:03:06.789Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1032, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:03:28.807Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 78.5, "items": 706, "dur_ms": 8.0}
+{"ts": "2026-11-08T18:03:49.291Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 26.7, "items": 240, "dur_ms": 12.7}
+{"ts": "2026-11-08T18:04:10.480Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 360, "rss_mb": 423, "batches_in_flight": 37, "queue_mb": 197.2}
+{"ts": "2026-11-08T18:04:32.254Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 49.1, "items": 441, "dur_ms": 10.2}
+{"ts": "2026-11-08T18:04:53.529Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 38.5, "items": 346, "dur_ms": 5.7}
+{"ts": "2026-11-08T18:05:14.013Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:05:35.668Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 32.3, "items": 290, "dur_ms": 1.7}
+{"ts": "2026-11-08T18:05:57.232Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 33.3, "items": 299, "dur_ms": 8.0}
+{"ts": "2026-11-08T18:06:17.836Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 48.2, "items": 433, "dur_ms": 11.4}
+{"ts": "2026-11-08T18:06:38.655Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 54.5, "items": 490, "dur_ms": 5.3}
+{"ts": "2026-11-08T18:07:00.715Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 13.4, "items": 120, "dur_ms": 4.6}
+{"ts": "2026-11-08T18:07:23.002Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:07:44.443Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 77.4, "items": 696, "dur_ms": 8.7}
+{"ts": "2026-11-08T18:08:05.705Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:08:26.183Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1866, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:08:46.708Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5950, "dur_ms": 150}
+{"ts": "2026-11-08T18:09:07.977Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:09:28.706Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 81.3, "items": 731, "dur_ms": 14.4}
+{"ts": "2026-11-08T18:09:51.062Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 155.9, "items": 1403, "dur_ms": 5.3}
+{"ts": "2026-11-08T18:10:12.015Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 20.6, "items": 185, "dur_ms": 4.7}
+{"ts": "2026-11-08T18:10:33.225Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 50.2, "items": 451, "dur_ms": 5.5}
+{"ts": "2026-11-08T18:10:54.170Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 37.2, "items": 334, "dur_ms": 3.2}
+{"ts": "2026-11-08T18:11:14.965Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 25.8, "items": 231, "dur_ms": 5.2}
+{"ts": "2026-11-08T18:11:36.075Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-08T18:11:57.076Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:12:18.960Z", "level": "debug", "msg": "dns cache", "entries": 746, "ttl_s": 30}
+{"ts": "2026-11-08T18:12:39.632Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:13:00.360Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 135.0, "items": 1215, "dur_ms": 7.9}
+{"ts": "2026-11-08T18:13:21.477Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1723, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:13:43.110Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 40.2, "items": 361, "dur_ms": 2.9}
+{"ts": "2026-11-08T18:14:04.392Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:14:26.479Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 68.2, "items": 614, "dur_ms": 10.1}
+{"ts": "2026-11-08T18:14:48.837Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 55.1, "items": 495, "dur_ms": 7.4}
+{"ts": "2026-11-08T18:15:10.594Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:15:31.037Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 123.7, "items": 1113, "dur_ms": 7.2}
+{"ts": "2026-11-08T18:15:53.445Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 45.7, "items": 411, "dur_ms": 5.4}
+{"ts": "2026-11-08T18:16:14.794Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 351, "rss_mb": 414, "batches_in_flight": 46, "queue_mb": 206.8}
+{"ts": "2026-11-08T18:16:35.794Z", "level": "debug", "msg": "dns cache", "entries": 524, "ttl_s": 30}
+{"ts": "2026-11-08T18:16:57.687Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 144.2, "items": 1298, "dur_ms": 3.1}
+{"ts": "2026-11-08T18:17:19.873Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 351, "rss_mb": 413, "batches_in_flight": 31, "queue_mb": 207.7}
+{"ts": "2026-11-08T18:17:41.406Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1408, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:18:03.102Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:18:24.885Z", "level": "debug", "msg": "dns cache", "entries": 741, "ttl_s": 30}
+{"ts": "2026-11-08T18:18:46.878Z", "level": "debug", "msg": "dns cache", "entries": 682, "ttl_s": 30}
+{"ts": "2026-11-08T18:19:08.603Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 44.0, "items": 396, "dur_ms": 4.2}
+{"ts": "2026-11-08T18:19:30.957Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 357, "rss_mb": 420, "batches_in_flight": 54, "queue_mb": 209.4}
+{"ts": "2026-11-08T18:19:52.360Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:20:14.280Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:20:35.208Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:20:56.178Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 76.6, "items": 689, "dur_ms": 5.7}
+{"ts": "2026-11-08T18:21:16.814Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 974, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:21:37.471Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 13.8, "items": 123, "dur_ms": 3.7}
+{"ts": "2026-11-08T18:21:58.513Z", "level": "info", "msg": "audit event flushed", "events": 185, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:22:20.277Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8119, "dur_ms": 59}
+{"ts": "2026-11-08T18:22:42.173Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 128.6, "items": 1157, "dur_ms": 15.7}
+{"ts": "2026-11-08T18:23:03.055Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 615, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:23:24.631Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 21.1, "items": 189, "dur_ms": 6.9}
+{"ts": "2026-11-08T18:23:45.641Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 15.3, "items": 137, "dur_ms": 6.3}
+{"ts": "2026-11-08T18:24:07.773Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 11.3, "items": 101, "dur_ms": 8.0}
+{"ts": "2026-11-08T18:24:28.570Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 39.2, "items": 353, "dur_ms": 8.7}
+{"ts": "2026-11-08T18:24:50.031Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 356, "rss_mb": 419, "batches_in_flight": 49, "queue_mb": 213.7}
+{"ts": "2026-11-08T18:25:10.978Z", "level": "debug", "msg": "dns cache", "entries": 844, "ttl_s": 30}
+{"ts": "2026-11-08T18:25:32.168Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:25:53.178Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 6.5, "items": 58, "dur_ms": 12.9}
+{"ts": "2026-11-08T18:26:15.311Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 52.8, "items": 474, "dur_ms": 5.1}
+{"ts": "2026-11-08T18:26:36.014Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-08T18:26:56.624Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1842, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:27:17.652Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 15.4, "items": 138, "dur_ms": 5.2}
+{"ts": "2026-11-08T18:27:39.462Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 19.4, "items": 174, "dur_ms": 11.0}
+{"ts": "2026-11-08T18:28:01.032Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:28:22.371Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 85.6, "items": 770, "dur_ms": 3.6}
+{"ts": "2026-11-08T18:28:43.218Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T18:29:05.244Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4251, "dur_ms": 212}
+{"ts": "2026-11-08T18:29:27.072Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 55.5, "items": 499, "dur_ms": 4.4}
+{"ts": "2026-11-08T18:29:47.897Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 43.5, "items": 391, "dur_ms": 14.8}
+{"ts": "2026-11-08T18:30:09.264Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 920, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:30:30.193Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 453, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:30:52.517Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 30.0, "items": 269, "dur_ms": 8.1}
+{"ts": "2026-11-08T18:31:14.901Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 125.9, "items": 1133, "dur_ms": 13.0}
+{"ts": "2026-11-08T18:31:36.498Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T18:31:58.355Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 161.7, "items": 1455, "dur_ms": 7.5}
+{"ts": "2026-11-08T18:32:20.015Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 373, "rss_mb": 439, "batches_in_flight": 31, "queue_mb": 219.7}
+{"ts": "2026-11-08T18:32:42.079Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:33:02.930Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 14.9, "items": 134, "dur_ms": 6.6}
+{"ts": "2026-11-08T18:33:24.354Z", "level": "info", "msg": "audit event flushed", "events": 387, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:33:45.046Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 360, "rss_mb": 424, "batches_in_flight": 40, "queue_mb": 220.8}
+{"ts": "2026-11-08T18:34:06.508Z", "level": "info", "msg": "audit event flushed", "events": 268, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:34:27.230Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 17.2, "items": 154, "dur_ms": 6.6}
+{"ts": "2026-11-08T18:34:48.761Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T18:35:10.650Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 24.8, "items": 223, "dur_ms": 6.6}
+{"ts": "2026-11-08T18:35:32.264Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:35:53.273Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:36:15.648Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 374, "rss_mb": 440, "batches_in_flight": 41, "queue_mb": 222.8}
+{"ts": "2026-11-08T18:36:36.454Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:36:57.204Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1040, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:37:19.244Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T18:37:41.401Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 35.1, "items": 316, "dur_ms": 8.7}
+{"ts": "2026-11-08T18:38:03.589Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 6.5, "items": 58, "dur_ms": 5.5}
+{"ts": "2026-11-08T18:38:25.725Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-08T18:38:46.910Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 194.6, "items": 1751, "dur_ms": 7.3}
+{"ts": "2026-11-08T18:39:07.360Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1524, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:39:29.620Z", "level": "info", "msg": "audit event flushed", "events": 214, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:39:51.174Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 50.8, "items": 456, "dur_ms": 12.4}
+{"ts": "2026-11-08T18:40:12.877Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 79.4, "items": 714, "dur_ms": 6.0}
+{"ts": "2026-11-08T18:40:34.969Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 360, "rss_mb": 424, "batches_in_flight": 40, "queue_mb": 226.3}
+{"ts": "2026-11-08T18:40:56.395Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T18:41:16.961Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 576, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:41:38.961Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:41:59.415Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8842, "dur_ms": 296}
+{"ts": "2026-11-08T18:42:20.083Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 360, "rss_mb": 424, "batches_in_flight": 31, "queue_mb": 227.7}
+{"ts": "2026-11-08T18:42:41.921Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T18:43:02.405Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 367, "rss_mb": 432, "batches_in_flight": 57, "queue_mb": 228.2}
+{"ts": "2026-11-08T18:43:23.414Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T18:43:45.627Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-08T18:44:06.404Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 20.9, "items": 187, "dur_ms": 7.3}
+{"ts": "2026-11-08T18:44:27.336Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 72.0, "items": 648, "dur_ms": 5.3}
+{"ts": "2026-11-08T18:44:48.438Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 8.1, "items": 72, "dur_ms": 6.5}
+{"ts": "2026-11-08T18:45:10.614Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 25.5, "items": 229, "dur_ms": 6.0}
+{"ts": "2026-11-08T18:45:31.263Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 30.6, "items": 275, "dur_ms": 6.2}
+{"ts": "2026-11-08T18:45:52.252Z", "level": "debug", "msg": "dns cache", "entries": 463, "ttl_s": 30}
+{"ts": "2026-11-08T18:46:14.265Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 41.3, "items": 372, "dur_ms": 8.2}
+{"ts": "2026-11-08T18:46:35.935Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T18:46:56.748Z", "level": "info", "msg": "audit event flushed", "events": 244, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T18:47:17.231Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 370, "rss_mb": 435, "batches_in_flight": 51, "queue_mb": 231.6}
+{"ts": "2026-11-08T18:47:39.407Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 6819, "dur_ms": 81}
+{"ts": "2026-11-08T18:48:01.519Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 62.3, "items": 560, "dur_ms": 5.9}
+{"ts": "2026-11-08T18:48:22.266Z", "level": "debug", "msg": "dns cache", "entries": 205, "ttl_s": 30}
+{"ts": "2026-11-08T18:48:43.935Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 11.5, "items": 103, "dur_ms": 5.9}
+{"ts": "2026-11-08T18:49:06.012Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 40.7, "items": 366, "dur_ms": 5.9}
+{"ts": "2026-11-08T18:49:26.836Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 580, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T18:49:47.932Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 362, "rss_mb": 427, "batches_in_flight": 47, "queue_mb": 233.7}
+{"ts": "2026-11-08T18:50:08.867Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 6328, "dur_ms": 141}
+{"ts": "2026-11-08T18:50:29.931Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 18.3, "items": 165, "dur_ms": 4.2}
+{"ts": "2026-11-08T18:50:50.469Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7983, "dur_ms": 131}
+{"ts": "2026-11-08T18:51:11.892Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 374, "rss_mb": 440, "batches_in_flight": 45, "queue_mb": 234.8}
+{"ts": "2026-11-08T18:51:33.313Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 61.7, "items": 555, "dur_ms": 24.9}
+{"ts": "2026-11-08T18:51:53.945Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 34.0, "items": 306, "dur_ms": 6.7}
+{"ts": "2026-11-08T18:52:15.978Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 36.0, "items": 323, "dur_ms": 3.3}
+{"ts": "2026-11-08T18:52:37.645Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 21.5, "items": 193, "dur_ms": 3.9}
+{"ts": "2026-11-08T18:52:59.885Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 63.3, "items": 570, "dur_ms": 7.5}
+{"ts": "2026-11-08T18:53:21.074Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 34.0, "items": 306, "dur_ms": 2.9}
+{"ts": "2026-11-08T18:53:42.401Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T18:54:04.548Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T18:54:25.693Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 21.2, "items": 191, "dur_ms": 8.1}
+{"ts": "2026-11-08T18:54:47.010Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 12.8, "items": 115, "dur_ms": 11.3}
+{"ts": "2026-11-08T18:55:08.438Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 14.0, "items": 125, "dur_ms": 10.1}
+{"ts": "2026-11-08T18:55:29.473Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:55:51.854Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T18:56:14.058Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 74.4, "items": 669, "dur_ms": 4.2}
+{"ts": "2026-11-08T18:56:34.651Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 58.6, "items": 527, "dur_ms": 4.1}
+{"ts": "2026-11-08T18:56:55.648Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 6716, "dur_ms": 116}
+{"ts": "2026-11-08T18:57:16.459Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 73.2, "items": 659, "dur_ms": 6.5}
+{"ts": "2026-11-08T18:57:37.935Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 376, "rss_mb": 443, "batches_in_flight": 46, "queue_mb": 239.9}
+{"ts": "2026-11-08T18:57:59.320Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:58:21.050Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 35.7, "items": 321, "dur_ms": 10.1}
+{"ts": "2026-11-08T18:58:42.810Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 381, "rss_mb": 448, "batches_in_flight": 53, "queue_mb": 240.8}
+{"ts": "2026-11-08T18:59:05.163Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T18:59:27.577Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 37.3, "items": 335, "dur_ms": 10.5}
+{"ts": "2026-11-08T18:59:48.826Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 31.9, "items": 287, "dur_ms": 4.4}
+{"ts": "2026-11-08T19:00:09.452Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:00:30.450Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 16.3, "items": 146, "dur_ms": 2.8}
+{"ts": "2026-11-08T19:00:51.519Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 26.5, "items": 238, "dur_ms": 8.7}
+{"ts": "2026-11-08T19:01:12.968Z", "level": "info", "msg": "audit event flushed", "events": 382, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:01:34.679Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:01:56.795Z", "level": "debug", "msg": "dns cache", "entries": 300, "ttl_s": 30}
+{"ts": "2026-11-08T19:02:18.762Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:02:40.972Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 31.0, "items": 278, "dur_ms": 8.0}
+{"ts": "2026-11-08T19:03:03.374Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1717, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:03:25.347Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:03:46.183Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-08T19:04:06.986Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:04:27.431Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T19:04:49.244Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 371, "rss_mb": 436, "batches_in_flight": 43, "queue_mb": 245.7}
+{"ts": "2026-11-08T19:05:10.009Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 373, "rss_mb": 439, "batches_in_flight": 41, "queue_mb": 245.9}
+{"ts": "2026-11-08T19:05:31.490Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 13.8, "items": 124, "dur_ms": 7.6}
+{"ts": "2026-11-08T19:05:51.963Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 496, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:06:13.342Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 99.1, "items": 891, "dur_ms": 4.9}
+{"ts": "2026-11-08T19:06:34.035Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 371, "rss_mb": 437, "batches_in_flight": 55, "queue_mb": 247.1}
+{"ts": "2026-11-08T19:06:56.052Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 378, "rss_mb": 445, "batches_in_flight": 59, "queue_mb": 247.4}
+{"ts": "2026-11-08T19:07:16.589Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:07:37.373Z", "level": "info", "msg": "audit event flushed", "events": 247, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:07:58.947Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 518, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:08:19.996Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 58.0, "items": 521, "dur_ms": 6.4}
+{"ts": "2026-11-08T19:08:40.836Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 8.8, "items": 79, "dur_ms": 11.8}
+{"ts": "2026-11-08T19:09:01.332Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 15.4, "items": 138, "dur_ms": 10.3}
+{"ts": "2026-11-08T19:09:22.622Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 375, "rss_mb": 441, "batches_in_flight": 33, "queue_mb": 249.3}
+{"ts": "2026-11-08T19:09:44.093Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:10:06.378Z", "level": "debug", "msg": "dns cache", "entries": 813, "ttl_s": 30}
+{"ts": "2026-11-08T19:10:28.179Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 23.3, "items": 209, "dur_ms": 4.9}
+{"ts": "2026-11-08T19:10:49.553Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 698, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:11:10.279Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7433, "dur_ms": 254}
+{"ts": "2026-11-08T19:11:32.488Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:11:53.485Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1797, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:12:15.219Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 8.7, "items": 78, "dur_ms": 12.8}
+{"ts": "2026-11-08T19:12:37.374Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-08T19:12:59.077Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 43.1, "items": 387, "dur_ms": 3.7}
+{"ts": "2026-11-08T19:13:21.358Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 107.8, "items": 969, "dur_ms": 6.2}
+{"ts": "2026-11-08T19:13:41.855Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 21.0, "items": 189, "dur_ms": 6.4}
+{"ts": "2026-11-08T19:14:02.512Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 22.5, "items": 202, "dur_ms": 3.5}
+{"ts": "2026-11-08T19:14:24.256Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:14:45.865Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 376, "rss_mb": 442, "batches_in_flight": 35, "queue_mb": 253.6}
+{"ts": "2026-11-08T19:15:06.580Z", "level": "debug", "msg": "dns cache", "entries": 871, "ttl_s": 30}
+{"ts": "2026-11-08T19:15:27.335Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 29.1, "items": 262, "dur_ms": 15.5}
+{"ts": "2026-11-08T19:15:47.970Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 28.8, "items": 259, "dur_ms": 10.3}
+{"ts": "2026-11-08T19:16:10.316Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 20.2, "items": 181, "dur_ms": 6.5}
+{"ts": "2026-11-08T19:16:32.145Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 48.3, "items": 435, "dur_ms": 10.7}
+{"ts": "2026-11-08T19:16:54.026Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T19:17:16.269Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:17:37.973Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 8989, "dur_ms": 51}
+{"ts": "2026-11-08T19:17:58.427Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1282, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:18:20.368Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:18:42.007Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 11.9, "items": 107, "dur_ms": 16.8}
+{"ts": "2026-11-08T19:19:04.395Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:19:26.787Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:19:48.582Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 20.9, "items": 188, "dur_ms": 12.0}
+{"ts": "2026-11-08T19:20:09.756Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:20:30.566Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:20:52.743Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1154, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:21:13.397Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 388, "rss_mb": 456, "batches_in_flight": 33, "queue_mb": 258.8}
+{"ts": "2026-11-08T19:21:34.237Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:21:56.123Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T19:22:17.413Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:22:38.503Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 374, "rss_mb": 441, "batches_in_flight": 59, "queue_mb": 259.9}
+{"ts": "2026-11-08T19:22:59.761Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:23:20.408Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1328, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:23:41.176Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 7625, "dur_ms": 297}
+{"ts": "2026-11-08T19:24:01.839Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:24:23.865Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 25.4, "items": 229, "dur_ms": 3.3}
+{"ts": "2026-11-08T19:24:45.014Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 21.9, "items": 196, "dur_ms": 9.5}
+{"ts": "2026-11-08T19:25:06.769Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 56.9, "items": 511, "dur_ms": 16.4}
+{"ts": "2026-11-08T19:25:27.888Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T19:25:50.231Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:26:11.048Z", "level": "info", "msg": "audit event flushed", "events": 313, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:26:32.489Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 29.1, "items": 261, "dur_ms": 7.1}
+{"ts": "2026-11-08T19:26:53.636Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:27:14.307Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 60.1, "items": 541, "dur_ms": 8.3}
+{"ts": "2026-11-08T19:27:35.506Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 385, "rss_mb": 453, "batches_in_flight": 44, "queue_mb": 263.9}
+{"ts": "2026-11-08T19:27:56.516Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:28:18.630Z", "level": "debug", "msg": "dns cache", "entries": 616, "ttl_s": 30}
+{"ts": "2026-11-08T19:28:39.576Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 13.4, "items": 120, "dur_ms": 3.8}
+{"ts": "2026-11-08T19:29:01.815Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:29:22.986Z", "level": "info", "msg": "audit event flushed", "events": 245, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:29:44.386Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 31.4, "items": 282, "dur_ms": 3.6}
+{"ts": "2026-11-08T19:30:05.155Z", "level": "info", "msg": "audit event flushed", "events": 23, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:30:25.660Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:30:47.581Z", "level": "info", "msg": "audit event flushed", "events": 28, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:31:09.233Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:31:30.692Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 13.4, "items": 120, "dur_ms": 9.9}
+{"ts": "2026-11-08T19:31:51.392Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:32:12.962Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 6.2, "items": 55, "dur_ms": 4.6}
+{"ts": "2026-11-08T19:32:34.058Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1264, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:32:56.161Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 139.5, "items": 1255, "dur_ms": 5.1}
+{"ts": "2026-11-08T19:33:16.591Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-08T19:33:38.630Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T19:33:59.337Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 14.4, "items": 129, "dur_ms": 7.4}
+{"ts": "2026-11-08T19:34:20.699Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 14.9, "items": 134, "dur_ms": 2.4}
+{"ts": "2026-11-08T19:34:42.342Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 51.5, "items": 463, "dur_ms": 7.1}
+{"ts": "2026-11-08T19:35:03.635Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:35:24.118Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 388, "rss_mb": 457, "batches_in_flight": 45, "queue_mb": 270.1}
+{"ts": "2026-11-08T19:35:45.746Z", "level": "info", "msg": "audit event flushed", "events": 46, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:36:06.908Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T19:36:29.032Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:36:50.692Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 40.1, "items": 360, "dur_ms": 6.1}
+{"ts": "2026-11-08T19:37:12.396Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T19:37:33.481Z", "level": "debug", "msg": "dns cache", "entries": 310, "ttl_s": 30}
+{"ts": "2026-11-08T19:37:54.735Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 46.0, "items": 413, "dur_ms": 5.3}
+{"ts": "2026-11-08T19:38:16.388Z", "level": "info", "msg": "audit event flushed", "events": 39, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:38:38.628Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 82.3, "items": 740, "dur_ms": 4.6}
+{"ts": "2026-11-08T19:39:00.361Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 62.5, "items": 562, "dur_ms": 3.1}
+{"ts": "2026-11-08T19:39:21.369Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T19:39:41.867Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1217, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:40:03.982Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:40:25.882Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 11.8, "items": 106, "dur_ms": 11.7}
+{"ts": "2026-11-08T19:40:47.461Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 6330, "dur_ms": 86}
+{"ts": "2026-11-08T19:41:09.457Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 60.8, "items": 547, "dur_ms": 2.5}
+{"ts": "2026-11-08T19:41:31.759Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4248, "dur_ms": 258}
+{"ts": "2026-11-08T19:41:53.878Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:42:14.834Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 29.0, "items": 261, "dur_ms": 4.9}
+{"ts": "2026-11-08T19:42:37.245Z", "level": "info", "msg": "audit event flushed", "events": 261, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:42:57.759Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:43:18.645Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 46.6, "items": 419, "dur_ms": 9.6}
+{"ts": "2026-11-08T19:43:39.383Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 1711, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T19:44:01.314Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 15.4, "items": 139, "dur_ms": 4.8}
+{"ts": "2026-11-08T19:44:22.477Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:44:43.801Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 46.9, "items": 422, "dur_ms": 2.7}
+{"ts": "2026-11-08T19:45:04.393Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 43.5, "items": 391, "dur_ms": 8.7}
+{"ts": "2026-11-08T19:45:25.649Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:45:48.062Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 102.7, "items": 924, "dur_ms": 5.4}
+{"ts": "2026-11-08T19:46:09.643Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:46:30.397Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-08T19:46:52.367Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 388, "rss_mb": 457, "batches_in_flight": 51, "queue_mb": 279.3}
+{"ts": "2026-11-08T19:47:13.666Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 393, "rss_mb": 462, "batches_in_flight": 57, "queue_mb": 279.6}
+{"ts": "2026-11-08T19:47:35.751Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 18.5, "items": 166, "dur_ms": 4.7}
+{"ts": "2026-11-08T19:47:56.227Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 120.3, "items": 1083, "dur_ms": 4.3}
+{"ts": "2026-11-08T19:48:17.904Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:48:38.876Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T19:49:00.217Z", "level": "debug", "msg": "dns cache", "entries": 386, "ttl_s": 30}
+{"ts": "2026-11-08T19:49:21.666Z", "level": "debug", "msg": "dns cache", "entries": 238, "ttl_s": 30}
+{"ts": "2026-11-08T19:49:42.571Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 385, "rss_mb": 453, "batches_in_flight": 54, "queue_mb": 281.6}
+{"ts": "2026-11-08T19:50:04.961Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 18.9, "items": 169, "dur_ms": 6.9}
+{"ts": "2026-11-08T19:50:26.433Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 4944, "dur_ms": 75}
+{"ts": "2026-11-08T19:50:47.269Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 195.6, "items": 1760, "dur_ms": 9.8}
+{"ts": "2026-11-08T19:51:09.265Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 153.0, "items": 1377, "dur_ms": 3.5}
+{"ts": "2026-11-08T19:51:30.136Z", "level": "debug", "msg": "dns cache", "entries": 684, "ttl_s": 30}
+{"ts": "2026-11-08T19:51:51.760Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 117.4, "items": 1056, "dur_ms": 10.2}
+{"ts": "2026-11-08T19:52:12.217Z", "level": "info", "msg": "audit event flushed", "events": 49, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:52:33.392Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T19:52:53.836Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-08T19:53:15.919Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 41.0, "items": 368, "dur_ms": 17.3}
+{"ts": "2026-11-08T19:53:37.861Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 76.0, "items": 684, "dur_ms": 5.2}
+{"ts": "2026-11-08T19:53:59.240Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 28.5, "items": 256, "dur_ms": 8.7}
+{"ts": "2026-11-08T19:54:21.321Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 9.9, "items": 88, "dur_ms": 7.3}
+{"ts": "2026-11-08T19:54:43.173Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:55:05.389Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 26.9, "items": 242, "dur_ms": 11.8}
+{"ts": "2026-11-08T19:55:27.369Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T19:55:48.320Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 109.1, "items": 982, "dur_ms": 3.2}
+{"ts": "2026-11-08T19:56:10.254Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T19:56:32.580Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 34.2, "items": 308, "dur_ms": 4.0}
+{"ts": "2026-11-08T19:56:54.589Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 114.2, "items": 1028, "dur_ms": 4.1}
+{"ts": "2026-11-08T19:57:15.221Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 124.8, "items": 1122, "dur_ms": 8.5}
+{"ts": "2026-11-08T19:57:36.533Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 11.9, "items": 107, "dur_ms": 7.1}
+{"ts": "2026-11-08T19:57:57.145Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T19:58:18.269Z", "level": "debug", "msg": "dns cache", "entries": 729, "ttl_s": 30}
+{"ts": "2026-11-08T19:58:38.731Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 21.8, "items": 196, "dur_ms": 6.2}
+{"ts": "2026-11-08T19:58:59.600Z", "level": "info", "msg": "audit event flushed", "events": 187, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T19:59:20.793Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 20.0, "items": 179, "dur_ms": 6.2}
+{"ts": "2026-11-08T19:59:42.924Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T20:00:04.545Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 157.4, "items": 1416, "dur_ms": 11.6}
+{"ts": "2026-11-08T20:00:25.852Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 45.3, "items": 407, "dur_ms": 7.6}
+{"ts": "2026-11-08T20:00:47.980Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 217.2, "items": 1954, "dur_ms": 6.1}
+{"ts": "2026-11-08T20:01:09.466Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 8.4, "items": 75, "dur_ms": 8.5}
+{"ts": "2026-11-08T20:01:29.982Z", "level": "debug", "msg": "probe", "path": "/healthz", "status": 200, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-08T20:01:52.252Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 30.6, "items": 275, "dur_ms": 4.7}
+{"ts": "2026-11-08T20:02:13.306Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T20:02:35.042Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-08T20:02:57.355Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 33.4, "items": 300, "dur_ms": 15.0}
+{"ts": "2026-11-08T20:03:19.241Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 396, "rss_mb": 466, "batches_in_flight": 44, "queue_mb": 292.5}
+{"ts": "2026-11-08T20:03:41.097Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T20:04:03.122Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 92.6, "items": 833, "dur_ms": 3.4}
+{"ts": "2026-11-08T20:04:24.924Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-08T20:04:46.224Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "logs", "payload_kb": 84.8, "items": 763, "dur_ms": 23.9}
+{"ts": "2026-11-08T20:05:06.727Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 58.2, "items": 523, "dur_ms": 21.7}
+{"ts": "2026-11-08T20:05:27.245Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 85.9, "items": 772, "dur_ms": 8.7}
+{"ts": "2026-11-08T20:05:48.694Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 395, "rss_mb": 465, "batches_in_flight": 54, "queue_mb": 294.5}
+{"ts": "2026-11-08T20:06:10.685Z", "level": "warn", "msg": "large payload", "source": "fleet-agent-v2", "payload_kb": 462, "note": "fleet-agent-v2 sends unsampled traces since 2026-11-06"}
+{"ts": "2026-11-08T20:06:32.618Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-08T20:06:53.597Z", "level": "debug", "msg": "dns cache", "entries": 626, "ttl_s": 30}
+{"ts": "2026-11-08T20:07:15.167Z", "level": "info", "msg": "audit event flushed", "events": 292, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-08T20:07:37.251Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "traces", "payload_kb": 9.0, "items": 81, "dur_ms": 7.8}
+{"ts": "2026-11-08T20:07:58.879Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "logs", "payload_kb": 23.4, "items": 210, "dur_ms": 8.8}
+{"ts": "2026-11-08T20:08:20.805Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 406, "rss_mb": 478, "batches_in_flight": 39, "queue_mb": 296.5}
+{"ts": "2026-11-08T20:08:42.715Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-08T20:09:04.230Z", "level": "info", "msg": "memstats", "heap_inuse_mb": 390, "rss_mb": 459, "batches_in_flight": 50, "queue_mb": 297.1}
+{"ts": "2026-11-08T20:09:25.356Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "logs", "payload_kb": 32.6, "items": 293, "dur_ms": 12.1}
+{"ts": "2026-11-08T20:09:46.363Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-08T20:10:08.237Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "traces", "payload_kb": 19.2, "items": 172, "dur_ms": 25.7}
+{"ts": "2026-11-08T20:10:28.673Z", "level": "info", "msg": "export accepted", "source": "edge-collector", "signal": "metrics", "payload_kb": 24.4, "items": 219, "dur_ms": 13.9}
+{"ts": "2026-11-08T20:10:50.241Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-08T20:11:12.519Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "traces", "payload_kb": 197.6, "items": 1778, "dur_ms": 5.5}
+{"ts": "2026-11-08T20:11:34.888Z", "level": "info", "msg": "export accepted", "source": "fleet-agent-v2", "signal": "metrics", "payload_kb": 167.9, "items": 1510, "dur_ms": 6.5}
+{"ts": "2026-11-08T20:11:56.215Z", "level": "info", "msg": "forwarded batch", "dest": "store-writer.telemetry.svc:4317", "items": 5753, "dur_ms": 233}
+{"ts": "2026-11-08T20:12:16.796Z", "level": "info", "msg": "export accepted", "source": "batch-uploader", "signal": "metrics", "payload_kb": 21.7, "items": 195, "dur_ms": 10.6}
+{"ts": "2026-11-08T20:12:38.728Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}

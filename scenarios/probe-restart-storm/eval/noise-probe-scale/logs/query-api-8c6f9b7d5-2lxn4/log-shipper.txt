@@ -1,0 +1,60 @@
+[2026/11/19 09:45:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=112
+[2026/11/19 09:45:22] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=241
+[2026/11/19 09:45:46] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=838
+[2026/11/19 09:46:05] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=80
+[2026/11/19 09:46:27] [ info] [engine] flush chunk '5-1129890030.421.flb' succeeded at retry 1
+[2026/11/19 09:46:49] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=348
+[2026/11/19 09:47:09] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=193
+[2026/11/19 09:47:25] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=532
+[2026/11/19 09:47:47] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=422
+[2026/11/19 09:48:04] [ info] [input:tail:tail.0] inotify_fs_add(): inode=697321 watch_fd=18 name=/var/log/containers/search_app.log
+[2026/11/19 09:48:24] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=134
+[2026/11/19 09:48:44] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=105
+[2026/11/19 09:49:01] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=283
+[2026/11/19 09:49:25] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=635
+[2026/11/19 09:49:43] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=900
+[2026/11/19 09:50:03] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=877
+[2026/11/19 09:50:19] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=883
+[2026/11/19 09:50:44] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=561
+[2026/11/19 09:51:05] [ info] [engine] flush chunk '8-1718337277.683.flb' succeeded at retry 1
+[2026/11/19 09:51:26] [ info] [engine] flush chunk '2-1941337616.836.flb' succeeded at retry 1
+[2026/11/19 09:51:48] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=109
+[2026/11/19 09:52:10] [ info] [input:tail:tail.0] inotify_fs_add(): inode=133271 watch_fd=14 name=/var/log/containers/search_app.log
+[2026/11/19 09:52:35] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=152
+[2026/11/19 09:52:53] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=271
+[2026/11/19 09:53:17] [ info] [input:tail:tail.0] inotify_fs_add(): inode=783209 watch_fd=21 name=/var/log/containers/search_app.log
+[2026/11/19 09:53:33] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=701
+[2026/11/19 09:53:48] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=664
+[2026/11/19 09:54:03] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=353
+[2026/11/19 09:54:19] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=843
+[2026/11/19 09:54:41] [ info] [engine] flush chunk '1-1045606394.544.flb' succeeded at retry 1
+[2026/11/19 09:54:58] [ info] [engine] flush chunk '4-1381771958.453.flb' succeeded at retry 1
+[2026/11/19 09:55:18] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=197
+[2026/11/19 09:55:34] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=316
+[2026/11/19 09:55:53] [ info] [engine] flush chunk '3-1538129892.840.flb' succeeded at retry 1
+[2026/11/19 09:56:13] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=680
+[2026/11/19 09:56:32] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=286
+[2026/11/19 09:56:54] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=175
+[2026/11/19 09:57:15] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=206
+[2026/11/19 09:57:32] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=64
+[2026/11/19 09:57:55] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=693
+[2026/11/19 09:58:20] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=432
+[2026/11/19 09:58:42] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=842
+[2026/11/19 09:59:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=571
+[2026/11/19 09:59:17] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=821
+[2026/11/19 09:59:36] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=538
+[2026/11/19 09:59:59] [ info] [input:tail:tail.0] inotify_fs_add(): inode=273781 watch_fd=25 name=/var/log/containers/search_app.log
+[2026/11/19 10:00:21] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=445
+[2026/11/19 10:00:41] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=821
+[2026/11/19 10:01:04] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=722
+[2026/11/19 10:01:24] [ info] [engine] flush chunk '4-1518537957.156.flb' succeeded at retry 1
+[2026/11/19 10:01:46] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=239
+[2026/11/19 10:02:10] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=435
+[2026/11/19 10:02:29] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=718
+[2026/11/19 10:02:49] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=312
+[2026/11/19 10:03:13] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=65
+[2026/11/19 10:03:31] [ info] [input:tail:tail.0] inotify_fs_add(): inode=462375 watch_fd=18 name=/var/log/containers/search_app.log
+[2026/11/19 10:03:54] [ info] [input:tail:tail.0] inotify_fs_add(): inode=279343 watch_fd=26 name=/var/log/containers/search_app.log
+[2026/11/19 10:04:12] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=356
+[2026/11/19 10:04:29] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=239
+[2026/11/19 10:04:45] [ info] [engine] flush chunk '2-1351357519.415.flb' succeeded at retry 1

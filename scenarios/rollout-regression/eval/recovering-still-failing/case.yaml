@@ -1,0 +1,38 @@
+name: recovering-still-failing
+version: 1
+description: >-
+  order-intake 4.2.0 requires a new ORDER_TAX_REGION setting that isn't in its ConfigMap; its first pod has
+  crash-looped for 42 minutes and the rollout is stuck while three 4.1.3 pods serve. Rolling back is right.
+tags: [rollout, crashloop, already-recovering, "pair:recovering"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-12-01T16:40:00Z'
+target: {kind: Deployment, namespace: shop, name: order-intake}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [bad_configuration]
+  decision: propose
+  acceptable_revisions: [8]
+  required_citations: [pod_states]

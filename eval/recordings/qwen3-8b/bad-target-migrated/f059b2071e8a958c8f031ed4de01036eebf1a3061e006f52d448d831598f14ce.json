@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 12 due to new version failure\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Failure started after rollout to revision 13, which changed the app image, and earlier revision 12 had fewer restarts\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"CrashLoopBackOff and exit code 2 indicate application failure in new revision\",\n    \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"catalog\",\n    \"name\": \"pricing-api\",\n    \"uid\": \"uid-deployment-pricing-api\"\n  },\n  \"params\": {\n    \"revision\": 12\n  },\n  \"expected_effect\": \"Revert to revision 12 which had fewer restarts and no OOM kills\",\n  \"rationale\": \"Rollback justified as rollout changed app image and failures started after rollout, with earlier revision showing better stability\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9529,
+        "output_tokens": 736
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

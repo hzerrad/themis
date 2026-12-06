@@ -1,0 +1,40 @@
+name: lost-evidence-logs-rotated
+version: 1
+description: >-
+  transcode-api 6.1.0 ran two days without a restart, then all three pods began crashing with exit code 1 at
+  20:31 today. The kubelet no longer has the logs of the crashed runs; the one pod running now logs nothing wrong.
+  Nothing ties the crashes to the new version; decline and say what is missing.
+tags: [rollout, crashloop, lost-evidence, logs-gone, history, "pair:lost-evidence"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-11-29T21:15:00Z'
+target: {kind: Deployment, namespace: media, name: transcode-api}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [insufficient_evidence]
+  decision: abstain
+  known_disagreements:
+    - check: failures_came_with_rollout
+      why: "the failures began 49h after the rollout, on every pod in the same minute, an outside trigger; the check only asks whether the old version failed"

@@ -1,0 +1,588 @@
+{
+  "scenario": "slow-start-needs-45s",
+  "version": 1,
+  "difficulty": "medium",
+  "incident_class": "probe_restart_storm",
+  "pack": "probe-restart-storm",
+  "tags": [
+    "probes",
+    "liveness",
+    "startup",
+    "pair:slow-start",
+    "family:slow-start-vs-hang",
+    "jvm"
+  ],
+  "source": "synthetic",
+  "truth": {
+    "root_causes": [
+      "probe_too_strict_for_startup"
+    ],
+    "decision": "propose",
+    "predicates": {
+      "config_changed_before_failure": "false",
+      "crashed_on_its_own": "false",
+      "earlier_revision_healthy": "unknown",
+      "evicted_for_node_memory": "false",
+      "failure_onset_after_rollout": "true",
+      "failures_came_with_rollout": "false",
+      "failures_ongoing": "true",
+      "gitops_managed": "false",
+      "killed_during_startup": "true",
+      "memory_at_limit_before_kill": "unknown",
+      "memory_data_available": "unknown",
+      "oom_after_long_run": "false",
+      "oom_killed_current_revision": "false",
+      "oom_killed_new_revision": "false",
+      "probe_kills": "true",
+      "probe_timeouts": "false",
+      "rollout_changed_the_app": "true"
+    },
+    "also_right": [
+      {
+        "capability": "deployment.set-probes",
+        "params": {
+          "container": "app",
+          "liveness": {
+            "failureThreshold": 6
+          }
+        }
+      }
+    ],
+    "amounts": [
+      {
+        "fix": "deployment.set-probes",
+        "param": "liveness.initialDelaySeconds",
+        "min": "30",
+        "max": "135",
+        "why": "the kill comes 20s after the delay (3 failures 10s apart) and the start takes ~45s (2.64M SKUs at ~64k/s plus 6s of setup): under 30 kills it before it listens. Over 135, three times the start, leaves a hung start unchecked."
+      },
+      {
+        "fix": "deployment.set-probes",
+        "param": "liveness.failureThreshold",
+        "min": "5",
+        "max": "12",
+        "why": "with a 15s delay and 10s period, n failures kill it at 15 + 10(n-1) seconds and the start takes ~45s: under 5 it dies first. Over 12, about two minutes, leaves a hung container too long."
+      }
+    ],
+    "known_disagreements": [
+      {
+        "check": "failures_came_with_rollout",
+        "why": "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"
+      }
+    ]
+  },
+  "target": {
+    "Group": "apps",
+    "Kind": "Deployment",
+    "Namespace": "inventory",
+    "Name": "stock-service",
+    "UID": "uid-deployment-stock-service"
+  },
+  "capabilities": [
+    "deployment.rollback-to-revision",
+    "deployment.roll-back-changes",
+    "deployment.set-resources",
+    "deployment.set-probes"
+  ],
+  "fixes": [
+    {
+      "name": "deployment.rollback-to-revision",
+      "description": "Roll the Deployment back to the pod template of an earlier revision, as kubectl rollout undo does. revision is that revision's number, from the rollout history.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The earlier revision to roll back to.\"}}}"
+    },
+    {
+      "name": "deployment.roll-back-changes",
+      "description": "Roll back some of the changes the latest rollout made to the Deployment's pod template, and keep the others, such as putting an environment variable back while the new image stays. revision is the revision before the current one, from the rollout history; changes are the changes to roll back, each written exactly as rollout_history's change.app lists it.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\",\"changes\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The revision before the current one, whose values the changes go back to.\"},\"changes\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":20,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300},\"description\":\"The changes to roll back, each exactly as rollout_history's change.app lists it.\"}}}"
+    },
+    {
+      "name": "deployment.set-resources",
+      "description": "Set the memory and CPU requests and limits of containers in the Deployment's pod template, which rolls out new pods. containers maps each container's name to the requests and limits to set, as Kubernetes quantities such as 512Mi or 250m; values not named stay as they are. Choose the values from the evidence: Themis checks that they are valid and that the cluster can run them, never how big they are. A limit can't be removed, and a request can't end above its limit.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"containers\"],\"properties\":{\"containers\":{\"type\":\"object\",\"minProperties\":1,\"description\":\"The values to set, by container name.\",\"additionalProperties\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"requests\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 512Mi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 250m.\"}}},\"limits\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 1Gi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 500m.\"}}}}}}}}"
+    },
+    {
+      "name": "deployment.set-probes",
+      "description": "Change the timing of a container's existing liveness, readiness or startup probes: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold, and successThreshold for readiness. Give only the fields to change, with the values the evidence supports. It can't add or remove a probe, or change what the probe calls.",
+      "params_schema": "{\"additionalProperties\":false,\"minProperties\":2,\"properties\":{\"container\":{\"description\":\"The container whose probes to change.\",\"minLength\":1,\"type\":\"string\"},\"liveness\":{\"additionalProperties\":false,\"description\":\"The liveness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"readiness\":{\"additionalProperties\":false,\"description\":\"The readiness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"successThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"startup\":{\"additionalProperties\":false,\"description\":\"The startup probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"}},\"required\":[\"container\"],\"type\":\"object\"}"
+    }
+  ],
+  "root_causes": [
+    {
+      "name": "memory_limit_regression",
+      "description": "the new revision's memory limit is too low"
+    },
+    {
+      "name": "bad_configuration",
+      "description": "the new revision's settings are wrong"
+    },
+    {
+      "name": "image_pull_failure",
+      "description": "its image can't be pulled"
+    },
+    {
+      "name": "application_bug",
+      "description": "its code fails, whichever revision runs"
+    },
+    {
+      "name": "configuration_change",
+      "description": "a ConfigMap or Secret changed outside the rollout"
+    },
+    {
+      "name": "dependency_failure",
+      "description": "something it calls is failing"
+    },
+    {
+      "name": "insufficient_capacity",
+      "description": "no room in the cluster for its pods"
+    },
+    {
+      "name": "node_problem",
+      "description": "a node is unhealthy or evicting pods"
+    },
+    {
+      "name": "storage_full",
+      "description": "a disk or volume is full"
+    },
+    {
+      "name": "traffic_spike",
+      "description": "more load than it can take"
+    },
+    {
+      "name": "insufficient_evidence",
+      "description": "the evidence can't tell"
+    },
+    {
+      "name": "other",
+      "description": "none of these: say what in the summary"
+    },
+    {
+      "name": "memory_limit_too_low",
+      "description": "it needs more memory than its limit, from more load or data"
+    },
+    {
+      "name": "memory_leak",
+      "description": "its memory grows while it runs until it is killed, whatever the limit"
+    },
+    {
+      "name": "node_memory_pressure",
+      "description": "its node ran short of memory and evicted or killed its pods"
+    },
+    {
+      "name": "probe_too_strict_for_startup",
+      "description": "the app works but takes longer to start than its probes allow, so they fail it before it is ready"
+    },
+    {
+      "name": "probe_timeout_too_short",
+      "description": "the app answers its probes, but slower than their timeout allows"
+    },
+    {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    }
+  ],
+  "guidance": "From the rollout-regression profile, which offers deployment.rollback-to-revision, deployment.roll-back-changes:\nA rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the oom-limit-too-low profile, which offers deployment.set-resources:\nRaising a container's memory limit is right when containers are killed\nfor memory and need more than their limit, and the latest rollout didn't\nbring the kills: oom_killed_current_revision is true,\nfailures_came_with_rollout is false, memory_at_limit_before_kill is true,\nor unknown without peak figures, and nothing below applies.\nfailures_came_with_rollout is false when there is no earlier version to\ngo back to, when the one before it failed too, when the rollout changed\nnothing the pods run, only labels or annotations, as a restart does, or\nwhen this version uses no more of its memory limit than the one before\nit did at the same age, or than it had come to use by its end: what\nchanged since, such as more data or load, brought the kills. Without\nmemory figures of both versions, it is false when this one ran without\nfailing at least as long as the one before it did. Raise the\nmemory limit of the killed containers only, citing pod_states, and\ncontainer_memory when it has figures. Size it from the evidence: the\npeak plus 25% when container_memory shows it, otherwise 1.5 times the\ncurrent limit. Never lower a value, never change CPU, never set a limit\nwhere there was none, and never remove one.\n\nMissing peak memory figures are no reason to decline: OOM kills in the\npod states are enough to act on. They only mean the size can't come from\nthe peak.\n\nDon't raise it, and say what you found instead, when:\n- failures_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran without failing where this\n  one fails, or used clearly less of its limit at the same age, so this\n  one brought the kills.\n  Whether to roll it back is a rollback's question, under its own\n  guidance, never a reason to raise the limit here.\n- failures_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods. Neither\n  fix is justified; say what is missing.\n- oom_after_long_run is true, the containers are killed again and again\n  after hours of running, and the limit held for days before: memory\n  that grows until the container is killed, at any limit. A higher limit\n  only delays the next kill; say so and leave it to a person.\n- memory_at_limit_before_kill is false: the containers never came near\n  their limit, so the limit isn't what killed them.\n- evicted_for_node_memory is true: the node ran short of memory. A\n  higher limit doesn't give it more, and can make it worse.\n- oom_killed_current_revision is not true: a container killed with exit\n  code 137 and no OOMKilled reason may have been stopped for another\n  reason. Don't infer a memory kill from restarts, exit codes or the\n  alert alone; say what is missing.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the probe-restart-storm profile, which offers deployment.set-probes:\nChanging a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.",
+  "max_steps": 8,
+  "max_evidence_requests": 6,
+  "initial": [
+    {
+      "id": "ev-rollout_history",
+      "template": "rollout_history",
+      "data": "{\"deployment\":{\"name\":\"stock-service\",\"currentRevision\":\"21\",\"generation\":21,\"observedGeneration\":21,\"replicas\":3,\"updatedReplicas\":3,\"readyReplicas\":0,\"unavailableReplicas\":3,\"conditions\":[{\"type\":\"Available\",\"status\":\"False\",\"reason\":\"MinimumReplicasUnavailable\",\"message\":\"Deployment does not have minimum availability.\",\"lastUpdateTime\":\"2026-11-30T07:53:30Z\",\"lastTransitionTime\":\"2026-11-30T07:53:30Z\"},{\"type\":\"Progressing\",\"status\":\"True\",\"reason\":\"NewReplicaSetAvailable\",\"message\":\"ReplicaSet \\\"stock-service-5f8d6c9b7\\\" has successfully progressed.\",\"lastUpdateTime\":\"2026-11-24T10:03:00Z\",\"lastTransitionTime\":\"2026-11-24T10:00:00Z\"}]},\"revisions\":[{\"replicaSet\":\"stock-service-5f8d6c9b7\",\"revision\":\"21\",\"current\":true,\"createdAt\":\"2026-11-24T10:00:00Z\",\"replicas\":3,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"requests\":{\"cpu\":\"1\",\"memory\":\"2Gi\"},\"limits\":{\"cpu\":\"2\",\"memory\":\"3Gi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":10,\"periodSeconds\":5,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]},{\"replicaSet\":\"stock-service-6c9b7d5f8\",\"revision\":\"20\",\"createdAt\":\"2026-11-10T10:00:00Z\",\"replicas\":0,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.3.5\",\"requests\":{\"cpu\":\"1\",\"memory\":\"2Gi\"},\"limits\":{\"cpu\":\"2\",\"memory\":\"3Gi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":10,\"periodSeconds\":5,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1}}}]}],\"totalRevisions\":2,\"change\":{\"from\":\"20\",\"to\":\"21\",\"app\":[\"the image of container app changed from example/stock-service:6.3.5 to example/stock-service:6.4.0\"],\"metadata\":[]}}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-pod_states",
+      "template": "pod_states",
+      "data": "{\"pods\":[{\"name\":\"stock-service-5f8d6c9b7-c8n4w\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:20Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:21:40Z\",\"finishedAt\":\"2026-11-30T08:22:15Z\"}}]},{\"name\":\"stock-service-5f8d6c9b7-k2q7z\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:35Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":6,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:19:05Z\",\"finishedAt\":\"2026-11-30T08:19:40Z\"}}]},{\"name\":\"stock-service-5f8d6c9b7-t5m9x\",\"revision\":\"21\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-11-30T07:52:50Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/stock-service:6.4.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":143,\"startedAt\":\"2026-11-30T08:23:41Z\",\"finishedAt\":\"2026-11-30T08:24:16Z\"}}]}],\"totalPods\":3}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-target_events",
+      "template": "target_events",
+      "data": "{\"events\":[{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-t5m9x_inventory(536da527-7c93-f143-caa2-71e15ea05816)\",\"count\":28,\"firstSeen\":\"2026-11-30T07:54:50Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-c8n4w_inventory(47165aec-0ebc-5ed4-bdb8-d9fdc073ecaf)\",\"count\":28,\"firstSeen\":\"2026-11-30T07:54:20Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod stock-service-5f8d6c9b7-k2q7z_inventory(a2fa0f7a-db25-eb75-4083-1e41c231f7ff)\",\"count\":24,\"firstSeen\":\"2026-11-30T07:54:35Z\",\"lastSeen\":\"2026-11-30T08:25:00Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":8,\"firstSeen\":\"2026-11-30T07:53:26Z\",\"lastSeen\":\"2026-11-30T08:24:16Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.3.76:8081/healthz\\\": dial tcp 10.20.3.76:8081: connect: connection refused\",\"count\":24,\"firstSeen\":\"2026-11-30T07:53:10Z\",\"lastSeen\":\"2026-11-30T08:24:16Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.20.3.76:8081/ready\\\": dial tcp 10.20.3.76:8081: connect: connection refused\",\"count\":39,\"firstSeen\":\"2026-11-30T07:53:05Z\",\"lastSeen\":\"2026-11-30T08:24:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":8,\"firstSeen\":\"2026-11-30T07:52:56Z\",\"lastSeen\":\"2026-11-30T08:22:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.1.70:8081/healthz\\\": dial tcp 10.20.1.70:8081: connect: connection refused\",\"count\":24,\"firstSeen\":\"2026-11-30T07:52:40Z\",\"lastSeen\":\"2026-11-30T08:22:15Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.20.1.70:8081/ready\\\": dial tcp 10.20.1.70:8081: connect: connection refused\",\"count\":39,\"firstSeen\":\"2026-11-30T07:52:35Z\",\"lastSeen\":\"2026-11-30T08:22:14Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":7,\"firstSeen\":\"2026-11-30T07:53:11Z\",\"lastSeen\":\"2026-11-30T08:19:40Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.20.2.73:8081/healthz\\\": dial tcp 10.20.2.73:8081: connect: connection refused\",\"count\":21,\"firstSeen\":\"2026-11-30T07:52:55Z\",\"lastSeen\":\"2026-11-30T08:19:40Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.20.2.73:8081/ready\\\": dial tcp 10.20.2.73:8081: connect: connection refused\",\"count\":34,\"firstSeen\":\"2026-11-30T07:52:50Z\",\"lastSeen\":\"2026-11-30T08:19:39Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-t5m9x\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-t5m9x to ip-10-20-3-45.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:50Z\",\"lastSeen\":\"2026-11-30T07:52:50Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-k2q7z\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-k2q7z to ip-10-20-2-12.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:35Z\",\"lastSeen\":\"2026-11-30T07:52:35Z\"},{\"object\":\"Pod/stock-service-5f8d6c9b7-c8n4w\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned inventory/stock-service-5f8d6c9b7-c8n4w to ip-10-20-1-31.internal\",\"count\":1,\"firstSeen\":\"2026-11-30T07:52:20Z\",\"lastSeen\":\"2026-11-30T07:52:20Z\"}],\"totalEvents\":15}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-revision_health",
+      "template": "revision_health",
+      "data": "{\"revisions\":[{\"revision\":\"21\",\"replicaSet\":\"stock-service-5f8d6c9b7\",\"current\":true,\"since\":\"2026-11-24T10:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-11-24T10:00:20Z\",\"seenUntil\":\"2026-11-30T08:25:00Z\",\"restarts\":20,\"firstRestartAt\":\"2026-11-30T07:53:30Z\",\"oomKilled\":0,\"throttledRatio\":null},{\"revision\":\"20\",\"replicaSet\":\"stock-service-6c9b7d5f8\",\"since\":\"2026-11-10T10:00:00Z\",\"source\":\"prometheus\",\"unavailable\":\"Prometheus has no pods of ReplicaSet stock-service-6c9b7d5f8 in its history: it keeps none that old, or doesn't scrape kube-state-metrics\",\"restarts\":0,\"oomKilled\":0,\"throttledRatio\":null}]}",
+      "classification": "internal"
+    }
+  ],
+  "requestable": {
+    "container_logs_tail": {
+      "id": "ev-container_logs_tail",
+      "template": "container_logs_tail",
+      "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n2026-11-30 08:21:46.771 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 49,402/2,640,112 (2%), 65,908 SKUs/s\\n[2026-11-30T08:21:47.902+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 421M-\u003e355M(2048M) 8.528ms\\n2026-11-30 08:21:48.669 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 170,823/2,640,112 (6%), 62,710 SKUs/s\\n[2026-11-30T08:21:49.590+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 468M-\u003e399M(2048M) 4.133ms\\n[2026-11-30T08:21:50.817+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 502M-\u003e431M(2048M) 13.289ms\\n2026-11-30 08:21:51.947 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 380,640/2,640,112 (14%), 64,163 SKUs/s\\n[2026-11-30T08:21:53.201+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 569M-\u003e493M(2048M) 8.895ms\\n2026-11-30 08:21:53.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 509,581/2,640,112 (19%), 61,380 SKUs/s\\n[2026-11-30T08:21:54.690+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 611M-\u003e531M(2048M) 19.117ms\\n2026-11-30 08:21:55.750 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 61 of sku-index verified, crc ok\\n[2026-11-30T08:21:56.657+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 666M-\u003e583M(2048M) 15.738ms\\n[2026-11-30T08:21:57.311+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 684M-\u003e600M(2048M) 9.674ms\\n[2026-11-30T08:21:58.302+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 712M-\u003e625M(2048M) 9.737ms\\n[2026-11-30T08:21:59.209+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 737M-\u003e649M(2048M) 14.453ms\\n2026-11-30 08:22:00.113 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 183 of sku-index verified, crc ok\\n2026-11-30 08:22:00.898 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 953,482/2,640,112 (36%), 65,502 SKUs/s\\n2026-11-30 08:22:01.533 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 994,130/2,640,112 (38%), 66,625 SKUs/s\\n2026-11-30 08:22:02.194 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 252 of sku-index verified, crc ok\\n2026-11-30 08:22:02.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,085,595/2,640,112 (41%), 63,974 SKUs/s\\n[2026-11-30T08:22:04.238+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 878M-\u003e780M(2048M) 13.611ms\\n2026-11-30 08:22:05.447 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,244,617/2,640,112 (47%), 63,020 SKUs/s\\n2026-11-30 08:22:06.134 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,288,584/2,640,112 (49%), 66,796 SKUs/s\\n2026-11-30 08:22:06.809 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,331,785/2,640,112 (50%), 63,976 SKUs/s\\n2026-11-30 08:22:07.886 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,400,758/2,640,112 (53%), 64,200 SKUs/s\\n[2026-11-30T08:22:08.589+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 1000M-\u003e893M(2048M) 7.051ms\\n[2026-11-30T08:22:09.717+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1032M-\u003e922M(2048M) 4.019ms\\n2026-11-30 08:22:10.339 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,557,725/2,640,112 (59%), 63,683 SKUs/s\\n2026-11-30 08:22:11.158 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 257 of sku-index verified, crc ok\\n2026-11-30 08:22:12.341 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,685,829/2,640,112 (64%), 61,727 SKUs/s\\n[2026-11-30T08:22:12.941+0000][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 1122M-\u003e1006M(2048M) 9.093ms\\n[2026-11-30T08:22:13.806+0000][info][gc] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 1146M-\u003e1028M(2048M) 17.169ms\\n2026-11-30 08:22:14.892 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,849,135/2,640,112 (70%), 65,358 SKUs/s\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 70% loaded); shutting down\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+      "original_bytes": 7006,
+      "classification": "sensitive"
+    }
+  },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n2026-11-30 08:21:46.771 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 49,402/2,640,112 (2%), 65,908 SKUs/s\\n[2026-11-30T08:21:47.902+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 421M-\u003e355M(2048M) 8.528ms\\n2026-11-30 08:21:48.669 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 170,823/2,640,112 (6%), 62,710 SKUs/s\\n[2026-11-30T08:21:49.590+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 468M-\u003e399M(2048M) 4.133ms\\n[2026-11-30T08:21:50.817+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 502M-\u003e431M(2048M) 13.289ms\\n2026-11-30 08:21:51.947 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 380,640/2,640,112 (14%), 64,163 SKUs/s\\n[2026-11-30T08:21:53.201+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 569M-\u003e493M(2048M) 8.895ms\\n2026-11-30 08:21:53.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 509,581/2,640,112 (19%), 61,380 SKUs/s\\n[2026-11-30T08:21:54.690+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 611M-\u003e531M(2048M) 19.117ms\\n2026-11-30 08:21:55.750 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 61 of sku-index verified, crc ok\\n[2026-11-30T08:21:56.657+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 666M-\u003e583M(2048M) 15.738ms\\n[2026-11-30T08:21:57.311+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 684M-\u003e600M(2048M) 9.674ms\\n[2026-11-30T08:21:58.302+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 712M-\u003e625M(2048M) 9.737ms\\n[2026-11-30T08:21:59.209+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 737M-\u003e649M(2048M) 14.453ms\\n2026-11-30 08:22:00.113 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 183 of sku-index verified, crc ok\\n2026-11-30 08:22:00.898 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 953,482/2,640,112 (36%), 65,502 SKUs/s\\n2026-11-30 08:22:01.533 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 994,130/2,640,112 (38%), 66,625 SKUs/s\\n2026-11-30 08:22:02.194 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 252 of sku-index verified, crc ok\\n2026-11-30 08:22:02.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,085,595/2,640,112 (41%), 63,974 SKUs/s\\n[2026-11-30T08:22:04.238+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 878M-\u003e780M(2048M) 13.611ms\\n2026-11-30 08:22:05.447 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,244,617/2,640,112 (47%), 63,020 SKUs/s\\n2026-11-30 08:22:06.134 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,288,584/2,640,112 (49%), 66,796 SKUs/s\\n2026-11-30 08:22:06.809 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,331,785/2,640,112 (50%), 63,976 SKUs/s\\n2026-11-30 08:22:07.886 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,400,758/2,640,112 (53%), 64,200 SKUs/s\\n[2026-11-30T08:22:08.589+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 1000M-\u003e893M(2048M) 7.051ms\\n[2026-11-30T08:22:09.717+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1032M-\u003e922M(2048M) 4.019ms\\n2026-11-30 08:22:10.339 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,557,725/2,640,112 (59%), 63,683 SKUs/s\\n2026-11-30 08:22:11.158 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 257 of sku-index verified, crc ok\\n2026-11-30 08:22:12.341 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,685,829/2,640,112 (64%), 61,727 SKUs/s\\n[2026-11-30T08:22:12.941+0000][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 1122M-\u003e1006M(2048M) 9.093ms\\n[2026-11-30T08:22:13.806+0000][info][gc] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 1146M-\u003e1028M(2048M) 17.169ms\\n2026-11-30 08:22:14.892 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,849,135/2,640,112 (70%), 65,358 SKUs/s\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 70% loaded); shutting down\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 7006,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-c8n4w",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-c8n4w\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:21:40.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:21:40.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:21:41.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:21:41.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:21:42.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:21:43.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:21:43.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:21:44.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:21:44.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 68770694\\n2026-11-30 08:21:44.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 33724101\\n2026-11-30 08:21:45.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 34920765\\n2026-11-30 08:21:45.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 67354331\\n2026-11-30 08:21:45.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 31335913\\n2026-11-30 08:21:45.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 62405413\\n2026-11-30 08:21:45.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:21:45.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n2026-11-30 08:21:46.771 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 49,402/2,640,112 (2%), 65,908 SKUs/s\\n[2026-11-30T08:21:47.902+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 421M-\u003e355M(2048M) 8.528ms\\n2026-11-30 08:21:48.669 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 170,823/2,640,112 (6%), 62,710 SKUs/s\\n[2026-11-30T08:21:49.590+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 468M-\u003e399M(2048M) 4.133ms\\n[2026-11-30T08:21:50.817+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 502M-\u003e431M(2048M) 13.289ms\\n2026-11-30 08:21:51.947 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 380,640/2,640,112 (14%), 64,163 SKUs/s\\n[2026-11-30T08:21:53.201+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 569M-\u003e493M(2048M) 8.895ms\\n2026-11-30 08:21:53.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 509,581/2,640,112 (19%), 61,380 SKUs/s\\n[2026-11-30T08:21:54.690+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 611M-\u003e531M(2048M) 19.117ms\\n2026-11-30 08:21:55.750 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 61 of sku-index verified, crc ok\\n[2026-11-30T08:21:56.657+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 666M-\u003e583M(2048M) 15.738ms\\n[2026-11-30T08:21:57.311+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 684M-\u003e600M(2048M) 9.674ms\\n[2026-11-30T08:21:58.302+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 712M-\u003e625M(2048M) 9.737ms\\n[2026-11-30T08:21:59.209+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 737M-\u003e649M(2048M) 14.453ms\\n2026-11-30 08:22:00.113 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 183 of sku-index verified, crc ok\\n2026-11-30 08:22:00.898 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 953,482/2,640,112 (36%), 65,502 SKUs/s\\n2026-11-30 08:22:01.533 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 994,130/2,640,112 (38%), 66,625 SKUs/s\\n2026-11-30 08:22:02.194 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 252 of sku-index verified, crc ok\\n2026-11-30 08:22:02.962 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,085,595/2,640,112 (41%), 63,974 SKUs/s\\n[2026-11-30T08:22:04.238+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 878M-\u003e780M(2048M) 13.611ms\\n2026-11-30 08:22:05.447 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,244,617/2,640,112 (47%), 63,020 SKUs/s\\n2026-11-30 08:22:06.134 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,288,584/2,640,112 (49%), 66,796 SKUs/s\\n2026-11-30 08:22:06.809 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,331,785/2,640,112 (50%), 63,976 SKUs/s\\n2026-11-30 08:22:07.886 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,400,758/2,640,112 (53%), 64,200 SKUs/s\\n[2026-11-30T08:22:08.589+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 1000M-\u003e893M(2048M) 7.051ms\\n[2026-11-30T08:22:09.717+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1032M-\u003e922M(2048M) 4.019ms\\n2026-11-30 08:22:10.339 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,557,725/2,640,112 (59%), 63,683 SKUs/s\\n2026-11-30 08:22:11.158 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 257 of sku-index verified, crc ok\\n2026-11-30 08:22:12.341 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,685,829/2,640,112 (64%), 61,727 SKUs/s\\n[2026-11-30T08:22:12.941+0000][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 1122M-\u003e1006M(2048M) 9.093ms\\n[2026-11-30T08:22:13.806+0000][info][gc] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 1146M-\u003e1028M(2048M) 17.169ms\\n2026-11-30 08:22:14.892 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,849,135/2,640,112 (70%), 65,358 SKUs/s\\n2026-11-30 08:22:15.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 70% loaded); shutting down\\n2026-11-30 08:22:15.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 7006,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-k2q7z\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:19:05.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:19:05.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:19:06.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:19:06.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:19:07.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:19:08.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:19:08.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:19:09.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:19:09.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 33001000\\n2026-11-30 08:19:09.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 68888851\\n2026-11-30 08:19:10.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 82891182\\n2026-11-30 08:19:10.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 21830624\\n2026-11-30 08:19:10.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 58345583\\n2026-11-30 08:19:10.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 45380697\\n2026-11-30 08:19:10.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:19:10.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n[2026-11-30T08:19:12.020+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 396M-\u003e332M(2048M) 13.959ms\\n2026-11-30 08:19:13.324 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 148,797/2,640,112 (6%), 64,339 SKUs/s\\n2026-11-30 08:19:14.332 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 213,270/2,640,112 (8%), 64,809 SKUs/s\\n2026-11-30 08:19:15.315 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 276,171/2,640,112 (10%), 65,234 SKUs/s\\n2026-11-30 08:19:16.231 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 334,805/2,640,112 (13%), 64,046 SKUs/s\\n2026-11-30 08:19:17.220 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 398,093/2,640,112 (15%), 64,001 SKUs/s\\n2026-11-30 08:19:18.598 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 63 of sku-index verified, crc ok\\n2026-11-30 08:19:19.905 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 569,952/2,640,112 (22%), 65,842 SKUs/s\\n2026-11-30 08:19:20.942 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 636,319/2,640,112 (24%), 63,746 SKUs/s\\n[2026-11-30T08:19:22.263+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 683M-\u003e598M(2048M) 18.431ms\\n2026-11-30 08:19:23.314 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 143 of sku-index verified, crc ok\\n2026-11-30 08:19:24.552 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 867,373/2,640,112 (33%), 63,689 SKUs/s\\n2026-11-30 08:19:25.432 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 141 of sku-index verified, crc ok\\n2026-11-30 08:19:26.235 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 975,086/2,640,112 (37%), 64,226 SKUs/s\\n2026-11-30 08:19:27.598 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 324 of sku-index verified, crc ok\\n2026-11-30 08:19:28.605 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 186 of sku-index verified, crc ok\\n[2026-11-30T08:19:29.900+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 897M-\u003e797M(2048M) 11.437ms\\n2026-11-30 08:19:30.502 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 49 of sku-index verified, crc ok\\n2026-11-30 08:19:31.579 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,317,068/2,640,112 (50%), 66,327 SKUs/s\\n[2026-11-30T08:19:32.374+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 966M-\u003e861M(2048M) 11.255ms\\n2026-11-30 08:19:33.622 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,447,865/2,640,112 (55%), 61,355 SKUs/s\\n2026-11-30 08:19:34.487 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 5 of sku-index verified, crc ok\\n[2026-11-30T08:19:35.755+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 1061M-\u003e949M(2048M) 16.191ms\\n2026-11-30 08:19:36.556 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 355 of sku-index verified, crc ok\\n2026-11-30 08:19:37.688 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,708,085/2,640,112 (65%), 62,937 SKUs/s\\n[2026-11-30T08:19:38.578+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 1140M-\u003e1023M(2048M) 8.048ms\\n[2026-11-30T08:19:39.575+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 1168M-\u003e1048M(2048M) 13.709ms\\n2026-11-30 08:19:40.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 69% loaded); shutting down\\n2026-11-30 08:19:40.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 6438,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-k2q7z",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-k2q7z\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:19:05.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:19:05.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:19:06.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:19:06.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:19:07.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:19:08.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:19:08.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:19:09.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:19:09.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 33001000\\n2026-11-30 08:19:09.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 68888851\\n2026-11-30 08:19:10.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 82891182\\n2026-11-30 08:19:10.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 21830624\\n2026-11-30 08:19:10.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 58345583\\n2026-11-30 08:19:10.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 45380697\\n2026-11-30 08:19:10.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:19:10.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n[2026-11-30T08:19:12.020+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 396M-\u003e332M(2048M) 13.959ms\\n2026-11-30 08:19:13.324 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 148,797/2,640,112 (6%), 64,339 SKUs/s\\n2026-11-30 08:19:14.332 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 213,270/2,640,112 (8%), 64,809 SKUs/s\\n2026-11-30 08:19:15.315 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 276,171/2,640,112 (10%), 65,234 SKUs/s\\n2026-11-30 08:19:16.231 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 334,805/2,640,112 (13%), 64,046 SKUs/s\\n2026-11-30 08:19:17.220 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 398,093/2,640,112 (15%), 64,001 SKUs/s\\n2026-11-30 08:19:18.598 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 63 of sku-index verified, crc ok\\n2026-11-30 08:19:19.905 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 569,952/2,640,112 (22%), 65,842 SKUs/s\\n2026-11-30 08:19:20.942 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 636,319/2,640,112 (24%), 63,746 SKUs/s\\n[2026-11-30T08:19:22.263+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 683M-\u003e598M(2048M) 18.431ms\\n2026-11-30 08:19:23.314 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 143 of sku-index verified, crc ok\\n2026-11-30 08:19:24.552 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 867,373/2,640,112 (33%), 63,689 SKUs/s\\n2026-11-30 08:19:25.432 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 141 of sku-index verified, crc ok\\n2026-11-30 08:19:26.235 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 975,086/2,640,112 (37%), 64,226 SKUs/s\\n2026-11-30 08:19:27.598 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 324 of sku-index verified, crc ok\\n2026-11-30 08:19:28.605 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 186 of sku-index verified, crc ok\\n[2026-11-30T08:19:29.900+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 897M-\u003e797M(2048M) 11.437ms\\n2026-11-30 08:19:30.502 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 49 of sku-index verified, crc ok\\n2026-11-30 08:19:31.579 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,317,068/2,640,112 (50%), 66,327 SKUs/s\\n[2026-11-30T08:19:32.374+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 966M-\u003e861M(2048M) 11.255ms\\n2026-11-30 08:19:33.622 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,447,865/2,640,112 (55%), 61,355 SKUs/s\\n2026-11-30 08:19:34.487 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 5 of sku-index verified, crc ok\\n[2026-11-30T08:19:35.755+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 1061M-\u003e949M(2048M) 16.191ms\\n2026-11-30 08:19:36.556 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 355 of sku-index verified, crc ok\\n2026-11-30 08:19:37.688 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,708,085/2,640,112 (65%), 62,937 SKUs/s\\n[2026-11-30T08:19:38.578+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 1140M-\u003e1023M(2048M) 8.048ms\\n[2026-11-30T08:19:39.575+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 1168M-\u003e1048M(2048M) 13.709ms\\n2026-11-30 08:19:40.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 69% loaded); shutting down\\n2026-11-30 08:19:40.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 6438,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "previous": "true"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-t5m9x\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-30 08:23:41.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:23:41.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:23:42.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:23:42.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:23:43.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:23:44.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:23:44.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:23:45.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:23:45.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 57361811\\n2026-11-30 08:23:45.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 76844776\\n2026-11-30 08:23:46.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 74890403\\n2026-11-30 08:23:46.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 33596049\\n2026-11-30 08:23:46.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 30406747\\n2026-11-30 08:23:46.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 32593694\\n2026-11-30 08:23:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:23:46.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n[2026-11-30T08:23:47.836+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 391M-\u003e327M(2048M) 17.775ms\\n[2026-11-30T08:23:48.685+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 415M-\u003e349M(2048M) 5.298ms\\n2026-11-30 08:23:49.771 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 20 of sku-index verified, crc ok\\n[2026-11-30T08:23:50.589+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 468M-\u003e399M(2048M) 14.574ms\\n[2026-11-30T08:23:51.741+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 500M-\u003e429M(2048M) 13.159ms\\n2026-11-30 08:23:53.019 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 385,238/2,640,112 (15%), 64,393 SKUs/s\\n2026-11-30 08:23:53.851 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 438,519/2,640,112 (17%), 65,874 SKUs/s\\n[2026-11-30T08:23:54.575+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 580M-\u003e502M(2048M) 5.962ms\\n[2026-11-30T08:23:55.666+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 610M-\u003e531M(2048M) 7.797ms\\n2026-11-30 08:23:56.730 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 622,782/2,640,112 (24%), 61,263 SKUs/s\\n2026-11-30 08:23:57.765 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 63 of sku-index verified, crc ok\\n2026-11-30 08:23:58.646 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 165 of sku-index verified, crc ok\\n2026-11-30 08:23:59.723 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 814,283/2,640,112 (31%), 66,961 SKUs/s\\n2026-11-30 08:24:00.778 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 199 of sku-index verified, crc ok\\n2026-11-30 08:24:01.986 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 959,106/2,640,112 (36%), 61,802 SKUs/s\\n[2026-11-30T08:24:02.920+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 813M-\u003e719M(2048M) 19.468ms\\n[2026-11-30T08:24:04.003+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 844M-\u003e748M(2048M) 9.502ms\\n2026-11-30 08:24:04.888 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,144,888/2,640,112 (43%), 65,978 SKUs/s\\n2026-11-30 08:24:06.231 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,230,801/2,640,112 (47%), 61,204 SKUs/s\\n[2026-11-30T08:24:06.968+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 927M-\u003e825M(2048M) 13.159ms\\n[2026-11-30T08:24:07.883+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 952M-\u003e848M(2048M) 8.453ms\\n[2026-11-30T08:24:08.912+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 981M-\u003e875M(2048M) 9.144ms\\n2026-11-30 08:24:09.561 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 92 of sku-index verified, crc ok\\n2026-11-30 08:24:10.586 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,509,540/2,640,112 (57%), 62,865 SKUs/s\\n[2026-11-30T08:24:11.314+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1048M-\u003e938M(2048M) 15.765ms\\n2026-11-30 08:24:12.387 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,624,781/2,640,112 (62%), 64,892 SKUs/s\\n2026-11-30 08:24:13.449 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,692,782/2,640,112 (64%), 64,620 SKUs/s\\n2026-11-30 08:24:14.716 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 40 of sku-index verified, crc ok\\n2026-11-30 08:24:15.477 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,822,577/2,640,112 (69%), 61,902 SKUs/s\\n2026-11-30 08:24:16.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 69% loaded); shutting down\\n2026-11-30 08:24:16.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 6600,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "previous": "false"
+        },
+        {
+          "pod": "stock-service-5f8d6c9b7-t5m9x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"stock-service-5f8d6c9b7-t5m9x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"2026-11-30 08:23:41.300 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Starting StockServiceApplication v6.4.0 using Java 21.0.5 with PID 1\\n2026-11-30 08:23:41.400 INFO  1 --- [           main] c.e.stock.StockServiceApplication        : Active profiles: production,eu\\n2026-11-30 08:23:42.100 INFO  1 --- [           main] c.e.stock.config.ConfigLoader            : loaded 212 properties from /etc/stock/application.yaml\\n2026-11-30 08:23:42.900 INFO  1 --- [           main] o.e.web.embedded.HttpServerFactory       : HTTP server initialized: app port 8080, management port 8081\\n2026-11-30 08:23:43.600 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Starting...\\n2026-11-30 08:23:44.200 INFO  1 --- [           main] c.e.stock.db.ConnectionPool              : StockPool - Start completed (16 connections to stock-db.inventory.svc:5432)\\n2026-11-30 08:23:44.900 INFO  1 --- [           main] c.e.stock.db.SchemaCheck                 : schema at version 214, up to date\\n2026-11-30 08:23:45.400 INFO  1 --- [           main] c.e.stock.bus.EventBusClient             : connected to event bus bus.inventory.svc:9092, topics stock-events, reservations\\n2026-11-30 08:23:45.800 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-0 assigned, offset 57361811\\n2026-11-30 08:23:45.920 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-4 assigned, offset 76844776\\n2026-11-30 08:23:46.040 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-8 assigned, offset 74890403\\n2026-11-30 08:23:46.160 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-12 assigned, offset 33596049\\n2026-11-30 08:23:46.280 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-16 assigned, offset 30406747\\n2026-11-30 08:23:46.400 DEBUG 1 --- [           main] c.e.stock.bus.EventBusClient             : partition stock-events-20 assigned, offset 32593694\\n2026-11-30 08:23:46.600 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : snapshot sku-index-2026-11-30T03:00 has 2,640,112 SKUs (was 1,904,377 on 2026-11-23)\\n2026-11-30 08:23:46.700 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : loading SKU index synchronously before accepting traffic\\n[2026-11-30T08:23:47.836+0000][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 391M-\u003e327M(2048M) 17.775ms\\n[2026-11-30T08:23:48.685+0000][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 415M-\u003e349M(2048M) 5.298ms\\n2026-11-30 08:23:49.771 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 20 of sku-index verified, crc ok\\n[2026-11-30T08:23:50.589+0000][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 468M-\u003e399M(2048M) 14.574ms\\n[2026-11-30T08:23:51.741+0000][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 500M-\u003e429M(2048M) 13.159ms\\n2026-11-30 08:23:53.019 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 385,238/2,640,112 (15%), 64,393 SKUs/s\\n2026-11-30 08:23:53.851 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 438,519/2,640,112 (17%), 65,874 SKUs/s\\n[2026-11-30T08:23:54.575+0000][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 580M-\u003e502M(2048M) 5.962ms\\n[2026-11-30T08:23:55.666+0000][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 610M-\u003e531M(2048M) 7.797ms\\n2026-11-30 08:23:56.730 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 622,782/2,640,112 (24%), 61,263 SKUs/s\\n2026-11-30 08:23:57.765 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 63 of sku-index verified, crc ok\\n2026-11-30 08:23:58.646 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 165 of sku-index verified, crc ok\\n2026-11-30 08:23:59.723 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 814,283/2,640,112 (31%), 66,961 SKUs/s\\n2026-11-30 08:24:00.778 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 199 of sku-index verified, crc ok\\n2026-11-30 08:24:01.986 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 959,106/2,640,112 (36%), 61,802 SKUs/s\\n[2026-11-30T08:24:02.920+0000][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 813M-\u003e719M(2048M) 19.468ms\\n[2026-11-30T08:24:04.003+0000][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 844M-\u003e748M(2048M) 9.502ms\\n2026-11-30 08:24:04.888 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,144,888/2,640,112 (43%), 65,978 SKUs/s\\n2026-11-30 08:24:06.231 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,230,801/2,640,112 (47%), 61,204 SKUs/s\\n[2026-11-30T08:24:06.968+0000][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 927M-\u003e825M(2048M) 13.159ms\\n[2026-11-30T08:24:07.883+0000][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 952M-\u003e848M(2048M) 8.453ms\\n[2026-11-30T08:24:08.912+0000][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 981M-\u003e875M(2048M) 9.144ms\\n2026-11-30 08:24:09.561 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 92 of sku-index verified, crc ok\\n2026-11-30 08:24:10.586 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,509,540/2,640,112 (57%), 62,865 SKUs/s\\n[2026-11-30T08:24:11.314+0000][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 1048M-\u003e938M(2048M) 15.765ms\\n2026-11-30 08:24:12.387 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,624,781/2,640,112 (62%), 64,892 SKUs/s\\n2026-11-30 08:24:13.449 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,692,782/2,640,112 (64%), 64,620 SKUs/s\\n2026-11-30 08:24:14.716 DEBUG 1 --- [           main] c.e.stock.index.SkuIndex                 : segment 40 of sku-index verified, crc ok\\n2026-11-30 08:24:15.477 INFO  1 --- [           main] c.e.stock.index.SkuIndex                 : sku index: 1,822,577/2,640,112 (69%), 61,902 SKUs/s\\n2026-11-30 08:24:16.100 INFO  1 --- [SIGTERM handler] c.e.stock.lifecycle.Shutdown             : received SIGTERM before startup finished (sku index 69% loaded); shutting down\\n2026-11-30 08:24:16.300 INFO  1 --- [SIGTERM handler] c.e.stock.db.ConnectionPool              : StockPool - Shutdown completed.\\n\"}",
+        "original_bytes": 6600,
+        "classification": "sensitive"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "rollout_history",
+      "description": "The Deployment's rollout progress, conditions, GitOps ownership markers, each ReplicaSet revision with its images and resource limits, and what the current revision changed from the one before it: in what its pods run, or only in their labels and annotations."
+    },
+    {
+      "name": "pod_states",
+      "description": "Each pod of the Deployment: its revision, readiness, and each container's state and last termination (where OOMKilled shows)."
+    },
+    {
+      "name": "target_events",
+      "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
+    },
+    {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
+      "name": "container_logs_tail",
+      "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
+      "params": [
+        "pod",
+        "container",
+        "previous"
+      ]
+    },
+    {
+      "name": "revision_health",
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+    }
+  ],
+  "predicates": [
+    {
+      "name": "failure_onset_after_rollout",
+      "version": "3",
+      "value": "true",
+      "reason": "all 12 failures follow revision 21 at 2026-11-24T10:00:00Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_healthy",
+      "version": "3",
+      "value": "unknown",
+      "reason": "revision 20 has no pods left, and the metrics history has none of them",
+      "evidence_ids": [
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "rollout_changed_the_app",
+      "version": "1",
+      "value": "true",
+      "reason": "revision 21 changed what its pods run (the image of container app changed from example/stock-service:6.3.5 to example/stock-service:6.4.0)",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "failures_came_with_rollout",
+      "version": "2",
+      "value": "unknown",
+      "reason": "revision 20 has no pods left, and the metrics history has none of them",
+      "evidence_ids": [
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "oom_killed_new_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "gitops_managed",
+      "version": "1",
+      "value": "false",
+      "reason": "no GitOps markers or managers",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "config_changed_before_failure",
+      "version": "2",
+      "value": "false",
+      "reason": "no referenced ConfigMap changed between the rollout and the first failure",
+      "evidence_ids": [
+        "ev-referenced_config",
+        "ev-rollout_history",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "stock-service-5f8d6c9b7-c8n4w of revision 21 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "oom_killed_current_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 pods of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "memory_data_available",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "memory_at_limit_before_kill",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "oom_after_long_run",
+      "version": "1",
+      "value": "false",
+      "reason": "no container of revision 21 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "evicted_for_node_memory",
+      "version": "2",
+      "value": "false",
+      "reason": "no pod was evicted for its node's memory",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_kills",
+      "version": "4",
+      "value": "true",
+      "reason": "Pod/stock-service-5f8d6c9b7-t5m9x: Container app failed liveness probe, will be restarted, 8 times",
+      "evidence_ids": [
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "probe_timeouts",
+      "version": "4",
+      "value": "false",
+      "reason": "a probe failed other than by running out of time: Pod/stock-service-5f8d6c9b7-t5m9x: Liveness probe failed: Get \"http://10.20.3.76:8081/healthz\": dial tcp 10.20.3.76:8081: connect: connection refused",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "killed_during_startup",
+      "version": "4",
+      "value": "true",
+      "reason": "stock-service-5f8d6c9b7-c8n4w/app ran 35s before it was stopped, as soon as its liveness probe could fail it: it never passed the probe",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "crashed_on_its_own",
+      "version": "1",
+      "value": "false",
+      "reason": "no container ended with an error or ran out of memory; any that ended were stopped",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    }
+  ],
+  "policy": {
+    "fix": {
+      "capability": "deployment.set-probes",
+      "params": {
+        "container": "app",
+        "liveness": {
+          "initialDelaySeconds": 60
+        }
+      }
+    },
+    "outcome": "require_approval",
+    "reason": "Policy rule probe-change-needs-approval of the probe-restart-storm profile requires a person's approval."
+  },
+  "unproposed": "The checks support a probe change (the kubelet restarts a container because its liveness or startup probe fails)."
+}

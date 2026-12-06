@@ -1,0 +1,6658 @@
+# geo-lookup, revision 16 since 4 Nov. Since 13:00 a partner's batch geocoding raised traffic, and the app container
+# sits at its 750m CPU limit, throttled ~40-47% of periods; p99 is ~1s against a 150ms target and requests miss
+# their deadline. log-shipper and the injected mesh-proxy are fine.
+# The namespace also runs six other workloads, 34 more pods, all with mesh sidecars; their warnings are unrelated.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geo-lookup
+  creationTimestamp: "2025-03-01T09:00:00Z"
+  generation: 16
+  labels:
+    app: geo-lookup
+  annotations:
+    deployment.kubernetes.io/revision: "16"
+spec:
+  replicas: 5
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: geo-lookup
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.7"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 16
+  replicas: 5
+  updatedReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-03-01T09:00:00Z"
+    lastTransitionTime: "2025-03-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"geo-lookup-7b9d5c8f6\" has successfully progressed."
+    lastUpdateTime: "2026-11-04T10:03:00Z"
+    lastTransitionTime: "2026-11-04T10:00:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: geo-lookup-6f8c4b9d7
+  creationTimestamp: "2026-10-20T10:00:00Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "6f8c4b9d7"
+  annotations:
+    deployment.kubernetes.io/revision: "15"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: geo-lookup
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: geo-lookup
+      pod-template-hash: "6f8c4b9d7"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+        pod-template-hash: "6f8c4b9d7"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.5"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: geo-lookup-7b9d5c8f6
+  creationTimestamp: "2026-11-04T10:00:00Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  annotations:
+    deployment.kubernetes.io/revision: "16"
+    deployment.kubernetes.io/desired-replicas: "5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: geo-lookup
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: geo-lookup
+      pod-template-hash: "7b9d5c8f6"
+  template:
+    metadata:
+      labels:
+        app: geo-lookup
+        pod-template-hash: "7b9d5c8f6"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: app
+        image: "example/geo-lookup:4.0.7"
+        ports:
+        - name: http
+          containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: "/readyz"
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+          limits:
+            cpu: "750m"
+            memory: "1Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 5
+  fullyLabeledReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-hvs2v
+  creationTimestamp: "2026-11-04T10:00:15Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.40.1.30"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:00:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:15Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://43d71b2bc36f9a8c1863395112d95477c49d3349ec43a9f37a7f3c2cac0691bc"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:00:18Z"
+        finishedAt: "2026-11-04T10:00:19Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://1ff8a431e164defcef248071c0631af37e50920922aaf8ee4a5a063ee63e8c61"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:21Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://8861a2c2ce8f0f4ae7a24a6e738e81a0503b1a5cde0cf49dd6d64b642e318708"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://68fa47148814703457d71feecbb6f2c2d867069b2e29c0f7d6edbd1f79f7fdbc"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:20Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-rlm7j
+  creationTimestamp: "2026-11-04T10:00:40Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.40.2.35"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:00:40Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:44Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:00:40Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://b70f7406dc8fa40f1637d217262b1e53127f185733ca6d437ce3536734239751"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:00:43Z"
+        finishedAt: "2026-11-04T10:00:44Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://c9fe65e3db65020f57ff502f908d05baa061965c5674b9f371567e3a8dc0bb1e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:46Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://c09a09addab0223bb2fdee9d5aa54a88198bf376335d12317dca475caf62c8b8"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:46Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://04fc254ddbd4013b77119f759829d76e4a9c2f7c1aeee5a3522a53e802fa541a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:00:45Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: geo-lookup-7b9d5c8f6-rlm7j.cf919b0ced1def70
+  creationTimestamp: "2026-11-16T14:20:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: geo-lookup-7b9d5c8f6-rlm7j
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.40.2.35:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-40-2-23.internal
+count: 4
+firstTimestamp: "2026-11-16T14:20:00Z"
+lastTimestamp: "2026-11-16T15:04:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-4xntg
+  creationTimestamp: "2026-11-04T10:01:05Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.3.1"
+  podIP: "10.40.3.40"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:05Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:09Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:05Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://3d754cceca0a194a4ab7b13f89baad49a077d78e75647e3e095a0c64bfadd32e"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:08Z"
+        finishedAt: "2026-11-04T10:01:09Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://ecfc6e6aec2c35f68350c1450f3258d6d279e57644f188c6caf6c08e9417ef69"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:11Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://b7b7ef90f91290572d1843ebea15ea0d6682ca44404d8f852ff7c90084603d40"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:11Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://6fb844ceb81e4d06397612fde68f5d5867fb2e954fc8ffb0c60dc6496317ec14"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:10Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-dg7v9
+  creationTimestamp: "2026-11-04T10:01:30Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.40.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:30Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:34Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:30Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c6f578beff8f587762eb556e512571aa4e928c9a90d5ab329fc144829be22bc8"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:33Z"
+        finishedAt: "2026-11-04T10:01:34Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://c19427c4fb3cc03011e6dfd7d71f2640090387ee198ab92e6e9b95c7d62d6a70"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:36Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://650bd6386dc39fc1843945440c33e16561816fe917329466ecdae6063cb5c6ae"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:36Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://06e1f1192498cc265d07db71843d7b256f02f6608d47b167f4bb8d157aa3ee5e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:01:35Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: geo-lookup-7b9d5c8f6-dg7v9.98417174960821c0
+  creationTimestamp: "2026-11-16T14:20:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: geo-lookup-7b9d5c8f6-dg7v9
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: Get \"http://10.40.1.45:15020/app-health/app/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: kubelet
+  host: ip-10-40-1-45.internal
+count: 4
+firstTimestamp: "2026-11-16T14:20:00Z"
+lastTimestamp: "2026-11-16T15:04:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: geo-lookup-7b9d5c8f6-gsfcr
+  creationTimestamp: "2026-11-04T10:01:55Z"
+  labels:
+    app: geo-lookup
+    pod-template-hash: "7b9d5c8f6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: geo-lookup-7b9d5c8f6
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  initContainers:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - init
+    resources:
+      requests:
+        cpu: "10m"
+        memory: "16Mi"
+      limits:
+        cpu: "100m"
+        memory: "64Mi"
+  containers:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    ports:
+    - name: http
+      containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: "/healthz"
+        port: 8080
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: "/readyz"
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 1
+      failureThreshold: 3
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "512Mi"
+      limits:
+        cpu: "750m"
+        memory: "1Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.2.1"
+  podIP: "10.40.2.50"
+  qosClass: Burstable
+  startTime: "2026-11-04T10:01:55Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:59Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-04T10:01:55Z"
+  initContainerStatuses:
+  - name: mesh-init
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://f58a31a48b59a04651d54d695e01a7020d6b78b59013930b735750ca83b2b2d4"
+    ready: true
+    started: false
+    restartCount: 0
+    state:
+      terminated:
+        reason: Completed
+        exitCode: 0
+        startedAt: "2026-11-04T10:01:58Z"
+        finishedAt: "2026-11-04T10:01:59Z"
+  containerStatuses:
+  - name: app
+    image: "example/geo-lookup:4.0.7"
+    imageID: "example/geo-lookup@sha256:d525d5cc5a86b97e210d9aaa1cd9c14a05abf0c3bb2977e2161119768085fd70"
+    containerID: "containerd://48c336843f1445a009fadbd91870dfb0ec0e643cac18e53f84560bc60bd0b60a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:01Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://00c424ae541c54d0b4614d3a6278b9093b90e0ef5d4dc9f613f90fadc2565b0c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:01Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c02444f495345f997306059624dd7f7e2c1dc8181fc7cfdf525e77baa2203334"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-04T10:02:00Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-scorer
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 5
+  labels:
+    app: ml-scorer
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+spec:
+  replicas: 8
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: ml-scorer
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: ml-scorer
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: ml
+        image: "example/ml-scorer:0.31.2"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 5
+  replicas: 8
+  updatedReplicas: 8
+  readyReplicas: 8
+  availableReplicas: 8
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"ml-scorer-fwlfqqs6mt\" has successfully progressed."
+    lastUpdateTime: "2026-11-13T15:13:00Z"
+    lastTransitionTime: "2026-11-13T15:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: ml-scorer-ck7nvqlgbk
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: ck7nvqlgbk
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: ml-scorer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: ml-scorer
+      pod-template-hash: ck7nvqlgbk
+  template:
+    metadata:
+      labels:
+        app: ml-scorer
+        pod-template-hash: ck7nvqlgbk
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: ml
+        image: "example/ml-scorer:0.31.2"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: ml-scorer-fwlfqqs6mt
+  creationTimestamp: "2026-11-13T15:10:00Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    deployment.kubernetes.io/desired-replicas: "8"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: ml-scorer
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: ml-scorer
+      pod-template-hash: fwlfqqs6mt
+  template:
+    metadata:
+      labels:
+        app: ml-scorer
+        pod-template-hash: fwlfqqs6mt
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: ml
+        image: "example/ml-scorer:0.31.2"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 8
+  fullyLabeledReplicas: 8
+  readyReplicas: 8
+  availableReplicas: 8
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-fjxzs
+  creationTimestamp: "2026-11-13T15:11:01Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:11:01Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:05Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:01Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:01Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:01Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://7daa01c6d34b6cca449c443d31795cdf950af500159ea28b9788acb35ee6269d"
+    ready: true
+    started: true
+    restartCount: 3
+    state:
+      running:
+        startedAt: "2026-11-16T11:00:11Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-11-13T15:11:01Z"
+        finishedAt: "2026-11-16T11:00:00Z"
+        containerID: "containerd://a8a7912da591d2cf2a09055213534cfcf826b07e581548b486f3091b9b41be4e"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://8b7fa841c4d206238ccdf4ae5102638381556e5042bb1bce3566fb11fc7632c0"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:07Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://7271bbeabbde2a7e6f6c19dc1d3a8caa2553222ab528ed35202a0c9885d55d02"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:07Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-q968s
+  creationTimestamp: "2026-11-13T15:10:13Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.17"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:10:13Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:17Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:13Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:13Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:13Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://84ab9b88e23ff75f80c5052843360a49a29e4a7f249e0a6c13061cede0a466ec"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:19Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://87f5a981ec5d432818247a709ad63ae2c617b8c1f4af963e34f513da307e6e5f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:19Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9e522e3651c12547797496e203278e9a9b003add0147734ba72572a4dce27426"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:19Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-nqgzd
+  creationTimestamp: "2026-11-13T15:10:11Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.24"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:10:11Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:15Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:11Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:11Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:11Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://851ac4139558527965d242a6ece7f030e6fda84f4ced191a6c1b64ac4ee31e2a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:17Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1328cb33d720623b4bd972f1c20479a31c4f441c9e6a9f9ea6485539bcc98897"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:17Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://b5197738230e7758d06863bd991f1240e6d5e9f815719611dbff194019f42271"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:17Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-d2f77
+  creationTimestamp: "2026-11-13T15:11:12Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:11:12Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:16Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:12Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:12Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:12Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://c1c7048ffe17c6a3e82aa64e71de739c3640c84325abb0de79a87359c8a0e827"
+    ready: true
+    started: true
+    restartCount: 2
+    state:
+      running:
+        startedAt: "2026-11-16T07:19:11Z"
+    lastState:
+      terminated:
+        reason: OOMKilled
+        exitCode: 137
+        startedAt: "2026-11-13T15:11:12Z"
+        finishedAt: "2026-11-16T07:19:00Z"
+        containerID: "containerd://e4e8a00518344939602a44fcf8d04a1ef264018b08220232f2e1ef4486236d20"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://e42c5cf47810b7d34ec926a02347574e6db23bd2b0aa70f2b0c26e0db99e53cd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:18Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://ffb64bcc66c1375f2abc38b3e03ba903fb8cc2b7b332d45f2d4e77564dda6cea"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:18Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-7crtg
+  creationTimestamp: "2026-11-13T15:10:16Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.38"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:10:16Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:20Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:16Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:16Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:10:16Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://51b1d301839f8b9879d2ad1c00e3a189fc380f92b9196fdfb4c643fea96a9d93"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:22Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://4784a72012f96fba3051e88b92d201240cac6482151eeb22973a16665c084fce"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:22Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://da62dce23859d0afcdc1864b78825c05a9879ab0bd1e0c570217983d0850644c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:10:22Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-vwbkn
+  creationTimestamp: "2026-11-13T15:12:30Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-67.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:12:30Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:12:34Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:12:30Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:12:30Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:12:30Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://e5c768e63e881999c8c11d6165bf4aed2bb97b31ea0e910d7fb9b09e03793ddf"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:12:36Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://b5bffcf1b34ebd1e30838e2e7cade43cd76a288bf2f11234f29bdee7739552be"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:12:36Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://4d4dba1c0cd35d984da226f0c8db237690ecd87e68dc7a0e7c59a6c0a8662c7a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:12:36Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-79mdg
+  creationTimestamp: "2026-11-13T15:11:10Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-78.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.52"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:11:10Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:14Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:10Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:10Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:10Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://f476d10869f10e94d4f12c6e7c1c189a0b55c782aa542fd20ab02e844a00ae16"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:16Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://39a1cdfbc92d377325fe284afb6097c5573701ccbd0b4162a87da15155b05c6f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:16Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://8821fa8299822400062cfd940b17995c7c0192287b8a7e49251b9aa7a9f32837"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:16Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ml-scorer-fwlfqqs6mt-jv2t6
+  creationTimestamp: "2026-11-13T15:11:38Z"
+  labels:
+    app: ml-scorer
+    pod-template-hash: fwlfqqs6mt
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: ml-scorer-fwlfqqs6mt
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "2Gi"
+      limits:
+        cpu: "1"
+        memory: "2Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-89.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.30.1.59"
+  qosClass: Burstable
+  startTime: "2026-11-13T15:11:38Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:42Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:38Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:38Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-13T15:11:38Z"
+  containerStatuses:
+  - name: ml
+    image: "example/ml-scorer:0.31.2"
+    imageID: "example/ml-scorer@sha256:f7ae5e3cedc985614f8a64c001b1323b6f3b14884d0c43283207de53e11d3e59"
+    containerID: "containerd://8cbbde75409e64030cc31dd22edeffe8c289063d0e44d129afe396e601be1e60"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:44Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://fa43cfc36cd81270384cecc989396ce57744c9d21162aa1121c7ac2a01ff03ba"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:44Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://f2821a0ecb87b19342cd343e7fa1b6ef15e4453871ac89115aea92e0bb503c5d"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-13T15:11:44Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream-router
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 8
+  labels:
+    app: stream-router
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+spec:
+  replicas: 10
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: stream-router
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: stream-router
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: stream
+        image: "example/stream-router:6.2.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 8
+  replicas: 10
+  updatedReplicas: 10
+  readyReplicas: 10
+  availableReplicas: 10
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"stream-router-4s65dw5sws\" has successfully progressed."
+    lastUpdateTime: "2026-11-11T14:13:00Z"
+    lastTransitionTime: "2026-11-11T14:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stream-router-2hbmt9v2lt
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "2hbmt9v2lt"
+  annotations:
+    deployment.kubernetes.io/revision: "7"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stream-router
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: stream-router
+      pod-template-hash: "2hbmt9v2lt"
+  template:
+    metadata:
+      labels:
+        app: stream-router
+        pod-template-hash: "2hbmt9v2lt"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: stream
+        image: "example/stream-router:6.2.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: stream-router-4s65dw5sws
+  creationTimestamp: "2026-11-11T14:10:00Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+    deployment.kubernetes.io/desired-replicas: "10"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: stream-router
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: stream-router
+      pod-template-hash: "4s65dw5sws"
+  template:
+    metadata:
+      labels:
+        app: stream-router
+        pod-template-hash: "4s65dw5sws"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: stream
+        image: "example/stream-router:6.2.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 10
+  fullyLabeledReplicas: 10
+  readyReplicas: 10
+  availableReplicas: 10
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-ssk4s
+  creationTimestamp: "2026-11-11T14:12:56Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:12:56Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:00Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:56Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:56Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:56Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://d57f4f39ac45933535c734e8feb1a410aa71e9cc0ecad8608e14f08caaaea82b"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:02Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://7e1f825aef852cb6c2e33344cd93665ec588351f7bedf37291a2c075ab27e607"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:02Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://cf4142926524ade07e7fed4a68a5db6f3d55a38ce5f6a49de7cc79e8f7fa4c78"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:02Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-xck78
+  creationTimestamp: "2026-11-11T14:10:57Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.17"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:10:57Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:11:01Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:57Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:57Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:57Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://7cce6edaac7ee5659fec317a94a8ad51acf3eba34e779efc514d110313b06e67"
+    ready: true
+    started: true
+    restartCount: 1
+    state:
+      running:
+        startedAt: "2026-11-16T07:42:11Z"
+    lastState:
+      terminated:
+        reason: Error
+        exitCode: 1
+        startedAt: "2026-11-11T14:10:57Z"
+        finishedAt: "2026-11-16T07:42:00Z"
+        containerID: "containerd://89599bf9d111e5acb394dc39b6eaba67ac58502263aba701c3d557fde429b8eb"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1a87b84b4f40adb8e31a7c8f832ccae67d190353319ddc21148ac6821de410ce"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:11:03Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://2a0b0fbcc3727f0586afe331d3eab412ddc48fbda6e856672ca3cb3fc62723b7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:11:03Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-5qtqg
+  creationTimestamp: "2026-11-11T14:10:37Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.24"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:10:37Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:41Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:37Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:37Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:37Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://b50a2418ef62eab590ffac693b6ee214a911b35052f759177a72f816cb02eb38"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:43Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://b82305f0639efe51657957c8d9c5a18495200bfc1848fca2cadfbf33126578a2"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:43Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://8e3c34495a2213c4f95d3eb4bbc21acb8247ff3c383310e6c91a2475e5358599"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:43Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-b8ssl
+  creationTimestamp: "2026-11-11T14:11:35Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:11:35Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:11:39Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:11:35Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:11:35Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:11:35Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://24ec232da59c1c56b362512e90df7729f1a7e043b34f29b97fe5ef1a6fe18229"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:11:41Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://e96f1c7a2871b904c63c16e84def66e98528363a55dbaa965c30da874a3b54c3"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:11:41Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://afeac8b05c7702016fadc9c57af1183a80390d5ffe9c37b2c68c7001522632f6"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:11:41Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-p9cxw
+  creationTimestamp: "2026-11-11T14:13:32Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.38"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:13:32Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:36Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:32Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:32Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:32Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://951d3e4ef66af2896aa6953c54b9231c36960c7a94ade33b80b5ba7d140e45ec"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:38Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1ba8048be7010aa70a2414cc056af8bd56999ed78a485026526e93338ae8bd6c"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:38Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://dcb30efd4e48538dda1f0de8d72011fef3ac80d01887fdf48db65ff011aaff2b"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:38Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-6wltr
+  creationTimestamp: "2026-11-11T14:10:35Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-67.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:10:35Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:39Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:35Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:35Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:10:35Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://359d22bc23d5ff83ec4b93cf2ef2fef80f9355970ae3890f74ca66e6c40846fa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:41Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://6e9b78edb8ce6395a2b0e73844eb9f07a46a726a70e86d7371bd6d59e13e3a12"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:41Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://084943471ea9b0fb7d0a3ca77c344eb27d69139502983aaec971f437140c1bed"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:10:41Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-m77j5
+  creationTimestamp: "2026-11-11T14:13:36Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-78.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.52"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:13:36Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:40Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:36Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:36Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:36Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://9e72bd95b37902ff08c231b1346f93a8907963d96da86a3cc138a52445b1f075"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:42Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://c7356c0b0b881d950b4ea13e6c88bfbc648e7a807d086405bcec68e18768fae9"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:42Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://9a73acc64bb1457df2c8f50ae99ef8491e99afbfb4f5cbbeba995c92cdf97e76"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:42Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-jqxlp
+  creationTimestamp: "2026-11-11T14:13:12Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-89.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.59"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:13:12Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:16Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:12Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:12Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:12Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://0626137b3df68a95dead6dce0f8d59fa288fa104c84cca04e22db6923351a8c7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:18Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1d55e4d42189c1f07ffbfd37628bb699dc47f30e561357b456abcfc884f71b9f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:18Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://ef7a4ce9c1bde5c79a8894ec64a1c92e72b436e14dc6336a2074ddc3a420dda2"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:18Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-g94n7
+  creationTimestamp: "2026-11-11T14:12:38Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-90.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.66"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:12:38Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:42Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:38Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:38Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:12:38Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://0adbdb0e93827317a003131ccbf9e150f115528d7386ed72f6e3504fdcc2e0ae"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:12:44Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://74a570562b18761b687dd3e6f592627ad87ab5fccc5e499ad4e4b85191544c99"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:12:44Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://0972d6ef3cdfed7eb3f943e932ed80fd2829fc6bd2a9b82aa77864cb330b471f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:12:44Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-router-4s65dw5sws-9vqhw
+  creationTimestamp: "2026-11-11T14:13:02Z"
+  labels:
+    app: stream-router
+    pod-template-hash: "4s65dw5sws"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: stream-router-4s65dw5sws
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.31.1.73"
+  qosClass: Burstable
+  startTime: "2026-11-11T14:13:02Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:06Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:02Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:02Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-11T14:13:02Z"
+  containerStatuses:
+  - name: stream
+    image: "example/stream-router:6.2.0"
+    imageID: "example/stream-router@sha256:845c77a1336c1c59f8ce977aa77a9cef1ae7ef2a9d74ec9d1fd0c115c07daf48"
+    containerID: "containerd://32b08eacc2d83ec569ac23b0278dc9ddbac285578183c12d6821c168aed3cec8"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:08Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://6539157921ca17bb1a8daa308b065d2314eee0048dcce9fe4d700559cc1d4bfa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:08Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://b2fa2efc8d2f7c13fb479a0b793a424c86a12288ed4ee60d5a25b015a001b4c3"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-11T14:13:08Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metrics-api
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 11
+  labels:
+    app: metrics-api
+  annotations:
+    deployment.kubernetes.io/revision: "11"
+spec:
+  replicas: 6
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: metrics-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: metrics-api
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: metrics
+        image: "example/metrics-api:2.9.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 11
+  replicas: 6
+  updatedReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"metrics-api-xc2c5vl95m\" has successfully progressed."
+    lastUpdateTime: "2026-11-09T13:13:00Z"
+    lastTransitionTime: "2026-11-09T13:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: metrics-api-8gjsj5c49r
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: "8gjsj5c49r"
+  annotations:
+    deployment.kubernetes.io/revision: "10"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: metrics-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: metrics-api
+      pod-template-hash: "8gjsj5c49r"
+  template:
+    metadata:
+      labels:
+        app: metrics-api
+        pod-template-hash: "8gjsj5c49r"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: metrics
+        image: "example/metrics-api:2.9.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: metrics-api-xc2c5vl95m
+  creationTimestamp: "2026-11-09T13:10:00Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  annotations:
+    deployment.kubernetes.io/revision: "11"
+    deployment.kubernetes.io/desired-replicas: "6"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: metrics-api
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: metrics-api
+      pod-template-hash: xc2c5vl95m
+  template:
+    metadata:
+      labels:
+        app: metrics-api
+        pod-template-hash: xc2c5vl95m
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: metrics
+        image: "example/metrics-api:2.9.1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 6
+  fullyLabeledReplicas: 6
+  readyReplicas: 6
+  availableReplicas: 6
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-wh6bx
+  creationTimestamp: "2026-11-09T13:12:15Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:12:15Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:12:19Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:12:15Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:12:15Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:12:15Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://5c65a24d10ba9885248a7b7c469f47b93f17fbe77d410872a9a952141e4bfe3f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:12:21Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://c92d4c1e990e09326fc0644897a75d870bc34a3244bf9e92e1e6d8550e83e67d"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:12:21Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c48b200e4938666ce5a2bab53baff0e50d7c13171e772a4c1ad5b02b70d7bafe"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:12:21Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-d2lvm
+  creationTimestamp: "2026-11-09T13:13:48Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.17"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:13:48Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:13:52Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:13:48Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:13:48Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:13:48Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://aad33b9db8e352cd49aadf14085e58c6fce01858e26d176f635e02fab13870a7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:13:54Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://e4acbedd427dfc199c8dbe7f2db4f56a16a51fe91231405c7170074fda46811e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:13:54Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://adff088228e4d5ccbb57e69f2f0d4ef61b7240864c0b3d5cd58e55524bf5233a"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:13:54Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-2w47z
+  creationTimestamp: "2026-11-09T13:10:43Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.24"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:10:43Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:47Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:43Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:43Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:43Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://a7dbe51dad91752ec5afbe91bf7a6c8945792e6cb15977a084e123ca2924df4b"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:49Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1891056910dc3be7c9c554e2e25104fbcda490b7943a32336ddc0a7167bbc59f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:49Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://47ac42f3d5351f71413bb12d98cd70c20c4c191eab8644c4df3b96cf036889aa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:49Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-sfwkt
+  creationTimestamp: "2026-11-09T13:10:18Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:10:18Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:22Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:18Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:18Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:18Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://bf08ac4e750cac915811b9945f4c57c5928d10dae223d3d21d6a91bff5d9526f"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:24Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://97bf89c75592c5f23b851cf0ae79c9c82a4e34372530b7904461dfba6f7850cd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:24Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://4229e5762921069ac99bbb3ffb93b8046598ef1eecc9a4f2b0ebf61c5f102160"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:24Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-mrjfc
+  creationTimestamp: "2026-11-09T13:11:27Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.38"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:11:27Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:11:31Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:11:27Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:11:27Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:11:27Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://cb5083f503bc91a963eaa8be879c6b610043629815c22ef2bde11407b201a9df"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:11:33Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://861c29a44fe6e964549163713e017a2e60dc0859d919499b5344e531aaf89971"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:11:33Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://656cf32640cd96effeb4ab9f4f5f6e480a9b82897d51eed5c7b7cb95f02b44b4"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:11:33Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-api-xc2c5vl95m-lrh4p
+  creationTimestamp: "2026-11-09T13:10:21Z"
+  labels:
+    app: metrics-api
+    pod-template-hash: xc2c5vl95m
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: metrics-api-xc2c5vl95m
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "512Mi"
+      limits:
+        cpu: "1"
+        memory: "512Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-67.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.32.1.45"
+  qosClass: Burstable
+  startTime: "2026-11-09T13:10:21Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:25Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:21Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:21Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-09T13:10:21Z"
+  containerStatuses:
+  - name: metrics
+    image: "example/metrics-api:2.9.1"
+    imageID: "example/metrics-api@sha256:2e2a81b4b3816ad221dcd0500264d301a4b171013380fa3d6a40e3cb66f5226e"
+    containerID: "containerd://b307d23e34656d1c19c5de7ec13923874eb9c0624f527a013ce59a90560b01a0"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:27Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://f4502bb6a970e475990d5d53fba051ffda07b33afe5c1a91d0b854523ee4281d"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:27Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://568712c995920b624a309a4bf342b9ab6f905d198e273c35437936fa59dd6236"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-09T13:10:27Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: batch-exporter
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 14
+  labels:
+    app: batch-exporter
+  annotations:
+    deployment.kubernetes.io/revision: "14"
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: batch-exporter
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: batch-exporter
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: batch
+        image: "example/batch-exporter:1.4.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "4Gi"
+          limits:
+            cpu: "1"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 14
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"batch-exporter-zbgqll8t2\" has successfully progressed."
+    lastUpdateTime: "2026-11-07T12:13:00Z"
+    lastTransitionTime: "2026-11-07T12:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: batch-exporter-d6wl64zn2
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: d6wl64zn2
+  annotations:
+    deployment.kubernetes.io/revision: "13"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: batch-exporter
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: batch-exporter
+      pod-template-hash: d6wl64zn2
+  template:
+    metadata:
+      labels:
+        app: batch-exporter
+        pod-template-hash: d6wl64zn2
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: batch
+        image: "example/batch-exporter:1.4.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "4Gi"
+          limits:
+            cpu: "1"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: batch-exporter-zbgqll8t2
+  creationTimestamp: "2026-11-07T12:10:00Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  annotations:
+    deployment.kubernetes.io/revision: "14"
+    deployment.kubernetes.io/desired-replicas: "4"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: batch-exporter
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: batch-exporter
+      pod-template-hash: zbgqll8t2
+  template:
+    metadata:
+      labels:
+        app: batch-exporter
+        pod-template-hash: zbgqll8t2
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: batch
+        image: "example/batch-exporter:1.4.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "4Gi"
+          limits:
+            cpu: "1"
+            memory: "4Gi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-exporter-zbgqll8t2-xpn5h
+  creationTimestamp: "2026-11-07T12:12:58Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: batch-exporter-zbgqll8t2
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "4Gi"
+      limits:
+        cpu: "1"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.33.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-07T12:12:58Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:13:02Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:58Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:58Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:58Z"
+  containerStatuses:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    imageID: "example/batch-exporter@sha256:5b9817bcf406d6706659e3208532a983b93315199300a34d42277e8db13d922f"
+    containerID: "containerd://6ea317a123bd0da8b8d2592dd2ec14a8d46617ce2bdc6a565455aff68d670f78"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:13:04Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://1fb9d67ac13e0d256c89c63734dbac29b5596ecbe0f617bb3c8f9592299a7433"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:13:04Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://d3b07c7dc2a96cc1149dc1fb02c324441ce4f30a790b323d055fcda296c05aab"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:13:04Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-exporter-zbgqll8t2-lkxlz
+  creationTimestamp: "2026-11-07T12:10:50Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: batch-exporter-zbgqll8t2
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "4Gi"
+      limits:
+        cpu: "1"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.33.1.17"
+  qosClass: Burstable
+  startTime: "2026-11-07T12:10:50Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:54Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:50Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:50Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:50Z"
+  containerStatuses:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    imageID: "example/batch-exporter@sha256:5b9817bcf406d6706659e3208532a983b93315199300a34d42277e8db13d922f"
+    containerID: "containerd://72d6b2b7520b447e943e96574fbcfb49277bd1f56896815e37970c3908c53b23"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:10:56Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://8e873644f89ce10723d0a2767ff8ba957c9d2ea25fd56e122007cdddabcef2da"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:10:56Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://25df2f2689bbda3a0b3640f69093fab68a0731fef2b950520d30d501f8f5da3d"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:10:56Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-exporter-zbgqll8t2-bpp69
+  creationTimestamp: "2026-11-07T12:12:04Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: batch-exporter-zbgqll8t2
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "4Gi"
+      limits:
+        cpu: "1"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.33.1.24"
+  qosClass: Burstable
+  startTime: "2026-11-07T12:12:04Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:08Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:04Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:04Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:12:04Z"
+  containerStatuses:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    imageID: "example/batch-exporter@sha256:5b9817bcf406d6706659e3208532a983b93315199300a34d42277e8db13d922f"
+    containerID: "containerd://65b617f54fdea4a37f66c6c158873a3ff9292bd0c4d6ac27dfa71bcd88194e08"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:12:10Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://bc3d738a84b0854bb6b767b75fd2c22f30914a96cd7b62ef1bea9b15286edd3e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:12:10Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://5200f242aeca40812486ed47a27a6389e64fc4b0c40cc465d9bbdf28972eadb6"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:12:10Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-exporter-zbgqll8t2-9wgpf
+  creationTimestamp: "2026-11-07T12:10:56Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: batch-exporter-zbgqll8t2
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "4Gi"
+      limits:
+        cpu: "1"
+        memory: "4Gi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.33.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-07T12:10:56Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:11:00Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:56Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:56Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-07T12:10:56Z"
+  containerStatuses:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    imageID: "example/batch-exporter@sha256:5b9817bcf406d6706659e3208532a983b93315199300a34d42277e8db13d922f"
+    containerID: "containerd://72ef48802c1a1ae305c413c92fbac99ef2e7e80e7faeba4a639e5633b8f403e7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:11:02Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://20bea9ae597132ba7c7f784f47be73e3bc37d105c4cb1c9165cf14cb979dd922"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:11:02Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://aab9389831199f6ed17acec97f46b35ad4c227d112eb6e5a190e54f52bb518e2"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-07T12:11:02Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-agent
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 17
+  labels:
+    app: config-agent
+  annotations:
+    deployment.kubernetes.io/revision: "17"
+spec:
+  replicas: 5
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: config-agent
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: config-agent
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: config
+        image: "example/config-agent:0.8.7"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "128Mi"
+          limits:
+            cpu: "1"
+            memory: "128Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 17
+  replicas: 5
+  updatedReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  unavailableReplicas: 0
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"config-agent-xmmkwmcbl4\" has successfully progressed."
+    lastUpdateTime: "2026-11-05T11:13:00Z"
+    lastTransitionTime: "2026-11-05T11:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: config-agent-n9wzmr5wcx
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: config-agent
+    pod-template-hash: n9wzmr5wcx
+  annotations:
+    deployment.kubernetes.io/revision: "16"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: config-agent
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: config-agent
+      pod-template-hash: n9wzmr5wcx
+  template:
+    metadata:
+      labels:
+        app: config-agent
+        pod-template-hash: n9wzmr5wcx
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: config
+        image: "example/config-agent:0.8.7"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "128Mi"
+          limits:
+            cpu: "1"
+            memory: "128Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: config-agent-xmmkwmcbl4
+  creationTimestamp: "2026-11-05T11:10:00Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  annotations:
+    deployment.kubernetes.io/revision: "17"
+    deployment.kubernetes.io/desired-replicas: "5"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: config-agent
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: config-agent
+      pod-template-hash: xmmkwmcbl4
+  template:
+    metadata:
+      labels:
+        app: config-agent
+        pod-template-hash: xmmkwmcbl4
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: config
+        image: "example/config-agent:0.8.7"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "128Mi"
+          limits:
+            cpu: "1"
+            memory: "128Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 5
+  fullyLabeledReplicas: 5
+  readyReplicas: 5
+  availableReplicas: 5
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-agent-xmmkwmcbl4-lz7hx
+  creationTimestamp: "2026-11-05T11:11:25Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: config-agent-xmmkwmcbl4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "128Mi"
+      limits:
+        cpu: "1"
+        memory: "128Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.34.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-05T11:11:25Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:29Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:25Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:25Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:25Z"
+  containerStatuses:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    imageID: "example/config-agent@sha256:0c9076a2ea3acf1f09c00ba0a0c2168b5fe7fde84d3b0743e2acbb34bfc48e9d"
+    containerID: "containerd://11d9eaf331dcc1b33edcf33227320ce175713acd45dd1b906f3309699ae9a0f7"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:31Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://110d94f8442e9e0e8f56d95b2f7c1f756d9c19f8295a7df5fafce58ab6dd8761"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:31Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://b9435835b0c0de85e2a21977aa36490479d6452dfa544551fac4c9c5c37bcfd3"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:31Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-agent-xmmkwmcbl4-j6bqk
+  creationTimestamp: "2026-11-05T11:12:20Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: config-agent-xmmkwmcbl4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "128Mi"
+      limits:
+        cpu: "1"
+        memory: "128Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-23.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.34.1.17"
+  qosClass: Burstable
+  startTime: "2026-11-05T11:12:20Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:24Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:20Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:20Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:20Z"
+  containerStatuses:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    imageID: "example/config-agent@sha256:0c9076a2ea3acf1f09c00ba0a0c2168b5fe7fde84d3b0743e2acbb34bfc48e9d"
+    containerID: "containerd://cfc8f4d02451aeae25aa19770ce9e8c4506facc8f8759e65614e79ca3baabd84"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:26Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://b0b8d26648dc93ce36ce0eb3117ecd7f17dd556e08cc943496b4053d47f3f4b9"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:26Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://c60b2f08fcccac87b1f380a0cc5889254f3fbadcbdc83a567f52a3219fb321cb"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:26Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-agent-xmmkwmcbl4-sp6xk
+  creationTimestamp: "2026-11-05T11:12:00Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: config-agent-xmmkwmcbl4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "128Mi"
+      limits:
+        cpu: "1"
+        memory: "128Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-3-34.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.34.1.24"
+  qosClass: Burstable
+  startTime: "2026-11-05T11:12:00Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:04Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:00Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:00Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:12:00Z"
+  containerStatuses:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    imageID: "example/config-agent@sha256:0c9076a2ea3acf1f09c00ba0a0c2168b5fe7fde84d3b0743e2acbb34bfc48e9d"
+    containerID: "containerd://1f9e045410dcd0fafd475579453806345e55948b5a6048be202dbef2c7be4f84"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:06Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://f4eea6831643171786e1c0ed6fdcdc2b81cb0177b22d4eb1f5fd544565ed79bd"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:06Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://ff6c7673d5fa300a8e2528ea3360e8d3f0e0ed487207821c8f78262b4ce4bffa"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:12:06Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-agent-xmmkwmcbl4-jtn7k
+  creationTimestamp: "2026-11-05T11:11:06Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: config-agent-xmmkwmcbl4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "128Mi"
+      limits:
+        cpu: "1"
+        memory: "128Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-45.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.34.1.31"
+  qosClass: Burstable
+  startTime: "2026-11-05T11:11:06Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:10Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:06Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:06Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:11:06Z"
+  containerStatuses:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    imageID: "example/config-agent@sha256:0c9076a2ea3acf1f09c00ba0a0c2168b5fe7fde84d3b0743e2acbb34bfc48e9d"
+    containerID: "containerd://d892c32dadf769b94d8bed1309a891a8d656f214de5628e62e732419d7ee4842"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:12Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://9f6b2342344f66e05065bd6137587a193e1523e691d0ac093e46fe8e63dbc0a5"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:12Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://4c4a714fa28d9d633df238d54c7749a6e7a7f7aa0f5ec76de8b15c488ddaaa1b"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:11:12Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-agent-xmmkwmcbl4-qll5f
+  creationTimestamp: "2026-11-05T11:13:22Z"
+  labels:
+    app: config-agent
+    pod-template-hash: xmmkwmcbl4
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: config-agent-xmmkwmcbl4
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "128Mi"
+      limits:
+        cpu: "1"
+        memory: "128Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-2-56.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.34.1.38"
+  qosClass: Burstable
+  startTime: "2026-11-05T11:13:22Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:13:26Z"
+  - type: Ready
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:13:22Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:13:22Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-05T11:13:22Z"
+  containerStatuses:
+  - name: config
+    image: "example/config-agent:0.8.7"
+    imageID: "example/config-agent@sha256:0c9076a2ea3acf1f09c00ba0a0c2168b5fe7fde84d3b0743e2acbb34bfc48e9d"
+    containerID: "containerd://3c70d87b5adce9b97c89cf5a4b873c1cbbdad9572395c23a5fbd9cbe5f0adedf"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:13:28Z"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://465b199eaadedc73c26fc400908cefc58a3f80b4fa0c206d347ad4ddd63a0171"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:13:28Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://155e4c12b3ed8719d3acc08b99e43e5e3dc2b4314bb634de0b92429a47be3562"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-05T11:13:28Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-admin
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  generation: 20
+  labels:
+    app: legacy-admin
+  annotations:
+    deployment.kubernetes.io/revision: "20"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: legacy-admin
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  template:
+    metadata:
+      labels:
+        app: legacy-admin
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: legacy
+        image: "example/legacy-admin:0.9.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "256Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  observedGeneration: 20
+  replicas: 1
+  updatedReplicas: 1
+  readyReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 1
+  conditions:
+  - type: Available
+    status: "True"
+    reason: MinimumReplicasAvailable
+    message: "Deployment has minimum availability."
+    lastUpdateTime: "2025-05-01T09:00:00Z"
+    lastTransitionTime: "2025-05-01T09:00:00Z"
+  - type: Progressing
+    status: "True"
+    reason: NewReplicaSetAvailable
+    message: "ReplicaSet \"legacy-admin-7bgrqvhhmz\" has successfully progressed."
+    lastUpdateTime: "2026-11-03T10:13:00Z"
+    lastTransitionTime: "2026-11-03T10:10:00Z"
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: legacy-admin-tbf2pcbx6q
+  creationTimestamp: "2025-05-01T09:00:00Z"
+  labels:
+    app: legacy-admin
+    pod-template-hash: tbf2pcbx6q
+  annotations:
+    deployment.kubernetes.io/revision: "19"
+    deployment.kubernetes.io/desired-replicas: "0"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: legacy-admin
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: legacy-admin
+      pod-template-hash: tbf2pcbx6q
+  template:
+    metadata:
+      labels:
+        app: legacy-admin
+        pod-template-hash: tbf2pcbx6q
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: legacy
+        image: "example/legacy-admin:0.9.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "256Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: legacy-admin-7bgrqvhhmz
+  creationTimestamp: "2026-11-03T10:10:00Z"
+  labels:
+    app: legacy-admin
+    pod-template-hash: "7bgrqvhhmz"
+  annotations:
+    deployment.kubernetes.io/revision: "20"
+    deployment.kubernetes.io/desired-replicas: "1"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: legacy-admin
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legacy-admin
+      pod-template-hash: "7bgrqvhhmz"
+  template:
+    metadata:
+      labels:
+        app: legacy-admin
+        pod-template-hash: "7bgrqvhhmz"
+      annotations:
+        sidecar.mesh.example/inject: "true"
+    spec:
+      containers:
+      - name: legacy
+        image: "example/legacy-admin:0.9.0"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "256Mi"
+      - name: log-shipper
+        image: "example/log-shipper:3.4.2"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
+status:
+  replicas: 1
+  fullyLabeledReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  observedGeneration: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legacy-admin-7bgrqvhhmz-bw56w
+  creationTimestamp: "2026-11-03T10:13:22Z"
+  labels:
+    app: legacy-admin
+    pod-template-hash: "7bgrqvhhmz"
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: legacy-admin-7bgrqvhhmz
+    controller: true
+    blockOwnerDeletion: true
+  annotations:
+    sidecar.mesh.example/status: "{\"initContainers\":[\"mesh-init\"],\"containers\":[\"mesh-proxy\"],\"revision\":\"1-22\"}"
+spec:
+  containers:
+  - name: legacy
+    image: "example/legacy-admin:0.9.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "256Mi"
+      limits:
+        cpu: "1"
+        memory: "256Mi"
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    args:
+    - proxy
+    - sidecar
+    ports:
+    - name: http-health
+      containerPort: 15020
+    readinessProbe:
+      httpGet:
+        path: "/healthz/ready"
+        port: 15020
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 3
+      failureThreshold: 30
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+  nodeName: ip-10-40-1-12.internal
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 30
+status:
+  phase: Running
+  hostIP: "10.4.1.1"
+  podIP: "10.35.1.10"
+  qosClass: Burstable
+  startTime: "2026-11-03T10:13:22Z"
+  conditions:
+  - type: Initialized
+    status: "True"
+    lastTransitionTime: "2026-11-03T10:13:26Z"
+  - type: Ready
+    status: "False"
+    lastTransitionTime: "2026-11-03T10:13:22Z"
+  - type: ContainersReady
+    status: "True"
+    lastTransitionTime: "2026-11-03T10:13:22Z"
+  - type: PodScheduled
+    status: "True"
+    lastTransitionTime: "2026-11-03T10:13:22Z"
+  containerStatuses:
+  - name: legacy
+    image: "example/legacy-admin:0.9.0"
+    imageID: "example/legacy-admin@sha256:67c64844cfbd43ca6f839cac9ac42957dd86fb5e805692aec0b0388fbb5b1568"
+    containerID: "containerd://7831b5a69c558c1c4bcef23fc70d1d51affa5ce83e110f41b84ff476c1dbd1bc"
+    ready: false
+    started: false
+    restartCount: 0
+    state:
+      waiting:
+        reason: ImagePullBackOff
+        message: "Back-off pulling image \"example/legacy-admin:0.9.0\""
+  - name: log-shipper
+    image: "example/log-shipper:3.4.2"
+    imageID: "example/log-shipper@sha256:36450b20912e93d20edcceef9d78ee421bb5ad13220d71d6e478fd2c66fbb0b0"
+    containerID: "containerd://abed6e91933b82f5c7b344412bb58b59c6fc5858b6d464d6cf66ee7bc21e1eb6"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-03T10:13:28Z"
+  - name: mesh-proxy
+    image: "example/mesh-proxy:1.22.4"
+    imageID: "example/mesh-proxy@sha256:07c8aaec08be9aa499b4f40fa232f3dafbd993eee8efa0d81029f2e4ccb42f9d"
+    containerID: "containerd://50fae869cb0afa207905ab613c584e21552a0fd4526342c681132fbfbff2f19e"
+    ready: true
+    started: true
+    restartCount: 0
+    state:
+      running:
+        startedAt: "2026-11-03T10:13:28Z"
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: stream-router
+  creationTimestamp: "2025-05-02T09:00:00Z"
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: stream-router
+  minReplicas: 4
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 65
+status:
+  currentReplicas: 10
+  desiredReplicas: 10
+  currentMetrics:
+  - type: Resource
+    resource:
+      name: cpu
+      current:
+        averageUtilization: 61
+        averageValue: "122m"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-exporter-zbgqll8t2-sh45c
+  creationTimestamp: "2026-11-16T14:22:00Z"
+  labels:
+    app: batch-exporter
+    pod-template-hash: zbgqll8t2
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: batch-exporter-zbgqll8t2
+    controller: true
+    blockOwnerDeletion: true
+spec:
+  containers:
+  - name: batch
+    image: "example/batch-exporter:1.4.0"
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "4Gi"
+      limits:
+        cpu: "1"
+        memory: "4Gi"
+  restartPolicy: Always
+status:
+  phase: Pending
+  qosClass: Burstable
+  conditions:
+  - type: PodScheduled
+    status: "False"
+    reason: Unschedulable
+    message: "0/9 nodes are available: 3 node(s) had untolerated taint {dedicated: gpu}, 6 Insufficient memory. preemption: 0/9 nodes are available: 3 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod."
+    lastTransitionTime: "2026-11-16T14:22:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ml-scorer-fwlfqqs6mt-fjxzs.5b1d24af13bc71f3
+  creationTimestamp: "2026-11-16T12:10:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ml-scorer-fwlfqqs6mt-fjxzs
+type: Warning
+reason: BackOff
+message: "Back-off restarting failed container ml in pod ml-scorer-fwlfqqs6mt-fjxzs"
+source:
+  component: kubelet
+  host: ip-10-40-1-12.internal
+count: 6
+firstTimestamp: "2026-11-16T12:10:00Z"
+lastTimestamp: "2026-11-16T14:58:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ml-scorer-fwlfqqs6mt-d2f77.4aef4cc75ce0bf52
+  creationTimestamp: "2026-11-16T10:10:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: ml-scorer-fwlfqqs6mt-d2f77
+type: Normal
+reason: Pulled
+message: "Container image \"example/ml-scorer:0.31.2\" already present on machine"
+source:
+  component: kubelet
+  host: ip-10-40-1-45.internal
+count: 3
+firstTimestamp: "2026-11-16T10:10:00Z"
+lastTimestamp: "2026-11-16T14:30:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stream-router.d9a3837bf830ed05
+  creationTimestamp: "2026-11-16T09:10:00Z"
+involvedObject:
+  apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  name: stream-router
+type: Normal
+reason: SuccessfulRescale
+message: "New size: 10; reason: cpu resource utilization (percentage of request) above target"
+source:
+  component: horizontal-pod-autoscaler
+count: 4
+firstTimestamp: "2026-11-16T09:10:00Z"
+lastTimestamp: "2026-11-16T14:45:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stream-router.ad5dcd46b0b952cd
+  creationTimestamp: "2026-11-16T08:10:00Z"
+involvedObject:
+  apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  name: stream-router
+type: Normal
+reason: SuccessfulRescale
+message: "New size: 8; reason: All metrics below target"
+source:
+  component: horizontal-pod-autoscaler
+count: 3
+firstTimestamp: "2026-11-16T08:10:00Z"
+lastTimestamp: "2026-11-16T14:15:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: stream-router.6fe44f4356582086
+  creationTimestamp: "2026-11-16T09:10:00Z"
+involvedObject:
+  apiVersion: apps/v1
+  kind: Deployment
+  name: stream-router
+type: Normal
+reason: ScalingReplicaSet
+message: "Scaled up replica set stream-router-4s65dw5sws from 8 to 10"
+source:
+  component: deployment-controller
+count: 4
+firstTimestamp: "2026-11-16T09:10:00Z"
+lastTimestamp: "2026-11-16T14:45:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: batch-exporter-zbgqll8t2-sh45c.67211140d3ea3680
+  creationTimestamp: "2026-11-16T14:22:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: batch-exporter-zbgqll8t2-sh45c
+type: Warning
+reason: FailedScheduling
+message: "0/9 nodes are available: 3 node(s) had untolerated taint {dedicated: gpu}, 6 Insufficient memory. preemption: 0/9 nodes are available: 3 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod."
+source:
+  component: default-scheduler
+count: 17
+firstTimestamp: "2026-11-16T14:22:00Z"
+lastTimestamp: "2026-11-16T15:08:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: legacy-admin-7bgrqvhhmz-bw56w.33097f7fefdacddc
+  creationTimestamp: "2026-11-16T06:10:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: legacy-admin-7bgrqvhhmz-bw56w
+type: Warning
+reason: Failed
+message: "Failed to pull image \"example/legacy-admin:0.9.0\": rpc error: code = NotFound desc = failed to pull and unpack image \"example/legacy-admin:0.9.0\": not found"
+source:
+  component: kubelet
+  host: ip-10-40-1-12.internal
+count: 44
+firstTimestamp: "2026-11-16T06:10:00Z"
+lastTimestamp: "2026-11-16T15:06:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: legacy-admin-7bgrqvhhmz-bw56w.c8c2cb49a9f2215a
+  creationTimestamp: "2026-11-16T06:10:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: legacy-admin-7bgrqvhhmz-bw56w
+type: Normal
+reason: BackOff
+message: "Back-off pulling image \"example/legacy-admin:0.9.0\""
+source:
+  component: kubelet
+  host: ip-10-40-1-12.internal
+count: 210
+firstTimestamp: "2026-11-16T06:10:00Z"
+lastTimestamp: "2026-11-16T15:09:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: metrics-api-xc2c5vl95m-2w47z.263f58d22c90e17f
+  creationTimestamp: "2026-11-16T14:00:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Pod
+  name: metrics-api-xc2c5vl95m-2w47z
+type: Warning
+reason: Unhealthy
+message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+source:
+  component: kubelet
+  host: ip-10-40-3-34.internal
+count: 2
+firstTimestamp: "2026-11-16T14:00:00Z"
+lastTimestamp: "2026-11-16T14:01:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ip-10-40-2-56.internal.ec14f61f5b6f44f3
+  creationTimestamp: "2026-11-16T13:00:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Node
+  name: ip-10-40-2-56.internal
+type: Warning
+reason: SystemOOM
+message: "System OOM encountered, victim process: ml-worker, pid: 412233"
+source:
+  component: kubelet
+  host: ip-10-40-2-56.internal
+count: 1
+firstTimestamp: "2026-11-16T13:00:00Z"
+lastTimestamp: "2026-11-16T13:00:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ip-10-40-3-67.internal.a164e0bd7fc08d64
+  creationTimestamp: "2026-11-16T11:10:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Node
+  name: ip-10-40-3-67.internal
+type: Normal
+reason: NodeHasDiskPressure
+message: "Node ip-10-40-3-67.internal status is now: NodeHasDiskPressure"
+source:
+  component: kubelet
+  host: ip-10-40-3-67.internal
+count: 1
+firstTimestamp: "2026-11-16T11:10:00Z"
+lastTimestamp: "2026-11-16T11:10:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: ip-10-40-3-67.internal.c2c185cb0124461f
+  creationTimestamp: "2026-11-16T11:30:00Z"
+involvedObject:
+  apiVersion: v1
+  kind: Node
+  name: ip-10-40-3-67.internal
+type: Normal
+reason: NodeHasNoDiskPressure
+message: "Node ip-10-40-3-67.internal status is now: NodeHasNoDiskPressure"
+source:
+  component: kubelet
+  host: ip-10-40-3-67.internal
+count: 1
+firstTimestamp: "2026-11-16T11:30:00Z"
+lastTimestamp: "2026-11-16T11:30:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-12.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-12.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-23.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-23.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-34.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-34.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-45.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-45.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-56.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-56.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-67.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-67.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-1-78.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-1-78.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-2-89.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-2-89.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: ip-10-40-3-90.internal
+  creationTimestamp: "2026-09-01T06:00:00Z"
+  labels:
+    kubernetes.io/hostname: ip-10-40-3-90.internal
+    topology.kubernetes.io/zone: zone-a
+    node.example/pool: general
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec: {}
+status:
+  capacity:
+    cpu: "16"
+    memory: "64Gi"
+    pods: "110"
+  allocatable:
+    cpu: "15890m"
+    memory: "61430Mi"
+    pods: "110"
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+    reason: KubeletHasSufficientMemory
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: DiskPressure
+    status: "False"
+    reason: KubeletHasNoDiskPressure
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    lastHeartbeatTime: "2026-09-01T06:00:00Z"
+    lastTransitionTime: "2026-09-01T06:00:00Z"

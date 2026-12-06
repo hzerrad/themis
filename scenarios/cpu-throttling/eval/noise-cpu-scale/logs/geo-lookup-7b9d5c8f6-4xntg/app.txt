@@ -1,0 +1,427 @@
+{"ts": "2026-11-16T14:50:00.000Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T14:50:02.927Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:50:05.756Z", "level": "info", "msg": "latency window", "rps": 270, "p50_ms": 155, "p99_ms": 897, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:50:08.579Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 427.0, "cache": "miss"}
+{"ts": "2026-11-16T14:50:11.282Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:50:14.256Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 112.1, "cache": "miss"}
+{"ts": "2026-11-16T14:50:17.783Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:50:20.212Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 24.6, "cache": "miss"}
+{"ts": "2026-11-16T14:50:22.811Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T14:50:24.851Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:50:27.264Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 775.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:50:30.739Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 113.5, "cache": "miss"}
+{"ts": "2026-11-16T14:50:33.565Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:50:36.153Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:50:39.472Z", "level": "debug", "msg": "dns cache", "entries": 436, "ttl_s": 30}
+{"ts": "2026-11-16T14:50:41.680Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 171.6, "cache": "miss"}
+{"ts": "2026-11-16T14:50:44.620Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:50:46.909Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 57.6, "cache": "hit"}
+{"ts": "2026-11-16T14:50:49.741Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 16.1, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:50:52.505Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:50:55.968Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 500.8, "cache": "miss"}
+{"ts": "2026-11-16T14:50:58.238Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:51:00.356Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 770.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:51:02.699Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:51:05.119Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 162.7, "cache": "miss"}
+{"ts": "2026-11-16T14:51:08.281Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:51:11.279Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 49.8, "cache": "hit"}
+{"ts": "2026-11-16T14:51:14.145Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 714.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:51:17.694Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:51:21.143Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T14:51:23.450Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 171.0, "cache": "hit"}
+{"ts": "2026-11-16T14:51:25.677Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 406.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:51:28.106Z", "level": "info", "msg": "audit event flushed", "events": 79, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:51:31.273Z", "level": "info", "msg": "latency window", "rps": 272, "p50_ms": 157, "p99_ms": 1277, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:51:34.703Z", "level": "debug", "msg": "dns cache", "entries": 778, "ttl_s": 30}
+{"ts": "2026-11-16T14:51:36.697Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T14:51:40.286Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:51:43.747Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 712.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:51:46.355Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 310.3, "cache": "miss"}
+{"ts": "2026-11-16T14:51:49.197Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 104.6, "cache": "miss"}
+{"ts": "2026-11-16T14:51:52.007Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:51:55.252Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:51:58.082Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 77.1, "cache": "miss"}
+{"ts": "2026-11-16T14:52:00.451Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 36.1, "cache": "miss"}
+{"ts": "2026-11-16T14:52:03.686Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 133.6, "cache": "miss"}
+{"ts": "2026-11-16T14:52:05.790Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 145.3, "cache": "hit"}
+{"ts": "2026-11-16T14:52:09.281Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:52:11.868Z", "level": "info", "msg": "audit event flushed", "events": 54, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:52:15.310Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:52:17.612Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:52:19.957Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:52:22.186Z", "level": "debug", "msg": "dns cache", "entries": 262, "ttl_s": 30}
+{"ts": "2026-11-16T14:52:25.449Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 145.3, "cache": "hit"}
+{"ts": "2026-11-16T14:52:27.998Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:52:30.180Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 70.0, "cache": "miss"}
+{"ts": "2026-11-16T14:52:33.534Z", "level": "debug", "msg": "dns cache", "entries": 630, "ttl_s": 30}
+{"ts": "2026-11-16T14:52:35.744Z", "level": "info", "msg": "audit event flushed", "events": 392, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:52:39.310Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 527.6, "cache": "hit"}
+{"ts": "2026-11-16T14:52:41.463Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 785.9, "cache": "hit"}
+{"ts": "2026-11-16T14:52:44.214Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:52:47.625Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 34.8, "cache": "miss"}
+{"ts": "2026-11-16T14:52:50.956Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 168.8, "cache": "hit"}
+{"ts": "2026-11-16T14:52:53.905Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 150.6, "cache": "hit"}
+{"ts": "2026-11-16T14:52:56.042Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 93.6, "cache": "miss"}
+{"ts": "2026-11-16T14:52:58.888Z", "level": "debug", "msg": "dns cache", "entries": 436, "ttl_s": 30}
+{"ts": "2026-11-16T14:53:02.163Z", "level": "debug", "msg": "dns cache", "entries": 507, "ttl_s": 30}
+{"ts": "2026-11-16T14:53:05.644Z", "level": "info", "msg": "audit event flushed", "events": 99, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:53:08.381Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 432.6, "cache": "miss"}
+{"ts": "2026-11-16T14:53:11.251Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 234.3, "cache": "miss"}
+{"ts": "2026-11-16T14:53:13.948Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 173.2, "cache": "miss"}
+{"ts": "2026-11-16T14:53:16.805Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 71.1, "cache": "miss"}
+{"ts": "2026-11-16T14:53:20.036Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 166.9, "cache": "miss"}
+{"ts": "2026-11-16T14:53:22.469Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:53:25.447Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 245.4, "cache": "miss"}
+{"ts": "2026-11-16T14:53:28.086Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 42.6, "cache": "miss"}
+{"ts": "2026-11-16T14:53:30.549Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 897.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:53:33.864Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 750.5, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:53:36.753Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T14:53:40.128Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:53:43.706Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 88.8, "cache": "miss"}
+{"ts": "2026-11-16T14:53:47.266Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 610.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:53:49.620Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 55.5, "cache": "miss"}
+{"ts": "2026-11-16T14:53:52.058Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 58.6, "cache": "miss"}
+{"ts": "2026-11-16T14:53:54.645Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 290.0, "cache": "miss"}
+{"ts": "2026-11-16T14:53:57.910Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 624.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:54:00.914Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 514.2, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:54:02.915Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 68.5, "cache": "hit"}
+{"ts": "2026-11-16T14:54:05.381Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 94.4, "cache": "miss"}
+{"ts": "2026-11-16T14:54:07.766Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:54:09.959Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:54:13.305Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 102.7, "cache": "hit"}
+{"ts": "2026-11-16T14:54:16.681Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:54:19.602Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 255.3, "cache": "miss"}
+{"ts": "2026-11-16T14:54:22.590Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:54:25.432Z", "level": "debug", "msg": "dns cache", "entries": 535, "ttl_s": 30}
+{"ts": "2026-11-16T14:54:27.672Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 581.8, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:54:30.065Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 377.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:54:32.925Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:54:35.128Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 99.3, "cache": "miss"}
+{"ts": "2026-11-16T14:54:38.008Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 100.4, "cache": "hit"}
+{"ts": "2026-11-16T14:54:41.355Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 103.4, "cache": "miss"}
+{"ts": "2026-11-16T14:54:44.167Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 221.9, "cache": "miss"}
+{"ts": "2026-11-16T14:54:47.107Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 158.7, "cache": "hit"}
+{"ts": "2026-11-16T14:54:50.140Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 341.9, "cache": "miss"}
+{"ts": "2026-11-16T14:54:53.019Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 61.2, "cache": "miss"}
+{"ts": "2026-11-16T14:54:55.987Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:54:58.705Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 141.5, "cache": "miss"}
+{"ts": "2026-11-16T14:55:02.193Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 85.2, "cache": "miss"}
+{"ts": "2026-11-16T14:55:04.502Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 874.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:55:07.175Z", "level": "info", "msg": "audit event flushed", "events": 396, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:55:10.299Z", "level": "info", "msg": "tile cache", "entries": 405558, "evictions_per_s": 39}
+{"ts": "2026-11-16T14:55:13.865Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 265.4, "cache": "miss"}
+{"ts": "2026-11-16T14:55:16.517Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 260.6, "cache": "miss"}
+{"ts": "2026-11-16T14:55:19.044Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:55:21.736Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 268.9, "cache": "hit"}
+{"ts": "2026-11-16T14:55:24.322Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 31.6, "cache": "miss"}
+{"ts": "2026-11-16T14:55:27.702Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 261.3, "cache": "hit"}
+{"ts": "2026-11-16T14:55:30.987Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:55:33.141Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 43.3, "cache": "miss"}
+{"ts": "2026-11-16T14:55:35.409Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 355.8, "cache": "hit"}
+{"ts": "2026-11-16T14:55:38.777Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 66.9, "cache": "hit"}
+{"ts": "2026-11-16T14:55:41.359Z", "level": "info", "msg": "latency window", "rps": 301, "p50_ms": 145, "p99_ms": 1336, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:55:43.882Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 283.8, "cache": "miss"}
+{"ts": "2026-11-16T14:55:46.501Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 166.1, "cache": "miss"}
+{"ts": "2026-11-16T14:55:49.323Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:55:52.695Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 383.5, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:55:54.687Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 95.8, "cache": "miss"}
+{"ts": "2026-11-16T14:55:57.717Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:56:00.145Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T14:56:02.949Z", "level": "info", "msg": "latency window", "rps": 303, "p50_ms": 112, "p99_ms": 1375, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:56:05.188Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T14:56:08.054Z", "level": "debug", "msg": "dns cache", "entries": 376, "ttl_s": 30}
+{"ts": "2026-11-16T14:56:11.637Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:56:13.794Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 167.0, "cache": "miss"}
+{"ts": "2026-11-16T14:56:17.322Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 288.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:56:19.356Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 140.3, "cache": "hit"}
+{"ts": "2026-11-16T14:56:22.359Z", "level": "info", "msg": "latency window", "rps": 306, "p50_ms": 141, "p99_ms": 936, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:56:25.441Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:56:28.125Z", "level": "debug", "msg": "dns cache", "entries": 329, "ttl_s": 30}
+{"ts": "2026-11-16T14:56:30.653Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 682.2, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:56:33.682Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 109.0, "cache": "miss"}
+{"ts": "2026-11-16T14:56:36.440Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 129.3, "cache": "miss"}
+{"ts": "2026-11-16T14:56:39.877Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:56:43.343Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:56:45.864Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:56:48.265Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 51.1, "cache": "miss"}
+{"ts": "2026-11-16T14:56:51.160Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 190.5, "cache": "miss"}
+{"ts": "2026-11-16T14:56:54.525Z", "level": "info", "msg": "latency window", "rps": 295, "p50_ms": 146, "p99_ms": 842, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:56:56.886Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 76.6, "cache": "hit"}
+{"ts": "2026-11-16T14:57:00.008Z", "level": "info", "msg": "tile cache", "entries": 405225, "evictions_per_s": 52}
+{"ts": "2026-11-16T14:57:02.713Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 15.0, "cache": "miss"}
+{"ts": "2026-11-16T14:57:05.566Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 183.3, "cache": "miss"}
+{"ts": "2026-11-16T14:57:07.831Z", "level": "info", "msg": "latency window", "rps": 261, "p50_ms": 145, "p99_ms": 1042, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:57:10.988Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 290.7, "cache": "miss"}
+{"ts": "2026-11-16T14:57:13.937Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 53.5, "cache": "miss"}
+{"ts": "2026-11-16T14:57:17.297Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 786.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:57:19.695Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:57:23.201Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 468.9, "cache": "miss"}
+{"ts": "2026-11-16T14:57:26.121Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 142.2, "cache": "hit"}
+{"ts": "2026-11-16T14:57:29.378Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 481.4, "cache": "hit"}
+{"ts": "2026-11-16T14:57:32.681Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 116.6, "cache": "hit"}
+{"ts": "2026-11-16T14:57:34.753Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:57:37.027Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 94.0, "cache": "miss"}
+{"ts": "2026-11-16T14:57:40.017Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 113.2, "cache": "hit"}
+{"ts": "2026-11-16T14:57:42.307Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T14:57:45.439Z", "level": "info", "msg": "audit event flushed", "events": 338, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:57:47.890Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 111.9, "cache": "miss"}
+{"ts": "2026-11-16T14:57:50.975Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T14:57:53.754Z", "level": "info", "msg": "audit event flushed", "events": 380, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:57:57.114Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 122.5, "cache": "miss"}
+{"ts": "2026-11-16T14:58:00.204Z", "level": "info", "msg": "tile cache", "entries": 416735, "evictions_per_s": 43}
+{"ts": "2026-11-16T14:58:02.904Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:58:05.242Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 120.3, "cache": "miss"}
+{"ts": "2026-11-16T14:58:07.650Z", "level": "info", "msg": "audit event flushed", "events": 91, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T14:58:09.755Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:58:12.806Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:58:14.895Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 97.8, "cache": "miss"}
+{"ts": "2026-11-16T14:58:18.117Z", "level": "info", "msg": "latency window", "rps": 308, "p50_ms": 118, "p99_ms": 1310, "p99_target_ms": 150}
+{"ts": "2026-11-16T14:58:21.208Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 154.3, "cache": "miss"}
+{"ts": "2026-11-16T14:58:23.990Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 66.1, "cache": "miss"}
+{"ts": "2026-11-16T14:58:26.231Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 104.7, "cache": "miss"}
+{"ts": "2026-11-16T14:58:28.252Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 691.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:58:30.788Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:58:34.134Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 390.3, "cache": "miss"}
+{"ts": "2026-11-16T14:58:36.881Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T14:58:39.077Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 151.7, "cache": "hit"}
+{"ts": "2026-11-16T14:58:41.494Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 169.0, "cache": "miss"}
+{"ts": "2026-11-16T14:58:44.623Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 565.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:58:48.151Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:58:51.140Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 66.1, "cache": "miss"}
+{"ts": "2026-11-16T14:58:53.486Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 92.7, "cache": "hit"}
+{"ts": "2026-11-16T14:58:55.659Z", "level": "debug", "msg": "dns cache", "entries": 373, "ttl_s": 30}
+{"ts": "2026-11-16T14:58:59.164Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 27.9, "cache": "miss"}
+{"ts": "2026-11-16T14:59:02.722Z", "level": "info", "msg": "tile cache", "entries": 402316, "evictions_per_s": 31}
+{"ts": "2026-11-16T14:59:05.710Z", "level": "debug", "msg": "dns cache", "entries": 450, "ttl_s": 30}
+{"ts": "2026-11-16T14:59:08.965Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T14:59:12.047Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 234.6, "cache": "miss"}
+{"ts": "2026-11-16T14:59:14.688Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 123.2, "cache": "miss"}
+{"ts": "2026-11-16T14:59:17.545Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:59:20.458Z", "level": "debug", "msg": "dns cache", "entries": 426, "ttl_s": 30}
+{"ts": "2026-11-16T14:59:23.873Z", "level": "debug", "msg": "dns cache", "entries": 660, "ttl_s": 30}
+{"ts": "2026-11-16T14:59:26.123Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 204.5, "cache": "miss"}
+{"ts": "2026-11-16T14:59:28.141Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 527.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T14:59:30.638Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 203.5, "cache": "hit"}
+{"ts": "2026-11-16T14:59:33.985Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 315.5, "cache": "miss"}
+{"ts": "2026-11-16T14:59:36.627Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 129.1, "cache": "hit"}
+{"ts": "2026-11-16T14:59:38.683Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 243.3, "cache": "miss"}
+{"ts": "2026-11-16T14:59:41.965Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 78.6, "cache": "hit"}
+{"ts": "2026-11-16T14:59:44.382Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T14:59:47.279Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 154.0, "cache": "hit"}
+{"ts": "2026-11-16T14:59:50.830Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 2, "err": "connection reset by peer"}
+{"ts": "2026-11-16T14:59:53.993Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T14:59:57.579Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 97.4, "cache": "miss"}
+{"ts": "2026-11-16T15:00:01.168Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 94.5, "cache": "miss"}
+{"ts": "2026-11-16T15:00:04.704Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:00:07.690Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 54.8, "cache": "hit"}
+{"ts": "2026-11-16T15:00:10.179Z", "level": "info", "msg": "latency window", "rps": 298, "p50_ms": 155, "p99_ms": 1052, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:00:12.415Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:00:14.593Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:00:17.261Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 354.8, "cache": "miss"}
+{"ts": "2026-11-16T15:00:19.893Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T15:00:22.602Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 93.7, "cache": "hit"}
+{"ts": "2026-11-16T15:00:25.334Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:00:28.377Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 255.9, "cache": "miss"}
+{"ts": "2026-11-16T15:00:31.488Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 111.0, "cache": "miss"}
+{"ts": "2026-11-16T15:00:34.491Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:00:37.173Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 128.1, "cache": "miss"}
+{"ts": "2026-11-16T15:00:40.161Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 160.9, "cache": "miss"}
+{"ts": "2026-11-16T15:00:42.467Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 76.0, "cache": "hit"}
+{"ts": "2026-11-16T15:00:46.000Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:00:49.507Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 64.8, "cache": "hit"}
+{"ts": "2026-11-16T15:00:51.513Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 733.3, "cache": "miss"}
+{"ts": "2026-11-16T15:00:54.643Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 187.4, "cache": "miss"}
+{"ts": "2026-11-16T15:00:57.148Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 219.5, "cache": "hit"}
+{"ts": "2026-11-16T15:00:59.178Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 49.5, "cache": "hit"}
+{"ts": "2026-11-16T15:01:02.568Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:01:05.546Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 642.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:01:08.813Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 70.8, "cache": "miss"}
+{"ts": "2026-11-16T15:01:12.375Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 223.0, "cache": "miss"}
+{"ts": "2026-11-16T15:01:15.715Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:01:18.775Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 33.6, "cache": "hit"}
+{"ts": "2026-11-16T15:01:21.011Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T15:01:24.484Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 109.5, "cache": "hit"}
+{"ts": "2026-11-16T15:01:26.966Z", "level": "debug", "msg": "dns cache", "entries": 709, "ttl_s": 30}
+{"ts": "2026-11-16T15:01:28.964Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 611.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:01:31.172Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 192.0, "cache": "hit"}
+{"ts": "2026-11-16T15:01:34.729Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 90.9, "cache": "miss"}
+{"ts": "2026-11-16T15:01:37.741Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 548.1, "cache": "hit"}
+{"ts": "2026-11-16T15:01:39.808Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 611.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:01:42.804Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:01:45.468Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:01:48.078Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 182.7, "cache": "miss"}
+{"ts": "2026-11-16T15:01:50.736Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 44.9, "cache": "miss"}
+{"ts": "2026-11-16T15:01:54.076Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 116.2, "cache": "miss"}
+{"ts": "2026-11-16T15:01:56.946Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:02:00.393Z", "level": "info", "msg": "tile cache", "entries": 413136, "evictions_per_s": 45}
+{"ts": "2026-11-16T15:02:03.524Z", "level": "info", "msg": "tile cache", "entries": 412198, "evictions_per_s": 59}
+{"ts": "2026-11-16T15:02:06.927Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 201.0, "cache": "hit"}
+{"ts": "2026-11-16T15:02:09.630Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 169.7, "cache": "miss"}
+{"ts": "2026-11-16T15:02:12.035Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 289.8, "cache": "miss"}
+{"ts": "2026-11-16T15:02:14.825Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 60.5, "cache": "miss"}
+{"ts": "2026-11-16T15:02:17.105Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T15:02:20.268Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 140.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:02:23.039Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 147.0, "cache": "miss"}
+{"ts": "2026-11-16T15:02:25.191Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:02:28.250Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:02:30.435Z", "level": "info", "msg": "latency window", "rps": 260, "p50_ms": 129, "p99_ms": 1294, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:02:32.822Z", "level": "info", "msg": "latency window", "rps": 282, "p50_ms": 92, "p99_ms": 1384, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:02:35.853Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 238.7, "cache": "miss"}
+{"ts": "2026-11-16T15:02:39.087Z", "level": "info", "msg": "tile cache", "entries": 407614, "evictions_per_s": 48}
+{"ts": "2026-11-16T15:02:41.234Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 132.8, "cache": "miss"}
+{"ts": "2026-11-16T15:02:44.423Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 61.8, "cache": "hit"}
+{"ts": "2026-11-16T15:02:47.960Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 129.2, "cache": "miss"}
+{"ts": "2026-11-16T15:02:50.660Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:02:53.789Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 137.8, "cache": "miss"}
+{"ts": "2026-11-16T15:02:56.380Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 95.6, "cache": "hit"}
+{"ts": "2026-11-16T15:02:58.884Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 268.5, "cache": "hit"}
+{"ts": "2026-11-16T15:03:01.271Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 130.7, "cache": "hit"}
+{"ts": "2026-11-16T15:03:03.443Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:03:05.796Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 635.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:09.063Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 155.2, "cache": "miss"}
+{"ts": "2026-11-16T15:03:11.217Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 95.1, "cache": "miss"}
+{"ts": "2026-11-16T15:03:13.541Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 762.3, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:16.088Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 96.2, "cache": "miss"}
+{"ts": "2026-11-16T15:03:19.431Z", "level": "info", "msg": "audit event flushed", "events": 312, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T15:03:21.920Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 305.8, "cache": "miss"}
+{"ts": "2026-11-16T15:03:24.714Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:03:28.020Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 250.5, "cache": "hit"}
+{"ts": "2026-11-16T15:03:30.024Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 441.3, "cache": "miss"}
+{"ts": "2026-11-16T15:03:32.285Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 635.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:35.007Z", "level": "debug", "msg": "dns cache", "entries": 799, "ttl_s": 30}
+{"ts": "2026-11-16T15:03:38.299Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:03:40.586Z", "level": "debug", "msg": "dns cache", "entries": 381, "ttl_s": 30}
+{"ts": "2026-11-16T15:03:42.921Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:03:45.894Z", "level": "info", "msg": "audit event flushed", "events": 272, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T15:03:47.974Z", "level": "info", "msg": "latency window", "rps": 268, "p50_ms": 118, "p99_ms": 1121, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:03:50.022Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 572.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:53.377Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 253.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:03:56.844Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 244.7, "cache": "miss"}
+{"ts": "2026-11-16T15:03:59.471Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 560.5, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:04:02.019Z", "level": "debug", "msg": "dns cache", "entries": 370, "ttl_s": 30}
+{"ts": "2026-11-16T15:04:05.429Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 164.6, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:04:07.632Z", "level": "debug", "msg": "dns cache", "entries": 250, "ttl_s": 30}
+{"ts": "2026-11-16T15:04:10.098Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 248.4, "cache": "hit"}
+{"ts": "2026-11-16T15:04:12.305Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T15:04:14.460Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:04:17.522Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 91.0, "cache": "hit"}
+{"ts": "2026-11-16T15:04:20.985Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 69.0, "cache": "miss"}
+{"ts": "2026-11-16T15:04:23.246Z", "level": "debug", "msg": "dns cache", "entries": 649, "ttl_s": 30}
+{"ts": "2026-11-16T15:04:26.652Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 40.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:04:28.764Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 848.0, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:04:30.898Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 169.5, "cache": "miss"}
+{"ts": "2026-11-16T15:04:32.984Z", "level": "info", "msg": "tile cache", "entries": 419368, "evictions_per_s": 60}
+{"ts": "2026-11-16T15:04:35.948Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:04:38.302Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 56.3, "cache": "hit"}
+{"ts": "2026-11-16T15:04:41.558Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:04:44.887Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 161.3, "cache": "hit"}
+{"ts": "2026-11-16T15:04:47.879Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:04:50.434Z", "level": "debug", "msg": "dns cache", "entries": 803, "ttl_s": 30}
+{"ts": "2026-11-16T15:04:53.840Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 119.8, "cache": "hit"}
+{"ts": "2026-11-16T15:04:56.537Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:04:59.663Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:05:02.960Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 54.8, "cache": "miss"}
+{"ts": "2026-11-16T15:05:05.735Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 193.0, "cache": "hit"}
+{"ts": "2026-11-16T15:05:07.794Z", "level": "info", "msg": "latency window", "rps": 280, "p50_ms": 126, "p99_ms": 1258, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:05:10.538Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 77.2, "cache": "miss"}
+{"ts": "2026-11-16T15:05:13.356Z", "level": "debug", "msg": "dns cache", "entries": 349, "ttl_s": 30}
+{"ts": "2026-11-16T15:05:16.558Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:05:19.823Z", "level": "info", "msg": "tile cache", "entries": 404906, "evictions_per_s": 59}
+{"ts": "2026-11-16T15:05:23.187Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 344.8, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:05:26.641Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:05:29.837Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:05:32.904Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:05:35.988Z", "level": "info", "msg": "tile cache", "entries": 413159, "evictions_per_s": 55}
+{"ts": "2026-11-16T15:05:39.088Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 179.2, "cache": "hit"}
+{"ts": "2026-11-16T15:05:41.368Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:05:43.691Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:05:46.670Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 114.3, "cache": "hit"}
+{"ts": "2026-11-16T15:05:49.918Z", "level": "info", "msg": "tile cache", "entries": 418495, "evictions_per_s": 55}
+{"ts": "2026-11-16T15:05:53.364Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 401.3, "cache": "miss"}
+{"ts": "2026-11-16T15:05:55.550Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 407.6, "cache": "miss"}
+{"ts": "2026-11-16T15:05:58.302Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 130.3, "cache": "hit"}
+{"ts": "2026-11-16T15:06:01.273Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:06:04.428Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:06:07.938Z", "level": "info", "msg": "audit event flushed", "events": 200, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T15:06:10.645Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 23.7, "cache": "miss"}
+{"ts": "2026-11-16T15:06:13.002Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 101.5, "cache": "hit"}
+{"ts": "2026-11-16T15:06:15.842Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 60.2, "cache": "hit"}
+{"ts": "2026-11-16T15:06:18.061Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 214.1, "cache": "hit"}
+{"ts": "2026-11-16T15:06:21.641Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:06:24.363Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 53.2, "cache": "hit"}
+{"ts": "2026-11-16T15:06:26.960Z", "level": "info", "msg": "audit event flushed", "events": 164, "sink": "audit.platform.svc:9000"}
+{"ts": "2026-11-16T15:06:29.256Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 53.0, "cache": "hit"}
+{"ts": "2026-11-16T15:06:32.055Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:06:35.011Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:06:38.055Z", "level": "debug", "msg": "dns cache", "entries": 861, "ttl_s": 30}
+{"ts": "2026-11-16T15:06:40.251Z", "level": "info", "msg": "latency window", "rps": 262, "p50_ms": 105, "p99_ms": 1074, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:06:42.522Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 270.6, "cache": "miss"}
+{"ts": "2026-11-16T15:06:44.724Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:06:47.884Z", "level": "info", "msg": "tile cache", "entries": 415453, "evictions_per_s": 37}
+{"ts": "2026-11-16T15:06:50.905Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T15:06:54.069Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:06:57.475Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 23.8, "cache": "hit"}
+{"ts": "2026-11-16T15:07:00.284Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 0}
+{"ts": "2026-11-16T15:07:03.734Z", "level": "info", "msg": "tile cache", "entries": 410359, "evictions_per_s": 37}
+{"ts": "2026-11-16T15:07:06.105Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 201.3, "cache": "hit"}
+{"ts": "2026-11-16T15:07:09.059Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 25.8, "cache": "miss"}
+{"ts": "2026-11-16T15:07:12.042Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:07:14.466Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 62.7, "cache": "miss"}
+{"ts": "2026-11-16T15:07:17.219Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:07:20.516Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:07:23.168Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 556.4, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:07:25.169Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 74.5, "cache": "miss"}
+{"ts": "2026-11-16T15:07:28.664Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:07:32.057Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 3, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:07:35.392Z", "level": "debug", "msg": "dns cache", "entries": 645, "ttl_s": 30}
+{"ts": "2026-11-16T15:07:38.272Z", "level": "info", "msg": "latency window", "rps": 284, "p50_ms": 122, "p99_ms": 1006, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:07:40.711Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:07:42.904Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:07:46.215Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:07:49.708Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:07:52.851Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 737.2, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:07:55.673Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 101.2, "cache": "hit"}
+{"ts": "2026-11-16T15:07:58.604Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 412.4, "cache": "miss"}
+{"ts": "2026-11-16T15:08:01.899Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 203.0, "cache": "miss"}
+{"ts": "2026-11-16T15:08:04.917Z", "level": "info", "msg": "tile cache", "entries": 406376, "evictions_per_s": 54}
+{"ts": "2026-11-16T15:08:07.101Z", "level": "warn", "msg": "tls certificate expires soon", "cert": "/etc/tls/client.pem", "days_left": 19}
+{"ts": "2026-11-16T15:08:10.240Z", "level": "error", "msg": "recovered panic in handler", "route": "/v1/debug/vars", "panic": "runtime error: index out of range [3] with length 3", "stack": "goroutine 8812 [running]:\nmain.(*debugHandler).ServeHTTP(...)\n\t/src/cmd/server/debug.go:77 +0x1d4\nnet/http.serverHandler.ServeHTTP(...)"}
+{"ts": "2026-11-16T15:08:13.544Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:08:16.047Z", "level": "info", "msg": "tile cache", "entries": 409600, "evictions_per_s": 22}
+{"ts": "2026-11-16T15:08:18.613Z", "level": "info", "msg": "tile cache", "entries": 400749, "evictions_per_s": 26}
+{"ts": "2026-11-16T15:08:22.100Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 110.9, "cache": "miss"}
+{"ts": "2026-11-16T15:08:25.182Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:08:27.840Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:08:30.743Z", "level": "info", "msg": "tile cache", "entries": 409945, "evictions_per_s": 43}
+{"ts": "2026-11-16T15:08:33.079Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 481.7, "cache": "miss"}
+{"ts": "2026-11-16T15:08:35.985Z", "level": "info", "msg": "tile cache", "entries": 415553, "evictions_per_s": 42}
+{"ts": "2026-11-16T15:08:38.381Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 123.8, "cache": "hit"}
+{"ts": "2026-11-16T15:08:40.376Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:08:42.561Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 108.3, "cache": "miss"}
+{"ts": "2026-11-16T15:08:45.240Z", "level": "debug", "msg": "dns cache", "entries": 489, "ttl_s": 30}
+{"ts": "2026-11-16T15:08:48.723Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 307.8, "cache": "miss"}
+{"ts": "2026-11-16T15:08:51.353Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:08:53.492Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 2}
+{"ts": "2026-11-16T15:08:56.807Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:08:59.405Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 630.1, "cache": "hit"}
+{"ts": "2026-11-16T15:09:01.401Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 53.3, "cache": "hit"}
+{"ts": "2026-11-16T15:09:04.655Z", "level": "warn", "msg": "upstream retry", "upstream": "auth.platform.svc:8443", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:09:07.818Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:09:10.479Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 159.2, "cache": "miss"}
+{"ts": "2026-11-16T15:09:13.596Z", "level": "warn", "msg": "config key is deprecated", "key": "upstream.retries", "use": "upstream.retry_policy"}
+{"ts": "2026-11-16T15:09:16.300Z", "level": "info", "msg": "feature flags refreshed", "flags": 112, "changed": 1}
+{"ts": "2026-11-16T15:09:18.589Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 310.3, "cache": "miss"}
+{"ts": "2026-11-16T15:09:20.998Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 119.6, "cache": "miss"}
+{"ts": "2026-11-16T15:09:24.530Z", "level": "warn", "msg": "request exceeded deadline", "deadline_ms": 1000, "kind": "reverse"}
+{"ts": "2026-11-16T15:09:27.091Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 326.7, "cache": "hit"}
+{"ts": "2026-11-16T15:09:30.109Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 105.5, "cache": "miss"}
+{"ts": "2026-11-16T15:09:33.440Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 210.4, "cache": "hit"}
+{"ts": "2026-11-16T15:09:35.510Z", "level": "info", "msg": "lookup", "kind": "reverse", "status": 200, "dur_ms": 258.2, "cache": "miss"}
+{"ts": "2026-11-16T15:09:37.532Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 194.4, "cache": "miss"}
+{"ts": "2026-11-16T15:09:40.135Z", "level": "info", "msg": "lookup", "kind": "forward", "status": 200, "dur_ms": 129.2, "cache": "miss"}
+{"ts": "2026-11-16T15:09:43.697Z", "level": "info", "msg": "lookup", "kind": "ip", "status": 200, "dur_ms": 63.1, "cache": "miss"}
+{"ts": "2026-11-16T15:09:47.204Z", "level": "info", "msg": "latency window", "rps": 267, "p50_ms": 148, "p99_ms": 1051, "p99_target_ms": 150}
+{"ts": "2026-11-16T15:09:49.619Z", "level": "warn", "msg": "upstream retry", "upstream": "audit.platform.svc:9000", "attempt": 1, "err": "connection reset by peer"}
+{"ts": "2026-11-16T15:09:52.921Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "dur_ms": 610.7, "ua": "kube-probe/1.31"}
+{"ts": "2026-11-16T15:09:55.916Z", "level": "debug", "msg": "dns cache", "entries": 295, "ttl_s": 30}
+{"ts": "2026-11-16T15:09:59.467Z", "level": "debug", "msg": "dns cache", "entries": 384, "ttl_s": 30}

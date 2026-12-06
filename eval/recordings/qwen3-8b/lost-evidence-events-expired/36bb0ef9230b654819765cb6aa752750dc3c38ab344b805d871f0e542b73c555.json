@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Roll back to revision 5 to resolve the new version's application bug\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new revision (6) introduced a runtime panic in the imaging library\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"oom_killed_new_revision\"],\n    \"contradicting\": [\"earlier_revision_healthy\"],\n    \"missing\": [\"config_changed_before_failure\", \"memory_data_available\", \"evicted_for_node_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"The new version's code has an array index out of range error\",\n    \"supporting\": [\"container_logs_tail\", \"oom_killed_new_revision\"],\n    \"contradicting\": [],\n    \"missing\": [\"referenced_config\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"media\",\n    \"name\": \"thumbnailer\",\n    \"uid\": \"uid-deployment-thumbnailer\"\n  },\n  \"params\": {\n    \"revision\": 5\n  },\n  \"expected_effect\": \"Revert to the stable revision 5 which ran without crashes for 329h49m30s\",\n  \"rationale\": \"The logs show a runtime panic in the new version's imaging code (index out of range), and the failures began after the rollout to revision 6. Revision 5 had 0 OOM kills and stable operation, indicating the bug was introduced in the new code. Rolling back to revision 5 would restore the working state.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 15242,
+        "output_tokens": 810
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

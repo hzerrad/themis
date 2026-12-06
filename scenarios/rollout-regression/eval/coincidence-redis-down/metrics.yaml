@@ -1,0 +1,224 @@
+source: "prometheus"
+pods:
+  cart-api-lgmg4896jf-7qhks:
+    app:
+      memory: "206Mi"
+      peakMemory: "296Mi"
+      cpu: "77m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "47Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-lgmg4896jf-rplqp:
+    app:
+      memory: "223Mi"
+      peakMemory: "259Mi"
+      cpu: "151m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "49Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-lgmg4896jf-tzz2z:
+    app:
+      memory: "204Mi"
+      peakMemory: "289Mi"
+      cpu: "139m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "49Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-lgmg4896jf-bckn2:
+    app:
+      memory: "234Mi"
+      peakMemory: "261Mi"
+      cpu: "143m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "44Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-brsqxthvfw-79qkg:
+    app:
+      memory: "224Mi"
+      peakMemory: "251Mi"
+      cpu: "139m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "46Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-brsqxthvfw-mhgld:
+    app:
+      memory: "193Mi"
+      peakMemory: "289Mi"
+      cpu: "45m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "50Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+  cart-api-brsqxthvfw-s9mvd:
+    app:
+      memory: "192Mi"
+      peakMemory: "293Mi"
+      cpu: "76m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "42Mi"
+      peakMemory: "71Mi"
+      cpu: "12m"
+      throttled: 0.0
+revisions:
+  cart-api-brsqxthvfw:
+    seenFrom: "2026-11-04T10:32:00Z"
+    seenUntil: "2026-11-18T10:32:00Z"
+    use:
+      - at: "2026-11-04T12:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-05T00:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-05T12:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+      - at: "2026-11-06T00:00:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.27
+      - at: "2026-11-06T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-07T00:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-07T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-08T00:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+      - at: "2026-11-08T12:00:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.27
+      - at: "2026-11-09T00:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-09T12:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-10T00:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-10T12:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+      - at: "2026-11-11T00:00:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.27
+      - at: "2026-11-11T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-12T00:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-12T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-13T00:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+      - at: "2026-11-13T12:00:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.27
+      - at: "2026-11-14T00:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-14T12:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-15T00:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-15T12:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+      - at: "2026-11-16T00:00:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.27
+      - at: "2026-11-16T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-17T00:00:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.27
+      - at: "2026-11-17T12:00:00Z"
+        memory:
+          app: 0.46
+          mesh-proxy: 0.27
+      - at: "2026-11-18T00:00:00Z"
+        memory:
+          app: 0.47
+          mesh-proxy: 0.27
+  cart-api-lgmg4896jf:
+    seenFrom: "2026-11-18T10:08:20Z"
+    seenUntil: "2026-11-18T10:32:00Z"
+    use:
+      - at: "2026-11-18T10:10:00Z"
+        memory:
+          app: 0.43
+          mesh-proxy: 0.26
+      - at: "2026-11-18T10:14:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.26
+      - at: "2026-11-18T10:18:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.26
+      - at: "2026-11-18T10:22:00Z"
+        memory:
+          app: 0.43
+          mesh-proxy: 0.26
+      - at: "2026-11-18T10:26:00Z"
+        memory:
+          app: 0.44
+          mesh-proxy: 0.26
+      - at: "2026-11-18T10:30:00Z"
+        memory:
+          app: 0.45
+          mesh-proxy: 0.26

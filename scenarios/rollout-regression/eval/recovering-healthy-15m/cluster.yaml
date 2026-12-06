@@ -1,0 +1,2113 @@
+# shop namespace. order-intake accepts orders from the storefront. Synthetic data.
+# The target: order-intake.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "order-intake"
+  creationTimestamp: "2026-11-17T11:00:00Z"
+  generation: 9
+  labels:
+    app: "order-intake"
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "order-intake"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "order-intake"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/order-intake:4.2.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "HTTP_PORT"
+              value: "8080"
+            - name: "LOG_FORMAT"
+              value: "json"
+          envFrom:
+            - configMapRef:
+                name: "order-intake-config"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-17T11:00:40Z"
+      lastTransitionTime: "2026-11-17T11:00:40Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"order-intake-gzwfzqbdcf\" has successfully progressed."
+      lastUpdateTime: "2026-12-01T16:24:06Z"
+      lastTransitionTime: "2026-12-01T16:24:06Z"
+  observedGeneration: 9
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "order-intake-hwgx8lpvn2"
+  creationTimestamp: "2026-11-17T11:00:00Z"
+  labels:
+    app: "order-intake"
+    pod-template-hash: "hwgx8lpvn2"
+  annotations:
+    deployment.kubernetes.io/revision: "8"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "order-intake"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "order-intake"
+      pod-template-hash: "hwgx8lpvn2"
+  template:
+    metadata:
+      labels:
+        app: "order-intake"
+        pod-template-hash: "hwgx8lpvn2"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/order-intake:4.1.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "HTTP_PORT"
+              value: "8080"
+            - name: "LOG_FORMAT"
+              value: "json"
+          envFrom:
+            - configMapRef:
+                name: "order-intake-config"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "order-intake-gzwfzqbdcf"
+  creationTimestamp: "2026-12-01T15:58:00Z"
+  labels:
+    app: "order-intake"
+    pod-template-hash: "gzwfzqbdcf"
+  annotations:
+    deployment.kubernetes.io/revision: "9"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "order-intake"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "order-intake"
+      pod-template-hash: "gzwfzqbdcf"
+  template:
+    metadata:
+      labels:
+        app: "order-intake"
+        pod-template-hash: "gzwfzqbdcf"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/order-intake:4.2.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "HTTP_PORT"
+              value: "8080"
+            - name: "LOG_FORMAT"
+              value: "json"
+          envFrom:
+            - configMapRef:
+                name: "order-intake-config"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "order-intake-config"
+  creationTimestamp: "2026-03-09T10:00:00Z"
+  managedFields:
+    - manager: "kubectl-client-side-apply"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-03-09T10:00:00Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:ORDER_CURRENCY: {}
+          f:ORDER_MAX_LINES: {}
+          f:FRAUD_CHECK_URL: {}
+          f:ORDER_TAX_REGION: {}
+    - manager: "kubectl-edit"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-12-01T16:19:40Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:ORDER_TAX_REGION: {}
+data:
+  ORDER_CURRENCY: "EUR"
+  ORDER_MAX_LINES: "150"
+  FRAUD_CHECK_URL: "http://fraud-score.shop.svc:8080/v2/score"
+  ORDER_TAX_REGION: "eu-central"
+---
+# Revision 9 (4.2.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+  creationTimestamp: "2026-12-01T15:58:00Z"
+  labels:
+    app: "order-intake"
+    pod-template-hash: "gzwfzqbdcf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "order-intake-gzwfzqbdcf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "HTTP_PORT"
+          value: "8080"
+        - name: "LOG_FORMAT"
+          value: "json"
+      envFrom:
+        - configMapRef:
+            name: "order-intake-config"
+      resources:
+        requests:
+          cpu: "200m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "shop-pool-1d4k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T15:58:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T15:58:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:27Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:27Z"
+  hostIP: "10.30.65.47"
+  podIP: "10.42.75.232"
+  startTime: "2026-12-01T15:58:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      imageID: "registry.example.internal/shop/order-intake@sha256:3dad0027c4ba614745129442a838c2035a5e01fae374cbb61dbcff855a00a08c"
+      ready: true
+      started: true
+      restartCount: 10
+      containerID: "containerd://6de54b15917e0db833ffcd37f25e1fbe9566cff9973ed06bf6e29fd423f14afa"
+      state:
+        running:
+          startedAt: "2026-12-01T16:23:15Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 78
+          startedAt: "2026-12-01T16:18:15Z"
+          finishedAt: "2026-12-01T16:18:16Z"
+          containerID: "containerd://7dd2ac977b5ec291d12454e2ebdf42f3dd9845898c9e2e7fa17e02dbb440deed"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8384608026ec815ee636caa4f96ef507546b576b0b1d462f50d31b70ce9dfe95"
+      state:
+        running:
+          startedAt: "2026-12-01T15:58:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569"
+  creationTimestamp: "2026-12-01T16:23:27Z"
+  labels:
+    app: "order-intake"
+    pod-template-hash: "gzwfzqbdcf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "order-intake-gzwfzqbdcf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "HTTP_PORT"
+          value: "8080"
+        - name: "LOG_FORMAT"
+          value: "json"
+      envFrom:
+        - configMapRef:
+            name: "order-intake-config"
+      resources:
+        requests:
+          cpu: "200m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "shop-pool-6t2p"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:27Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:29Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:40Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:40Z"
+  hostIP: "10.30.31.228"
+  podIP: "10.42.189.97"
+  startTime: "2026-12-01T16:23:27Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      imageID: "registry.example.internal/shop/order-intake@sha256:3dad0027c4ba614745129442a838c2035a5e01fae374cbb61dbcff855a00a08c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://842c853b1bf23c0ebda140ce773fce3ab015eef0ad792a2e245f95d424cb9c8c"
+      state:
+        running:
+          startedAt: "2026-12-01T16:23:30Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b2e88abf725f96a346a43ba499063204fb0256a45e8c21a8cbd99569d4c7b918"
+      state:
+        running:
+          startedAt: "2026-12-01T16:23:29Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68"
+  creationTimestamp: "2026-12-01T16:23:40Z"
+  labels:
+    app: "order-intake"
+    pod-template-hash: "gzwfzqbdcf"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "order-intake-gzwfzqbdcf"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "HTTP_PORT"
+          value: "8080"
+        - name: "LOG_FORMAT"
+          value: "json"
+      envFrom:
+        - configMapRef:
+            name: "order-intake-config"
+      resources:
+        requests:
+          cpu: "200m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "shop-pool-9b7s"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:53Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T16:23:53Z"
+  hostIP: "10.30.188.243"
+  podIP: "10.42.242.224"
+  startTime: "2026-12-01T16:23:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/order-intake:4.2.0"
+      imageID: "registry.example.internal/shop/order-intake@sha256:3dad0027c4ba614745129442a838c2035a5e01fae374cbb61dbcff855a00a08c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://51d51dae9625cc3fa3b1169aacc7c5ce00db4ab9804273f4210293b99dd2869a"
+      state:
+        running:
+          startedAt: "2026-12-01T16:23:43Z"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://22ed3d5eef5d1c8c7ccfdb1f30bc102f3504e43ce874436c33ba12c45ff2b162"
+      state:
+        running:
+          startedAt: "2026-12-01T16:23:42Z"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "fraud-score"
+  creationTimestamp: "2026-11-26T08:00:00Z"
+  generation: 1
+  labels:
+    app: "fraud-score"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "fraud-score"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "fraud-score"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/fraud-score:2.0.9"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-26T08:01:00Z"
+      lastTransitionTime: "2026-11-26T08:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"fraud-score-jflhpjx9kn\" has successfully progressed."
+      lastUpdateTime: "2026-11-26T08:01:00Z"
+      lastTransitionTime: "2026-11-26T08:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "fraud-score-jflhpjx9kn"
+  creationTimestamp: "2026-11-26T08:00:00Z"
+  labels:
+    app: "fraud-score"
+    pod-template-hash: "jflhpjx9kn"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "fraud-score"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "fraud-score"
+      pod-template-hash: "jflhpjx9kn"
+  template:
+    metadata:
+      labels:
+        app: "fraud-score"
+        pod-template-hash: "jflhpjx9kn"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/fraud-score:2.0.9"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "fraud-score-jflhpjx9kn-gwbt7"
+  creationTimestamp: "2026-11-26T08:00:00Z"
+  labels:
+    app: "fraud-score"
+    pod-template-hash: "jflhpjx9kn"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "fraud-score-jflhpjx9kn"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/fraud-score:2.0.9"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-1d4k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:17Z"
+  hostIP: "10.30.65.47"
+  podIP: "10.42.240.62"
+  startTime: "2026-11-26T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/fraud-score:2.0.9"
+      imageID: "registry.example.internal/shop/fraud-score@sha256:46044ab73fbc104fb8a8144069379ae930904466a5e49ba1b4b12d1247805159"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6cecada89a3971c11572de551ca0f2e09c15c54b1efc9006d83d7e2c37f01fc0"
+      state:
+        running:
+          startedAt: "2026-11-26T08:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "fraud-score-jflhpjx9kn-jflhp"
+  creationTimestamp: "2026-11-26T08:00:00Z"
+  labels:
+    app: "fraud-score"
+    pod-template-hash: "jflhpjx9kn"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "fraud-score-jflhpjx9kn"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/fraud-score:2.0.9"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-6t2p"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T08:00:18Z"
+  hostIP: "10.30.31.228"
+  podIP: "10.42.114.221"
+  startTime: "2026-11-26T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/fraud-score:2.0.9"
+      imageID: "registry.example.internal/shop/fraud-score@sha256:46044ab73fbc104fb8a8144069379ae930904466a5e49ba1b4b12d1247805159"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://337f52b70307d40402805c1fe256db767e3b7586c9bbea5f69916c370a6daa48"
+      state:
+        running:
+          startedAt: "2026-11-26T08:00:06Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "storefront-bff"
+  creationTimestamp: "2026-11-30T19:10:00Z"
+  generation: 1
+  labels:
+    app: "storefront-bff"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "storefront-bff"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "storefront-bff"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/storefront-bff:11.2.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-30T19:11:00Z"
+      lastTransitionTime: "2026-11-30T19:11:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"storefront-bff-st5b8pbv4b\" has successfully progressed."
+      lastUpdateTime: "2026-11-30T19:11:00Z"
+      lastTransitionTime: "2026-11-30T19:11:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "storefront-bff-st5b8pbv4b"
+  creationTimestamp: "2026-11-30T19:10:00Z"
+  labels:
+    app: "storefront-bff"
+    pod-template-hash: "st5b8pbv4b"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "storefront-bff"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "storefront-bff"
+      pod-template-hash: "st5b8pbv4b"
+  template:
+    metadata:
+      labels:
+        app: "storefront-bff"
+        pod-template-hash: "st5b8pbv4b"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/storefront-bff:11.2.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "storefront-bff-st5b8pbv4b-jfjgg"
+  creationTimestamp: "2026-11-30T19:10:00Z"
+  labels:
+    app: "storefront-bff"
+    pod-template-hash: "st5b8pbv4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "storefront-bff-st5b8pbv4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-1d4k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:17Z"
+  hostIP: "10.30.65.47"
+  podIP: "10.42.38.50"
+  startTime: "2026-11-30T19:10:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      imageID: "registry.example.internal/shop/storefront-bff@sha256:071b521baf87ac6352b314c795fdeaf1e8287cea50dc6eb545c6a581a3633e9b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://439fd1fc8756bd8f27d39f91076fab9ba33a1ffbcd040b691d0817829fe5aaf0"
+      state:
+        running:
+          startedAt: "2026-11-30T19:10:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "storefront-bff-st5b8pbv4b-st5b8"
+  creationTimestamp: "2026-11-30T19:10:00Z"
+  labels:
+    app: "storefront-bff"
+    pod-template-hash: "st5b8pbv4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "storefront-bff-st5b8pbv4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-6t2p"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:18Z"
+  hostIP: "10.30.31.228"
+  podIP: "10.42.73.49"
+  startTime: "2026-11-30T19:10:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      imageID: "registry.example.internal/shop/storefront-bff@sha256:071b521baf87ac6352b314c795fdeaf1e8287cea50dc6eb545c6a581a3633e9b"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://99d36a3289aa092be5d1401951bfc58f648304cd079f35d7fb55d2e6da4d20b2"
+      state:
+        running:
+          startedAt: "2026-11-30T19:10:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "storefront-bff-st5b8pbv4b-ftsg9"
+  creationTimestamp: "2026-11-30T19:10:00Z"
+  labels:
+    app: "storefront-bff"
+    pod-template-hash: "st5b8pbv4b"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "storefront-bff-st5b8pbv4b"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-9b7s"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-30T19:10:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:40:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-12-01T12:40:12Z"
+  hostIP: "10.30.188.243"
+  podIP: "10.42.221.180"
+  startTime: "2026-11-30T19:10:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/storefront-bff:11.2.0"
+      imageID: "registry.example.internal/shop/storefront-bff@sha256:071b521baf87ac6352b314c795fdeaf1e8287cea50dc6eb545c6a581a3633e9b"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://7296fb106c49e975edaff9b8034b68e7a61badb03a762486748223e13d6fb9a4"
+      state:
+        running:
+          startedAt: "2026-12-01T12:40:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-30T19:10:05Z"
+          finishedAt: "2026-12-01T12:39:45Z"
+          containerID: "containerd://26baed604b327a0d774f91935773bdfc70ca772c3a5d9757c7e4a8a63e01cd68"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "email-notifier"
+  creationTimestamp: "2026-10-04T08:00:00Z"
+  generation: 1
+  labels:
+    app: "email-notifier"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "email-notifier"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "email-notifier"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/email-notifier:0.14.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  updatedReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-10-04T08:01:00Z"
+      lastTransitionTime: "2026-10-04T08:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"email-notifier-pqlv98mtfq\" has successfully progressed."
+      lastUpdateTime: "2026-10-04T08:01:00Z"
+      lastTransitionTime: "2026-10-04T08:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "email-notifier-pqlv98mtfq"
+  creationTimestamp: "2026-10-04T08:00:00Z"
+  labels:
+    app: "email-notifier"
+    pod-template-hash: "pqlv98mtfq"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "email-notifier"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "email-notifier"
+      pod-template-hash: "pqlv98mtfq"
+  template:
+    metadata:
+      labels:
+        app: "email-notifier"
+        pod-template-hash: "pqlv98mtfq"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/shop/email-notifier:0.14.2"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 1
+  fullyLabeledReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "email-notifier-pqlv98mtfq-8t2jh"
+  creationTimestamp: "2026-10-04T08:00:00Z"
+  labels:
+    app: "email-notifier"
+    pod-template-hash: "pqlv98mtfq"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "email-notifier-pqlv98mtfq"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/shop/email-notifier:0.14.2"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "shop-pool-1d4k"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-10-04T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-10-04T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-10-04T08:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-10-04T08:00:17Z"
+  hostIP: "10.30.65.47"
+  podIP: "10.42.194.230"
+  startTime: "2026-10-04T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/shop/email-notifier:0.14.2"
+      imageID: "registry.example.internal/shop/email-notifier@sha256:bb693557efc296183c1f12150b2e5522c8f663bdbc86bb2508f092200cf002bd"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://456f49ecb883cdfd8ee8c9c7dce66a432f362e726e8e3931eeea60ad24d8c927"
+      state:
+        running:
+          startedAt: "2026-10-04T08:00:05Z"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.375d772c2efb5f04"
+  creationTimestamp: "2026-12-01T15:58:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set order-intake-gzwfzqbdcf from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T15:58:00Z"
+lastTimestamp: "2026-12-01T15:58:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.d1c44bd86025d8f3"
+  creationTimestamp: "2026-12-01T16:23:27Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set order-intake-hwgx8lpvn2 from 3 to 2"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T16:23:27Z"
+lastTimestamp: "2026-12-01T16:23:27Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.8e7c8c29197b4b8e"
+  creationTimestamp: "2026-12-01T16:23:27Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set order-intake-gzwfzqbdcf from 1 to 2"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T16:23:27Z"
+lastTimestamp: "2026-12-01T16:23:27Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.1e736a17ae29c194"
+  creationTimestamp: "2026-12-01T16:23:40Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set order-intake-hwgx8lpvn2 from 2 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T16:23:40Z"
+lastTimestamp: "2026-12-01T16:23:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.9935bf4ab3c4d0a0"
+  creationTimestamp: "2026-12-01T16:23:40Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set order-intake-gzwfzqbdcf from 2 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T16:23:40Z"
+lastTimestamp: "2026-12-01T16:23:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake.3c72c00590991927"
+  creationTimestamp: "2026-12-01T16:24:06Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "order-intake"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set order-intake-hwgx8lpvn2 from 1 to 0"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-12-01T16:24:06Z"
+lastTimestamp: "2026-12-01T16:24:06Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.3bc13070187cdace"
+  creationTimestamp: "2026-12-01T15:58:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned shop/order-intake-gzwfzqbdcf-4h4f7 to shop-pool-1d4k"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-01T15:58:00Z"
+lastTimestamp: "2026-12-01T15:58:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.7e9fb7416049b2bb"
+  creationTimestamp: "2026-12-01T15:58:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Pulling"
+message: "Pulling image \"registry.example.internal/shop/order-intake:4.2.0\""
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:01Z"
+lastTimestamp: "2026-12-01T15:58:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.c9155cd9b420f9e6"
+  creationTimestamp: "2026-12-01T15:58:04Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Pulled"
+message: "Successfully pulled image \"registry.example.internal/shop/order-intake:4.2.0\" in 2.814s (2.814s including waiting). Image size: 48213377 bytes."
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:04Z"
+lastTimestamp: "2026-12-01T15:58:04Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.ea63362470e1f08d"
+  creationTimestamp: "2026-12-01T15:58:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:05Z"
+lastTimestamp: "2026-12-01T15:58:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.4a906adca230a778"
+  creationTimestamp: "2026-12-01T15:58:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:05Z"
+lastTimestamp: "2026-12-01T15:58:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.48b85e4e2c9dfd38"
+  creationTimestamp: "2026-12-01T15:58:01Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:01Z"
+lastTimestamp: "2026-12-01T15:58:01Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.a5fc17f6d94012f9"
+  creationTimestamp: "2026-12-01T15:58:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:05Z"
+lastTimestamp: "2026-12-01T15:58:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.b1115307aed1068e"
+  creationTimestamp: "2026-12-01T15:58:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T15:58:05Z"
+lastTimestamp: "2026-12-01T15:58:05Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.22eb4a3a3a2a05f6"
+  creationTimestamp: "2026-12-01T15:58:07Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod order-intake-gzwfzqbdcf-4h4f7_shop(uid-pod-order-intake-gzwfzqbdcf-4h4f7)"
+source:
+  component: "kubelet"
+count: 41
+firstTimestamp: "2026-12-01T15:58:07Z"
+lastTimestamp: "2026-12-01T16:22:50Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-4h4f7.84b83de3d62ada6c"
+  creationTimestamp: "2026-12-01T15:58:05Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-4h4f7"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/shop/order-intake:4.2.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 10
+firstTimestamp: "2026-12-01T15:58:05Z"
+lastTimestamp: "2026-12-01T16:23:15Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.b2d85ebdc57a95aa"
+  creationTimestamp: "2026-12-01T16:23:27Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned shop/order-intake-gzwfzqbdcf-jr569 to shop-pool-6t2p"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-01T16:23:27Z"
+lastTimestamp: "2026-12-01T16:23:27Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.7e08a9b932b79365"
+  creationTimestamp: "2026-12-01T16:23:28Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/shop/order-intake:4.2.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:28Z"
+lastTimestamp: "2026-12-01T16:23:28Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.9ebb8cf78b7c76e1"
+  creationTimestamp: "2026-12-01T16:23:32Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:32Z"
+lastTimestamp: "2026-12-01T16:23:32Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.479187fe9c46f07e"
+  creationTimestamp: "2026-12-01T16:23:32Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:32Z"
+lastTimestamp: "2026-12-01T16:23:32Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.47c02eea4d74d8ad"
+  creationTimestamp: "2026-12-01T16:23:28Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:28Z"
+lastTimestamp: "2026-12-01T16:23:28Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.46bf7a74b8c2ef3f"
+  creationTimestamp: "2026-12-01T16:23:32Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:32Z"
+lastTimestamp: "2026-12-01T16:23:32Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-jr569.dcc5b5c48f615ce5"
+  creationTimestamp: "2026-12-01T16:23:32Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-jr569"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:32Z"
+lastTimestamp: "2026-12-01T16:23:32Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.e6954bae2bc4b5de"
+  creationTimestamp: "2026-12-01T16:23:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Scheduled"
+message: "Successfully assigned shop/order-intake-gzwfzqbdcf-2qr68 to shop-pool-6t2p"
+source:
+  component: "default-scheduler"
+count: 1
+firstTimestamp: "2026-12-01T16:23:40Z"
+lastTimestamp: "2026-12-01T16:23:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.96c2700f92bbd3e5"
+  creationTimestamp: "2026-12-01T16:23:41Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/shop/order-intake:4.2.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:41Z"
+lastTimestamp: "2026-12-01T16:23:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.4e2fded9c382d45e"
+  creationTimestamp: "2026-12-01T16:23:45Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Created"
+message: "Created container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:45Z"
+lastTimestamp: "2026-12-01T16:23:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.09a36ebae0b0eabd"
+  creationTimestamp: "2026-12-01T16:23:45Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Started"
+message: "Started container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:45Z"
+lastTimestamp: "2026-12-01T16:23:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.23e8973baea1e14a"
+  creationTimestamp: "2026-12-01T16:23:41Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/platform/mesh-proxy:1.22.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:41Z"
+lastTimestamp: "2026-12-01T16:23:41Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.d756c7ce03ee77ea"
+  creationTimestamp: "2026-12-01T16:23:45Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Created"
+message: "Created container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:45Z"
+lastTimestamp: "2026-12-01T16:23:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-gzwfzqbdcf-2qr68.edaec81368cc99aa"
+  creationTimestamp: "2026-12-01T16:23:45Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-gzwfzqbdcf-2qr68"
+type: "Normal"
+reason: "Started"
+message: "Started container mesh-proxy"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:45Z"
+lastTimestamp: "2026-12-01T16:23:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-hwgx8lpvn2-rrdp9.2d64aeb514fd4a86"
+  creationTimestamp: "2026-12-01T16:23:27Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-hwgx8lpvn2-rrdp9"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:27Z"
+lastTimestamp: "2026-12-01T16:23:27Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-hwgx8lpvn2-8hcck.3c9d6d3f3e7a7a62"
+  creationTimestamp: "2026-12-01T16:23:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-hwgx8lpvn2-8hcck"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:23:40Z"
+lastTimestamp: "2026-12-01T16:23:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "order-intake-hwgx8lpvn2-lgllp.c0a9b833d561d37a"
+  creationTimestamp: "2026-12-01T16:24:06Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "order-intake-hwgx8lpvn2-lgllp"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-12-01T16:24:06Z"
+lastTimestamp: "2026-12-01T16:24:06Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "fraud-score-jflhpjx9kn-jflhp.99b79dbb2f8d7d84"
+  creationTimestamp: "2026-12-01T16:05:12Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "fraud-score-jflhpjx9kn-jflhp"
+type: "Warning"
+reason: "Unhealthy"
+message: "Readiness probe failed: Get \"http://10.42.5.31:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: "kubelet"
+count: 3
+firstTimestamp: "2026-12-01T16:05:12Z"
+lastTimestamp: "2026-12-01T16:05:32Z"

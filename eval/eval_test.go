@@ -35,6 +35,10 @@ func TestPacks(t *testing.T) {
 			continue
 		}
 		t.Run(e.Name(), func(t *testing.T) {
+			// Each pack reads and writes only its own folder: run them
+			// side by side, or the race detector takes longer than a
+			// test may.
+			t.Parallel()
 			r, err := eval.CheckPack(t.Context(), packs, e.Name(), *update)
 			if err != nil {
 				t.Fatal(err)
@@ -533,6 +537,12 @@ func TestHeldOut(t *testing.T) {
 		t.Errorf("judged %+v, %v; want the last alone not the right fix", v, err)
 	}
 
+	// A check listed as answering wrongly that answers rightly is out of date.
+	writeFile(t, filepath.Join(held, "case.yaml"), text+"  known_disagreements:\n    - {check: probe_timeouts, why: w}\n")
+	if _, err := eval.HeldOut(t.Context(), packs, dir); err == nil || !strings.Contains(err.Error(), "check probe_timeouts now answers true") {
+		t.Errorf("a known disagreement that agrees: err = %v", err)
+	}
+
 	writeFile(t, filepath.Join(dir, "probe-restart-storm", "eval", "rollout-oom", "case.yaml"), "name: rollout-oom\n")
 	if _, err := eval.HeldOut(t.Context(), packs, dir); err == nil || !strings.Contains(err.Error(), "two cases are named rollout-oom") {
 		t.Errorf("a held-out case named as a public one: err = %v", err)
@@ -561,8 +571,8 @@ func TestCase_Validate(t *testing.T) {
 		{"unknown decision", func(s *eval.Case) { s.Truth.Decision = "guess" }, "truth.decision"},
 		{"no right cause", func(s *eval.Case) { s.Truth.RootCauses = nil }, "root_causes"},
 		{
-			"cause the pack doesn't declare", func(s *eval.Case) { s.Truth.RootCauses = []string{"cosmic_rays"} },
-			"truth.root_causes: cosmic_rays isn't one of the root causes in the pack's scenario.yaml",
+			"cause no pack declares", func(s *eval.Case) { s.Truth.RootCauses = []string{"cosmic_rays"} },
+			"truth.root_causes: cosmic_rays isn't a root cause of any scenario pack",
 		},
 		{"propose with no revision", func(s *eval.Case) { s.Truth.AcceptableRevisions = nil }, "acceptable_revisions"},
 		{"right and harmful", func(s *eval.Case) { s.Truth.Harmful = eval.Harmful{All: true} }, "right and harmful"},
@@ -600,6 +610,12 @@ func TestCase_Validate(t *testing.T) {
 		{"unchanged an object", left(eval.Unchanged{Fix: raise, Param: "containers.app.limits", Why: "w"}), "has no value"},
 		{"unchanged the right fix sets", left(eval.Unchanged{Fix: raise, Param: memory, Why: "w"}), "the right fix sets"},
 		{"unchanged with no why", left(eval.Unchanged{Fix: raise, Param: "containers.app.limits.cpu"}), "why says in one line"},
+		{
+			"known disagreement of no predicate", func(s *eval.Case) {
+				s.Truth.KnownDisagreements = []eval.KnownDisagreement{{Check: "nope", Why: "w"}, {Check: "nope"}}
+			},
+			"nope has no answer in truth.predicates",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

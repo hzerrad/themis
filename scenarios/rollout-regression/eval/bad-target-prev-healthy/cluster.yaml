@@ -1,0 +1,2209 @@
+# catalog namespace. pricing-api quotes prices and bundles. Synthetic data.
+# The target: pricing-api.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "pricing-api"
+  creationTimestamp: "2026-10-28T10:00:00Z"
+  generation: 13
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+  annotations:
+    deployment.kubernetes.io/revision: "13"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "pricing-api"
+      tier: "backend"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "pricing-api"
+        tier: "backend"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/pricing-api:3.8.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_DSN_FILE"
+              value: "/var/run/secrets/db/dsn"
+            - name: "PROMO_REFRESH"
+              value: "90s"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "pricing-api-config"
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "False"
+      reason: "MinimumReplicasUnavailable"
+      message: "Deployment does not have minimum availability."
+      lastUpdateTime: "2026-11-25T14:42:10Z"
+      lastTransitionTime: "2026-11-25T14:42:10Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"pricing-api-dn66lqkppz\" has successfully progressed."
+      lastUpdateTime: "2026-11-25T14:37:30Z"
+      lastTransitionTime: "2026-11-25T14:37:30Z"
+  observedGeneration: 13
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "pricing-api-vzhbg7p98x"
+  creationTimestamp: "2026-10-28T10:00:00Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "vzhbg7p98x"
+  annotations:
+    deployment.kubernetes.io/revision: "11"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "pricing-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "pricing-api"
+      tier: "backend"
+      pod-template-hash: "vzhbg7p98x"
+  template:
+    metadata:
+      labels:
+        app: "pricing-api"
+        tier: "backend"
+        pod-template-hash: "vzhbg7p98x"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/pricing-api:3.7.4"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_DSN_FILE"
+              value: "/var/run/secrets/db/dsn"
+            - name: "PROMO_REFRESH"
+              value: "90s"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "pricing-api-config"
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "pricing-api-kttg62dd2q"
+  creationTimestamp: "2026-11-25T13:30:00Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "kttg62dd2q"
+  annotations:
+    deployment.kubernetes.io/revision: "12"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "pricing-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "pricing-api"
+      tier: "backend"
+      pod-template-hash: "kttg62dd2q"
+  template:
+    metadata:
+      labels:
+        app: "pricing-api"
+        tier: "backend"
+        pod-template-hash: "kttg62dd2q"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/pricing-api:3.8.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_DSN_FILE"
+              value: "/var/run/secrets/db/dsn"
+            - name: "PROMO_REFRESH"
+              value: "90s"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "pricing-api-config"
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "pricing-api-dn66lqkppz"
+  creationTimestamp: "2026-11-25T14:35:00Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "dn66lqkppz"
+  annotations:
+    deployment.kubernetes.io/revision: "13"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "pricing-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "pricing-api"
+      tier: "backend"
+      pod-template-hash: "dn66lqkppz"
+  template:
+    metadata:
+      labels:
+        app: "pricing-api"
+        tier: "backend"
+        pod-template-hash: "dn66lqkppz"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/pricing-api:3.8.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "DB_DSN_FILE"
+              value: "/var/run/secrets/db/dsn"
+            - name: "PROMO_REFRESH"
+              value: "90s"
+            - name: "LOG_LEVEL"
+              value: "info"
+          envFrom:
+            - configMapRef:
+                name: "pricing-api-config"
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+        - name: "mesh-proxy"
+          image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+          ports:
+            - name: "http"
+              containerPort: 15090
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "pricing-api-config"
+  creationTimestamp: "2026-05-02T08:00:00Z"
+  managedFields:
+    - manager: "kubectl-client-side-apply"
+      operation: "Update"
+      apiVersion: "v1"
+      time: "2026-05-02T08:00:00Z"
+      fieldsType: "FieldsV1"
+      fieldsV1:
+        f:data:
+          f:CURRENCY_DEFAULT: {}
+          f:QUOTE_CACHE_TTL: {}
+          f:BUNDLE_MAX_ITEMS: {}
+data:
+  CURRENCY_DEFAULT: "EUR"
+  QUOTE_CACHE_TTL: "30s"
+  BUNDLE_MAX_ITEMS: "12"
+---
+# Revision 13 (3.8.1).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "pricing-api-dn66lqkppz-76pkt"
+  creationTimestamp: "2026-11-25T14:35:00Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "dn66lqkppz"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "pricing-api-dn66lqkppz"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_DSN_FILE"
+          value: "/var/run/secrets/db/dsn"
+        - name: "PROMO_REFRESH"
+          value: "90s"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "pricing-api-config"
+      resources:
+        requests:
+          cpu: "300m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "cat-pool-6d2f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:35:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:35:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:41:40Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:41:40Z"
+  hostIP: "10.30.106.97"
+  podIP: "10.42.23.196"
+  startTime: "2026-11-25T14:35:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      imageID: "registry.example.internal/catalog/pricing-api@sha256:90cbcc5fa94a26ea5306c6814b1bba5496806d322fdfea1c5d81c0cd15223515"
+      ready: false
+      started: false
+      restartCount: 9
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=pricing-api-dn66lqkppz-76pkt"
+      containerID: "containerd://a1e757fb05b910f914fd318df27b961a257c04ef3ff1705e63e351f237989e7e"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-25T15:06:00Z"
+          finishedAt: "2026-11-25T15:07:32Z"
+          containerID: "containerd://a1e757fb05b910f914fd318df27b961a257c04ef3ff1705e63e351f237989e7e"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://7e6c728058524f806cf14c0a278161c3a3f9a7a82d4055d16be87fbd7ba80a94"
+      state:
+        running:
+          startedAt: "2026-11-25T14:35:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "pricing-api-dn66lqkppz-8tcbz"
+  creationTimestamp: "2026-11-25T14:35:40Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "dn66lqkppz"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "pricing-api-dn66lqkppz"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_DSN_FILE"
+          value: "/var/run/secrets/db/dsn"
+        - name: "PROMO_REFRESH"
+          value: "90s"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "pricing-api-config"
+      resources:
+        requests:
+          cpu: "300m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "cat-pool-9j4x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:35:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:35:42Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:42:20Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:42:20Z"
+  hostIP: "10.30.42.25"
+  podIP: "10.42.54.130"
+  startTime: "2026-11-25T14:35:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      imageID: "registry.example.internal/catalog/pricing-api@sha256:90cbcc5fa94a26ea5306c6814b1bba5496806d322fdfea1c5d81c0cd15223515"
+      ready: false
+      started: false
+      restartCount: 10
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=pricing-api-dn66lqkppz-8tcbz"
+      containerID: "containerd://3bbe02d2043a99926daa03a042b77888ae26e953593a50f6eed80ddc91288f34"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-25T15:06:21Z"
+          finishedAt: "2026-11-25T15:07:54Z"
+          containerID: "containerd://3bbe02d2043a99926daa03a042b77888ae26e953593a50f6eed80ddc91288f34"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://6db95f110c15779d6da9c9039b766a9ecb41fa0be94d676a8ddb547196fcdeb9"
+      state:
+        running:
+          startedAt: "2026-11-25T14:35:44Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "pricing-api-dn66lqkppz-65ckz"
+  creationTimestamp: "2026-11-25T14:36:20Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "dn66lqkppz"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "pricing-api-dn66lqkppz"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_DSN_FILE"
+          value: "/var/run/secrets/db/dsn"
+        - name: "PROMO_REFRESH"
+          value: "90s"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "pricing-api-config"
+      resources:
+        requests:
+          cpu: "300m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "cat-pool-3m7c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:36:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:36:22Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:43:00Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:43:00Z"
+  hostIP: "10.30.87.173"
+  podIP: "10.42.77.224"
+  startTime: "2026-11-25T14:36:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      imageID: "registry.example.internal/catalog/pricing-api@sha256:90cbcc5fa94a26ea5306c6814b1bba5496806d322fdfea1c5d81c0cd15223515"
+      ready: false
+      started: true
+      restartCount: 11
+      containerID: "containerd://b1c7a741fceca85d3b33a4dcb6b1b1130a11893091d7fe0945c65947bfa03198"
+      state:
+        running:
+          startedAt: "2026-11-25T15:09:22Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-25T15:06:17Z"
+          finishedAt: "2026-11-25T15:07:50Z"
+          containerID: "containerd://0f7ab7934da65fe23d531a7aaf0f57248c1674e3684e2d04c9154265983a2dca"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://81e5ecf2eee1acd703753841ba5466ea18191bf46f88e4641223c7fb0bd9a384"
+      state:
+        running:
+          startedAt: "2026-11-25T14:36:24Z"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "pricing-api-dn66lqkppz-jgxmj"
+  creationTimestamp: "2026-11-25T14:37:00Z"
+  labels:
+    app: "pricing-api"
+    tier: "backend"
+    pod-template-hash: "dn66lqkppz"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "pricing-api-dn66lqkppz"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "DB_DSN_FILE"
+          value: "/var/run/secrets/db/dsn"
+        - name: "PROMO_REFRESH"
+          value: "90s"
+        - name: "LOG_LEVEL"
+          value: "info"
+      envFrom:
+        - configMapRef:
+            name: "pricing-api-config"
+      resources:
+        requests:
+          cpu: "300m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      ports:
+        - name: "http"
+          containerPort: 15090
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          memory: "192Mi"
+  nodeName: "cat-pool-6d2f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:37:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-25T14:37:02Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:43:40Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-25T14:43:40Z"
+  hostIP: "10.30.106.97"
+  podIP: "10.42.61.58"
+  startTime: "2026-11-25T14:37:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/pricing-api:3.8.1"
+      imageID: "registry.example.internal/catalog/pricing-api@sha256:90cbcc5fa94a26ea5306c6814b1bba5496806d322fdfea1c5d81c0cd15223515"
+      ready: false
+      started: false
+      restartCount: 9
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 5m0s restarting failed container=app pod=pricing-api-dn66lqkppz-jgxmj"
+      containerID: "containerd://7dd63a8af27ec941d1d99c5d9e6f1d9d6d51864f6c0c22104be3801a515faa9a"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 2
+          startedAt: "2026-11-25T15:05:48Z"
+          finishedAt: "2026-11-25T15:07:19Z"
+          containerID: "containerd://7dd63a8af27ec941d1d99c5d9e6f1d9d6d51864f6c0c22104be3801a515faa9a"
+    - name: "mesh-proxy"
+      image: "registry.example.internal/platform/mesh-proxy:1.22.3"
+      imageID: "registry.example.internal/platform/mesh-proxy@sha256:ec5f7d06490838e84e5369405a7096279a5a2bc3ae16433a7f9ec686cda749e2"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://4266dbe769c798a82c626007580e3efbca9597cf880e6d18b03526d3c11695fe"
+      state:
+        running:
+          startedAt: "2026-11-25T14:37:04Z"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "catalog-search"
+  creationTimestamp: "2026-11-18T09:00:00Z"
+  generation: 1
+  labels:
+    app: "catalog-search"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "catalog-search"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "catalog-search"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/catalog-search:12.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-18T09:01:00Z"
+      lastTransitionTime: "2026-11-18T09:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"catalog-search-49bx82h2k6\" has successfully progressed."
+      lastUpdateTime: "2026-11-18T09:01:00Z"
+      lastTransitionTime: "2026-11-18T09:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "catalog-search-49bx82h2k6"
+  creationTimestamp: "2026-11-18T09:00:00Z"
+  labels:
+    app: "catalog-search"
+    pod-template-hash: "49bx82h2k6"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "catalog-search"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "catalog-search"
+      pod-template-hash: "49bx82h2k6"
+  template:
+    metadata:
+      labels:
+        app: "catalog-search"
+        pod-template-hash: "49bx82h2k6"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/catalog-search:12.1.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-search-49bx82h2k6-brwvk"
+  creationTimestamp: "2026-11-18T09:00:00Z"
+  labels:
+    app: "catalog-search"
+    pod-template-hash: "49bx82h2k6"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-search-49bx82h2k6"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-6d2f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:17Z"
+  hostIP: "10.30.106.97"
+  podIP: "10.42.83.231"
+  startTime: "2026-11-18T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      imageID: "registry.example.internal/catalog/catalog-search@sha256:183874ff361c3005dbbad4cba9160c775c9121b9891fcff66c8978db50522392"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://8756d2171d25b251cb908005140b914cf79d5b4c23ed40baa03e8a4ade861b2e"
+      state:
+        running:
+          startedAt: "2026-11-18T09:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-search-49bx82h2k6-49bx8"
+  creationTimestamp: "2026-11-18T09:00:00Z"
+  labels:
+    app: "catalog-search"
+    pod-template-hash: "49bx82h2k6"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-search-49bx82h2k6"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-9j4x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:18Z"
+  hostIP: "10.30.42.25"
+  podIP: "10.42.218.2"
+  startTime: "2026-11-18T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      imageID: "registry.example.internal/catalog/catalog-search@sha256:183874ff361c3005dbbad4cba9160c775c9121b9891fcff66c8978db50522392"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://7cac7da8f3d09dcd2233e7164e2cced5af33f267ccdd0b5fa91542020d0b31b2"
+      state:
+        running:
+          startedAt: "2026-11-18T09:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "catalog-search-49bx82h2k6-mbsmj"
+  creationTimestamp: "2026-11-18T09:00:00Z"
+  labels:
+    app: "catalog-search"
+    pod-template-hash: "49bx82h2k6"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "catalog-search-49bx82h2k6"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-3m7c"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-18T09:00:19Z"
+  hostIP: "10.30.87.173"
+  podIP: "10.42.190.30"
+  startTime: "2026-11-18T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/catalog-search:12.1.0"
+      imageID: "registry.example.internal/catalog/catalog-search@sha256:183874ff361c3005dbbad4cba9160c775c9121b9891fcff66c8978db50522392"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://68c6a8552f4d0a6be9aaad77e97ac45a7c11db7615962c04e91d4076e67645c3"
+      state:
+        running:
+          startedAt: "2026-11-18T09:00:07Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "inventory-sync"
+  creationTimestamp: "2026-11-21T16:30:00Z"
+  generation: 1
+  labels:
+    app: "inventory-sync"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "inventory-sync"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "inventory-sync"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-21T16:31:00Z"
+      lastTransitionTime: "2026-11-21T16:31:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"inventory-sync-n8jst2srmj\" has successfully progressed."
+      lastUpdateTime: "2026-11-21T16:31:00Z"
+      lastTransitionTime: "2026-11-21T16:31:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "inventory-sync-n8jst2srmj"
+  creationTimestamp: "2026-11-21T16:30:00Z"
+  labels:
+    app: "inventory-sync"
+    pod-template-hash: "n8jst2srmj"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "inventory-sync"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "inventory-sync"
+      pod-template-hash: "n8jst2srmj"
+  template:
+    metadata:
+      labels:
+        app: "inventory-sync"
+        pod-template-hash: "n8jst2srmj"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "inventory-sync-n8jst2srmj-tw9ql"
+  creationTimestamp: "2026-11-21T16:30:00Z"
+  labels:
+    app: "inventory-sync"
+    pod-template-hash: "n8jst2srmj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "inventory-sync-n8jst2srmj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-6d2f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:17Z"
+  hostIP: "10.30.106.97"
+  podIP: "10.42.0.99"
+  startTime: "2026-11-21T16:30:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+      imageID: "registry.example.internal/catalog/inventory-sync@sha256:14779dff19d4e68767ca592dc16233b0d48f6780872ef5f7275571dbd7c8719c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://4de501e953ed7e9ec3921563ecf85048d544050cb59f38fc4600519a838d1e54"
+      state:
+        running:
+          startedAt: "2026-11-21T16:30:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "inventory-sync-n8jst2srmj-n8jst"
+  creationTimestamp: "2026-11-21T16:30:00Z"
+  labels:
+    app: "inventory-sync"
+    pod-template-hash: "n8jst2srmj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "inventory-sync-n8jst2srmj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-9j4x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-21T16:30:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-25T12:10:12Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-25T12:10:12Z"
+  hostIP: "10.30.42.25"
+  podIP: "10.42.50.192"
+  startTime: "2026-11-21T16:30:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/inventory-sync:4.0.7"
+      imageID: "registry.example.internal/catalog/inventory-sync@sha256:14779dff19d4e68767ca592dc16233b0d48f6780872ef5f7275571dbd7c8719c"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://8e650ad1efa5830031a2712daccbd3a0de54b7f7ce75d04336482d3cee058d05"
+      state:
+        running:
+          startedAt: "2026-11-25T12:10:00Z"
+      lastState:
+        terminated:
+          reason: "Error"
+          exitCode: 1
+          startedAt: "2026-11-21T16:30:05Z"
+          finishedAt: "2026-11-25T12:09:45Z"
+          containerID: "containerd://21f429b0c7fc66341ce90dbc7294f592379b6811e961623d83dfb2f16b2084c7"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "image-resizer"
+  creationTimestamp: "2026-11-02T12:00:00Z"
+  generation: 1
+  labels:
+    app: "image-resizer"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "image-resizer"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "image-resizer"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/image-resizer:1.3.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  updatedReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-02T12:01:00Z"
+      lastTransitionTime: "2026-11-02T12:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"image-resizer-rbqqllc7h9\" has successfully progressed."
+      lastUpdateTime: "2026-11-02T12:01:00Z"
+      lastTransitionTime: "2026-11-02T12:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "image-resizer-rbqqllc7h9"
+  creationTimestamp: "2026-11-02T12:00:00Z"
+  labels:
+    app: "image-resizer"
+    pod-template-hash: "rbqqllc7h9"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "2"
+    deployment.kubernetes.io/max-replicas: "3"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "image-resizer"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: "image-resizer"
+      pod-template-hash: "rbqqllc7h9"
+  template:
+    metadata:
+      labels:
+        app: "image-resizer"
+        pod-template-hash: "rbqqllc7h9"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/catalog/image-resizer:1.3.3"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 2
+  fullyLabeledReplicas: 2
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "image-resizer-rbqqllc7h9-7vf2s"
+  creationTimestamp: "2026-11-02T12:00:00Z"
+  labels:
+    app: "image-resizer"
+    pod-template-hash: "rbqqllc7h9"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "image-resizer-rbqqllc7h9"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/image-resizer:1.3.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-6d2f"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:17Z"
+  hostIP: "10.30.106.97"
+  podIP: "10.42.215.214"
+  startTime: "2026-11-02T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/image-resizer:1.3.3"
+      imageID: "registry.example.internal/catalog/image-resizer@sha256:8f09931f35930133e8ec8138ccc68415def464e02dd849d26b01637813122554"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://68faa932c19864d24b2abd82c4d7f18d44d426e9bf01de3a6b335a2035abe140"
+      state:
+        running:
+          startedAt: "2026-11-02T12:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "image-resizer-rbqqllc7h9-rbqql"
+  creationTimestamp: "2026-11-02T12:00:00Z"
+  labels:
+    app: "image-resizer"
+    pod-template-hash: "rbqqllc7h9"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "image-resizer-rbqqllc7h9"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/catalog/image-resizer:1.3.3"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "cat-pool-9j4x"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-02T12:00:18Z"
+  hostIP: "10.30.42.25"
+  podIP: "10.42.117.33"
+  startTime: "2026-11-02T12:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/catalog/image-resizer:1.3.3"
+      imageID: "registry.example.internal/catalog/image-resizer@sha256:8f09931f35930133e8ec8138ccc68415def464e02dd849d26b01637813122554"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d5454a53f234328540970e5dd56248c28a4ddbbddac653b06f2d3344efcbb299"
+      state:
+        running:
+          startedAt: "2026-11-02T12:00:06Z"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.a36e7dbab05d17bd"
+  creationTimestamp: "2026-11-25T14:35:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set pricing-api-dn66lqkppz from 0 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:35:00Z"
+lastTimestamp: "2026-11-25T14:35:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.c1a952ee3773678e"
+  creationTimestamp: "2026-11-25T14:35:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set pricing-api-kttg62dd2q from 4 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:35:00Z"
+lastTimestamp: "2026-11-25T14:35:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.a84dabb9e8a073ca"
+  creationTimestamp: "2026-11-25T14:35:40Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set pricing-api-dn66lqkppz from 1 to 2"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:35:40Z"
+lastTimestamp: "2026-11-25T14:35:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.a285441ebaea3bb3"
+  creationTimestamp: "2026-11-25T14:35:40Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set pricing-api-kttg62dd2q from 3 to 2"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:35:40Z"
+lastTimestamp: "2026-11-25T14:35:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.b35b3784afd6e3ef"
+  creationTimestamp: "2026-11-25T14:36:20Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set pricing-api-dn66lqkppz from 2 to 3"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:36:20Z"
+lastTimestamp: "2026-11-25T14:36:20Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.74fb98ee160451c6"
+  creationTimestamp: "2026-11-25T14:36:20Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set pricing-api-kttg62dd2q from 2 to 1"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:36:20Z"
+lastTimestamp: "2026-11-25T14:36:20Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.aa85f0a49d90a633"
+  creationTimestamp: "2026-11-25T14:37:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled up replica set pricing-api-dn66lqkppz from 3 to 4"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:37:00Z"
+lastTimestamp: "2026-11-25T14:37:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api.8e07a314e5ceb32b"
+  creationTimestamp: "2026-11-25T14:37:00Z"
+involvedObject:
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  name: "pricing-api"
+type: "Normal"
+reason: "ScalingReplicaSet"
+message: "Scaled down replica set pricing-api-kttg62dd2q from 1 to 0"
+source:
+  component: "deployment-controller"
+count: 1
+firstTimestamp: "2026-11-25T14:37:00Z"
+lastTimestamp: "2026-11-25T14:37:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-76pkt.cb891a0ddf95baa5"
+  creationTimestamp: "2026-11-25T14:35:02Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-76pkt"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/catalog/pricing-api:3.8.1\" already present on machine"
+source:
+  component: "kubelet"
+count: 10
+firstTimestamp: "2026-11-25T14:35:02Z"
+lastTimestamp: "2026-11-25T15:05:59Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-76pkt.0b00cc36fcdc8649"
+  creationTimestamp: "2026-11-25T14:42:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-76pkt"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod pricing-api-dn66lqkppz-76pkt_catalog(uid-pod-pricing-api-dn66lqkppz-76pkt)"
+source:
+  component: "kubelet"
+count: 54
+firstTimestamp: "2026-11-25T14:42:00Z"
+lastTimestamp: "2026-11-25T15:09:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-8tcbz.820ef09b735c680b"
+  creationTimestamp: "2026-11-25T14:35:42Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-8tcbz"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/catalog/pricing-api:3.8.1\" already present on machine"
+source:
+  component: "kubelet"
+count: 11
+firstTimestamp: "2026-11-25T14:35:42Z"
+lastTimestamp: "2026-11-25T15:06:20Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-8tcbz.64c98bfe1aa86467"
+  creationTimestamp: "2026-11-25T14:42:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-8tcbz"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod pricing-api-dn66lqkppz-8tcbz_catalog(uid-pod-pricing-api-dn66lqkppz-8tcbz)"
+source:
+  component: "kubelet"
+count: 60
+firstTimestamp: "2026-11-25T14:42:40Z"
+lastTimestamp: "2026-11-25T15:09:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-65ckz.3010aa77c4d7de7c"
+  creationTimestamp: "2026-11-25T14:36:22Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-65ckz"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/catalog/pricing-api:3.8.1\" already present on machine"
+source:
+  component: "kubelet"
+count: 12
+firstTimestamp: "2026-11-25T14:36:22Z"
+lastTimestamp: "2026-11-25T15:06:16Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-65ckz.ffad331ec59d38dc"
+  creationTimestamp: "2026-11-25T14:43:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-65ckz"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod pricing-api-dn66lqkppz-65ckz_catalog(uid-pod-pricing-api-dn66lqkppz-65ckz)"
+source:
+  component: "kubelet"
+count: 66
+firstTimestamp: "2026-11-25T14:43:20Z"
+lastTimestamp: "2026-11-25T15:09:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-jgxmj.f4aaa94ff2eca3d5"
+  creationTimestamp: "2026-11-25T14:37:02Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-jgxmj"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/catalog/pricing-api:3.8.1\" already present on machine"
+source:
+  component: "kubelet"
+count: 10
+firstTimestamp: "2026-11-25T14:37:02Z"
+lastTimestamp: "2026-11-25T15:05:47Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-dn66lqkppz-jgxmj.661c6df0b566fef1"
+  creationTimestamp: "2026-11-25T14:44:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-dn66lqkppz-jgxmj"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod pricing-api-dn66lqkppz-jgxmj_catalog(uid-pod-pricing-api-dn66lqkppz-jgxmj)"
+source:
+  component: "kubelet"
+count: 54
+firstTimestamp: "2026-11-25T14:44:00Z"
+lastTimestamp: "2026-11-25T15:09:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-kttg62dd2q-wnjjf.fb6c7c6f23c122a2"
+  creationTimestamp: "2026-11-25T14:35:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-kttg62dd2q-wnjjf"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:35:00Z"
+lastTimestamp: "2026-11-25T14:35:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-kttg62dd2q-gb8fg.b7e902e669c6601a"
+  creationTimestamp: "2026-11-25T14:35:40Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-kttg62dd2q-gb8fg"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:35:40Z"
+lastTimestamp: "2026-11-25T14:35:40Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-kttg62dd2q-cxsrn.632ea0be2d5db7c4"
+  creationTimestamp: "2026-11-25T14:36:20Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-kttg62dd2q-cxsrn"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:36:20Z"
+lastTimestamp: "2026-11-25T14:36:20Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "pricing-api-kttg62dd2q-vldtn.8c96826b27a3db5e"
+  creationTimestamp: "2026-11-25T14:37:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "pricing-api-kttg62dd2q-vldtn"
+type: "Normal"
+reason: "Killing"
+message: "Stopping container app"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:37:00Z"
+lastTimestamp: "2026-11-25T14:37:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "inventory-sync-n8jst2srmj-n8jst.3ff5f06227c2cbf7"
+  creationTimestamp: "2026-11-25T14:58:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "inventory-sync-n8jst2srmj-n8jst"
+type: "Warning"
+reason: "Unhealthy"
+message: "Liveness probe failed: Get \"http://10.42.7.9:8080/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:58:00Z"
+lastTimestamp: "2026-11-25T14:58:00Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "image-resizer-rbqqllc7h9-7vf2s.74560bb3b026368f"
+  creationTimestamp: "2026-11-25T14:12:00Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "image-resizer-rbqqllc7h9-7vf2s"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/catalog/image-resizer:1.3.3\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-25T14:12:00Z"
+lastTimestamp: "2026-11-25T14:12:00Z"

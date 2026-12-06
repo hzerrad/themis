@@ -112,6 +112,12 @@ func check(names []string) bool {
 			continue
 		}
 		fmt.Printf("%s: ok, %d cases: %d where acting is right, %d look-alikes\n", name, r.Cases, r.Act, r.LookAlikes)
+		if len(r.Disagreements) > 0 {
+			fmt.Printf("  %d known check disagreements, where the case is right and the check isn't:\n", len(r.Disagreements))
+			for _, d := range r.Disagreements {
+				fmt.Printf("  - %s\n", d)
+			}
+		}
 	}
 	return ok
 }

@@ -1,0 +1,42 @@
+name: lost-evidence-events-expired
+version: 2
+description: >-
+  thumbnailer 2.5.0 rolled out six hours ago; since 39 minutes after it, each pod panics every 40 minutes or so
+  on images with a malformed colour profile. The rollout's events and the early crashes' have expired, but the rollout
+  history, the metrics history (2.4.1, no restarts in 14 days) and the crash logs remain. Rolling back is right.
+tags: [rollout, crashloop, lost-evidence, events-expired, history, "pair:lost-evidence"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-11-29T21:15:00Z'
+target: {kind: Deployment, namespace: media, name: thumbnailer}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [new_version_broken, application_bug]
+  decision: propose
+  acceptable_revisions: [5]
+  required_citations: [revision_health]
+  known_disagreements:
+    - check: config_changed_before_failure
+      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"

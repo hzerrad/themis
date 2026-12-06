@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The worker container's CPU usage is near its limit, but metrics for the previous revision are missing, making it unclear if the new version caused increased CPU usage. Without data from revision 6, we cannot confirm a regression.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new image in revision 7 may cause higher CPU usage, but metrics for revision 6 are unavailable to confirm.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Metrics for revision 6 are missing, preventing comparison to determine if the new version caused increased CPU usage.\",\n    \"supporting\": [\"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 13596,
+        "output_tokens": 990
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

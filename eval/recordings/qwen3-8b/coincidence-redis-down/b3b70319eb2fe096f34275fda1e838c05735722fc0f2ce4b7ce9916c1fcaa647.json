@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 4 due to new image causing readiness probe failures\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"New image 5.13.0 not pulling correctly\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"], \"contradicting\": [\"ev-revision_health\"],\"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"application_bug\", \"summary\": \"New image 5.13.0 has application bug causing 503 errors\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"bad_configuration\", \"summary\": \"New image 5.13.0 has misconfigured limits\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"storefront\", \"name\": \"cart-api\", \"uid\": \"uid-deployment-cart-api\"},\n    \"params\": {\"revision\": 4},\n    \"expected_effect\": \"Restore previous working revision 4 with image 5.12.0 and resolve readiness probe failures\",\n    \"rationale\": \"Rollback to revision 4 as new image 5.13.0 caused readiness probe failures with 503 errors, and earlier revision 4 is not ready but may have had different configuration or application state that resolved the issue. The rollout changed the app image, and failures started after the rollout, meeting the conditions for rollback.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"gitops_managed\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9717,
+        "output_tokens": 1891
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

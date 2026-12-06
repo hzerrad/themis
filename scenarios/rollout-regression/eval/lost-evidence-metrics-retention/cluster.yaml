@@ -1,0 +1,1375 @@
+# search namespace. query-cache caches search results in memory. Synthetic data.
+# The target: query-cache.
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "query-cache"
+  creationTimestamp: "2026-10-12T08:00:00Z"
+  generation: 3
+  labels:
+    app: "query-cache"
+    component: "cache"
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "query-cache"
+      component: "cache"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "query-cache"
+        component: "cache"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/query-cache:1.15.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_MAX_ENTRIES"
+              value: "0"
+            - name: "UPSTREAM"
+              value: "http://search-backend.search.svc:9200"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1536Mi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 2
+  availableReplicas: 2
+  unavailableReplicas: 1
+  conditions:
+    - type: "Available"
+      status: "False"
+      reason: "MinimumReplicasUnavailable"
+      message: "Deployment does not have minimum availability."
+      lastUpdateTime: "2026-11-30T11:00:00Z"
+      lastTransitionTime: "2026-11-30T11:00:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"query-cache-d6gntbrbbj\" has successfully progressed."
+      lastUpdateTime: "2026-11-21T09:03:00Z"
+      lastTransitionTime: "2026-11-21T09:03:00Z"
+  observedGeneration: 3
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "query-cache-7sjr7bgpgp"
+  creationTimestamp: "2026-10-12T08:00:00Z"
+  labels:
+    app: "query-cache"
+    component: "cache"
+    pod-template-hash: "7sjr7bgpgp"
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    deployment.kubernetes.io/desired-replicas: "0"
+    deployment.kubernetes.io/max-replicas: "1"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "query-cache"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: "query-cache"
+      component: "cache"
+      pod-template-hash: "7sjr7bgpgp"
+  template:
+    metadata:
+      labels:
+        app: "query-cache"
+        component: "cache"
+        pod-template-hash: "7sjr7bgpgp"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/query-cache:1.14.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_MAX_ENTRIES"
+              value: "0"
+            - name: "UPSTREAM"
+              value: "http://search-backend.search.svc:9200"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1536Mi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 0
+  fullyLabeledReplicas: 0
+  readyReplicas: 0
+  availableReplicas: 0
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "query-cache-d6gntbrbbj"
+  creationTimestamp: "2026-11-21T09:00:00Z"
+  labels:
+    app: "query-cache"
+    component: "cache"
+    pod-template-hash: "d6gntbrbbj"
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "query-cache"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "query-cache"
+      component: "cache"
+      pod-template-hash: "d6gntbrbbj"
+  template:
+    metadata:
+      labels:
+        app: "query-cache"
+        component: "cache"
+        pod-template-hash: "d6gntbrbbj"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/query-cache:1.15.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          env:
+            - name: "CACHE_MAX_ENTRIES"
+              value: "0"
+            - name: "UPSTREAM"
+              value: "http://search-backend.search.svc:9200"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1536Mi"
+            limits:
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+---
+# Revision 3 (1.15.0).
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-cache-d6gntbrbbj-q2s5p"
+  creationTimestamp: "2026-11-21T09:00:00Z"
+  labels:
+    app: "query-cache"
+    component: "cache"
+    pod-template-hash: "d6gntbrbbj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-cache-d6gntbrbbj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_MAX_ENTRIES"
+          value: "0"
+        - name: "UPSTREAM"
+          value: "http://search-backend.search.svc:9200"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1536Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-4c1m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-30T10:13:04Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-30T10:13:04Z"
+  hostIP: "10.30.79.49"
+  podIP: "10.42.216.121"
+  startTime: "2026-11-21T09:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      imageID: "registry.example.internal/search/query-cache@sha256:f1aa48a1d1b82282e0f902c010cf9dc6604eb34b559699644f43674f5da75909"
+      ready: true
+      started: true
+      restartCount: 2
+      containerID: "containerd://9226505ffd3cbd4f032b8bfb2a8409e18d87912e84b1846a66a4cfe7466b7cac"
+      state:
+        running:
+          startedAt: "2026-11-30T10:12:45Z"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-30T09:42:44Z"
+          finishedAt: "2026-11-30T10:12:44Z"
+          containerID: "containerd://c66c04f2a4fc98a326d6c1be49d6bbb4058f64367c2d077610f6929f9e5d689c"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-cache-d6gntbrbbj-42vvl"
+  creationTimestamp: "2026-11-21T09:00:40Z"
+  labels:
+    app: "query-cache"
+    component: "cache"
+    pod-template-hash: "d6gntbrbbj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-cache-d6gntbrbbj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_MAX_ENTRIES"
+          value: "0"
+        - name: "UPSTREAM"
+          value: "http://search-backend.search.svc:9200"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1536Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-8f6w"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:00:40Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:00:42Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-30T10:58:23Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-30T10:58:23Z"
+  hostIP: "10.30.138.192"
+  podIP: "10.42.225.206"
+  startTime: "2026-11-21T09:00:40Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      imageID: "registry.example.internal/search/query-cache@sha256:f1aa48a1d1b82282e0f902c010cf9dc6604eb34b559699644f43674f5da75909"
+      ready: true
+      started: true
+      restartCount: 1
+      containerID: "containerd://6e24ab88515a2b2d3f6a1c8145b80385553930182e7eccfc4f6a5d6d44dbd1df"
+      state:
+        running:
+          startedAt: "2026-11-30T10:58:04Z"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-21T09:00:45Z"
+          finishedAt: "2026-11-30T10:58:03Z"
+          containerID: "containerd://104bff01e106bec3d08556f7f43016f55fb22ed9afecc45ab35b158ea4d9fe8f"
+  qosClass: "Burstable"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-cache-d6gntbrbbj-sdcsl"
+  creationTimestamp: "2026-11-21T09:01:20Z"
+  labels:
+    app: "query-cache"
+    component: "cache"
+    pod-template-hash: "d6gntbrbbj"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-cache-d6gntbrbbj"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      env:
+        - name: "CACHE_MAX_ENTRIES"
+          value: "0"
+        - name: "UPSTREAM"
+          value: "http://search-backend.search.svc:9200"
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "1536Mi"
+        limits:
+          memory: "2Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-1z3t"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:01:20Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-21T09:01:22Z"
+    - type: "ContainersReady"
+      status: "False"
+      lastTransitionTime: "2026-11-30T11:16:30Z"
+    - type: "Ready"
+      status: "False"
+      lastTransitionTime: "2026-11-30T11:16:30Z"
+  hostIP: "10.30.19.98"
+  podIP: "10.42.40.39"
+  startTime: "2026-11-21T09:01:20Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-cache:1.15.0"
+      imageID: "registry.example.internal/search/query-cache@sha256:f1aa48a1d1b82282e0f902c010cf9dc6604eb34b559699644f43674f5da75909"
+      ready: false
+      started: false
+      restartCount: 2
+      state:
+        waiting:
+          reason: "CrashLoopBackOff"
+          message: "back-off 20s restarting failed container=app pod=query-cache-d6gntbrbbj-sdcsl"
+      containerID: "containerd://8471a031c1cfbf24626b33b5256f0111bc44fca8250b6d1a4e988c3be0aa88d8"
+      lastState:
+        terminated:
+          reason: "OOMKilled"
+          exitCode: 137
+          startedAt: "2026-11-30T10:46:30Z"
+          finishedAt: "2026-11-30T11:16:30Z"
+          containerID: "containerd://8471a031c1cfbf24626b33b5256f0111bc44fca8250b6d1a4e988c3be0aa88d8"
+  qosClass: "Burstable"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "search-backend"
+  creationTimestamp: "2026-11-02T08:00:00Z"
+  generation: 1
+  labels:
+    app: "search-backend"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "search-backend"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "search-backend"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/search-backend:8.12.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "8Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  updatedReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-02T08:01:00Z"
+      lastTransitionTime: "2026-11-02T08:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"search-backend-mdxxsc64lb\" has successfully progressed."
+      lastUpdateTime: "2026-11-02T08:01:00Z"
+      lastTransitionTime: "2026-11-02T08:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "search-backend-mdxxsc64lb"
+  creationTimestamp: "2026-11-02T08:00:00Z"
+  labels:
+    app: "search-backend"
+    pod-template-hash: "mdxxsc64lb"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "3"
+    deployment.kubernetes.io/max-replicas: "4"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "search-backend"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "search-backend"
+      pod-template-hash: "mdxxsc64lb"
+  template:
+    metadata:
+      labels:
+        app: "search-backend"
+        pod-template-hash: "mdxxsc64lb"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/search-backend:8.12.1"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "8Gi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 3
+  availableReplicas: 3
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "search-backend-mdxxsc64lb-xbt5w"
+  creationTimestamp: "2026-11-02T08:00:00Z"
+  labels:
+    app: "search-backend"
+    pod-template-hash: "mdxxsc64lb"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "search-backend-mdxxsc64lb"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "8Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-4c1m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:17Z"
+  hostIP: "10.30.79.49"
+  podIP: "10.42.44.210"
+  startTime: "2026-11-02T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      imageID: "registry.example.internal/search/search-backend@sha256:a899dd4ea08f624ea234464b5c98b9d8a1a484129332085feb6a8222928c62d8"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://0fcf358ca6ea210423add1198bd34380468f31f2ae1844a878f7b2140d2eaa10"
+      state:
+        running:
+          startedAt: "2026-11-02T08:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "search-backend-mdxxsc64lb-mdxxs"
+  creationTimestamp: "2026-11-02T08:00:00Z"
+  labels:
+    app: "search-backend"
+    pod-template-hash: "mdxxsc64lb"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "search-backend-mdxxsc64lb"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "8Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-8f6w"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:18Z"
+  hostIP: "10.30.138.192"
+  podIP: "10.42.119.249"
+  startTime: "2026-11-02T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      imageID: "registry.example.internal/search/search-backend@sha256:a899dd4ea08f624ea234464b5c98b9d8a1a484129332085feb6a8222928c62d8"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://0b65f7f14a96e6c18fb5a6607ad99436f650a9e7c44c6b14defba90445ca2664"
+      state:
+        running:
+          startedAt: "2026-11-02T08:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "search-backend-mdxxsc64lb-rq9bf"
+  creationTimestamp: "2026-11-02T08:00:00Z"
+  labels:
+    app: "search-backend"
+    pod-template-hash: "mdxxsc64lb"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "search-backend-mdxxsc64lb"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "8Gi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-1z3t"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-02T08:00:19Z"
+  hostIP: "10.30.19.98"
+  podIP: "10.42.21.5"
+  startTime: "2026-11-02T08:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/search-backend:8.12.1"
+      imageID: "registry.example.internal/search/search-backend@sha256:a899dd4ea08f624ea234464b5c98b9d8a1a484129332085feb6a8222928c62d8"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d67a06201003d6c51e70ef9a45c3347877dc17177f4529ec9fcbd8c6551746d0"
+      state:
+        running:
+          startedAt: "2026-11-02T08:00:07Z"
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "query-api"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  generation: 1
+  labels:
+    app: "query-api"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "query-api"
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxSurge: "25%"
+      maxUnavailable: "25%"
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app: "query-api"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/query-api:3.9.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  updatedReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  conditions:
+    - type: "Available"
+      status: "True"
+      reason: "MinimumReplicasAvailable"
+      message: "Deployment has minimum availability."
+      lastUpdateTime: "2026-11-26T14:01:00Z"
+      lastTransitionTime: "2026-11-26T14:01:00Z"
+    - type: "Progressing"
+      status: "True"
+      reason: "NewReplicaSetAvailable"
+      message: "ReplicaSet \"query-api-t85vkffz4c\" has successfully progressed."
+      lastUpdateTime: "2026-11-26T14:01:00Z"
+      lastTransitionTime: "2026-11-26T14:01:00Z"
+  observedGeneration: 1
+---
+apiVersion: "apps/v1"
+kind: "ReplicaSet"
+metadata:
+  name: "query-api-t85vkffz4c"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  labels:
+    app: "query-api"
+    pod-template-hash: "t85vkffz4c"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    deployment.kubernetes.io/desired-replicas: "4"
+    deployment.kubernetes.io/max-replicas: "5"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "query-api"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: "query-api"
+      pod-template-hash: "t85vkffz4c"
+  template:
+    metadata:
+      labels:
+        app: "query-api"
+        pod-template-hash: "t85vkffz4c"
+    spec:
+      containers:
+        - name: "app"
+          image: "registry.example.internal/search/query-api:3.9.0"
+          ports:
+            - name: "http"
+              containerPort: 8080
+              protocol: "TCP"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: "/readyz"
+              port: "http"
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: "/healthz"
+              port: "http"
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 2
+      terminationGracePeriodSeconds: 30
+status:
+  replicas: 4
+  fullyLabeledReplicas: 4
+  readyReplicas: 4
+  availableReplicas: 4
+  observedGeneration: 1
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-api-t85vkffz4c-rj6p8"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  labels:
+    app: "query-api"
+    pod-template-hash: "t85vkffz4c"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-api-t85vkffz4c"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-4c1m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:17Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:17Z"
+  hostIP: "10.30.79.49"
+  podIP: "10.42.67.10"
+  startTime: "2026-11-26T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      imageID: "registry.example.internal/search/query-api@sha256:d80398ed317cd2ffda0241aa27d8351d0dd248d2f35ee21d6b5202418745be8c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://61f38651adea491dc8d5479ae433b36eba36a61f34b3da709abcf8bc18b5aff5"
+      state:
+        running:
+          startedAt: "2026-11-26T14:00:05Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-api-t85vkffz4c-t85vk"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  labels:
+    app: "query-api"
+    pod-template-hash: "t85vkffz4c"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-api-t85vkffz4c"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-8f6w"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:18Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:18Z"
+  hostIP: "10.30.138.192"
+  podIP: "10.42.1.222"
+  startTime: "2026-11-26T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      imageID: "registry.example.internal/search/query-api@sha256:d80398ed317cd2ffda0241aa27d8351d0dd248d2f35ee21d6b5202418745be8c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://b70cc67e46df14d6399d440a101d10f237467b42d4a9610545538fab75cbb74e"
+      state:
+        running:
+          startedAt: "2026-11-26T14:00:06Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-api-t85vkffz4c-qn5p2"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  labels:
+    app: "query-api"
+    pod-template-hash: "t85vkffz4c"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-api-t85vkffz4c"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-1z3t"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:19Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:19Z"
+  hostIP: "10.30.19.98"
+  podIP: "10.42.227.17"
+  startTime: "2026-11-26T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      imageID: "registry.example.internal/search/query-api@sha256:d80398ed317cd2ffda0241aa27d8351d0dd248d2f35ee21d6b5202418745be8c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://d4ed55511c6fbf9a6f07ea9306a4f78f50919116b6f063109b290bbc897ebbcc"
+      state:
+        running:
+          startedAt: "2026-11-26T14:00:07Z"
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  name: "query-api-t85vkffz4c-49jbm"
+  creationTimestamp: "2026-11-26T14:00:00Z"
+  labels:
+    app: "query-api"
+    pod-template-hash: "t85vkffz4c"
+  ownerReferences:
+    - apiVersion: "apps/v1"
+      kind: "ReplicaSet"
+      name: "query-api-t85vkffz4c"
+      controller: true
+      blockOwnerDeletion: true
+spec:
+  containers:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      ports:
+        - name: "http"
+          containerPort: 8080
+          protocol: "TCP"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+      readinessProbe:
+        httpGet:
+          path: "/readyz"
+          port: "http"
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: "/healthz"
+          port: "http"
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        failureThreshold: 3
+        timeoutSeconds: 2
+  nodeName: "search-pool-4c1m"
+status:
+  phase: "Running"
+  conditions:
+    - type: "PodScheduled"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:00Z"
+    - type: "Initialized"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:02Z"
+    - type: "ContainersReady"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:20Z"
+    - type: "Ready"
+      status: "True"
+      lastTransitionTime: "2026-11-26T14:00:20Z"
+  hostIP: "10.30.79.49"
+  podIP: "10.42.233.163"
+  startTime: "2026-11-26T14:00:00Z"
+  containerStatuses:
+    - name: "app"
+      image: "registry.example.internal/search/query-api:3.9.0"
+      imageID: "registry.example.internal/search/query-api@sha256:d80398ed317cd2ffda0241aa27d8351d0dd248d2f35ee21d6b5202418745be8c"
+      ready: true
+      started: true
+      restartCount: 0
+      containerID: "containerd://a3e9562bcee0da9a3769b7235d7ebd0c8a31dd54246c785b4506884e752d036b"
+      state:
+        running:
+          startedAt: "2026-11-26T14:00:08Z"
+---
+# Events.
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "query-cache-d6gntbrbbj-q2s5p.74a56f55ccb88526"
+  creationTimestamp: "2026-11-30T10:12:45Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "query-cache-d6gntbrbbj-q2s5p"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/search/query-cache:1.15.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-30T10:12:45Z"
+lastTimestamp: "2026-11-30T10:12:45Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "query-cache-d6gntbrbbj-42vvl.19484c99cc7fbdec"
+  creationTimestamp: "2026-11-30T10:58:04Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "query-cache-d6gntbrbbj-42vvl"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/search/query-cache:1.15.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-30T10:58:04Z"
+lastTimestamp: "2026-11-30T10:58:04Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "query-cache-d6gntbrbbj-sdcsl.536e98cbd12b305f"
+  creationTimestamp: "2026-11-30T11:16:31Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "query-cache-d6gntbrbbj-sdcsl"
+type: "Normal"
+reason: "Pulled"
+message: "Container image \"registry.example.internal/search/query-cache:1.15.0\" already present on machine"
+source:
+  component: "kubelet"
+count: 1
+firstTimestamp: "2026-11-30T11:16:31Z"
+lastTimestamp: "2026-11-30T11:16:31Z"
+---
+apiVersion: "v1"
+kind: "Event"
+metadata:
+  name: "query-cache-d6gntbrbbj-sdcsl.6b7e2534d1f2d73b"
+  creationTimestamp: "2026-11-30T11:16:32Z"
+involvedObject:
+  apiVersion: "v1"
+  kind: "Pod"
+  name: "query-cache-d6gntbrbbj-sdcsl"
+type: "Warning"
+reason: "BackOff"
+message: "Back-off restarting failed container app in pod query-cache-d6gntbrbbj-sdcsl_search(uid-pod-query-cache-d6gntbrbbj-sdcsl)"
+source:
+  component: "kubelet"
+count: 4
+firstTimestamp: "2026-11-30T11:16:32Z"
+lastTimestamp: "2026-11-30T11:19:54Z"

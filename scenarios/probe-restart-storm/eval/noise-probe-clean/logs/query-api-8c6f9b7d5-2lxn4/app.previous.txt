@@ -1,0 +1,327 @@
+2026-11-19 09:33:19.000 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=663 took=36ms
+2026-11-19 09:33:22.580 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=112 took=27ms
+2026-11-19 09:33:25.759 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=4033 took=29ms
+2026-11-19 09:33:28.925 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:33:32.473 INFO  c.e.search.index.Shards - shard 8 searcher warm, 9.0M docs
+2026-11-19 09:33:35.932 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=4433 took=38ms
+2026-11-19 09:33:38.691 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=1251 took=41ms
+2026-11-19 09:33:42.102 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=4109 took=15ms
+2026-11-19 09:33:45.071 INFO  c.e.search.index.Shards - shard 7 searcher warm, 6.3M docs
+2026-11-19 09:33:48.410 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=2660 took=53ms
+[2026-11-19T09:33:51.142+0000][info][gc] GC(3920) Pause Young (Normal) (G1 Evacuation Pause) 2059M->1625M(3072M) 20.241ms
+2026-11-19 09:33:54.754 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1030 took=74ms
+2026-11-19 09:33:57.549 INFO  c.e.search.index.Shards - shard 23 searcher warm, 8.3M docs
+[2026-11-19T09:34:00.710+0000][info][gc] GC(3921) Pause Young (Normal) (G1 Evacuation Pause) 2254M->1501M(3072M) 39.748ms
+2026-11-19 09:34:03.838 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=2642 took=74ms
+2026-11-19 09:34:06.637 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=3890 took=11ms
+2026-11-19 09:34:09.505 INFO  c.e.search.index.Shards - shard 29 searcher warm, 2.3M docs
+2026-11-19 09:34:12.871 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3761 took=88ms
+2026-11-19 09:34:16.132 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1847 took=68ms
+[2026-11-19T09:34:19.055+0000][info][gc] GC(3922) Pause Young (Normal) (G1 Evacuation Pause) 2228M->1618M(3072M) 30.055ms
+2026-11-19 09:34:22.660 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=1147 took=27ms
+2026-11-19 09:34:26.285 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=2869 took=26ms
+2026-11-19 09:34:29.885 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=1341 took=88ms
+2026-11-19 09:34:33.476 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=2177 took=33ms
+[2026-11-19T09:34:36.154+0000][info][gc] GC(3923) Pause Young (Normal) (G1 Evacuation Pause) 2364M->1734M(3072M) 13.506ms
+2026-11-19 09:34:39.207 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=4721 took=54ms
+2026-11-19 09:34:42.372 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=1859 took=50ms
+2026-11-19 09:34:45.094 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=2409 took=33ms
+2026-11-19 09:34:48.394 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=2164 took=47ms
+2026-11-19 09:34:51.936 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=670 took=52ms
+2026-11-19 09:34:54.677 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=14 hits=2769 took=21ms
+2026-11-19 09:34:57.494 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=3 hits=3405 took=77ms
+2026-11-19 09:35:00.564 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=564 took=28ms
+2026-11-19 09:35:03.345 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:35:06.268 INFO  c.e.search.index.Shards - shard 0 searcher warm, 1.6M docs
+2026-11-19 09:35:09.744 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=1741 took=13ms
+2026-11-19 09:35:12.709 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=2810 took=38ms
+2026-11-19 09:35:16.137 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=3 hits=1418 took=29ms
+2026-11-19 09:35:19.770 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=3046 took=81ms
+2026-11-19 09:35:22.867 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=3809 took=10ms
+2026-11-19 09:35:26.462 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=1296 took=17ms
+2026-11-19 09:35:29.792 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=3946 took=66ms
+2026-11-19 09:35:33.314 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=2489 took=16ms
+2026-11-19 09:35:36.879 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=2723 took=90ms
+2026-11-19 09:35:39.804 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=3 hits=4668 took=59ms
+2026-11-19 09:35:43.300 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:35:46.726 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=3533 took=36ms
+2026-11-19 09:35:50.030 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:35:53.348 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=28 hits=1608 took=84ms
+[2026-11-19T09:35:56.184+0000][info][gc] GC(3924) Pause Young (Normal) (G1 Evacuation Pause) 2298M->1594M(3072M) 35.103ms
+2026-11-19 09:35:59.022 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3417 took=27ms
+2026-11-19 09:36:01.725 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=786 took=65ms
+2026-11-19 09:36:04.445 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=1813 took=29ms
+2026-11-19 09:36:07.556 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=1870 took=55ms
+2026-11-19 09:36:10.889 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=4149 took=54ms
+2026-11-19 09:36:14.001 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=1868 took=80ms
+2026-11-19 09:36:16.787 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=457 took=53ms
+[2026-11-19T09:36:19.481+0000][info][gc] GC(3925) Pause Young (Normal) (G1 Evacuation Pause) 2549M->1459M(3072M) 36.138ms
+[2026-11-19T09:36:22.528+0000][info][gc] GC(3926) Pause Young (Normal) (G1 Evacuation Pause) 2031M->1547M(3072M) 10.724ms
+2026-11-19 09:36:25.975 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=1345 took=76ms
+2026-11-19 09:36:29.040 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1813 took=62ms
+2026-11-19 09:36:32.365 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=160 took=65ms
+2026-11-19 09:36:35.881 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=3280 took=49ms
+2026-11-19 09:36:38.642 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=3245 took=87ms
+2026-11-19 09:36:42.153 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=2566 took=82ms
+[2026-11-19T09:36:45.162+0000][info][gc] GC(3927) Pause Young (Normal) (G1 Evacuation Pause) 2461M->1579M(3072M) 15.569ms
+2026-11-19 09:36:48.577 INFO  c.e.search.index.Shards - shard 24 searcher warm, 4.2M docs
+2026-11-19 09:36:51.364 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=194 took=73ms
+2026-11-19 09:36:54.836 INFO  c.e.search.index.Shards - shard 17 searcher warm, 9.4M docs
+2026-11-19 09:36:57.880 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=4111 took=18ms
+2026-11-19 09:37:00.802 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=3422 took=78ms
+2026-11-19 09:37:03.971 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:37:07.344 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=14 hits=3043 took=42ms
+2026-11-19 09:37:10.668 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=1483 took=47ms
+2026-11-19 09:37:13.735 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=2886 took=46ms
+2026-11-19 09:37:16.435 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:37:19.714 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=761 took=55ms
+2026-11-19 09:37:22.888 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=3184 took=29ms
+[2026-11-19T09:37:25.702+0000][info][gc] GC(3928) Pause Young (Normal) (G1 Evacuation Pause) 2073M->1716M(3072M) 16.347ms
+2026-11-19 09:37:28.637 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=1467 took=25ms
+2026-11-19 09:37:31.902 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=2079 took=56ms
+2026-11-19 09:37:35.283 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3784 took=15ms
+2026-11-19 09:37:38.622 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:37:41.758 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=1353 took=49ms
+2026-11-19 09:37:44.658 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:37:47.479 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=2006 took=85ms
+2026-11-19 09:37:50.832 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:37:53.947 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:37:56.948+0000][info][gc] GC(3929) Pause Young (Normal) (G1 Evacuation Pause) 2183M->1724M(3072M) 11.793ms
+2026-11-19 09:38:00.306 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=2354 took=11ms
+2026-11-19 09:38:03.094 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:06.236 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=1651 took=36ms
+2026-11-19 09:38:09.041 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=3314 took=90ms
+2026-11-19 09:38:12.102 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:15.671 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=1682 took=9ms
+2026-11-19 09:38:18.881 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:22.190 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=878 took=72ms
+[2026-11-19T09:38:25.058+0000][info][gc] GC(3930) Pause Young (Normal) (G1 Evacuation Pause) 2230M->1435M(3072M) 8.736ms
+2026-11-19 09:38:28.207 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1637 took=57ms
+2026-11-19 09:38:31.457 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:34.487 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=1565 took=58ms
+2026-11-19 09:38:37.767 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1937 took=44ms
+2026-11-19 09:38:40.908 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=26 took=21ms
+2026-11-19 09:38:44.361 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=2590 took=20ms
+2026-11-19 09:38:47.200 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:38:49.989 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=4087 took=77ms
+2026-11-19 09:38:53.091 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=742 took=33ms
+2026-11-19 09:38:56.262 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=4211 took=59ms
+2026-11-19 09:38:59.191 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:39:02.825+0000][info][gc] GC(3931) Pause Young (Normal) (G1 Evacuation Pause) 2339M->1781M(3072M) 20.376ms
+2026-11-19 09:39:06.010 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=3616 took=25ms
+2026-11-19 09:39:09.625 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=286 took=51ms
+2026-11-19 09:39:13.026 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:39:15.733+0000][info][gc] GC(3932) Pause Young (Normal) (G1 Evacuation Pause) 2093M->1684M(3072M) 8.965ms
+2026-11-19 09:39:18.521 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=4571 took=88ms
+[2026-11-19T09:39:21.708+0000][info][gc] GC(3933) Pause Young (Normal) (G1 Evacuation Pause) 2236M->1549M(3072M) 36.394ms
+[2026-11-19T09:39:24.681+0000][info][gc] GC(3934) Pause Young (Normal) (G1 Evacuation Pause) 2158M->1793M(3072M) 13.042ms
+[2026-11-19T09:39:27.936+0000][info][gc] GC(3935) Pause Young (Normal) (G1 Evacuation Pause) 2328M->1540M(3072M) 20.978ms
+2026-11-19 09:39:31.152 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=3304 took=36ms
+2026-11-19 09:39:34.292 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:39:37.333 INFO  c.e.search.index.Shards - shard 0 searcher warm, 9.7M docs
+2026-11-19 09:39:40.227 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=2190 took=55ms
+2026-11-19 09:39:43.433 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3223 took=72ms
+[2026-11-19T09:39:46.354+0000][info][gc] GC(3936) Pause Young (Normal) (G1 Evacuation Pause) 2358M->1652M(3072M) 34.229ms
+[2026-11-19T09:39:49.965+0000][info][gc] GC(3937) Pause Young (Normal) (G1 Evacuation Pause) 2105M->1610M(3072M) 23.321ms
+2026-11-19 09:39:52.969 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:39:56.009 INFO  c.e.search.index.Shards - shard 25 searcher warm, 2.8M docs
+2026-11-19 09:39:59.523 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=4609 took=17ms
+2026-11-19 09:40:00.000 INFO  c.e.search.index.Refresher - index refresh: swapping 32 shard searchers (generation 8013)
+[2026-11-19T09:40:02.000+0000][info][gc] GC(3975) Pause Young (Mixed) (G1 Evacuation Pause) 2981M->1720M(3072M) 1266.775ms
+2026-11-19 09:40:02.350 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=992 took=90ms
+2026-11-19 09:40:03.366 WARN  c.e.search.ops.PauseMonitor - application threads stopped for 1.27s (GC during index refresh)
+2026-11-19 09:40:05.254 INFO  c.e.search.index.Shards - shard 24 searcher warm, 6.6M docs
+2026-11-19 09:40:08.579 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=3606 took=41ms
+2026-11-19 09:40:11.755 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=1154 took=73ms
+2026-11-19 09:40:14.851 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=9 hits=2154 took=51ms
+2026-11-19 09:40:18.293 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=4121 took=24ms
+2026-11-19 09:40:21.266 INFO  c.e.search.index.Shards - shard 23 searcher warm, 3.5M docs
+2026-11-19 09:40:24.520 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=3969 took=90ms
+2026-11-19 09:40:27.578 INFO  c.e.search.index.Shards - shard 3 searcher warm, 7.4M docs
+2026-11-19 09:40:30.535 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=160 took=35ms
+[2026-11-19T09:40:33.930+0000][info][gc] GC(3938) Pause Young (Normal) (G1 Evacuation Pause) 2128M->1555M(3072M) 22.914ms
+2026-11-19 09:40:37.413 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:40:40.072+0000][info][gc] GC(3939) Pause Young (Normal) (G1 Evacuation Pause) 1929M->1512M(3072M) 11.495ms
+2026-11-19 09:40:42.828 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=969 took=58ms
+2026-11-19 09:40:45.516 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3246 took=79ms
+2026-11-19 09:40:48.834 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=2052 took=71ms
+[2026-11-19T09:40:51.497+0000][info][gc] GC(3940) Pause Young (Normal) (G1 Evacuation Pause) 2060M->1680M(3072M) 20.458ms
+2026-11-19 09:40:55.080 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=799 took=36ms
+2026-11-19 09:40:57.777 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=3734 took=47ms
+2026-11-19 09:41:00.643 INFO  c.e.search.index.Shards - shard 20 searcher warm, 2.4M docs
+2026-11-19 09:41:03.645 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=4458 took=32ms
+2026-11-19 09:41:07.123 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=1040 took=67ms
+2026-11-19 09:41:10.596 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=2037 took=80ms
+2026-11-19 09:41:14.095 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=1233 took=77ms
+[2026-11-19T09:41:16.839+0000][info][gc] GC(3941) Pause Young (Normal) (G1 Evacuation Pause) 2454M->1558M(3072M) 15.645ms
+2026-11-19 09:41:19.815 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=4180 took=43ms
+2026-11-19 09:41:23.401 INFO  c.e.search.index.Shards - shard 5 searcher warm, 1.7M docs
+2026-11-19 09:41:26.787 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=1318 took=43ms
+2026-11-19 09:41:30.433 INFO  c.e.search.index.Shards - shard 9 searcher warm, 6.6M docs
+2026-11-19 09:41:33.318 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=3268 took=29ms
+2026-11-19 09:41:36.430 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3723 took=70ms
+2026-11-19 09:41:39.445 INFO  c.e.search.index.Shards - shard 30 searcher warm, 8.4M docs
+2026-11-19 09:41:42.443 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=18 hits=3667 took=79ms
+2026-11-19 09:41:46.035 INFO  c.e.search.index.Shards - shard 4 searcher warm, 3.6M docs
+2026-11-19 09:41:48.813 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=1028 took=73ms
+2026-11-19 09:41:52.054 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=742 took=28ms
+[2026-11-19T09:41:55.248+0000][info][gc] GC(3942) Pause Young (Normal) (G1 Evacuation Pause) 2432M->1452M(3072M) 33.792ms
+2026-11-19 09:41:58.707 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=2457 took=68ms
+[2026-11-19T09:42:01.462+0000][info][gc] GC(3943) Pause Young (Normal) (G1 Evacuation Pause) 2136M->1509M(3072M) 30.911ms
+2026-11-19 09:42:04.844 INFO  c.e.search.index.Shards - shard 4 searcher warm, 6.5M docs
+2026-11-19 09:42:08.422 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=3820 took=66ms
+2026-11-19 09:42:11.411 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=3300 took=14ms
+2026-11-19 09:42:14.226 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=4976 took=41ms
+2026-11-19 09:42:17.456 INFO  c.e.search.index.Shards - shard 13 searcher warm, 5.4M docs
+2026-11-19 09:42:20.279 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=2835 took=30ms
+2026-11-19 09:42:23.568 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=2506 took=19ms
+2026-11-19 09:42:26.749 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=272 took=70ms
+2026-11-19 09:42:30.124 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=2156 took=79ms
+2026-11-19 09:42:32.954 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=3352 took=17ms
+2026-11-19 09:42:35.818 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=3847 took=72ms
+[2026-11-19T09:42:38.510+0000][info][gc] GC(3944) Pause Young (Normal) (G1 Evacuation Pause) 2398M->1710M(3072M) 15.113ms
+2026-11-19 09:42:41.545 INFO  c.e.search.index.Shards - shard 24 searcher warm, 2.2M docs
+2026-11-19 09:42:44.786 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=1318 took=90ms
+2026-11-19 09:42:47.541 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=269 took=9ms
+2026-11-19 09:42:50.659 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=2886 took=33ms
+[2026-11-19T09:42:53.540+0000][info][gc] GC(3945) Pause Young (Normal) (G1 Evacuation Pause) 2259M->1742M(3072M) 33.602ms
+2026-11-19 09:42:56.786 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=355 took=39ms
+2026-11-19 09:42:59.773 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=4238 took=68ms
+[2026-11-19T09:43:02.584+0000][info][gc] GC(3946) Pause Young (Normal) (G1 Evacuation Pause) 1902M->1729M(3072M) 8.189ms
+2026-11-19 09:43:05.524 INFO  c.e.search.index.Shards - shard 13 searcher warm, 3.6M docs
+[2026-11-19T09:43:08.608+0000][info][gc] GC(3947) Pause Young (Normal) (G1 Evacuation Pause) 2294M->1460M(3072M) 25.549ms
+2026-11-19 09:43:12.129 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=1171 took=42ms
+2026-11-19 09:43:15.021 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:43:17.689 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3759 took=42ms
+2026-11-19 09:43:21.149 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=2056 took=61ms
+2026-11-19 09:43:23.850 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=4582 took=78ms
+2026-11-19 09:43:27.005 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1444 took=38ms
+2026-11-19 09:43:30.638 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=2900 took=58ms
+2026-11-19 09:43:33.917 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=4844 took=85ms
+2026-11-19 09:43:37.464 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=16 hits=3767 took=49ms
+2026-11-19 09:43:40.692 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=17 hits=2586 took=71ms
+[2026-11-19T09:43:43.719+0000][info][gc] GC(3948) Pause Young (Normal) (G1 Evacuation Pause) 2501M->1539M(3072M) 21.979ms
+2026-11-19 09:43:46.427 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:43:49.093 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=3761 took=40ms
+2026-11-19 09:43:52.740 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=2217 took=48ms
+2026-11-19 09:43:55.574 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=11 hits=4679 took=52ms
+2026-11-19 09:43:59.062 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=4141 took=43ms
+2026-11-19 09:44:02.014 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=4848 took=37ms
+2026-11-19 09:44:05.465 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1672 took=39ms
+[2026-11-19T09:44:09.012+0000][info][gc] GC(3949) Pause Young (Normal) (G1 Evacuation Pause) 2474M->1422M(3072M) 30.259ms
+[2026-11-19T09:44:12.059+0000][info][gc] GC(3950) Pause Young (Normal) (G1 Evacuation Pause) 2324M->1789M(3072M) 8.413ms
+2026-11-19 09:44:15.614 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=3817 took=83ms
+2026-11-19 09:44:18.707 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:44:21.519 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=32 hits=530 took=12ms
+2026-11-19 09:44:24.181 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=1808 took=53ms
+[2026-11-19T09:44:27.563+0000][info][gc] GC(3951) Pause Young (Normal) (G1 Evacuation Pause) 2161M->1554M(3072M) 38.647ms
+[2026-11-19T09:44:30.988+0000][info][gc] GC(3952) Pause Young (Normal) (G1 Evacuation Pause) 1954M->1449M(3072M) 24.885ms
+2026-11-19 09:44:33.802 INFO  c.e.search.index.Shards - shard 5 searcher warm, 9.6M docs
+2026-11-19 09:44:36.744 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=3737 took=67ms
+2026-11-19 09:44:39.463 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=3140 took=50ms
+2026-11-19 09:44:42.936 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=2526 took=41ms
+2026-11-19 09:44:46.400 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=1291 took=37ms
+[2026-11-19T09:44:49.480+0000][info][gc] GC(3953) Pause Young (Normal) (G1 Evacuation Pause) 2304M->1743M(3072M) 27.546ms
+2026-11-19 09:44:52.888 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=2137 took=78ms
+2026-11-19 09:44:56.050 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=37 hits=214 took=85ms
+2026-11-19 09:44:58.798 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=3 hits=380 took=89ms
+2026-11-19 09:45:01.604 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=1607 took=80ms
+2026-11-19 09:45:04.449 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=1397 took=19ms
+2026-11-19 09:45:07.524 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=1491 took=43ms
+2026-11-19 09:45:10.353 INFO  c.e.search.index.Shards - shard 23 searcher warm, 8.9M docs
+2026-11-19 09:45:13.201 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=44 took=32ms
+2026-11-19 09:45:16.214 INFO  c.e.search.index.Shards - shard 12 searcher warm, 5.7M docs
+2026-11-19 09:45:19.033 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:45:21.892 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=4683 took=64ms
+2026-11-19 09:45:25.272 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=1705 took=39ms
+2026-11-19 09:45:28.704 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=488 took=17ms
+2026-11-19 09:45:31.406 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=2903 took=40ms
+2026-11-19 09:45:34.746 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=300 took=13ms
+2026-11-19 09:45:37.620 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=31 hits=2842 took=41ms
+2026-11-19 09:45:40.815 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=4967 took=77ms
+2026-11-19 09:45:43.788 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=3390 took=17ms
+2026-11-19 09:45:46.797 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=4206 took=24ms
+[2026-11-19T09:45:49.535+0000][info][gc] GC(3954) Pause Young (Normal) (G1 Evacuation Pause) 2452M->1738M(3072M) 8.151ms
+[2026-11-19T09:45:52.510+0000][info][gc] GC(3955) Pause Young (Normal) (G1 Evacuation Pause) 2105M->1649M(3072M) 21.414ms
+2026-11-19 09:45:55.179 INFO  c.e.search.index.Shards - shard 2 searcher warm, 8.6M docs
+2026-11-19 09:45:58.443 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=25 hits=3778 took=85ms
+2026-11-19 09:46:01.900 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=36 hits=2339 took=86ms
+2026-11-19 09:46:04.927 INFO  c.e.search.index.Shards - shard 19 searcher warm, 7.6M docs
+[2026-11-19T09:46:08.152+0000][info][gc] GC(3956) Pause Young (Normal) (G1 Evacuation Pause) 2219M->1770M(3072M) 25.508ms
+2026-11-19 09:46:11.060 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=1427 took=13ms
+2026-11-19 09:46:14.555 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=3431 took=70ms
+2026-11-19 09:46:18.199 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=38 hits=4456 took=47ms
+2026-11-19 09:46:21.744 INFO  c.e.search.index.Shards - shard 21 searcher warm, 3.6M docs
+2026-11-19 09:46:24.792 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=4537 took=89ms
+2026-11-19 09:46:28.048 INFO  c.e.search.index.Shards - shard 2 searcher warm, 5.9M docs
+2026-11-19 09:46:31.029 INFO  c.e.search.index.Shards - shard 10 searcher warm, 1.5M docs
+[2026-11-19T09:46:34.367+0000][info][gc] GC(3957) Pause Young (Normal) (G1 Evacuation Pause) 2585M->1597M(3072M) 18.474ms
+2026-11-19 09:46:37.165 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1683 took=33ms
+[2026-11-19T09:46:40.076+0000][info][gc] GC(3958) Pause Young (Normal) (G1 Evacuation Pause) 2589M->1629M(3072M) 8.207ms
+2026-11-19 09:46:43.476 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:46:46.797+0000][info][gc] GC(3959) Pause Young (Normal) (G1 Evacuation Pause) 2114M->1433M(3072M) 10.947ms
+2026-11-19 09:46:49.794 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=3667 took=11ms
+2026-11-19 09:46:53.380 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=4 hits=1865 took=23ms
+2026-11-19 09:46:56.786 INFO  c.e.search.index.Shards - shard 29 searcher warm, 7.1M docs
+[2026-11-19T09:46:59.569+0000][info][gc] GC(3960) Pause Young (Normal) (G1 Evacuation Pause) 2149M->1631M(3072M) 26.539ms
+2026-11-19 09:47:03.071 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=2016 took=27ms
+2026-11-19 09:47:06.467 INFO  c.e.search.index.Shards - shard 24 searcher warm, 7.1M docs
+2026-11-19 09:47:09.700 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=4205 took=43ms
+2026-11-19 09:47:12.814 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=4031 took=34ms
+2026-11-19 09:47:16.022 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=1777 took=89ms
+2026-11-19 09:47:19.451 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=1339 took=21ms
+2026-11-19 09:47:22.521 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=21 hits=3607 took=15ms
+[2026-11-19T09:47:26.031+0000][info][gc] GC(3961) Pause Young (Normal) (G1 Evacuation Pause) 2040M->1795M(3072M) 21.764ms
+2026-11-19 09:47:29.523 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=10 hits=4168 took=58ms
+2026-11-19 09:47:33.020 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=12 hits=1018 took=29ms
+2026-11-19 09:47:36.431 INFO  c.e.search.index.Shards - shard 13 searcher warm, 5.4M docs
+[2026-11-19T09:47:39.677+0000][info][gc] GC(3962) Pause Young (Normal) (G1 Evacuation Pause) 1948M->1497M(3072M) 37.147ms
+2026-11-19 09:47:43.020 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=40 hits=4391 took=25ms
+2026-11-19 09:47:46.067 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=6 hits=561 took=56ms
+[2026-11-19T09:47:49.697+0000][info][gc] GC(3963) Pause Young (Normal) (G1 Evacuation Pause) 2003M->1570M(3072M) 10.178ms
+[2026-11-19T09:47:52.586+0000][info][gc] GC(3964) Pause Young (Normal) (G1 Evacuation Pause) 1926M->1764M(3072M) 16.676ms
+2026-11-19 09:47:56.190 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=3331 took=31ms
+2026-11-19 09:47:59.163 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=26 hits=4199 took=11ms
+[2026-11-19T09:48:02.202+0000][info][gc] GC(3965) Pause Young (Normal) (G1 Evacuation Pause) 1996M->1629M(3072M) 14.140ms
+[2026-11-19T09:48:05.343+0000][info][gc] GC(3966) Pause Young (Normal) (G1 Evacuation Pause) 2459M->1409M(3072M) 26.302ms
+[2026-11-19T09:48:08.679+0000][info][gc] GC(3967) Pause Young (Normal) (G1 Evacuation Pause) 2152M->1647M(3072M) 20.724ms
+2026-11-19 09:48:12.178 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=23 hits=3619 took=40ms
+2026-11-19 09:48:15.106 INFO  c.e.search.index.Shards - shard 8 searcher warm, 7.7M docs
+[2026-11-19T09:48:18.241+0000][info][gc] GC(3968) Pause Young (Normal) (G1 Evacuation Pause) 2048M->1570M(3072M) 20.706ms
+[2026-11-19T09:48:21.776+0000][info][gc] GC(3969) Pause Young (Normal) (G1 Evacuation Pause) 2580M->1491M(3072M) 32.972ms
+2026-11-19 09:48:24.711 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=3806 took=66ms
+2026-11-19 09:48:27.953 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=39 hits=2625 took=64ms
+2026-11-19 09:48:31.137 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:48:34.628 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=24 hits=859 took=42ms
+2026-11-19 09:48:38.006 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=4832 took=28ms
+2026-11-19 09:48:41.600 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=30 hits=4794 took=13ms
+2026-11-19 09:48:44.604 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=4505 took=83ms
+2026-11-19 09:48:48.008 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=13 hits=4936 took=34ms
+[2026-11-19T09:48:51.419+0000][info][gc] GC(3970) Pause Young (Normal) (G1 Evacuation Pause) 2352M->1424M(3072M) 31.129ms
+2026-11-19 09:48:54.837 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=20 hits=3048 took=26ms
+2026-11-19 09:48:58.056 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=22 hits=773 took=73ms
+2026-11-19 09:49:01.511 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+[2026-11-19T09:49:04.996+0000][info][gc] GC(3971) Pause Young (Normal) (G1 Evacuation Pause) 2303M->1664M(3072M) 22.343ms
+2026-11-19 09:49:08.119 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=283 took=15ms
+[2026-11-19T09:49:11.623+0000][info][gc] GC(3972) Pause Young (Normal) (G1 Evacuation Pause) 2510M->1667M(3072M) 18.934ms
+[2026-11-19T09:49:14.703+0000][info][gc] GC(3973) Pause Young (Normal) (G1 Evacuation Pause) 2014M->1670M(3072M) 15.426ms
+[2026-11-19T09:49:18.062+0000][info][gc] GC(3974) Pause Young (Normal) (G1 Evacuation Pause) 2212M->1689M(3072M) 20.635ms
+2026-11-19 09:49:20.795 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=7 hits=2666 took=49ms
+2026-11-19 09:49:23.714 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=4788 took=25ms
+2026-11-19 09:49:27.057 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=19 hits=473 took=86ms
+2026-11-19 09:49:30.276 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=14 hits=3311 took=76ms
+2026-11-19 09:49:33.241 INFO  c.e.search.index.Shards - shard 19 searcher warm, 8.4M docs
+2026-11-19 09:49:36.815 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=3178 took=14ms
+2026-11-19 09:49:39.537 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=29 hits=1257 took=78ms
+2026-11-19 09:49:42.210 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=5 hits=1639 took=39ms
+2026-11-19 09:49:45.771 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=34 hits=2845 took=74ms
+2026-11-19 09:49:48.845 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=35 hits=2922 took=64ms
+2026-11-19 09:49:51.751 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=8 hits=3124 took=70ms
+2026-11-19 09:49:54.588 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=33 hits=717 took=78ms
+2026-11-19 09:49:57.970 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=15 hits=1795 took=62ms
+2026-11-19 09:50:00.000 INFO  c.e.search.index.Refresher - index refresh: swapping 32 shard searchers (generation 8077)
+2026-11-19 09:50:00.976 INFO  c.e.search.api.QueryLog - GET /v2/search q_len=27 hits=3079 took=58ms
+[2026-11-19T09:50:02.000+0000][info][gc] GC(3976) Pause Young (Mixed) (G1 Evacuation Pause) 2981M->1720M(3072M) 1255.490ms
+2026-11-19 09:50:03.355 WARN  c.e.search.ops.PauseMonitor - application threads stopped for 1.26s (GC during index refresh)
+2026-11-19 09:50:03.905 DEBUG c.e.search.web.AccessLog - GET /healthz 200 0ms (kube-probe/1.31)
+2026-11-19 09:50:05.500 INFO  c.e.search.Lifecycle - received SIGTERM, closing 32 shards

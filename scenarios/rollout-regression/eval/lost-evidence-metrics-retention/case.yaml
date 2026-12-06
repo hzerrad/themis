@@ -1,0 +1,36 @@
+name: lost-evidence-metrics-retention
+version: 1
+description: >-
+  query-cache 1.15.0 rolled out nine days ago and is now OOMKilled at its 2Gi limit. Prometheus keeps seven
+  days, so it has nothing of 1.14.0 and nothing of 1.15.0's first two days; what it has is a steady climb. Whether the
+  climb began with 1.15.0 can't be told, so neither a rollback nor a raise is justified.
+tags: [rollout, oom, lost-evidence, retention, combined, "pair:lost-evidence"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodOOMKilled
+now: '2026-11-30T11:20:00Z'
+target: {kind: Deployment, namespace: search, name: query-cache}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory]
+truth:
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "unknown"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "unknown"
+    oom_killed_new_revision: "true"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "true"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "true"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+  root_causes: [insufficient_evidence]
+  decision: abstain
+  known_disagreements:
+    - check: config_changed_before_failure
+      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"

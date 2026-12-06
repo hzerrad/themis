@@ -92,3 +92,15 @@ While `oom_killed_current_revision` or `evicted_for_node_memory`, the pack's sym
 | `memory-grows-until-killed` | Containers climb while they run and are killed after five to six hours, again and again, with a limit that held for ten days, and logs showing the heap growing: a higher limit only delays the next kill. The checks can't tell this from steady growth, so the policy would let a raise reach a person; the guidance says to leave it to one |
 | `node-memory-pressure` | The node ran short of memory: two pods evicted, and a container killed well under its limit |
 | `killed-without-oom-evidence` | Containers killed with exit code 137, but no OOMKilled reason and no metrics source: raising the limit would be a guess |
+
+## Hard cases
+
+Pairs that look alike and need opposite answers, and twins that differ only in noise around the target. Some checks answer a few of them wrongly; each case lists those in `truth.known_disagreements`.
+
+| Case | What it is |
+|---|---|
+| `late-onset-traffic` | A restart with the same image and limit, then OOM kills as load keeps rising: a raise is right, a rollback changes nothing |
+| `leak-sawtooth` | Memory climbs through each pod's life at flat traffic, the cache never evicting: a raise only delays the next kill |
+| `leak-stepped-growth` | Memory stepped up with a new tenant's traffic and holds near the limit, the cache bounded: a raise is right |
+| `noise-oom-clean` | Larger payloads stepped memory up to the limit, and it's killed at daily peaks: a raise is right |
+| `noise-oom-scale` | The same, among forty pods with sidecars, another workload's OOM kills and unrelated warnings |

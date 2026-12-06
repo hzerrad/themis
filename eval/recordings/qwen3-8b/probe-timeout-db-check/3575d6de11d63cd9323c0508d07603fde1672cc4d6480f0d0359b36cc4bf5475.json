@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Database query timeouts cause application delays, but no available fix addresses this root cause\", \"hypotheses\": [{\"root_cause_class\":\"dependency_failure\",\"summary\":\"Database queries timing out due to slow or overloaded database\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[\"target_events\",\"pod_states\"],\"status\":\"supported\"},{\"root_cause_class\":\"probe_timeout_too_short\",\"summary\":\"Probes fail due to application delays from database timeouts\",\"supporting\":[\"ev-container_logs_tail\",\"ev-target_events\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 11822,
+        "output_tokens": 489
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+[2026-12-01T16:10:03.806Z] "GET /v1/orders/ORD-5245029 HTTP/1.1" 200 - via_upstream - "-" 792 741 14 12 "10.42.1.83" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:10.378Z] "GET /v1/orders/ORD-2890534 HTTP/1.1" 200 - via_upstream - "-" 238 809 20 20 "10.42.1.165" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:15.661Z] "GET /v1/orders/ORD-1305247 HTTP/1.1" 200 - via_upstream - "-" 29 2510 53 51 "10.42.6.10" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:27.188Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 462 1044 46 46 "10.42.5.74" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:40.938Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 716 2811 16 15 "10.42.1.114" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:50.481Z] "GET /v1/orders/ORD-9689187 HTTP/1.1" 200 - via_upstream - "-" 747 3574 43 43 "10.42.9.199" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:55.218Z] "GET /v1/orders/ORD-6768412 HTTP/1.1" 200 - via_upstream - "-" 121 2919 16 15 "10.42.2.53" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:10:55.608Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 464 3478 104 103 "10.42.6.123" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:11:04.417Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 16 3226 17 15 "10.42.0.60" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:11:09.493Z] "GET /v1/orders/ORD-8318988 HTTP/1.1" 200 - via_upstream - "-" 811 1749 35 33 "10.42.5.122" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:11:28.938Z	info	xds	ADS: EDS push for 18 clusters, version 2026-12-01T16:11:00Z/5294
+[2026-12-01T16:11:32.629Z] "GET /v1/orders/ORD-1091648 HTTP/1.1" 200 - via_upstream - "-" 791 1655 55 54 "10.42.1.202" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:11:44.532Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 390 3338 15 14 "10.42.0.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:00.087Z] "GET /v1/orders/ORD-8950823 HTTP/1.1" 200 - via_upstream - "-" 176 2548 15 14 "10.42.5.122" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:17.966Z] "GET /v1/orders/ORD-1355185 HTTP/1.1" 200 - via_upstream - "-" 721 394 16 16 "10.42.8.131" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:26.543Z] "GET /v1/orders/ORD-3485566 HTTP/1.1" 200 - via_upstream - "-" 238 2860 34 33 "10.42.2.104" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:28.495Z] "GET /v1/orders/ORD-1184201 HTTP/1.1" 200 - via_upstream - "-" 519 2626 14 13 "10.42.5.223" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:30.767Z] "GET /v1/orders/ORD-1239662 HTTP/1.1" 200 - via_upstream - "-" 790 3576 33 33 "10.42.1.54" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:33.801Z] "GET /v1/orders/ORD-5802820 HTTP/1.1" 200 - via_upstream - "-" 643 1063 32 30 "10.42.5.39" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:36.813Z] "GET /v1/orders/ORD-3952102 HTTP/1.1" 200 - via_upstream - "-" 760 3808 20 19 "10.42.9.88" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:38.597Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 798 3951 26 25 "10.42.6.43" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:52.154Z] "GET /v1/orders/ORD-8489475 HTTP/1.1" 200 - via_upstream - "-" 109 3200 18 17 "10.42.5.89" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:12:52.794Z] "GET /v1/orders/ORD-8357909 HTTP/1.1" 200 - via_upstream - "-" 870 1031 38 37 "10.42.1.61" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:00.091Z] "GET /v1/orders/ORD-2809708 HTTP/1.1" 200 - via_upstream - "-" 350 2493 16 16 "10.42.6.128" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:17.129Z] "GET /v1/orders/ORD-2953221 HTTP/1.1" 200 - via_upstream - "-" 144 2618 20 20 "10.42.3.223" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:13:24.219Z	info	xds	ADS: EDS push for 20 clusters, version 2026-12-01T16:13:00Z/5015
+[2026-12-01T16:13:24.339Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 769 3491 38 36 "10.42.7.212" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:35.589Z] "GET /v1/orders/ORD-8918137 HTTP/1.1" 200 - via_upstream - "-" 359 306 32 32 "10.42.4.98" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:40.172Z] "GET /v1/orders/ORD-1661730 HTTP/1.1" 200 - via_upstream - "-" 614 3973 19 17 "10.42.3.209" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:42.408Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 114 1944 25 25 "10.42.8.118" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:13:45.063Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 761 3341 32 30 "10.42.2.97" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:13:56.123Z	info	xds	ADS: EDS push for 10 clusters, version 2026-12-01T16:13:00Z/7676
+[2026-12-01T16:13:59.680Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 293 1108 21 21 "10.42.2.197" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:12.423Z] "GET /v1/orders/ORD-2661623 HTTP/1.1" 200 - via_upstream - "-" 139 3277 54 54 "10.42.2.214" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:13.330Z] "GET /v1/orders/ORD-9075887 HTTP/1.1" 200 - via_upstream - "-" 78 1862 7 6 "10.42.7.190" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:16.345Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 820 2538 21 21 "10.42.4.7" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:16.461Z] "GET /v1/orders/ORD-4846776 HTTP/1.1" 200 - via_upstream - "-" 250 3447 19 18 "10.42.7.2" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:17.391Z] "GET /v1/orders/ORD-9513119 HTTP/1.1" 200 - via_upstream - "-" 512 2303 26 25 "10.42.0.185" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:14:17.915Z	info	xds	ADS: EDS push for 8 clusters, version 2026-12-01T16:14:00Z/7228
+[2026-12-01T16:14:27.831Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 490 593 58 58 "10.42.2.152" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:35.131Z] "GET /v1/orders/ORD-7234876 HTTP/1.1" 200 - via_upstream - "-" 464 3284 27 25 "10.42.6.105" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:48.658Z] "GET /v1/orders/ORD-5129570 HTTP/1.1" 200 - via_upstream - "-" 724 3143 42 42 "10.42.0.157" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:14:55.338Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 218 3608 44 42 "10.42.1.131" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:14:55.939Z	info	xds	ADS: EDS push for 13 clusters, version 2026-12-01T16:14:00Z/7109
+[2026-12-01T16:15:13.533Z] "GET /v1/orders/ORD-1573174 HTTP/1.1" 200 - via_upstream - "-" 624 666 24 22 "10.42.8.36" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:18.714Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 246 2910 14 14 "10.42.0.105" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:26.705Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 400 3890 51 50 "10.42.8.183" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:28.722Z] "GET /v1/orders/ORD-7489276 HTTP/1.1" 200 - via_upstream - "-" 767 3073 33 32 "10.42.2.34" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:34.733Z] "GET /v1/orders/ORD-7473919 HTTP/1.1" 200 - via_upstream - "-" 308 1928 20 18 "10.42.9.79" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:41.915Z] "GET /v1/orders/ORD-4938948 HTTP/1.1" 200 - via_upstream - "-" 212 1578 19 19 "10.42.7.229" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:48.900Z] "GET /v1/orders/ORD-4644023 HTTP/1.1" 200 - via_upstream - "-" 369 2364 20 18 "10.42.6.198" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:15:54.941Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 893 3094 46 44 "10.42.5.111" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:16:03.453Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 732 2421 10 8 "10.42.3.50" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:16:11.174Z] "GET /v1/orders/ORD-5739363 HTTP/1.1" 200 - via_upstream - "-" 240 2401 28 27 "10.42.1.148" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:16:12.183Z	info	xds	ADS: EDS push for 20 clusters, version 2026-12-01T16:16:00Z/7309
+[2026-12-01T16:16:13.251Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 399 2933 18 16 "10.42.9.128" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:16:20.737Z] "GET /v1/orders/ORD-8969646 HTTP/1.1" 200 - via_upstream - "-" 155 455 28 26 "10.42.5.183" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:16:25.489Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 493 462 14 14 "10.42.0.54" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:16:52.483Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 23 493 43 42 "10.42.2.63" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:08.416Z] "GET /v1/orders/ORD-8735085 HTTP/1.1" 200 - via_upstream - "-" 732 2772 29 29 "10.42.9.84" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:12.524Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 463 2086 56 56 "10.42.9.88" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:17.973Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 421 3596 8 7 "10.42.9.223" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:29.380Z] "GET /v1/orders/ORD-5913454 HTTP/1.1" 200 - via_upstream - "-" 824 2048 19 19 "10.42.2.105" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:29.406Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 132 3872 33 31 "10.42.4.94" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:35.892Z] "GET /v1/orders/ORD-1709021 HTTP/1.1" 200 - via_upstream - "-" 821 1905 11 10 "10.42.7.229" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:17:50.865Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 328 2205 62 61 "10.42.8.63" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:18:04.890Z] "GET /v1/orders/ORD-8734974 HTTP/1.1" 200 - via_upstream - "-" 508 3243 37 35 "10.42.7.34" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:18:07.927Z	info	xds	ADS: EDS push for 7 clusters, version 2026-12-01T16:18:00Z/7565
+[2026-12-01T16:18:08.155Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 174 3952 19 19 "10.42.8.161" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:18:14.535Z] "GET /v1/orders/ORD-5261280 HTTP/1.1" 200 - via_upstream - "-" 311 3933 11 9 "10.42.5.144" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:18:15.934Z	info	xds	ADS: EDS push for 16 clusters, version 2026-12-01T16:18:00Z/6683
+2026-12-01T16:18:18.969Z	info	xds	ADS: EDS push for 20 clusters, version 2026-12-01T16:18:00Z/4110
+[2026-12-01T16:18:21.842Z] "GET /v1/orders/ORD-9138262 HTTP/1.1" 200 - via_upstream - "-" 592 3904 51 51 "10.42.2.193" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:18:25.334Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 137 332 13 11 "10.42.7.117" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:18:27.662Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 639 2504 28 26 "10.42.4.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:18:41.661Z	info	xds	ADS: EDS push for 3 clusters, version 2026-12-01T16:18:00Z/4789
+[2026-12-01T16:18:43.311Z] "GET /v1/orders/ORD-9803507 HTTP/1.1" 200 - via_upstream - "-" 551 1974 16 15 "10.42.3.92" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:18:48.354Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 94 2991 42 42 "10.42.2.186" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:18:49.357Z	info	xds	ADS: EDS push for 12 clusters, version 2026-12-01T16:18:00Z/4757
+2026-12-01T16:18:54.447Z	info	xds	ADS: EDS push for 12 clusters, version 2026-12-01T16:18:00Z/5612
+[2026-12-01T16:19:01.272Z] "GET /v1/orders/ORD-7053278 HTTP/1.1" 200 - via_upstream - "-" 269 3638 36 35 "10.42.2.91" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:03.428Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 317 622 16 16 "10.42.8.71" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:06.551Z] "GET /v1/orders/ORD-9845877 HTTP/1.1" 200 - via_upstream - "-" 190 3276 36 34 "10.42.2.116" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:17.609Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 324 693 20 19 "10.42.5.192" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:25.069Z] "GET /v1/orders/ORD-6857877 HTTP/1.1" 200 - via_upstream - "-" 798 3972 26 24 "10.42.8.105" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:28.580Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 830 221 38 38 "10.42.0.36" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:19:50.022Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 82 2087 19 18 "10.42.2.25" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:20:00.047Z	info	xds	ADS: EDS push for 3 clusters, version 2026-12-01T16:20:00Z/5593
+[2026-12-01T16:20:00.520Z] "GET /v1/orders/ORD-5871139 HTTP/1.1" 200 - via_upstream - "-" 164 2185 13 13 "10.42.6.158" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:20:04.960Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 181 3519 10 10 "10.42.1.55" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:20:15.973Z] "GET /v1/orders/ORD-5676927 HTTP/1.1" 200 - via_upstream - "-" 511 2768 107 106 "10.42.4.216" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:20:31.234Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 211 1598 24 23 "10.42.8.149" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:20:32.909Z	info	xds	ADS: EDS push for 5 clusters, version 2026-12-01T16:20:00Z/8425
+[2026-12-01T16:20:46.380Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 501 226 22 22 "10.42.4.249" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:20:49.759Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 758 376 108 106 "10.42.8.147" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:20:55.951Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 71 3127 22 22 "10.42.8.154" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:02.442Z] "GET /v1/orders/ORD-8444528 HTTP/1.1" 200 - via_upstream - "-" 813 3352 93 92 "10.42.4.205" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:08.336Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 605 2046 27 25 "10.42.1.205" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:21.127Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 138 2730 29 28 "10.42.8.153" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:22.146Z] "GET /v1/orders/ORD-2532316 HTTP/1.1" 200 - via_upstream - "-" 184 1788 22 20 "10.42.4.77" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:22.530Z] "GET /v1/orders/ORD-4822282 HTTP/1.1" 200 - via_upstream - "-" 522 253 55 54 "10.42.7.100" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:23.678Z] "GET /v1/orders/ORD-2801953 HTTP/1.1" 200 - via_upstream - "-" 834 621 24 24 "10.42.7.145" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:21:25.846Z	info	xds	ADS: EDS push for 20 clusters, version 2026-12-01T16:21:00Z/7849
+[2026-12-01T16:21:33.258Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 268 2241 29 29 "10.42.3.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:40.236Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 835 3445 15 14 "10.42.3.160" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:21:50.861Z	info	xds	ADS: EDS push for 5 clusters, version 2026-12-01T16:21:00Z/4305
+[2026-12-01T16:21:55.498Z] "GET /v1/orders/ORD-9933502 HTTP/1.1" 200 - via_upstream - "-" 76 2384 51 50 "10.42.9.18" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:56.443Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 758 214 36 35 "10.42.5.188" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:21:57.024Z] "GET /v1/orders/ORD-7202218 HTTP/1.1" 200 - via_upstream - "-" 815 3834 17 16 "10.42.5.205" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:22:10.175Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 657 1305 21 19 "10.42.1.6" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:22:13.306Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 571 1672 26 26 "10.42.4.130" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:22:25.663Z] "GET /v1/orders/ORD-2437800 HTTP/1.1" 200 - via_upstream - "-" 191 952 29 27 "10.42.0.216" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:22:28.349Z] "GET /v1/orders/ORD-1427204 HTTP/1.1" 200 - via_upstream - "-" 575 752 23 22 "10.42.3.188" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:22:58.770Z] "GET /v1/orders/ORD-2931437 HTTP/1.1" 200 - via_upstream - "-" 593 1070 33 32 "10.42.3.245" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:17.395Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 635 1291 22 20 "10.42.8.144" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:20.656Z] "GET /v1/orders/ORD-7648601 HTTP/1.1" 200 - via_upstream - "-" 737 627 90 88 "10.42.8.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:26.103Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 611 1655 20 20 "10.42.8.126" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:34.205Z] "GET /v1/orders/ORD-3947972 HTTP/1.1" 200 - via_upstream - "-" 771 1968 28 26 "10.42.2.119" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:34.278Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 666 3934 20 18 "10.42.1.125" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:36.656Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 121 2694 30 28 "10.42.8.67" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:23:41.258Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 113 448 21 20 "10.42.6.235" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:23:44.407Z	info	xds	ADS: EDS push for 16 clusters, version 2026-12-01T16:23:00Z/7886
+[2026-12-01T16:23:48.302Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 408 1020 23 23 "10.42.3.204" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:24:06.401Z	info	xds	ADS: EDS push for 13 clusters, version 2026-12-01T16:24:00Z/6253
+[2026-12-01T16:24:15.410Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 37 2445 56 54 "10.42.8.68" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:24:22.332Z] "GET /v1/orders/ORD-5871520 HTTP/1.1" 200 - via_upstream - "-" 552 1463 20 18 "10.42.4.203" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:24:32.878Z	info	xds	ADS: EDS push for 11 clusters, version 2026-12-01T16:24:00Z/6336
+[2026-12-01T16:24:40.807Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 595 1902 34 33 "10.42.0.2" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:03.061Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 620 1274 35 34 "10.42.2.206" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:17.473Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 336 1453 58 58 "10.42.2.236" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:30.836Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 443 3718 19 17 "10.42.7.189" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:32.005Z] "GET /v1/orders/ORD-4056300 HTTP/1.1" 200 - via_upstream - "-" 148 288 21 19 "10.42.0.195" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:34.975Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 798 1203 5 5 "10.42.4.211" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:41.858Z] "GET /v1/orders/ORD-7477783 HTTP/1.1" 200 - via_upstream - "-" 893 3233 37 37 "10.42.4.23" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:25:42.994Z	info	xds	ADS: EDS push for 17 clusters, version 2026-12-01T16:25:00Z/8489
+[2026-12-01T16:25:46.217Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 24 3698 14 13 "10.42.1.89" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:54.754Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 857 1954 20 18 "10.42.2.91" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:25:55.260Z] "GET /v1/orders/ORD-8354009 HTTP/1.1" 200 - via_upstream - "-" 511 2139 13 13 "10.42.1.182" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:07.154Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 875 3104 60 58 "10.42.0.89" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:07.884Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 27 524 50 49 "10.42.7.129" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:14.366Z] "GET /v1/orders/ORD-8546542 HTTP/1.1" 200 - via_upstream - "-" 205 651 43 42 "10.42.6.51" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:18.562Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 754 1852 13 12 "10.42.3.46" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:20.226Z] "GET /v1/orders/ORD-9545099 HTTP/1.1" 200 - via_upstream - "-" 144 1731 23 23 "10.42.4.221" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:23.869Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 477 3275 27 26 "10.42.3.211" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:38.178Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 147 1159 36 35 "10.42.0.74" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:40.264Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 277 677 34 34 "10.42.0.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:42.181Z] "GET /v1/orders/ORD-8022485 HTTP/1.1" 200 - via_upstream - "-" 273 2062 20 20 "10.42.9.3" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:26:53.173Z	info	xds	ADS: EDS push for 3 clusters, version 2026-12-01T16:26:00Z/8351
+[2026-12-01T16:26:55.364Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 101 3040 23 22 "10.42.5.77" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:55.993Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 887 2871 13 12 "10.42.1.46" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:56.207Z] "GET /v1/orders/ORD-4032454 HTTP/1.1" 200 - via_upstream - "-" 301 2292 12 11 "10.42.1.26" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:26:56.781Z] "GET /v1/orders/ORD-7318312 HTTP/1.1" 200 - via_upstream - "-" 383 1932 32 30 "10.42.4.45" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:26:59.505Z	info	xds	ADS: EDS push for 15 clusters, version 2026-12-01T16:26:00Z/4922
+[2026-12-01T16:27:02.559Z] "GET /v1/orders/ORD-9210013 HTTP/1.1" 200 - via_upstream - "-" 644 3817 66 66 "10.42.3.68" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:27:07.788Z	info	xds	ADS: EDS push for 6 clusters, version 2026-12-01T16:27:00Z/8197
+[2026-12-01T16:27:15.748Z] "GET /v1/orders/ORD-2525197 HTTP/1.1" 200 - via_upstream - "-" 506 3551 24 22 "10.42.7.48" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:27:17.994Z] "GET /v1/orders/ORD-3959765 HTTP/1.1" 200 - via_upstream - "-" 198 3354 35 34 "10.42.7.114" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:27:20.600Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 98 3186 20 18 "10.42.4.93" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:27:21.589Z] "GET /v1/orders/ORD-9720554 HTTP/1.1" 200 - via_upstream - "-" 93 3490 21 19 "10.42.4.80" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:27:46.055Z	info	xds	ADS: EDS push for 16 clusters, version 2026-12-01T16:27:00Z/6432
+[2026-12-01T16:27:47.927Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 9 2468 12 10 "10.42.3.145" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:27:54.990Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 150 240 27 26 "10.42.6.48" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:27:59.988Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 854 964 26 26 "10.42.4.43" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:00.610Z] "GET /v1/orders/ORD-3852499 HTTP/1.1" 200 - via_upstream - "-" 273 1690 16 14 "10.42.9.146" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:06.243Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 96 3795 33 31 "10.42.2.209" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:13.384Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 340 3455 28 28 "10.42.2.125" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:20.125Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 363 691 46 46 "10.42.0.240" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:23.342Z] "GET /v1/orders/ORD-4152909 HTTP/1.1" 200 - via_upstream - "-" 742 1892 25 24 "10.42.1.44" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:28:38.068Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 249 3436 64 64 "10.42.3.118" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:28:41.602Z	info	xds	ADS: EDS push for 16 clusters, version 2026-12-01T16:28:00Z/6376
+[2026-12-01T16:28:59.474Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 29 418 18 17 "10.42.6.201" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:29:01.300Z	info	xds	ADS: EDS push for 12 clusters, version 2026-12-01T16:29:00Z/6504
+[2026-12-01T16:29:06.729Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 30 2560 26 25 "10.42.1.197" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:29:17.544Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 344 1011 62 60 "10.42.9.89" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:29:29.084Z] "GET /v1/orders/ORD-6388235 HTTP/1.1" 200 - via_upstream - "-" 204 1135 111 109 "10.42.7.105" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:29:42.936Z] "GET /v1/orders/ORD-1233914 HTTP/1.1" 200 - via_upstream - "-" 682 1244 50 50 "10.42.5.130" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:29:49.601Z] "GET /v1/orders/ORD-9695667 HTTP/1.1" 200 - via_upstream - "-" 773 3671 35 34 "10.42.9.203" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:29:59.063Z] "GET /v1/orders/ORD-6487550 HTTP/1.1" 200 - via_upstream - "-" 641 2595 15 15 "10.42.6.141" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:02.357Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 88 1793 93 93 "10.42.3.15" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:10.162Z] "GET /v1/orders/ORD-4311503 HTTP/1.1" 200 - via_upstream - "-" 725 616 39 39 "10.42.1.58" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:10.406Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 160 1385 30 30 "10.42.6.156" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:48.303Z] "GET /v1/orders/ORD-7536627 HTTP/1.1" 200 - via_upstream - "-" 348 3674 17 17 "10.42.2.147" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:54.687Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 25 3109 49 48 "10.42.3.171" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:30:57.908Z] "GET /v1/orders/ORD-9297668 HTTP/1.1" 200 - via_upstream - "-" 65 2355 25 23 "10.42.3.195" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:31:16.959Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 900 2966 53 51 "10.42.9.80" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:31:39.504Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 14 3685 18 16 "10.42.1.50" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:31:47.844Z] "GET /v1/orders/ORD-4259672 HTTP/1.1" 200 - via_upstream - "-" 754 3061 18 17 "10.42.6.102" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:32:02.617Z	info	xds	ADS: EDS push for 4 clusters, version 2026-12-01T16:32:00Z/7623
+[2026-12-01T16:32:15.290Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 147 2809 18 17 "10.42.6.172" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:32:17.620Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 851 2438 38 36 "10.42.0.78" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:32:43.804Z	info	xds	ADS: EDS push for 17 clusters, version 2026-12-01T16:32:00Z/4223
+[2026-12-01T16:33:01.140Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 196 3013 24 24 "10.42.3.241" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:08.970Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 588 1367 55 53 "10.42.2.130" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:11.681Z] "GET /v1/orders/ORD-6407709 HTTP/1.1" 200 - via_upstream - "-" 529 1840 26 26 "10.42.2.37" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:13.297Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 433 1553 14 14 "10.42.9.56" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:14.871Z] "GET /v1/orders/ORD-6926918 HTTP/1.1" 200 - via_upstream - "-" 109 2963 24 24 "10.42.0.69" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:23.261Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 777 2962 25 24 "10.42.3.156" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:33:27.328Z] "GET /v1/orders/ORD-7016254 HTTP/1.1" 200 - via_upstream - "-" 770 719 10 10 "10.42.5.52" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:33:42.369Z	info	xds	ADS: EDS push for 17 clusters, version 2026-12-01T16:33:00Z/5640
+[2026-12-01T16:33:46.716Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 679 2344 36 34 "10.42.3.217" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:34:01.373Z] "GET /v1/orders/ORD-5404531 HTTP/1.1" 200 - via_upstream - "-" 434 2822 53 53 "10.42.0.53" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:34:01.624Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 859 2282 23 23 "10.42.6.204" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:34:04.105Z] "GET /v1/orders/ORD-4778597 HTTP/1.1" 200 - via_upstream - "-" 344 534 59 58 "10.42.2.119" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:34:12.628Z	info	xds	ADS: EDS push for 13 clusters, version 2026-12-01T16:34:00Z/4748
+[2026-12-01T16:34:12.820Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 723 3904 70 69 "10.42.4.169" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:34:57.410Z	info	xds	ADS: EDS push for 16 clusters, version 2026-12-01T16:34:00Z/8802
+[2026-12-01T16:35:02.207Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 457 3071 13 13 "10.42.7.132" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:35:07.707Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 327 3125 27 25 "10.42.4.172" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:35:07.785Z	info	xds	ADS: EDS push for 8 clusters, version 2026-12-01T16:35:00Z/5001
+[2026-12-01T16:35:23.121Z] "GET /v1/orders/ORD-9049381 HTTP/1.1" 200 - via_upstream - "-" 152 970 14 14 "10.42.0.28" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:35:23.849Z] "GET /v1/orders/ORD-6811282 HTTP/1.1" 200 - via_upstream - "-" 623 2812 12 11 "10.42.1.27" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:35:28.873Z	info	xds	ADS: EDS push for 19 clusters, version 2026-12-01T16:35:00Z/4221
+[2026-12-01T16:35:34.782Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 178 2475 23 23 "10.42.5.235" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:35:39.006Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 413 1538 19 19 "10.42.7.191" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:35:48.887Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 874 1275 40 40 "10.42.9.163" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:36:00.675Z] "GET /v1/orders/ORD-7337887 HTTP/1.1" 200 - via_upstream - "-" 426 1770 48 48 "10.42.5.242" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:36:02.226Z] "GET /v1/orders/ORD-4510202 HTTP/1.1" 200 - via_upstream - "-" 167 1070 25 23 "10.42.5.20" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:36:06.593Z] "GET /v1/orders/ORD-3349684 HTTP/1.1" 200 - via_upstream - "-" 799 3608 32 32 "10.42.1.160" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+2026-12-01T16:36:14.558Z	info	xds	ADS: EDS push for 6 clusters, version 2026-12-01T16:36:00Z/4356
+2026-12-01T16:36:27.225Z	info	xds	ADS: EDS push for 7 clusters, version 2026-12-01T16:36:00Z/5734
+[2026-12-01T16:36:56.539Z] "GET /v1/orders/ORD-4278698 HTTP/1.1" 200 - via_upstream - "-" 330 2452 25 23 "10.42.8.185" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:37:00.213Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 391 2861 16 16 "10.42.3.85" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:37:09.321Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 646 881 31 29 "10.42.9.168" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:37:20.657Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 127 353 21 21 "10.42.9.148" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:37:37.195Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 646 708 33 32 "10.42.8.201" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:37:38.865Z] "GET /v1/orders/ORD-5392544 HTTP/1.1" 200 - via_upstream - "-" 745 2853 40 40 "10.42.8.183" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:07.908Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 162 3180 8 8 "10.42.8.187" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:14.411Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 869 1627 47 45 "10.42.3.233" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:14.493Z] "GET /v1/orders/ORD-8574257 HTTP/1.1" 200 - via_upstream - "-" 858 3947 12 12 "10.42.2.41" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:31.328Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 241 1227 29 29 "10.42.7.55" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:34.731Z] "GET /v1/orders/ORD-4552003 HTTP/1.1" 200 - via_upstream - "-" 277 1628 28 28 "10.42.7.81" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:40.925Z] "GET /v1/orders/ORD-2417172 HTTP/1.1" 200 - via_upstream - "-" 359 3659 27 26 "10.42.5.219" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:41.507Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 292 3520 61 61 "10.42.4.56" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:55.931Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 628 909 55 53 "10.42.0.134" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:38:57.164Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 842 721 16 15 "10.42.5.61" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:39:04.094Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 251 3764 48 48 "10.42.2.233" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:39:06.395Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 576 2157 16 15 "10.42.6.78" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:39:36.613Z] "GET /v1/orders/ORD-4656464 HTTP/1.1" 200 - via_upstream - "-" 427 3499 29 28 "10.42.6.17" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:39:37.442Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 262 1729 137 137 "10.42.3.57" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||
+[2026-12-01T16:39:55.627Z] "POST /v1/orders HTTP/1.1" 200 - via_upstream - "-" 383 261 45 44 "10.42.6.182" "storefront-bff/11.2.0" "order-intake.shop.svc.cluster.local" "127.0.0.1:8080" inbound|8080||

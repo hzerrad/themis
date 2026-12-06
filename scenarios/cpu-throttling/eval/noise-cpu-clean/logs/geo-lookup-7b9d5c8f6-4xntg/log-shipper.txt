@@ -1,0 +1,60 @@
+[2026/11/16 14:50:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=163
+[2026/11/16 14:50:18] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=899
+[2026/11/16 14:50:34] [ info] [input:tail:tail.0] inotify_fs_add(): inode=353779 watch_fd=29 name=/var/log/containers/geo_app.log
+[2026/11/16 14:50:55] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=760
+[2026/11/16 14:51:14] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=801
+[2026/11/16 14:51:36] [ info] [input:tail:tail.0] inotify_fs_add(): inode=374063 watch_fd=22 name=/var/log/containers/geo_app.log
+[2026/11/16 14:51:57] [ info] [engine] flush chunk '6-1368889833.739.flb' succeeded at retry 1
+[2026/11/16 14:52:14] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=417
+[2026/11/16 14:52:35] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=355
+[2026/11/16 14:52:56] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=736
+[2026/11/16 14:53:19] [ info] [input:tail:tail.0] inotify_fs_add(): inode=453326 watch_fd=20 name=/var/log/containers/geo_app.log
+[2026/11/16 14:53:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=254
+[2026/11/16 14:53:54] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=808
+[2026/11/16 14:54:16] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=600
+[2026/11/16 14:54:40] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=856
+[2026/11/16 14:54:59] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=761
+[2026/11/16 14:55:15] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=286
+[2026/11/16 14:55:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=725
+[2026/11/16 14:55:58] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=549
+[2026/11/16 14:56:15] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=105
+[2026/11/16 14:56:36] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=824
+[2026/11/16 14:56:59] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=862
+[2026/11/16 14:57:18] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=541
+[2026/11/16 14:57:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=398
+[2026/11/16 14:58:00] [ info] [input:tail:tail.0] inotify_fs_add(): inode=863094 watch_fd=16 name=/var/log/containers/geo_app.log
+[2026/11/16 14:58:23] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=846
+[2026/11/16 14:58:40] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=747
+[2026/11/16 14:58:57] [ info] [input:tail:tail.0] inotify_fs_add(): inode=491804 watch_fd=37 name=/var/log/containers/geo_app.log
+[2026/11/16 14:59:19] [ info] [input:tail:tail.0] inotify_fs_add(): inode=738226 watch_fd=25 name=/var/log/containers/geo_app.log
+[2026/11/16 14:59:42] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=371
+[2026/11/16 15:00:03] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=479
+[2026/11/16 15:00:21] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=239
+[2026/11/16 15:00:37] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=284
+[2026/11/16 15:00:58] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=412
+[2026/11/16 15:01:22] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=411
+[2026/11/16 15:01:42] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=723
+[2026/11/16 15:02:00] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=805
+[2026/11/16 15:02:23] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=150
+[2026/11/16 15:02:45] [ info] [input:tail:tail.0] inotify_fs_add(): inode=654786 watch_fd=37 name=/var/log/containers/geo_app.log
+[2026/11/16 15:03:02] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=876
+[2026/11/16 15:03:22] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=811
+[2026/11/16 15:03:39] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=240
+[2026/11/16 15:03:58] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=512
+[2026/11/16 15:04:19] [ info] [engine] flush chunk '2-1145860851.919.flb' succeeded at retry 1
+[2026/11/16 15:04:38] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=745
+[2026/11/16 15:05:02] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=92
+[2026/11/16 15:05:23] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=801
+[2026/11/16 15:05:43] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=437
+[2026/11/16 15:06:01] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=468
+[2026/11/16 15:06:20] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=341
+[2026/11/16 15:06:41] [ info] [engine] flush chunk '7-1924724498.611.flb' succeeded at retry 1
+[2026/11/16 15:07:04] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=372
+[2026/11/16 15:07:24] [ info] [engine] flush chunk '2-1120492878.283.flb' succeeded at retry 1
+[2026/11/16 15:07:42] [ info] [engine] flush chunk '6-1367716132.578.flb' succeeded at retry 1
+[2026/11/16 15:07:57] [ info] [input:tail:tail.0] inotify_fs_add(): inode=819882 watch_fd=29 name=/var/log/containers/geo_app.log
+[2026/11/16 15:08:18] [ info] [input:tail:tail.0] inotify_fs_add(): inode=311270 watch_fd=17 name=/var/log/containers/geo_app.log
+[2026/11/16 15:08:35] [ info] [input:tail:tail.0] inotify_fs_add(): inode=387560 watch_fd=32 name=/var/log/containers/geo_app.log
+[2026/11/16 15:08:58] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=72
+[2026/11/16 15:09:20] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=268
+[2026/11/16 15:09:38] [ info] [output:http:http.0] logs.example.internal:443, HTTP status=200, records=618

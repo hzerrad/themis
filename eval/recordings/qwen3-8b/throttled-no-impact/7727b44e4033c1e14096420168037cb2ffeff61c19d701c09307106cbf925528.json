@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: throttling_came_with_rollout and earlier_revision_healthy are unknown, preventing comparison with previous revision.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Rollout changed worker image, but no metrics history for revision 6 to confirm CPU usage increase\",\n    \"supporting\": [\"rollout_changed_the_app\", \"cpu_usage_near_limit\"],\n    \"contradicting\": [\"throttling_came_with_rollout\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"revision_health_for_6\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No metrics history for revision 6 to compare CPU usage patterns\",\n    \"supporting\": [\"throttling_came_with_rollout_unknown\", \"earlier_revision_healthy_unknown\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health_for_6\", \"throttling_data_for_6\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5018,
+        "output_tokens": 702
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

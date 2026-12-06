@@ -1,0 +1,428 @@
+{"ts": "2026-11-25T11:00:00.000Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 6.5, "cache": "hit"}
+{"ts": "2026-11-25T11:00:01.341Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.2, "cache": "hit"}
+{"ts": "2026-11-25T11:00:04.079Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2194, "handler_p99_ms": 11, "goroutines": 598}
+{"ts": "2026-11-25T11:00:05.523Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.2, "cache": "hit"}
+{"ts": "2026-11-25T11:00:08.400Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 2.7, "cache": "hit"}
+{"ts": "2026-11-25T11:00:10.930Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 10.0, "cache": "hit"}
+{"ts": "2026-11-25T11:00:12.768Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.12}
+{"ts": "2026-11-25T11:00:14.125Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 10.4, "cache": "hit"}
+{"ts": "2026-11-25T11:00:15.625Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.16}
+{"ts": "2026-11-25T11:00:17.892Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.3, "cache": "miss"}
+{"ts": "2026-11-25T11:00:19.664Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:00:22.488Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 2.4, "cache": "hit"}
+{"ts": "2026-11-25T11:00:23.872Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.6, "cache": "hit"}
+{"ts": "2026-11-25T11:00:26.558Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 1.4, "cache": "miss"}
+{"ts": "2026-11-25T11:00:28.231Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.7, "cache": "miss"}
+{"ts": "2026-11-25T11:00:29.781Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.0, "cache": "miss"}
+{"ts": "2026-11-25T11:00:31.962Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 7.2, "cache": "hit"}
+{"ts": "2026-11-25T11:00:34.730Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:00:36.049Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.6, "cache": "hit"}
+{"ts": "2026-11-25T11:00:37.840Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:00:40.706Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 3.5, "cache": "miss"}
+{"ts": "2026-11-25T11:00:42.499Z", "level": "info", "msg": "gc", "pause_us": 83, "heap_mb": 140}
+{"ts": "2026-11-25T11:00:44.948Z", "level": "info", "msg": "gc", "pause_us": 422, "heap_mb": 161}
+{"ts": "2026-11-25T11:00:46.843Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 15.4, "cache": "hit"}
+{"ts": "2026-11-25T11:00:49.357Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.3, "cache": "hit"}
+{"ts": "2026-11-25T11:00:51.245Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 3.5, "cache": "hit"}
+{"ts": "2026-11-25T11:00:53.770Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 174, "lag_ms": 247}
+{"ts": "2026-11-25T11:00:55.662Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 2.0, "cache": "hit"}
+{"ts": "2026-11-25T11:00:58.265Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 6.4, "cache": "hit"}
+{"ts": "2026-11-25T11:01:00.838Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:01:02.300Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.9, "cache": "hit"}
+{"ts": "2026-11-25T11:01:03.887Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 546, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:06.413Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 12.7, "cache": "hit"}
+{"ts": "2026-11-25T11:01:08.723Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 20.7, "cache": "hit"}
+{"ts": "2026-11-25T11:01:10.572Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 374, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:13.279Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:01:14.839Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:01:16.835Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.7, "cache": "miss"}
+{"ts": "2026-11-25T11:01:19.010Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.2, "cache": "hit"}
+{"ts": "2026-11-25T11:01:21.520Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 10.4, "cache": "hit"}
+{"ts": "2026-11-25T11:01:22.899Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 13.8, "cache": "hit"}
+{"ts": "2026-11-25T11:01:24.911Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.1, "cache": "hit"}
+{"ts": "2026-11-25T11:01:26.397Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 369, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:28.974Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 1000, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:31.136Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 180, "lag_ms": 257}
+{"ts": "2026-11-25T11:01:32.653Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 41}
+{"ts": "2026-11-25T11:01:34.490Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.9, "cache": "hit"}
+{"ts": "2026-11-25T11:01:37.143Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.16}
+{"ts": "2026-11-25T11:01:39.464Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:01:41.899Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.3, "cache": "miss"}
+{"ts": "2026-11-25T11:01:44.268Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.3, "cache": "hit"}
+{"ts": "2026-11-25T11:01:45.825Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 5.4, "cache": "miss"}
+{"ts": "2026-11-25T11:01:47.858Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.2, "cache": "hit"}
+{"ts": "2026-11-25T11:01:49.858Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.2, "cache": "hit"}
+{"ts": "2026-11-25T11:01:51.283Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 672, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:53.954Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.5, "cache": "hit"}
+{"ts": "2026-11-25T11:01:56.836Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 404, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:01:58.892Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2253, "handler_p99_ms": 12, "goroutines": 699}
+{"ts": "2026-11-25T11:02:01.213Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.2, "cache": "hit"}
+{"ts": "2026-11-25T11:02:03.996Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 642, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:02:06.603Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.5, "cache": "hit"}
+{"ts": "2026-11-25T11:02:09.344Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 11.2, "cache": "miss"}
+{"ts": "2026-11-25T11:02:11.616Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 753, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:02:13.859Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:02:15.512Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.3}
+{"ts": "2026-11-25T11:02:17.646Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 2.5, "cache": "hit"}
+{"ts": "2026-11-25T11:02:19.083Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:02:20.677Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 777, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:02:22.804Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2048, "handler_p99_ms": 12, "goroutines": 658}
+{"ts": "2026-11-25T11:02:25.581Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 9.0, "cache": "hit"}
+{"ts": "2026-11-25T11:02:27.090Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.0, "cache": "hit"}
+{"ts": "2026-11-25T11:02:29.850Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 2.5, "cache": "hit"}
+{"ts": "2026-11-25T11:02:31.519Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 975, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:02:33.320Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:02:36.182Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 6.7, "cache": "hit"}
+{"ts": "2026-11-25T11:02:38.461Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 478, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:02:40.377Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.3, "cache": "hit"}
+{"ts": "2026-11-25T11:02:42.332Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 10.5, "cache": "hit"}
+{"ts": "2026-11-25T11:02:43.942Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 7.0, "cache": "hit"}
+{"ts": "2026-11-25T11:02:46.090Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2011, "handler_p99_ms": 16, "goroutines": 716}
+{"ts": "2026-11-25T11:02:48.565Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:02:50.003Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.4, "cache": "hit"}
+{"ts": "2026-11-25T11:02:52.573Z", "level": "info", "msg": "gc", "pause_us": 105, "heap_mb": 165}
+{"ts": "2026-11-25T11:02:54.545Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 1.5, "cache": "hit"}
+{"ts": "2026-11-25T11:02:57.306Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 2.5, "cache": "miss"}
+{"ts": "2026-11-25T11:02:58.617Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 538, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:01.236Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.0, "cache": "hit"}
+{"ts": "2026-11-25T11:03:03.442Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2172, "handler_p99_ms": 14, "goroutines": 425}
+{"ts": "2026-11-25T11:03:05.010Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 983, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:07.758Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.2, "cache": "miss"}
+{"ts": "2026-11-25T11:03:10.181Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 7.6, "cache": "hit"}
+{"ts": "2026-11-25T11:03:11.667Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 381, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:14.496Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 3.8, "cache": "hit"}
+{"ts": "2026-11-25T11:03:16.331Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.2, "cache": "hit"}
+{"ts": "2026-11-25T11:03:18.236Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 782, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:20.013Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.15}
+{"ts": "2026-11-25T11:03:22.393Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 816, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:23.932Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2179, "handler_p99_ms": 13, "goroutines": 448}
+{"ts": "2026-11-25T11:03:26.369Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 24}
+{"ts": "2026-11-25T11:03:28.419Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 11.1, "cache": "hit"}
+{"ts": "2026-11-25T11:03:30.070Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 993, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:03:31.688Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 49}
+{"ts": "2026-11-25T11:03:34.325Z", "level": "info", "msg": "gc", "pause_us": 107, "heap_mb": 166}
+{"ts": "2026-11-25T11:03:35.796Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.38}
+{"ts": "2026-11-25T11:03:38.171Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 160, "lag_ms": 133}
+{"ts": "2026-11-25T11:03:39.697Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.16}
+{"ts": "2026-11-25T11:03:42.541Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2032, "handler_p99_ms": 10, "goroutines": 644}
+{"ts": "2026-11-25T11:03:44.934Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.6, "cache": "miss"}
+{"ts": "2026-11-25T11:03:46.801Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.0, "cache": "hit"}
+{"ts": "2026-11-25T11:03:48.357Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.27}
+{"ts": "2026-11-25T11:03:50.427Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 8.6, "cache": "hit"}
+{"ts": "2026-11-25T11:03:52.482Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 28}
+{"ts": "2026-11-25T11:03:54.839Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.6, "cache": "hit"}
+{"ts": "2026-11-25T11:03:56.836Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.3, "cache": "hit"}
+{"ts": "2026-11-25T11:03:58.144Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.5, "cache": "hit"}
+{"ts": "2026-11-25T11:03:59.996Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 7.9, "cache": "hit"}
+{"ts": "2026-11-25T11:04:02.607Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 27}
+{"ts": "2026-11-25T11:04:04.719Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 169, "lag_ms": 250}
+{"ts": "2026-11-25T11:04:06.229Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 13.8, "cache": "miss"}
+{"ts": "2026-11-25T11:04:07.854Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 38}
+{"ts": "2026-11-25T11:04:10.416Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 766, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:04:12.451Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 9.5, "cache": "hit"}
+{"ts": "2026-11-25T11:04:14.739Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 5.9, "cache": "miss"}
+{"ts": "2026-11-25T11:04:17.021Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 1.3, "cache": "hit"}
+{"ts": "2026-11-25T11:04:19.237Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.25}
+{"ts": "2026-11-25T11:04:21.141Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2079, "handler_p99_ms": 14, "goroutines": 625}
+{"ts": "2026-11-25T11:04:23.212Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 2.0, "cache": "hit"}
+{"ts": "2026-11-25T11:04:25.944Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 853, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:04:28.163Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 7.1, "cache": "hit"}
+{"ts": "2026-11-25T11:04:30.060Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 6.0, "cache": "miss"}
+{"ts": "2026-11-25T11:04:32.150Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2017, "handler_p99_ms": 13, "goroutines": 768}
+{"ts": "2026-11-25T11:04:34.837Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.8, "cache": "hit"}
+{"ts": "2026-11-25T11:04:36.356Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.4, "cache": "hit"}
+{"ts": "2026-11-25T11:04:37.787Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.6, "cache": "hit"}
+{"ts": "2026-11-25T11:04:40.228Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:04:41.910Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2212, "handler_p99_ms": 10, "goroutines": 458}
+{"ts": "2026-11-25T11:04:43.952Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 8.1, "cache": "hit"}
+{"ts": "2026-11-25T11:04:46.814Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.1, "cache": "hit"}
+{"ts": "2026-11-25T11:04:48.798Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:04:50.327Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.9, "cache": "miss"}
+{"ts": "2026-11-25T11:04:52.823Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:04:55.252Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 7.0, "cache": "hit"}
+{"ts": "2026-11-25T11:04:57.678Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.6, "cache": "hit"}
+{"ts": "2026-11-25T11:04:59.771Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.5, "cache": "miss"}
+{"ts": "2026-11-25T11:05:01.281Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.8, "cache": "hit"}
+{"ts": "2026-11-25T11:05:03.496Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 8.1, "cache": "hit"}
+{"ts": "2026-11-25T11:05:06.093Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2215, "handler_p99_ms": 16, "goroutines": 655}
+{"ts": "2026-11-25T11:05:08.608Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 360, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:05:10.589Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 9.2, "cache": "hit"}
+{"ts": "2026-11-25T11:05:12.793Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 175, "lag_ms": 160}
+{"ts": "2026-11-25T11:05:14.730Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 774, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:05:17.456Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2070, "handler_p99_ms": 15, "goroutines": 673}
+{"ts": "2026-11-25T11:05:19.233Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:05:20.760Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.15}
+{"ts": "2026-11-25T11:05:22.230Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 1.5, "cache": "hit"}
+{"ts": "2026-11-25T11:05:24.946Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 6.5, "cache": "miss"}
+{"ts": "2026-11-25T11:05:27.678Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.3, "cache": "hit"}
+{"ts": "2026-11-25T11:05:29.079Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.0, "cache": "hit"}
+{"ts": "2026-11-25T11:05:31.051Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 702, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:05:33.931Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 8.2, "cache": "hit"}
+{"ts": "2026-11-25T11:05:36.369Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 8.2, "cache": "hit"}
+{"ts": "2026-11-25T11:05:38.374Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 12.3, "cache": "hit"}
+{"ts": "2026-11-25T11:05:40.170Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.3, "cache": "hit"}
+{"ts": "2026-11-25T11:05:42.934Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.2, "cache": "hit"}
+{"ts": "2026-11-25T11:05:44.822Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.1, "cache": "hit"}
+{"ts": "2026-11-25T11:05:46.141Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.31}
+{"ts": "2026-11-25T11:05:48.177Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 12.0, "cache": "hit"}
+{"ts": "2026-11-25T11:05:50.231Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:05:52.712Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:05:55.232Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:05:57.988Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 7.2, "cache": "hit"}
+{"ts": "2026-11-25T11:06:00.754Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.0, "cache": "hit"}
+{"ts": "2026-11-25T11:06:02.421Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 172, "lag_ms": 40}
+{"ts": "2026-11-25T11:06:04.840Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 8.2, "cache": "miss"}
+{"ts": "2026-11-25T11:06:06.368Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 7.9, "cache": "hit"}
+{"ts": "2026-11-25T11:06:08.179Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.8, "cache": "hit"}
+{"ts": "2026-11-25T11:06:10.067Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.16}
+{"ts": "2026-11-25T11:06:12.704Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:06:14.003Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2175, "handler_p99_ms": 12, "goroutines": 416}
+{"ts": "2026-11-25T11:06:16.240Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:06:19.078Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 6.8, "cache": "hit"}
+{"ts": "2026-11-25T11:06:21.178Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.4, "cache": "miss"}
+{"ts": "2026-11-25T11:06:23.002Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.25}
+{"ts": "2026-11-25T11:06:25.573Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 9.3, "cache": "hit"}
+{"ts": "2026-11-25T11:06:27.296Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 8.0, "cache": "hit"}
+{"ts": "2026-11-25T11:06:29.758Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:06:31.463Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 3.1, "cache": "hit"}
+{"ts": "2026-11-25T11:06:33.103Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:06:34.885Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 972, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:06:37.730Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2020, "handler_p99_ms": 10, "goroutines": 571}
+{"ts": "2026-11-25T11:06:39.949Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2294, "handler_p99_ms": 15, "goroutines": 610}
+{"ts": "2026-11-25T11:06:41.774Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 1.8, "cache": "hit"}
+{"ts": "2026-11-25T11:06:43.708Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.2, "cache": "miss"}
+{"ts": "2026-11-25T11:06:45.097Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:06:46.538Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.6, "cache": "hit"}
+{"ts": "2026-11-25T11:06:49.213Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 798, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:06:51.310Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 716, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:06:53.883Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 5.0, "cache": "hit"}
+{"ts": "2026-11-25T11:06:55.690Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.7, "cache": "hit"}
+{"ts": "2026-11-25T11:06:58.193Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:06:59.780Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 67}
+{"ts": "2026-11-25T11:07:01.964Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 2.5, "cache": "hit"}
+{"ts": "2026-11-25T11:07:03.411Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.15}
+{"ts": "2026-11-25T11:07:05.600Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 4.1, "cache": "miss"}
+{"ts": "2026-11-25T11:07:07.207Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2202, "handler_p99_ms": 14, "goroutines": 499}
+{"ts": "2026-11-25T11:07:09.329Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.4, "cache": "hit"}
+{"ts": "2026-11-25T11:07:12.103Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 362, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:07:14.352Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 1.4, "cache": "hit"}
+{"ts": "2026-11-25T11:07:16.286Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 15.9, "cache": "hit"}
+{"ts": "2026-11-25T11:07:18.425Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:07:20.453Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 266, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:07:22.059Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 11.0, "cache": "miss"}
+{"ts": "2026-11-25T11:07:23.675Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.5, "cache": "miss"}
+{"ts": "2026-11-25T11:07:25.114Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:07:27.904Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 173, "lag_ms": 244}
+{"ts": "2026-11-25T11:07:30.443Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:07:32.723Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 13.1, "cache": "hit"}
+{"ts": "2026-11-25T11:07:34.372Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 6.8, "cache": "hit"}
+{"ts": "2026-11-25T11:07:36.936Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 46}
+{"ts": "2026-11-25T11:07:38.922Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:07:41.117Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 614, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:07:43.420Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.18}
+{"ts": "2026-11-25T11:07:46.071Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 13.6, "cache": "hit"}
+{"ts": "2026-11-25T11:07:48.273Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.3, "cache": "miss"}
+{"ts": "2026-11-25T11:07:50.488Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.19}
+{"ts": "2026-11-25T11:07:51.827Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.7, "cache": "miss"}
+{"ts": "2026-11-25T11:07:54.291Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 163, "lag_ms": 198}
+{"ts": "2026-11-25T11:07:56.962Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.3, "cache": "hit"}
+{"ts": "2026-11-25T11:07:59.095Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:08:01.053Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 5.7, "cache": "hit"}
+{"ts": "2026-11-25T11:08:03.674Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 9.0, "cache": "hit"}
+{"ts": "2026-11-25T11:08:05.836Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 9.3, "cache": "hit"}
+{"ts": "2026-11-25T11:08:07.470Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.32}
+{"ts": "2026-11-25T11:08:08.992Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.9, "cache": "hit"}
+{"ts": "2026-11-25T11:08:11.236Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.4, "cache": "hit"}
+{"ts": "2026-11-25T11:08:13.252Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.5, "cache": "hit"}
+{"ts": "2026-11-25T11:08:16.141Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 14.3, "cache": "miss"}
+{"ts": "2026-11-25T11:08:17.953Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.7, "cache": "miss"}
+{"ts": "2026-11-25T11:08:20.800Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 9.6, "cache": "hit"}
+{"ts": "2026-11-25T11:08:22.162Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 174, "lag_ms": 82}
+{"ts": "2026-11-25T11:08:24.715Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.5, "cache": "hit"}
+{"ts": "2026-11-25T11:08:26.494Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.4, "cache": "miss"}
+{"ts": "2026-11-25T11:08:27.938Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 175, "lag_ms": 106}
+{"ts": "2026-11-25T11:08:30.389Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:08:32.680Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:08:34.616Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:08:36.370Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 7.4, "cache": "hit"}
+{"ts": "2026-11-25T11:08:37.810Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.6, "cache": "hit"}
+{"ts": "2026-11-25T11:08:40.357Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 5.6, "cache": "hit"}
+{"ts": "2026-11-25T11:08:42.751Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 3.0, "cache": "hit"}
+{"ts": "2026-11-25T11:08:45.456Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.3, "cache": "hit"}
+{"ts": "2026-11-25T11:08:47.786Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.6, "cache": "hit"}
+{"ts": "2026-11-25T11:08:49.584Z", "level": "info", "msg": "gc", "pause_us": 200, "heap_mb": 147}
+{"ts": "2026-11-25T11:08:52.253Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 4.3, "cache": "hit"}
+{"ts": "2026-11-25T11:08:54.428Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 8.2, "cache": "hit"}
+{"ts": "2026-11-25T11:08:55.874Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2000, "handler_p99_ms": 10, "goroutines": 685}
+{"ts": "2026-11-25T11:08:58.302Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 680, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:09:00.395Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.2, "cache": "hit"}
+{"ts": "2026-11-25T11:09:02.444Z", "level": "info", "msg": "gc", "pause_us": 215, "heap_mb": 135}
+{"ts": "2026-11-25T11:09:05.116Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 18.1, "cache": "miss"}
+{"ts": "2026-11-25T11:09:06.940Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 629, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:09:09.215Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 11.9, "cache": "miss"}
+{"ts": "2026-11-25T11:09:11.524Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 9.9, "cache": "hit"}
+{"ts": "2026-11-25T11:09:13.829Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 12.0, "cache": "hit"}
+{"ts": "2026-11-25T11:09:15.980Z", "level": "info", "msg": "window", "window_s": 60, "rps": 1962, "handler_p99_ms": 12, "goroutines": 732}
+{"ts": "2026-11-25T11:09:17.831Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 2.3, "cache": "hit"}
+{"ts": "2026-11-25T11:09:19.197Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.6, "cache": "miss"}
+{"ts": "2026-11-25T11:09:21.818Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.18}
+{"ts": "2026-11-25T11:09:24.283Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.13}
+{"ts": "2026-11-25T11:09:26.322Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.9, "cache": "hit"}
+{"ts": "2026-11-25T11:09:28.669Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.3, "cache": "hit"}
+{"ts": "2026-11-25T11:09:31.097Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 3.4, "cache": "hit"}
+{"ts": "2026-11-25T11:09:33.738Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.5, "cache": "hit"}
+{"ts": "2026-11-25T11:09:35.187Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2284, "handler_p99_ms": 15, "goroutines": 558}
+{"ts": "2026-11-25T11:09:37.084Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 160, "lag_ms": 91}
+{"ts": "2026-11-25T11:09:39.067Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 56}
+{"ts": "2026-11-25T11:09:41.889Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 173, "lag_ms": 196}
+{"ts": "2026-11-25T11:09:44.631Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 1.0, "cache": "hit"}
+{"ts": "2026-11-25T11:09:46.988Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 12.2, "cache": "hit"}
+{"ts": "2026-11-25T11:09:49.147Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 6.1, "cache": "hit"}
+{"ts": "2026-11-25T11:09:52.038Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 180, "lag_ms": 157}
+{"ts": "2026-11-25T11:09:53.359Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 2.7, "cache": "hit"}
+{"ts": "2026-11-25T11:09:55.698Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 14.3, "cache": "hit"}
+{"ts": "2026-11-25T11:09:58.424Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 2.9, "cache": "hit"}
+{"ts": "2026-11-25T11:10:00.931Z", "level": "info", "msg": "gc", "pause_us": 404, "heap_mb": 142}
+{"ts": "2026-11-25T11:10:02.871Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2007, "handler_p99_ms": 16, "goroutines": 696}
+{"ts": "2026-11-25T11:10:05.062Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 6.3, "cache": "hit"}
+{"ts": "2026-11-25T11:10:07.927Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.4, "cache": "hit"}
+{"ts": "2026-11-25T11:10:10.616Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.1, "cache": "miss"}
+{"ts": "2026-11-25T11:10:12.190Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.6, "cache": "miss"}
+{"ts": "2026-11-25T11:10:13.919Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 7.9, "cache": "hit"}
+{"ts": "2026-11-25T11:10:16.328Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.1, "cache": "hit"}
+{"ts": "2026-11-25T11:10:18.971Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2288, "handler_p99_ms": 12, "goroutines": 788}
+{"ts": "2026-11-25T11:10:21.327Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 5.8, "cache": "miss"}
+{"ts": "2026-11-25T11:10:23.797Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 8.3, "cache": "hit"}
+{"ts": "2026-11-25T11:10:25.909Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.6, "cache": "hit"}
+{"ts": "2026-11-25T11:10:27.211Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.39}
+{"ts": "2026-11-25T11:10:29.765Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.3, "cache": "hit"}
+{"ts": "2026-11-25T11:10:31.946Z", "level": "info", "msg": "gc", "pause_us": 186, "heap_mb": 127}
+{"ts": "2026-11-25T11:10:34.306Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 19.3, "cache": "miss"}
+{"ts": "2026-11-25T11:10:37.095Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.24}
+{"ts": "2026-11-25T11:10:39.500Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.1, "cache": "hit"}
+{"ts": "2026-11-25T11:10:41.476Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.21}
+{"ts": "2026-11-25T11:10:43.264Z", "level": "info", "msg": "window", "window_s": 60, "rps": 1963, "handler_p99_ms": 13, "goroutines": 643}
+{"ts": "2026-11-25T11:10:45.811Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 177, "lag_ms": 67}
+{"ts": "2026-11-25T11:10:47.965Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 918, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:10:49.749Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.3, "cache": "hit"}
+{"ts": "2026-11-25T11:10:51.759Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.0, "cache": "hit"}
+{"ts": "2026-11-25T11:10:53.547Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.3, "cache": "hit"}
+{"ts": "2026-11-25T11:10:56.166Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:10:57.593Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 6.2, "cache": "miss"}
+{"ts": "2026-11-25T11:10:59.156Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 402, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:11:00.461Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2095, "handler_p99_ms": 11, "goroutines": 781}
+{"ts": "2026-11-25T11:11:02.201Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:11:03.517Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.8, "cache": "hit"}
+{"ts": "2026-11-25T11:11:05.994Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 764, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:11:07.858Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.7, "cache": "hit"}
+{"ts": "2026-11-25T11:11:09.803Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:11:11.467Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.6, "cache": "hit"}
+{"ts": "2026-11-25T11:11:13.439Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 4.9, "cache": "hit"}
+{"ts": "2026-11-25T11:11:16.135Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.0, "cache": "miss"}
+{"ts": "2026-11-25T11:11:18.613Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 70}
+{"ts": "2026-11-25T11:11:20.915Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 175, "lag_ms": 276}
+{"ts": "2026-11-25T11:11:23.754Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 8.7, "cache": "hit"}
+{"ts": "2026-11-25T11:11:25.338Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.23}
+{"ts": "2026-11-25T11:11:28.040Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.2, "cache": "hit"}
+{"ts": "2026-11-25T11:11:29.987Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:11:31.486Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 162, "lag_ms": 225}
+{"ts": "2026-11-25T11:11:33.583Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 52}
+{"ts": "2026-11-25T11:11:35.485Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 5.8, "cache": "hit"}
+{"ts": "2026-11-25T11:11:37.540Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.2, "cache": "miss"}
+{"ts": "2026-11-25T11:11:39.617Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.23}
+{"ts": "2026-11-25T11:11:41.878Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.9, "cache": "hit"}
+{"ts": "2026-11-25T11:11:43.556Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 23}
+{"ts": "2026-11-25T11:11:46.101Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 8.8, "cache": "hit"}
+{"ts": "2026-11-25T11:11:48.280Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 21}
+{"ts": "2026-11-25T11:11:50.397Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 177, "lag_ms": 101}
+{"ts": "2026-11-25T11:11:52.844Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.2, "cache": "hit"}
+{"ts": "2026-11-25T11:11:55.555Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 2.0, "cache": "hit"}
+{"ts": "2026-11-25T11:11:58.032Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 174, "lag_ms": 274}
+{"ts": "2026-11-25T11:12:00.537Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 4.4, "cache": "miss"}
+{"ts": "2026-11-25T11:12:02.267Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 6.4, "cache": "hit"}
+{"ts": "2026-11-25T11:12:03.730Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 15.4, "cache": "hit"}
+{"ts": "2026-11-25T11:12:05.063Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 7.7, "cache": "hit"}
+{"ts": "2026-11-25T11:12:06.932Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 8.9, "cache": "hit"}
+{"ts": "2026-11-25T11:12:08.302Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 5.1, "cache": "hit"}
+{"ts": "2026-11-25T11:12:09.883Z", "level": "info", "msg": "gc", "pause_us": 400, "heap_mb": 143}
+{"ts": "2026-11-25T11:12:11.728Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 833, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:12:13.252Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:12:14.740Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.2, "cache": "miss"}
+{"ts": "2026-11-25T11:12:16.691Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.5, "cache": "hit"}
+{"ts": "2026-11-25T11:12:19.089Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 441, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:12:20.886Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.27}
+{"ts": "2026-11-25T11:12:23.425Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 2.8, "cache": "hit"}
+{"ts": "2026-11-25T11:12:25.296Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.34}
+{"ts": "2026-11-25T11:12:27.700Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.6, "cache": "hit"}
+{"ts": "2026-11-25T11:12:30.381Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.5, "cache": "hit"}
+{"ts": "2026-11-25T11:12:31.963Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 3.8, "cache": "hit"}
+{"ts": "2026-11-25T11:12:33.682Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 177, "lag_ms": 86}
+{"ts": "2026-11-25T11:12:36.144Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 174, "lag_ms": 284}
+{"ts": "2026-11-25T11:12:38.100Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 6.2, "cache": "hit"}
+{"ts": "2026-11-25T11:12:40.739Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 5.5, "cache": "hit"}
+{"ts": "2026-11-25T11:12:42.942Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 177, "lag_ms": 211}
+{"ts": "2026-11-25T11:12:44.895Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 2.1, "cache": "hit"}
+{"ts": "2026-11-25T11:12:46.899Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 162, "lag_ms": 93}
+{"ts": "2026-11-25T11:12:48.781Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 5.6, "cache": "hit"}
+{"ts": "2026-11-25T11:12:51.629Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 180, "lag_ms": 193}
+{"ts": "2026-11-25T11:12:53.735Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 180, "lag_ms": 191}
+{"ts": "2026-11-25T11:12:56.290Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 1.5, "cache": "hit"}
+{"ts": "2026-11-25T11:12:58.051Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 10.1, "cache": "hit"}
+{"ts": "2026-11-25T11:12:59.613Z", "level": "warn", "msg": "stale pair", "pair": "USD/ARS", "age_s": 44}
+{"ts": "2026-11-25T11:13:02.229Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 12.0, "cache": "hit"}
+{"ts": "2026-11-25T11:13:03.658Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 1.2, "cache": "hit"}
+{"ts": "2026-11-25T11:13:05.357Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 165, "lag_ms": 216}
+{"ts": "2026-11-25T11:13:06.856Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 8.2, "cache": "hit"}
+{"ts": "2026-11-25T11:13:09.725Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 52}
+{"ts": "2026-11-25T11:13:12.403Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 8.3, "cache": "hit"}
+{"ts": "2026-11-25T11:13:14.891Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.8, "cache": "miss"}
+{"ts": "2026-11-25T11:13:17.191Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 3.9, "cache": "hit"}
+{"ts": "2026-11-25T11:13:19.993Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 1.9, "cache": "hit"}
+{"ts": "2026-11-25T11:13:21.642Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 5.3, "cache": "hit"}
+{"ts": "2026-11-25T11:13:24.104Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2134, "handler_p99_ms": 9, "goroutines": 510}
+{"ts": "2026-11-25T11:13:25.703Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.2, "cache": "hit"}
+{"ts": "2026-11-25T11:13:28.276Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 171, "lag_ms": 41}
+{"ts": "2026-11-25T11:13:31.162Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 174, "lag_ms": 295}
+{"ts": "2026-11-25T11:13:33.277Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.29}
+{"ts": "2026-11-25T11:13:35.014Z", "level": "info", "msg": "gc", "pause_us": 223, "heap_mb": 132}
+{"ts": "2026-11-25T11:13:37.697Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 6.0, "cache": "hit"}
+{"ts": "2026-11-25T11:13:40.103Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 6.5, "cache": "hit"}
+{"ts": "2026-11-25T11:13:42.288Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 1.1, "cache": "hit"}
+{"ts": "2026-11-25T11:13:44.173Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 10.3, "cache": "miss"}
+{"ts": "2026-11-25T11:13:46.997Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.5, "cache": "hit"}
+{"ts": "2026-11-25T11:13:48.599Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 7.9, "cache": "hit"}
+{"ts": "2026-11-25T11:13:49.898Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 6.7, "cache": "hit"}
+{"ts": "2026-11-25T11:13:52.282Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 10.8, "cache": "hit"}
+{"ts": "2026-11-25T11:13:53.814Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.0, "cache": "hit"}
+{"ts": "2026-11-25T11:13:55.717Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 9.1, "cache": "hit"}
+{"ts": "2026-11-25T11:13:58.119Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.7, "cache": "hit"}
+{"ts": "2026-11-25T11:13:59.923Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 5.7, "cache": "hit"}
+{"ts": "2026-11-25T11:14:01.936Z", "level": "warn", "msg": "stale pair", "pair": "USD/TRY", "age_s": 51}
+{"ts": "2026-11-25T11:14:04.579Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 731, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:14:06.369Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.4, "cache": "hit"}
+{"ts": "2026-11-25T11:14:07.698Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 5.5, "cache": "hit"}
+{"ts": "2026-11-25T11:14:09.350Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "AUD/NZD", "status": 200, "handler_ms": 5.0, "cache": "hit"}
+{"ts": "2026-11-25T11:14:11.648Z", "level": "debug", "msg": "probe", "path": "/readyz", "status": 200, "ua": "kube-probe/1.31", "handler_ms": 0.33}
+{"ts": "2026-11-25T11:14:13.752Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 8.6, "cache": "hit"}
+{"ts": "2026-11-25T11:14:15.438Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 2.7, "cache": "hit"}
+{"ts": "2026-11-25T11:14:17.319Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 9.4, "cache": "hit"}
+{"ts": "2026-11-25T11:14:19.024Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2025, "handler_p99_ms": 9, "goroutines": 757}
+{"ts": "2026-11-25T11:14:20.757Z", "level": "info", "msg": "gc", "pause_us": 83, "heap_mb": 154}
+{"ts": "2026-11-25T11:14:22.712Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 6.7, "cache": "hit"}
+{"ts": "2026-11-25T11:14:24.136Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 502, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:14:25.685Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 4.2, "cache": "hit"}
+{"ts": "2026-11-25T11:14:28.091Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.3, "cache": "miss"}
+{"ts": "2026-11-25T11:14:30.494Z", "level": "info", "msg": "feed tick", "provider": "feed-a", "pairs": 179, "lag_ms": 164}
+{"ts": "2026-11-25T11:14:33.001Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 3.6, "cache": "hit"}
+{"ts": "2026-11-25T11:14:34.950Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 9.7, "cache": "hit"}
+{"ts": "2026-11-25T11:14:36.482Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/USD", "status": 200, "handler_ms": 10.6, "cache": "hit"}
+{"ts": "2026-11-25T11:14:38.750Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 14.7, "cache": "hit"}
+{"ts": "2026-11-25T11:14:40.307Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "EUR/SEK", "status": 200, "handler_ms": 3.3, "cache": "hit"}
+{"ts": "2026-11-25T11:14:42.884Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/CHF", "status": 200, "handler_ms": 2.4, "cache": "hit"}
+{"ts": "2026-11-25T11:14:44.933Z", "level": "info", "msg": "window", "window_s": 60, "rps": 2154, "handler_p99_ms": 10, "goroutines": 493}
+{"ts": "2026-11-25T11:14:47.482Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "GBP/USD", "status": 200, "handler_ms": 4.9, "cache": "hit"}
+{"ts": "2026-11-25T11:14:49.049Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.0, "cache": "hit"}
+{"ts": "2026-11-25T11:14:50.579Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 6.0, "cache": "hit"}
+{"ts": "2026-11-25T11:14:53.074Z", "level": "info", "msg": "feed tick", "provider": "feed-b", "pairs": 177, "lag_ms": 78}
+{"ts": "2026-11-25T11:14:55.080Z", "level": "warn", "msg": "client cancelled", "route": "/v1/rates/{pair}", "after_ms": 949, "client": "pricing-gateway"}
+{"ts": "2026-11-25T11:14:57.931Z", "level": "info", "msg": "served", "route": "/v1/rates/{pair}", "pair": "USD/JPY", "status": 200, "handler_ms": 4.5, "cache": "hit"}

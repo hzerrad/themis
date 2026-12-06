@@ -1,0 +1,200 @@
+[2026-11-16T14:50:00.000Z] "GET /v1/forward/325964 HTTP/1.1" 200 - via_upstream - "-" 0 1200 199 198 "10.6.3.55" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:07.277Z] "GET /v1/forward/898184 HTTP/1.1" 200 - via_upstream - "-" 0 3877 201 201 "10.5.3.32" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:12.484Z] "GET /v1/ip/970471 HTTP/1.1" 200 - via_upstream - "-" 0 2684 85 83 "10.0.6.143" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:50:19.125Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-16T14:50:00Z/7877
+[2026-11-16T14:50:24.979Z] "GET /v1/reverse/688370 HTTP/1.1" 200 - via_upstream - "-" 0 742 55 55 "10.0.2.76" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:30.364Z] "GET /v1/forward/559970 HTTP/1.1" 200 - via_upstream - "-" 0 3424 127 125 "10.5.4.8" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:36.882Z] "GET /v1/forward/767789 HTTP/1.1" 200 - via_upstream - "-" 0 1695 58 56 "10.2.6.217" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:50:41.495Z	info	stats	inbound|8080: rq_total_1m=9141 downstream_rq_p99_ms=1676 upstream_rq_p99_ms=1673 cx_active=599
+[2026-11-16T14:50:48.551Z] "GET /v1/forward/435765 HTTP/1.1" 200 - via_upstream - "-" 0 1590 65 65 "10.3.0.70" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:53.466Z] "GET /v1/reverse/628085 HTTP/1.1" 200 - via_upstream - "-" 0 2354 293 291 "10.4.8.149" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:50:59.770Z] "GET /v1/ip/209258 HTTP/1.1" 200 - via_upstream - "-" 0 1495 82 80 "10.4.5.138" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:05.846Z] "GET /v1/reverse/659302 HTTP/1.1" 200 - via_upstream - "-" 0 1938 190 190 "10.4.7.33" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:13.207Z] "GET /v1/ip/318826 HTTP/1.1" 200 - via_upstream - "-" 0 548 91 91 "10.0.3.176" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:51:19.346Z	info	stats	inbound|8080: rq_total_1m=12238 downstream_rq_p99_ms=1031 upstream_rq_p99_ms=1031 cx_active=600
+[2026-11-16T14:51:26.138Z] "GET /v1/ip/146188 HTTP/1.1" 200 - via_upstream - "-" 0 221 183 183 "10.1.4.128" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:32.666Z] "GET /v1/ip/319890 HTTP/1.1" 304 - via_upstream - "-" 0 2848 149 147 "10.6.7.125" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:39.934Z] "GET /v1/forward/471333 HTTP/1.1" 200 - via_upstream - "-" 0 3525 131 130 "10.6.2.163" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:44.559Z] "GET /v1/reverse/423513 HTTP/1.1" 200 - via_upstream - "-" 0 2214 107 107 "10.0.3.178" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:51:49.501Z] "GET /v1/forward/736870 HTTP/1.1" 200 - via_upstream - "-" 0 454 53 51 "10.2.0.201" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:51:55.994Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-16T14:51:00Z/6955
+[2026-11-16T14:52:03.341Z] "GET /v1/reverse/122831 HTTP/1.1" 200 - via_upstream - "-" 0 2321 76 76 "10.5.0.38" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:08.759Z] "GET /v1/reverse/662350 HTTP/1.1" 200 - via_upstream - "-" 0 1229 67 66 "10.3.0.77" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:13.433Z] "GET /v1/ip/225273 HTTP/1.1" 200 - via_upstream - "-" 0 2154 198 197 "10.0.5.155" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:19.870Z] "GET /v1/reverse/717503 HTTP/1.1" 200 - via_upstream - "-" 0 2600 70 68 "10.6.2.184" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:26.939Z] "GET /v1/reverse/922256 HTTP/1.1" 200 - via_upstream - "-" 0 1148 144 142 "10.4.6.84" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:32.146Z] "GET /v1/forward/920012 HTTP/1.1" 200 - via_upstream - "-" 0 3895 166 164 "10.7.1.54" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:37.963Z] "GET /v1/reverse/362778 HTTP/1.1" 200 - via_upstream - "-" 0 3791 123 121 "10.7.9.239" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:44.996Z] "GET /v1/ip/457468 HTTP/1.1" 200 - via_upstream - "-" 0 3582 187 187 "10.6.4.245" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:50.431Z] "GET /v1/forward/358553 HTTP/1.1" 200 - via_upstream - "-" 0 2174 206 204 "10.3.9.30" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:52:56.398Z] "GET /v1/reverse/785936 HTTP/1.1" 200 - via_upstream - "-" 0 2546 248 247 "10.5.5.151" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:53:03.061Z] "GET /v1/forward/616665 HTTP/1.1" 200 - via_upstream - "-" 0 3311 129 128 "10.0.3.73" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:53:10.330Z	info	xds	ADS: EDS push for 6 clusters, version 2026-11-16T14:53:00Z/5605
+[2026-11-16T14:53:15.773Z] "GET /v1/forward/255092 HTTP/1.1" 200 - via_upstream - "-" 0 2332 131 129 "10.9.0.97" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:53:20.971Z] "GET /v1/reverse/958228 HTTP/1.1" 200 - via_upstream - "-" 0 1795 29 27 "10.9.7.42" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:53:26.757Z] "GET /v1/ip/872914 HTTP/1.1" 200 - via_upstream - "-" 0 581 61 59 "10.2.2.21" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:53:33.978Z	info	stats	inbound|8080: rq_total_1m=13873 downstream_rq_p99_ms=238 upstream_rq_p99_ms=238 cx_active=356
+[2026-11-16T14:53:38.522Z] "GET /v1/ip/144615 HTTP/1.1" 200 - via_upstream - "-" 0 1073 186 186 "10.1.4.35" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:53:45.711Z	info	stats	inbound|8080: rq_total_1m=9671 downstream_rq_p99_ms=857 upstream_rq_p99_ms=855 cx_active=350
+[2026-11-16T14:53:52.705Z] "GET /v1/reverse/531303 HTTP/1.1" 200 - via_upstream - "-" 0 3855 62 60 "10.6.5.170" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:53:58.546Z] "GET /v1/forward/486747 HTTP/1.1" 200 - via_upstream - "-" 0 2434 46 44 "10.7.5.228" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:54:04.853Z	info	stats	inbound|8080: rq_total_1m=12337 downstream_rq_p99_ms=111 upstream_rq_p99_ms=108 cx_active=403
+[2026-11-16T14:54:11.645Z] "GET /v1/ip/847077 HTTP/1.1" 200 - via_upstream - "-" 0 2366 206 205 "10.2.7.197" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:54:16.755Z] "GET /v1/forward/942753 HTTP/1.1" 200 - via_upstream - "-" 0 2700 489 488 "10.5.3.87" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:54:22.336Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+2026-11-16T14:54:29.054Z	info	stats	inbound|8080: rq_total_1m=9391 downstream_rq_p99_ms=495 upstream_rq_p99_ms=493 cx_active=597
+[2026-11-16T14:54:33.845Z] "GET /v1/ip/510667 HTTP/1.1" 200 - via_upstream - "-" 0 1553 216 215 "10.6.4.77" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:54:39.867Z] "GET /v1/ip/917588 HTTP/1.1" 304 - via_upstream - "-" 0 1950 176 174 "10.7.6.118" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:54:44.384Z] "GET /v1/forward/880175 HTTP/1.1" 304 - via_upstream - "-" 0 768 158 158 "10.7.4.155" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:54:50.058Z	info	xds	ADS: EDS push for 16 clusters, version 2026-11-16T14:54:00Z/4912
+2026-11-16T14:54:57.135Z	info	xds	ADS: EDS push for 9 clusters, version 2026-11-16T14:54:00Z/7550
+2026-11-16T14:55:02.925Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-16T14:55:00Z/4243
+[2026-11-16T14:55:09.981Z] "GET /v1/forward/245699 HTTP/1.1" 200 - via_upstream - "-" 0 1307 79 78 "10.6.5.56" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:55:14.498Z] "GET /v1/ip/353648 HTTP/1.1" 200 - via_upstream - "-" 0 1946 183 182 "10.1.3.136" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:55:19.577Z] "GET /v1/ip/762915 HTTP/1.1" 200 - via_upstream - "-" 0 853 54 52 "10.7.7.119" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:55:25.442Z	info	xds	ADS: EDS push for 3 clusters, version 2026-11-16T14:55:00Z/7240
+[2026-11-16T14:55:30.502Z] "GET /v1/ip/703677 HTTP/1.1" 200 - via_upstream - "-" 0 2909 59 59 "10.0.0.56" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:55:36.516Z] "GET /v1/forward/527772 HTTP/1.1" 200 - via_upstream - "-" 0 1333 185 185 "10.7.1.10" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:55:42.213Z] "GET /v1/ip/548194 HTTP/1.1" 200 - via_upstream - "-" 0 807 112 111 "10.7.6.104" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:55:48.441Z	info	stats	inbound|8080: rq_total_1m=12214 downstream_rq_p99_ms=255 upstream_rq_p99_ms=253 cx_active=610
+[2026-11-16T14:55:53.105Z] "GET /v1/forward/620144 HTTP/1.1" 200 - via_upstream - "-" 0 1329 57 57 "10.4.7.41" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:55:58.850Z] "GET /v1/reverse/115529 HTTP/1.1" 200 - via_upstream - "-" 0 1688 74 74 "10.0.9.30" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:05.764Z] "GET /v1/reverse/123427 HTTP/1.1" 200 - via_upstream - "-" 0 3007 273 272 "10.2.1.2" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:56:12.333Z	info	xds	ADS: EDS push for 12 clusters, version 2026-11-16T14:56:00Z/6310
+[2026-11-16T14:56:18.966Z] "GET /v1/reverse/213894 HTTP/1.1" 200 - via_upstream - "-" 0 2695 101 99 "10.0.3.10" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:24.318Z] "GET /v1/reverse/474023 HTTP/1.1" 200 - via_upstream - "-" 0 3802 176 175 "10.6.7.248" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:29.459Z] "GET /v1/forward/943213 HTTP/1.1" 304 - via_upstream - "-" 0 3138 392 391 "10.7.2.114" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:34.728Z] "GET /v1/forward/831952 HTTP/1.1" 200 - via_upstream - "-" 0 2905 137 137 "10.6.8.237" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:42.082Z] "GET /v1/forward/983134 HTTP/1.1" 200 - via_upstream - "-" 0 1384 310 309 "10.0.6.167" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:48.038Z] "GET /v1/reverse/352153 HTTP/1.1" 200 - via_upstream - "-" 0 1396 140 140 "10.6.0.22" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:56:54.403Z] "GET /v1/forward/482754 HTTP/1.1" 200 - via_upstream - "-" 0 2445 105 105 "10.7.6.66" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:57:00.498Z	info	xds	ADS: EDS push for 16 clusters, version 2026-11-16T14:57:00Z/5367
+[2026-11-16T14:57:07.904Z] "GET /v1/ip/760953 HTTP/1.1" 200 - via_upstream - "-" 0 2485 515 513 "10.4.0.177" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:12.515Z] "GET /v1/forward/148025 HTTP/1.1" 200 - via_upstream - "-" 0 433 140 138 "10.2.4.31" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:17.310Z] "GET /v1/ip/397373 HTTP/1.1" 200 - via_upstream - "-" 0 3042 162 162 "10.6.4.195" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:24.220Z] "GET /v1/reverse/953791 HTTP/1.1" 304 - via_upstream - "-" 0 3605 166 164 "10.1.0.208" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:29.845Z] "GET /v1/reverse/743798 HTTP/1.1" 200 - via_upstream - "-" 0 3551 140 138 "10.0.4.212" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:57:35.750Z	info	xds	ADS: EDS push for 13 clusters, version 2026-11-16T14:57:00Z/7505
+[2026-11-16T14:57:42.424Z] "GET /v1/reverse/553678 HTTP/1.1" 200 - via_upstream - "-" 0 2861 75 74 "10.2.8.37" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:48.992Z] "GET /v1/ip/198024 HTTP/1.1" 200 - via_upstream - "-" 0 2317 127 127 "10.3.1.30" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:57:54.773Z] "GET /v1/reverse/701689 HTTP/1.1" 200 - via_upstream - "-" 0 3473 207 206 "10.2.4.45" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:00.615Z] "GET /v1/forward/886347 HTTP/1.1" 200 - via_upstream - "-" 0 3773 110 108 "10.1.9.168" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:06.381Z] "GET /v1/reverse/773032 HTTP/1.1" 200 - via_upstream - "-" 0 2308 315 314 "10.3.3.191" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:12.042Z] "GET /v1/ip/174322 HTTP/1.1" 200 - via_upstream - "-" 0 2700 171 171 "10.5.4.201" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:58:18.710Z	info	stats	inbound|8080: rq_total_1m=12902 downstream_rq_p99_ms=354 upstream_rq_p99_ms=352 cx_active=311
+[2026-11-16T14:58:25.834Z] "GET /v1/ip/415205 HTTP/1.1" 200 - via_upstream - "-" 0 2471 142 142 "10.2.9.27" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:31.059Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T14:58:36.444Z] "GET /v1/forward/570671 HTTP/1.1" 200 - via_upstream - "-" 0 3042 76 74 "10.2.5.215" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:41.903Z] "GET /v1/reverse/853719 HTTP/1.1" 200 - via_upstream - "-" 0 3828 242 242 "10.9.3.81" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:47.564Z] "GET /v1/ip/686231 HTTP/1.1" 200 - via_upstream - "-" 0 902 203 203 "10.8.8.135" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:58:53.894Z] "GET /v1/ip/428258 HTTP/1.1" 200 - via_upstream - "-" 0 1644 78 77 "10.7.1.26" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:58:59.756Z	info	xds	ADS: EDS push for 5 clusters, version 2026-11-16T14:58:00Z/8446
+[2026-11-16T14:59:05.816Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T14:59:13.145Z] "GET /v1/reverse/161634 HTTP/1.1" 200 - via_upstream - "-" 0 3907 111 110 "10.4.7.198" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:59:19.909Z	info	xds	ADS: EDS push for 19 clusters, version 2026-11-16T14:59:00Z/6410
+[2026-11-16T14:59:26.755Z] "GET /v1/forward/954890 HTTP/1.1" 200 - via_upstream - "-" 0 2489 449 449 "10.6.9.145" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T14:59:32.129Z	info	xds	ADS: EDS push for 12 clusters, version 2026-11-16T14:59:00Z/8825
+[2026-11-16T14:59:38.815Z] "GET /v1/ip/753560 HTTP/1.1" 200 - via_upstream - "-" 0 3740 188 186 "10.7.3.3" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:59:45.525Z] "GET /v1/reverse/321762 HTTP/1.1" 200 - via_upstream - "-" 0 2209 138 138 "10.9.2.121" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:59:51.092Z] "GET /v1/forward/312837 HTTP/1.1" 200 - via_upstream - "-" 0 1620 477 477 "10.6.2.33" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T14:59:56.149Z] "GET /v1/ip/690646 HTTP/1.1" 200 - via_upstream - "-" 0 2116 68 68 "10.5.3.65" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:03.554Z] "GET /v1/ip/544010 HTTP/1.1" 200 - via_upstream - "-" 0 1629 150 149 "10.0.0.36" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:10.450Z] "GET /v1/forward/889663 HTTP/1.1" 200 - via_upstream - "-" 0 3291 148 148 "10.9.7.116" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:17.723Z] "GET /v1/forward/492167 HTTP/1.1" 404 - via_upstream - "-" 0 2304 48 47 "10.2.0.214" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:22.568Z] "GET /v1/forward/993808 HTTP/1.1" 200 - via_upstream - "-" 0 235 258 258 "10.4.3.199" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:28.113Z] "GET /v1/forward/246782 HTTP/1.1" 200 - via_upstream - "-" 0 2367 162 160 "10.9.8.194" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:00:34.855Z	info	stats	inbound|8080: rq_total_1m=12031 downstream_rq_p99_ms=350 upstream_rq_p99_ms=349 cx_active=684
+[2026-11-16T15:00:41.002Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T15:00:45.906Z] "GET /v1/ip/902443 HTTP/1.1" 200 - via_upstream - "-" 0 1163 142 140 "10.1.5.172" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:00:51.952Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 3 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T15:00:58.309Z] "GET /v1/forward/374238 HTTP/1.1" 404 - via_upstream - "-" 0 3293 118 118 "10.1.0.218" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:03.664Z] "GET /v1/ip/633292 HTTP/1.1" 200 - via_upstream - "-" 0 2217 111 110 "10.6.9.185" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:09.583Z] "GET /v1/reverse/241019 HTTP/1.1" 200 - via_upstream - "-" 0 815 188 188 "10.6.4.179" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:16.978Z] "GET /v1/forward/342753 HTTP/1.1" 200 - via_upstream - "-" 0 806 307 305 "10.2.6.69" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:22.201Z] "GET /v1/ip/366605 HTTP/1.1" 200 - via_upstream - "-" 0 1221 337 337 "10.0.3.189" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:01:27.826Z	info	stats	inbound|8080: rq_total_1m=11909 downstream_rq_p99_ms=353 upstream_rq_p99_ms=351 cx_active=498
+[2026-11-16T15:01:33.547Z] "GET /v1/reverse/270879 HTTP/1.1" 200 - via_upstream - "-" 0 2167 104 102 "10.2.3.199" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:40.737Z] "GET /v1/ip/791440 HTTP/1.1" 200 - via_upstream - "-" 0 2665 203 201 "10.8.6.245" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:01:45.445Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-16T15:01:00Z/4285
+[2026-11-16T15:01:51.667Z] "GET /v1/forward/181665 HTTP/1.1" 200 - via_upstream - "-" 0 3828 153 153 "10.1.5.217" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:01:58.551Z] "GET /v1/forward/866035 HTTP/1.1" 200 - via_upstream - "-" 0 2662 108 108 "10.0.3.98" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:02:04.927Z] "GET /v1/ip/780896 HTTP/1.1" 200 - via_upstream - "-" 0 944 216 215 "10.9.3.122" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:02:10.066Z] "GET /v1/forward/944743 HTTP/1.1" 200 - via_upstream - "-" 0 1306 55 55 "10.1.1.24" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:02:15.382Z] "GET /v1/reverse/411604 HTTP/1.1" 200 - via_upstream - "-" 0 2959 184 184 "10.0.9.213" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:02:21.769Z	info	stats	inbound|8080: rq_total_1m=12338 downstream_rq_p99_ms=573 upstream_rq_p99_ms=571 cx_active=662
+[2026-11-16T15:02:28.390Z] "GET /v1/reverse/624110 HTTP/1.1" 304 - via_upstream - "-" 0 3615 119 117 "10.7.2.146" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:02:33.544Z] "GET /v1/ip/333046 HTTP/1.1" 200 - via_upstream - "-" 0 3878 54 52 "10.3.2.239" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:02:40.866Z	info	xds	ADS: EDS push for 7 clusters, version 2026-11-16T15:02:00Z/6967
+[2026-11-16T15:02:46.006Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T15:02:52.654Z] "GET /v1/forward/351671 HTTP/1.1" 200 - via_upstream - "-" 0 204 148 147 "10.7.6.93" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:02:58.488Z] "GET /v1/ip/489899 HTTP/1.1" 200 - via_upstream - "-" 0 3884 47 46 "10.8.9.103" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:05.820Z] "GET /v1/ip/508201 HTTP/1.1" 200 - via_upstream - "-" 0 1742 166 166 "10.1.9.114" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:10.472Z] "GET /v1/ip/720386 HTTP/1.1" 200 - via_upstream - "-" 0 2915 68 66 "10.9.6.65" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:16.821Z] "GET /v1/reverse/779486 HTTP/1.1" 200 - via_upstream - "-" 0 781 147 146 "10.2.8.187" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:22.937Z] "GET /v1/forward/741615 HTTP/1.1" 200 - via_upstream - "-" 0 2123 113 111 "10.3.7.152" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:29.646Z] "GET /v1/forward/841132 HTTP/1.1" 200 - via_upstream - "-" 0 1786 219 218 "10.2.5.78" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:34.166Z] "GET /v1/ip/670819 HTTP/1.1" 200 - via_upstream - "-" 0 3624 171 169 "10.0.3.161" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:40.974Z] "GET /v1/ip/830433 HTTP/1.1" 200 - via_upstream - "-" 0 1812 351 349 "10.2.8.113" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:46.579Z] "GET /v1/reverse/199983 HTTP/1.1" 200 - via_upstream - "-" 0 1262 58 57 "10.2.1.223" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:53.015Z] "GET /v1/ip/575511 HTTP/1.1" 200 - via_upstream - "-" 0 2175 260 258 "10.3.7.198" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:03:57.985Z] "GET /v1/forward/949130 HTTP/1.1" 200 - via_upstream - "-" 0 3825 152 151 "10.9.4.248" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:03.697Z] "GET /v1/reverse/523106 HTTP/1.1" 200 - via_upstream - "-" 0 3303 71 70 "10.1.3.212" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:08.232Z] "GET /v1/reverse/105063 HTTP/1.1" 200 - via_upstream - "-" 0 3347 63 61 "10.6.8.225" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:15.520Z] "GET /v1/ip/862430 HTTP/1.1" 200 - via_upstream - "-" 0 3866 193 193 "10.7.0.15" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:20.950Z] "GET /v1/forward/761994 HTTP/1.1" 200 - via_upstream - "-" 0 211 106 106 "10.4.1.84" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:27.813Z] "GET /v1/forward/702574 HTTP/1.1" 200 - via_upstream - "-" 0 392 68 67 "10.2.2.68" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:33.348Z] "GET /v1/ip/116235 HTTP/1.1" 200 - via_upstream - "-" 0 2326 335 333 "10.2.7.68" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:39.254Z] "GET /v1/forward/586119 HTTP/1.1" 200 - via_upstream - "-" 0 229 62 60 "10.1.3.247" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:04:45.093Z] "GET /v1/reverse/811565 HTTP/1.1" 200 - via_upstream - "-" 0 2938 150 149 "10.4.4.139" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:04:51.199Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-16T15:04:00Z/4014
+2026-11-16T15:04:56.685Z	info	stats	inbound|8080: rq_total_1m=12141 downstream_rq_p99_ms=1188 upstream_rq_p99_ms=1187 cx_active=364
+[2026-11-16T15:05:03.122Z] "GET /v1/reverse/251184 HTTP/1.1" 200 - via_upstream - "-" 0 940 43 41 "10.4.3.117" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:05:09.626Z] "GET /v1/ip/451471 HTTP/1.1" 304 - via_upstream - "-" 0 2836 176 176 "10.8.8.123" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:05:16.322Z] "GET /v1/reverse/858450 HTTP/1.1" 200 - via_upstream - "-" 0 3645 73 73 "10.3.4.93" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:05:22.799Z] "GET /v1/forward/246036 HTTP/1.1" 200 - via_upstream - "-" 0 3674 104 102 "10.9.9.38" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:05:29.372Z	info	stats	inbound|8080: rq_total_1m=11567 downstream_rq_p99_ms=1100 upstream_rq_p99_ms=1098 cx_active=653
+[2026-11-16T15:05:36.066Z] "GET /v1/forward/667294 HTTP/1.1" 200 - via_upstream - "-" 0 2332 414 413 "10.3.5.98" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:05:41.563Z] "GET /v1/reverse/939975 HTTP/1.1" 200 - via_upstream - "-" 0 3269 164 164 "10.8.2.177" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:05:46.218Z] "GET /v1/ip/582629 HTTP/1.1" 200 - via_upstream - "-" 0 2544 208 206 "10.2.5.193" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:05:52.633Z	info	stats	inbound|8080: rq_total_1m=9225 downstream_rq_p99_ms=201 upstream_rq_p99_ms=200 cx_active=316
+[2026-11-16T15:05:58.043Z] "GET /v1/forward/116578 HTTP/1.1" 200 - via_upstream - "-" 0 2414 75 75 "10.1.1.206" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:06:04.349Z] "GET /v1/ip/121527 HTTP/1.1" 200 - via_upstream - "-" 0 3840 201 200 "10.8.3.191" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:06:10.095Z	info	stats	inbound|8080: rq_total_1m=10249 downstream_rq_p99_ms=695 upstream_rq_p99_ms=695 cx_active=323
+[2026-11-16T15:06:15.991Z] "GET /v1/reverse/323746 HTTP/1.1" 200 - via_upstream - "-" 0 1408 170 168 "10.4.5.170" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:06:23.205Z] "GET /v1/forward/416709 HTTP/1.1" 200 - via_upstream - "-" 0 212 184 182 "10.1.4.181" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:06:30.062Z] "GET /v1/ip/365572 HTTP/1.1" 200 - via_upstream - "-" 0 3297 290 289 "10.5.6.235" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:06:35.763Z] "GET /v1/ip/139022 HTTP/1.1" 404 - via_upstream - "-" 0 3074 92 91 "10.4.8.156" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:06:41.782Z	info	stats	inbound|8080: rq_total_1m=9911 downstream_rq_p99_ms=451 upstream_rq_p99_ms=450 cx_active=619
+[2026-11-16T15:06:48.971Z] "GET /v1/reverse/546112 HTTP/1.1" 200 - via_upstream - "-" 0 1348 41 39 "10.7.7.111" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:06:56.068Z] "GET /v1/ip/208125 HTTP/1.1" 200 - via_upstream - "-" 0 1901 129 127 "10.1.2.239" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:02.412Z] "GET /v1/reverse/640069 HTTP/1.1" 200 - via_upstream - "-" 0 3129 191 189 "10.4.3.176" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:08.841Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 2 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+[2026-11-16T15:07:15.892Z] "GET /v1/forward/487924 HTTP/1.1" 200 - via_upstream - "-" 0 3261 150 148 "10.0.9.189" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:20.925Z] "GET /v1/ip/106114 HTTP/1.1" 200 - via_upstream - "-" 0 2810 230 228 "10.5.4.116" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:26.030Z] "GET /v1/reverse/537433 HTTP/1.1" 200 - via_upstream - "-" 0 909 103 103 "10.2.7.23" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:31.824Z] "GET /v1/reverse/131188 HTTP/1.1" 200 - via_upstream - "-" 0 2762 123 122 "10.8.5.193" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:37.776Z] "GET /app-health/app/readyz HTTP/1.1" 200 - direct_response - "-" 0 0 1 - "-" "kube-probe/1.31" "-" "10.40.2.50:15020" "-" - -
+2026-11-16T15:07:42.286Z	info	stats	inbound|8080: rq_total_1m=11574 downstream_rq_p99_ms=267 upstream_rq_p99_ms=265 cx_active=534
+[2026-11-16T15:07:46.884Z] "GET /v1/ip/977879 HTTP/1.1" 200 - via_upstream - "-" 0 3763 182 182 "10.4.6.135" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:52.166Z] "GET /v1/forward/250188 HTTP/1.1" 200 - via_upstream - "-" 0 2606 133 133 "10.3.6.231" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:07:57.413Z] "GET /v1/reverse/628507 HTTP/1.1" 200 - via_upstream - "-" 0 3202 95 94 "10.6.8.175" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:08:03.291Z	info	stats	inbound|8080: rq_total_1m=12325 downstream_rq_p99_ms=325 upstream_rq_p99_ms=322 cx_active=585
+[2026-11-16T15:08:08.494Z] "GET /v1/reverse/491504 HTTP/1.1" 200 - via_upstream - "-" 0 1676 87 86 "10.3.1.81" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:08:15.196Z] "GET /v1/forward/351099 HTTP/1.1" 200 - via_upstream - "-" 0 2610 231 231 "10.8.4.182" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:08:19.954Z	info	stats	inbound|8080: rq_total_1m=13566 downstream_rq_p99_ms=294 upstream_rq_p99_ms=294 cx_active=396
+[2026-11-16T15:08:26.143Z] "GET /v1/forward/331890 HTTP/1.1" 200 - via_upstream - "-" 0 656 248 247 "10.6.5.139" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:08:32.134Z] "GET /v1/forward/181335 HTTP/1.1" 200 - via_upstream - "-" 0 308 144 143 "10.1.7.171" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:08:39.395Z	info	xds	ADS: EDS push for 20 clusters, version 2026-11-16T15:08:00Z/8295
+[2026-11-16T15:08:45.362Z] "GET /v1/reverse/783985 HTTP/1.1" 200 - via_upstream - "-" 0 2188 84 82 "10.0.1.208" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:08:51.367Z	info	xds	ADS: EDS push for 18 clusters, version 2026-11-16T15:08:00Z/6748
+[2026-11-16T15:08:58.118Z] "GET /v1/forward/977808 HTTP/1.1" 200 - via_upstream - "-" 0 3655 159 157 "10.6.6.54" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:04.596Z] "GET /v1/ip/245486 HTTP/1.1" 200 - via_upstream - "-" 0 2883 91 90 "10.0.2.81" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:12.031Z] "GET /v1/reverse/403397 HTTP/1.1" 304 - via_upstream - "-" 0 2876 81 80 "10.1.7.134" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:17.507Z] "GET /v1/forward/705132 HTTP/1.1" 200 - via_upstream - "-" 0 1876 399 398 "10.7.8.45" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:22.115Z] "GET /v1/forward/164605 HTTP/1.1" 200 - via_upstream - "-" 0 2532 116 114 "10.6.2.221" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:27.244Z] "GET /v1/reverse/626722 HTTP/1.1" 200 - via_upstream - "-" 0 257 185 183 "10.2.1.23" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:34.446Z] "GET /v1/reverse/231841 HTTP/1.1" 200 - via_upstream - "-" 0 1238 81 79 "10.9.5.52" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:40.417Z] "GET /v1/reverse/951553 HTTP/1.1" 200 - via_upstream - "-" 0 2631 113 113 "10.9.9.238" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:46.484Z] "GET /v1/forward/716479 HTTP/1.1" 200 - via_upstream - "-" 0 3921 156 156 "10.8.0.213" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+[2026-11-16T15:09:53.518Z] "GET /v1/reverse/780064 HTTP/1.1" 200 - via_upstream - "-" 0 3434 97 97 "10.1.6.46" "client/1.0" "geo-lookup.geo.svc.cluster.local" "127.0.0.1:8080" inbound|8080|| 10.40.2.50:8080
+2026-11-16T15:09:58.712Z	info	xds	ADS: EDS push for 3 clusters, version 2026-11-16T15:09:00Z/5155

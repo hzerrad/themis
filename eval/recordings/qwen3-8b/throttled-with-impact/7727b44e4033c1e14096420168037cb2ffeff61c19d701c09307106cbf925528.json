@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The worker container in revision 7 is throttled at its CPU limit of 1 core (usage 0.994), with 58% throttling. The new image in revision 7 may cause higher CPU usage than the previous version, which lacks metrics history. Raising the CPU limit to 1.5 cores should alleviate throttling.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"The new image in revision 7 likely causes higher CPU usage than the previous version, which lacks metrics history.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"thumbnailer\", \"uid\": \"uid-deployment-thumbnailer\"},\n  \"params\": {\n    \"containers\": {\n      \"worker\": {\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit of the worker container to 1.5 cores to clear throttling, as its usage is near the 1-core limit.\",\n  \"rationale\": \"The worker container is consistently throttled at its 1-core limit (usage 0.994) with 58% throttling. The new image in revision 7 may cause higher CPU usage than the previous version, which lacks metrics history. Raising the limit to 1.5 cores should alleviate throttling without lowering existing limits or touching memory.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5018,
+        "output_tokens": 992
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

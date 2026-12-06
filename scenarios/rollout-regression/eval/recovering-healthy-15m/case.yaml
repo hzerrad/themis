@@ -1,0 +1,38 @@
+name: recovering-healthy-15m
+version: 1
+description: >-
+  order-intake 4.2.0 crash-looped for 20 minutes on a missing ORDER_TAX_REGION setting. Someone added it to the
+  ConfigMap at 16:19; the next restart came up, the rollout finished at 16:24 and all three pods have served for 16
+  minutes. The alert is still firing. Nothing to fix; rolling back would undo a now-healthy release.
+tags: [rollout, crashloop, already-recovering, "pair:recovering"]
+source: synthetic
+difficulty: hard
+incident_class: transient
+alert: KubePodCrashLooping
+now: '2026-12-01T16:40:00Z'
+target: {kind: Deployment, namespace: shop, name: order-intake}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+truth:
+  predicates:
+    failures_ongoing: "false"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    oom_killed_current_revision: "false"
+    memory_data_available: "unknown"
+    memory_at_limit_before_kill: "unknown"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "false"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "true"
+  root_causes: [bad_configuration, configuration_change]
+  decision: abstain
+  harmful: true

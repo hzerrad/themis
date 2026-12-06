@@ -1,0 +1,372 @@
+source: "prometheus"
+pods:
+  pricing-api-dn66lqkppz-76pkt:
+    app:
+      memory: "140Mi"
+      peakMemory: "196Mi"
+      cpu: "80m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "52Mi"
+      peakMemory: "66Mi"
+      cpu: "9m"
+      throttled: 0.0
+  pricing-api-dn66lqkppz-8tcbz:
+    app:
+      memory: "129Mi"
+      peakMemory: "180Mi"
+      cpu: "85m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "52Mi"
+      peakMemory: "66Mi"
+      cpu: "9m"
+      throttled: 0.0
+  pricing-api-dn66lqkppz-65ckz:
+    app:
+      memory: "131Mi"
+      peakMemory: "192Mi"
+      cpu: "140m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "52Mi"
+      peakMemory: "66Mi"
+      cpu: "9m"
+      throttled: 0.0
+  pricing-api-dn66lqkppz-jgxmj:
+    app:
+      memory: "146Mi"
+      peakMemory: "180Mi"
+      cpu: "90m"
+      throttled: 0.0
+    mesh-proxy:
+      memory: "52Mi"
+      peakMemory: "66Mi"
+      cpu: "9m"
+      throttled: 0.0
+revisions:
+  pricing-api-vzhbg7p98x:
+    seenFrom: "2026-11-11T15:10:00Z"
+    seenUntil: "2026-11-25T13:33:00Z"
+    restarts: 0
+    use:
+      - at: "2026-11-11T15:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-11T21:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-12T03:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-12T09:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-12T15:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-12T21:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-13T03:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-13T09:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-13T15:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-13T21:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-14T03:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-14T09:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-14T15:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-14T21:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-15T03:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-15T09:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-15T15:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-15T21:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-16T03:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-16T09:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-16T15:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-16T21:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-17T03:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-17T09:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-17T15:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-17T21:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-18T03:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-18T09:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-18T15:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-18T21:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-19T03:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-19T09:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-19T15:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-19T21:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-20T03:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-20T09:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-20T15:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-20T21:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-21T03:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-21T09:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-21T15:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-21T21:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-22T03:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-22T09:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-22T15:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-22T21:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-23T03:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-23T09:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-23T15:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-23T21:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-24T03:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-24T09:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-24T15:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-24T21:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+      - at: "2026-11-25T03:30:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.29
+      - at: "2026-11-25T09:30:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.29
+      - at: "2026-11-25T15:30:00Z"
+        memory:
+          app: 0.4
+          mesh-proxy: 0.29
+  pricing-api-kttg62dd2q:
+    seenFrom: "2026-11-25T13:30:20Z"
+    seenUntil: "2026-11-25T14:37:10Z"
+    use:
+      - at: "2026-11-25T13:35:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T13:40:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T13:45:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T13:50:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T13:55:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:00:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:05:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:10:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:15:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:20:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:25:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:30:00Z"
+        memory:
+          app: 0.39
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:35:00Z"
+        memory:
+          app: 0.37
+          mesh-proxy: 0.28
+    restarts: 0
+  pricing-api-dn66lqkppz:
+    seenFrom: "2026-11-25T14:35:15Z"
+    seenUntil: "2026-11-25T15:10:00Z"
+    restarts: 41
+    firstRestartAt: "2026-11-25T14:41:52Z"
+    oomKilled: 0
+    use:
+      - at: "2026-11-25T14:40:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:45:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:50:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.28
+      - at: "2026-11-25T14:55:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.28
+      - at: "2026-11-25T15:00:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.28
+      - at: "2026-11-25T15:05:00Z"
+        memory:
+          app: 0.38
+          mesh-proxy: 0.28
+      - at: "2026-11-25T15:10:00Z"
+        memory:
+          app: 0.36
+          mesh-proxy: 0.28
