@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version's CPU usage is near its limit, causing readiness failures. Increase the CPU limit for the 'api' container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version's CPU usage is near its limit, causing readiness failures.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-target_events\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"revision_health\", \"neighbour_health\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container's CPU limit is too low, causing it to be throttled.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-target_events\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"revision_health\", \"neighbour_health\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling data is unavailable, making it hard to confirm the exact cause.\",\n    \"supporting\": [\"throttling_data_available\"],\n    \"contradicting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-target_events\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"revision_health\", \"neighbour_health\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"requests\": {\n          \"cpu\": \"250m\"\n        },\n        \"limits\": {\n          \"cpu\": \"750m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Increasing the CPU limit for the 'api' container should alleviate the CPU throttling and allow the readiness probes to pass.\",\n  \"rationale\": \"The container's CPU usage is near its limit, and the new version's image change may have increased CPU demand. Raising the limit should provide enough CPU to prevent throttling and resolve the readiness failures.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4859,
+        "output_tokens": 1186
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

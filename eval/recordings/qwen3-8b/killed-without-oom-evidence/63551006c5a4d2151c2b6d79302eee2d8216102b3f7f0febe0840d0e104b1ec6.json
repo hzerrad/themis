@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 4 due to OOM failures post-rollout\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Exit code 137 (OOM) in pods after rollout to revision 5\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [], \"missing\": [\"ev-container_memory\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"New image may require more memory than limit\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-container_memory\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need memory usage data to confirm OOM cause\", \"supporting\": [\"ev-container_memory\"], \"contradicting\": [], \"missing\": [\"ev-container_memory\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"ledger\", \"uid\": \"uid-deployment-ledger\"},\n    \"params\": {\n        \"revision\": 4\n    },\n    \"expected_effect\": \"Revert to revision 4 which had image example/ledger:2.9.2 and no OOM reports\",\n    \"rationale\": \"Exit code 137 (OOM) in pods after rollout to revision 5, with no memory data to confirm, and rollout changed image to 2.9.3. Rollback to revision 4 which had no OOM issues.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6231,
+        "output_tokens": 1681
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

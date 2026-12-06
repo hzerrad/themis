@@ -12,8 +12,8 @@ alert: KubePodOOMKilled
 now: '2026-11-30T11:20:00Z'
 target: {kind: Deployment, namespace: search, name: query-cache}
 evidence:
-  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory]
-  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory]
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory, neighbour_health]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory, neighbour_health]
 truth:
   predicates:
     failures_ongoing: "true"

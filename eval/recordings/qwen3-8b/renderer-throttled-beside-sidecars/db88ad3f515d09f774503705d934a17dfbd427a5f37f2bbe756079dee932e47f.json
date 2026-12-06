@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The renderer container in revision 4 is throttled at its CPU limit due to increased usage from the new image, requiring a higher CPU limit to resolve throttling and liveness probe failures.\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"The new image in revision 4 uses more CPU than revision 3, despite similar limits, causing throttling.\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"cpu_limit_too_low\",\"summary\":\"The CPU limit of 1 CPU is insufficient for the new workload, causing throttling and probe failures.\",\"supporting\":[\"ev-container_cpu\",\"ev-pod_states\",\"ev-target_events\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"reports\",\"uid\":\"uid-deployment-reports\"},\"params\":{\"containers\":{\"renderer\":{\"limits\":{\"cpu\":\"1500m\"}}}},\"expected_effect\":\"Increasing the CPU limit from 1 to 1.5 CPUs should reduce throttling and allow the renderer container to meet its CPU demands without hitting the limit.\",\"rationale\":\"The renderer container is using 93% of its 1 CPU limit and is throttled 41% of the time, causing liveness probe failures. Raising the limit to 1.5 CPUs would provide sufficient headroom to avoid throttling and ensure stable operation.\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-pod_states\",\"ev-target_events\",\"ev-rollout_history\",\"ev-revision_health\"],\"cited_predicates\":[\"throttling_data_available\",\"cpu_throttled_at_limit\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\",\"throttling_came_with_rollout\",\"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 7035,
+        "output_tokens": 952
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

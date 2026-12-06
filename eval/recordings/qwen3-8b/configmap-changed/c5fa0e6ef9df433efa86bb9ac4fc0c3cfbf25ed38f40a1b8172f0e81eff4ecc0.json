@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Configuration error in ConfigMap caused failure, but no allowed fix addresses it\", \"hypotheses\": [{\"root_cause_class\": \"configuration_change\", \"summary\": \"ConfigMap checkout-config change introduced invalid value 'fifty' for max_connections\", \"supporting\": [\"ev-container_logs_tail\", \"ev-referenced_config\", \"config_changed_before_failure\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [], \"status\": \"supported\"}, {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Invalid config value 'fifty' in config.yaml caused fatal error\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 4661,
+        "output_tokens": 1434
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

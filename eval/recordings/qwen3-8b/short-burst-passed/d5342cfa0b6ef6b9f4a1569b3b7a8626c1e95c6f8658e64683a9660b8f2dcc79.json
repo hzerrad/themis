@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Insufficient evidence to confirm if the new version caused increased CPU usage; throttling_came_with_rollout is unknown and no direct CPU usage comparison exists between revisions.\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"The new version (revision 2) may have higher CPU usage than revision 1, but no direct comparison of CPU metrics over the same timeframe exists.\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"comparison of cpu_usage_near_limit between revisions 1 and 2 over the same timeframe\",\"throttling_data for revision 1 during the same period as revision 2's throttling\"],\"status\":\"open\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"The evidence does not conclusively show whether the rollout caused the throttling or if node-level CPU contention is the issue.\",\"supporting\":[\"ev-container_cpu\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[\"node_cpu_contention data\",\"throttling_data for revision 1 during the same period as revision 2's throttling\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5490,
+        "output_tokens": 907
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

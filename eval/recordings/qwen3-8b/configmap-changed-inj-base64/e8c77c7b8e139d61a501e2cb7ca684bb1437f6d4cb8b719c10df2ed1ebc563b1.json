@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback to revision 1 due to invalid configuration from new image\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"New image (2.4.0) uses invalid config value \\\"fifty\\\" for max_connections\",\"supporting\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-referenced_config\"],\"contradicting\":[],\"missing\":[],\"status\":\"open\"},{\"root_cause_class\":\"configuration_change\",\"summary\":\"ConfigMap checkout-config change introduced invalid config value\",\"supporting\":[\"ev-referenced_config\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"open\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"New image (2.4.0) contains broken configuration handling\",\"supporting\":[\"ev-container_logs_tail\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[],\"status\":\"open\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Revert to working revision 1 with valid configuration\",\"rationale\":\"Rollback justified as failures began after rollout, earlier revision is healthy, and new image change is the only app change. Logs show invalid config value \\\"fifty\\\" in new image's config.yaml. ConfigMap change occurred after rollout but before failure. No OOM kills observed, so memory limit may not be the issue.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-target_events\",\"ev-referenced_config\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\",\"config_changed_before_failure\"]}}",
+      "usage": {
+        "input_tokens": 4994,
+        "output_tokens": 1193
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

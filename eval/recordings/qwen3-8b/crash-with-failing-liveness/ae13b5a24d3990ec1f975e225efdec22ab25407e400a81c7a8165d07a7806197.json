@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust liveness probe timeout to match app startup duration\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout (2s) is too short for app startup (17s until crash)\",\n    \"supporting\": [\"probe_kills\", \"killed_during_startup\", \"crashed_on_its_own\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Rollout introduced broken version with probe failures\",\n    \"supporting\": [\"rollout_changed_the_app\", \"probe_kills\", \"crashed_on_its_own\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Need logs to confirm probe failure cause\",\n    \"supporting\": [\"container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs,logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"payments\",\n    \"name\": \"payments-worker\",\n    \"uid\": \"uid-deployment-payments-worker\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Increase liveness probe timeout to 10s to allow app to start before probe fails\",\n  \"rationale\": \"Liveness probe timeout (2s) is too short for app startup (17s until crash). Increasing timeout to 10s allows probe to wait longer for app response. This addresses probe_timeout_too_short and new_version_broken hypotheses. Requires container_logs_tail to confirm app behavior during startup.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5808,
+        "output_tokens": 2687
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

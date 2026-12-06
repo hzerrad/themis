@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Increase CPU limit for the api container in revision 2 to address throttling causing readiness failures.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (revision 2) uses more CPU than revision 1, causing throttling at the same limit.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [\"earlier_revision_healthy\"],\n    \"missing\": [\"throttling_came_with_rollout\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The CPU limit of 500m is insufficient for the new version's workload, causing 81% throttling.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"750m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit from 500m to 750m to clear throttling and prevent readiness probe failures.\",\n  \"rationale\": \"Logs show 81% CPU throttling at 500m limit, while revision 1 used 500m with 5% throttling. The new version (revision 2) likely uses more CPU, requiring a higher limit. Increasing the limit to 750m (based on observed usage near 500m and 81% throttling) will prevent throttling without affecting memory. This addresses the root cause without rolling back.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-revision_health\", \"ev-rollout_history\", \"ev-container_cpu\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6021,
+        "output_tokens": 1517
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

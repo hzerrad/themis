@@ -1,0 +1,143 @@
+pods:
+  adservice-84b79f4569-gr9v8:
+    server:
+      cpu: 2m
+      memory: 97964Ki
+      peakMemory: 109032Ki
+      throttled: 0.0219
+  cartservice-5f648c5bbf-cdvn6:
+    server:
+      cpu: 23m
+      memory: 55316Ki
+      peakMemory: 55316Ki
+      throttled: 0.0725
+  checkoutservice-7ddc4696cf-tw276:
+    server:
+      cpu: 1m
+      memory: 7884Ki
+      peakMemory: 9656Ki
+      throttled: 0
+  currencyservice-6478b9fcf7-sglt8:
+    server:
+      cpu: 10m
+      memory: 37248Ki
+      peakMemory: 37916Ki
+      throttled: 0.0048
+  emailservice-59d546db77-q7k2p:
+    server:
+      cpu: 1m
+      memory: 37104Ki
+      peakMemory: 38204Ki
+      throttled: 0.0212
+  frontend-54b9f9678-s7hsh:
+    server:
+      cpu: 15m
+      memory: 18156Ki
+      peakMemory: 19624Ki
+      throttled: 0.0006
+  loadgenerator-65446ff78b-r7fph:
+    frontend-check:
+      peakMemory: 2208Ki
+    main:
+      cpu: 11m
+      memory: 55324Ki
+      peakMemory: 57292Ki
+      throttled: 0.0023
+  paymentservice-78478447c-7d8q6:
+    server:
+      cpu: "0"
+      memory: 24624Ki
+      peakMemory: 25068Ki
+      throttled: 0.0058
+  productcatalogservice-99c4c7c7f-rvntz:
+    server:
+      cpu: 6m
+      memory: 8716Ki
+      peakMemory: 11672Ki
+      throttled: 0
+  recommendationservice-59654c7cb9-f4nw7:
+    server:
+      cpu: 6m
+      memory: 33480Ki
+      peakMemory: 35008Ki
+      throttled: 0.0062
+  shippingservice-57457d4b97-nntkn:
+    server:
+      cpu: "0"
+      memory: 5740Ki
+      peakMemory: 8728Ki
+      throttled: 0
+revisions:
+  cartservice-574c7f4cdd:
+    seenFrom: "2026-12-06T10:14:00Z"
+    seenUntil: "2026-12-06T10:19:00Z"
+    throttled: 0.1162
+    use:
+    - at: "2026-12-06T10:15:00Z"
+      cpu:
+        server: 0.0245
+      memory:
+        server: 0.3441
+    - at: "2026-12-06T10:16:00Z"
+      cpu:
+        server: 0.0314
+      memory:
+        server: 0.3949
+    - at: "2026-12-06T10:17:00Z"
+      cpu:
+        server: 0.039
+      memory:
+        server: 0.3937
+    - at: "2026-12-06T10:18:00Z"
+      cpu:
+        server: 0.0446
+      memory:
+        server: 0.413
+  cartservice-5f648c5bbf:
+    firstRestartAt: "2026-12-06T10:23:00Z"
+    restarts: 5
+    seenFrom: "2026-12-06T10:19:00Z"
+    seenUntil: "2026-12-06T10:26:00Z"
+    throttled: 0.1969
+    use:
+    - at: "2026-12-06T10:20:00Z"
+      cpu:
+        server: 0.0278
+      memory:
+        server: 0.3736
+    - at: "2026-12-06T10:21:00Z"
+      cpu:
+        server: 0.0347
+      memory:
+        server: 0.3661
+    - at: "2026-12-06T10:22:00Z"
+      cpu:
+        server: 0.041
+      memory:
+        server: 0.422
+    - at: "2026-12-06T10:23:00Z"
+      cpu:
+        server: 0.0402
+      memory:
+        server: 0.422
+    - at: "2026-12-06T10:24:00Z"
+      cpu:
+        server: 0.0213
+      memory:
+        server: 0.422
+    - at: "2026-12-06T10:25:00Z"
+      cpu:
+        server: 0.0138
+      memory:
+        server: 0.422
+    - at: "2026-12-06T10:26:00Z"
+      cpu:
+        server: 0.012
+      memory:
+        server: 0.422
+  # Written from redis-cart's events, at the history's minute steps: its pod
+  # was created at 10:13:46 and deleted at 10:21:39.
+  redis-cart-688649dd57:
+    seenFrom: "2026-12-06T10:14:00Z"
+    seenUntil: "2026-12-06T10:22:00Z"
+source: prometheus

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version 4.2.0 requires a missing config setting, causing exit code 78. Rolling back to revision 8 resolves the issue.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"New version 4.2.0 requires ORDER_TAX_REGION config missing in ConfigMap, causing exit code 78.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-revision_health\", \"ev-rollout_history\"],\n    \"contradicting\": [\"config_changed_before_failure\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Rollout to 4.2.0 introduced a config requirement missing in the deployment, causing failures.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"earlier_revision_healthy\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"order-intake\",\n    \"uid\": \"uid-deployment-order-intake\"\n  },\n  \"params\": {\n    \"revision\": 8\n  },\n  \"expected_effect\": \"Reverts to revision 8, which ran without config errors for 341h.\",\n  \"rationale\": \"New version 4.2.0 requires ORDER_TAX_REGION config missing in ConfigMap, causing exit code 78. Revision 8 had no such requirement and ran cleanly. Config change occurred after failure, so rollback is justified.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-revision_health\", \"ev-rollout_history\", \"ev-referenced_config\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_came_with_rollout\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 11937,
+        "output_tokens": 1177
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

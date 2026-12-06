@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Probe timeouts are too short but deployment.set-probes is disabled by policy\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"probe_timeout_too_short\",\n        \"summary\": \"Readiness and liveness probes timeout too quickly for the application's startup time\",\n        \"supporting\": [\"probe_timeouts\", \"probe_kills\", \"ev-rollout_history\"],\n        \"contradicting\": [],\n        \"missing\": [\"container_logs_tail\"],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"other\",\n        \"summary\": \"Deployment.set-probes is disabled by policy, preventing probe configuration changes\",\n        \"supporting\": [\"ev-container_logs_tail\"],\n        \"contradicting\": [],\n        \"missing\": [],\n        \"status\": \"open\"\n    }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 6502,
+        "output_tokens": 671
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -16,6 +16,10 @@ _Avoid_: resource, subject
 The Kubernetes object a target names, as Themis reads it: its pod template, the revisions it keeps, the pods it runs and their state. Today only Deployments.
 _Avoid_: app, service, deployment (unless the kind is meant)
 
+**Neighbour**:
+Another Deployment or StatefulSet in the target's namespace. When neighbours start failing at the same time as the target, something else broke too, and a rollout that landed then can't be blamed.
+_Avoid_: sibling, peer, dependency (unless one is meant)
+
 **Profile**:
 A named set of rules for a group of workloads: which evidence Themis may read, which checks it runs, which capabilities it may suggest, and which policy decides. Each scenario pack brings one; an install can add its own, or replace a pack's with one of the same name. An incident gets every profile its alert matches, combined; the highest-priority one is its primary profile, the one it is shown under.
 _Avoid_: config, ruleset

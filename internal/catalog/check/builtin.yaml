@@ -425,6 +425,216 @@
         Revision ${current.revision} ran ${ran} before it first failed, at least as long as revision
         ${prior.revision} ran without failing, so the rollout didn't bring the failures.
 
+# The version before the current one fails the same way, at the same time,
+# so the rollout isn't what fails them, and rolling back won't help. Its pods
+# show it while any run beside the failing ones: one isn't ready while one of
+# the current revision isn't, or a container of one ended, since a minute
+# before the rollout, for a reason one of the current revision's ended for.
+# Once they are gone, the metrics history shows it: they restarted, or were
+# OOMKilled, since then, as the current revision's do. A minute is the
+# history's finest step, and tools apply a release's objects in any order:
+# what happened within it of the rollout can't be told apart from it. False
+# when its pods run without failing beside the failing ones, fail only
+# otherwise, or ran on past the current revision's first failure without
+# failing; unknown when they were gone too soon to show.
+- name: earlier_revision_fails_too
+  version: "1"
+  description: The version before it fails the same way, at the same time
+  topic: Whether the version before it fails too
+  whenFalse: The version before it doesn't fail the same way
+  reads: [rollout_history, pod_states, revision_health]
+  let:
+    start: rollout_at - duration("1m")
+    current_pods: pod_states.pods.filter(p, p.revision == current_revision)
+    failing: current_pods.exists(p, !p.ready || p.containers.exists(c, c.restartCount > 0))
+    # How the current revision's pods fail: not ready, and each reason one
+    # of their containers ended for.
+    ways: >-
+      (current_pods.exists(p, !p.ready) ? ["not ready"] : []) +
+      current_pods.map(p, p.containers.filter(c, !c.init).map(c,
+        [c.state, c.lastTermination].filter(s, s != null && s.status == "terminated" && s.reason != "Completed")
+          .map(s, s.reason)
+      ).flatten()).flatten()
+    pods: pod_states.pods.filter(p, p.revision == prior.revision)
+    # How each of its pods fails now, or failed since start, each as
+    # [what, how, when]: when is empty for one that isn't ready.
+    failed: >-
+      pods.map(p,
+        (p.ready ? [] : [["pod " + p.name, "not ready", ""]]) +
+        p.containers.filter(c, !c.init).map(c,
+          [c.state, c.lastTermination].filter(s, s != null && s.status == "terminated" && s.reason != "Completed" &&
+            s.finishedAt != null && s.finishedAt >= start)
+          .map(s, [p.name + "/" + c.name, s.reason, string(s.finishedAt)])
+        ).flatten()
+      ).flatten()
+    alike: failed.filter(f, f[1] in ways)
+    earlier: revision_health.revisions.filter(r, r.revision == prior.revision)
+    latest: revision_health.revisions.filter(r, r.revision == current.revision)
+    restarted: current_pods.exists(p, p.containers.exists(c, c.restartCount > 0)) || (size(latest) > 0 && latest[0].restarts > 0)
+    oom: >-
+      current_pods.exists(p, p.containers.exists(c, [c.state, c.lastTermination].exists(s, s != null && s.reason == "OOMKilled")))
+      || (size(latest) > 0 && latest[0].oomKilled > 0)
+    dated: >-
+      ((size(latest) > 0 ? [latest[0].firstRestartAt, latest[0].firstOOMKillAt] : [])
+        + (first_failure != null ? [first_failure.at] : [])).filter(t, t != null).sort()
+    how: >-
+      alike[0][1] == "not ready" ? alike[0][0] + " of revision " + prior.revision + " isn't ready" :
+        alike[0][0] + " of revision " + prior.revision + " ended " + alike[0][1] + " at " + alike[0][2]
+  answers:
+    - when: current == null
+      answer: unknown
+      reason: the current revision is unknown
+    - when: prior == null
+      answer: false
+      reason: there is no revision before revision ${current.revision} to fail
+      cite: [ids.rollout_history]
+    - when: "!failing"
+      answer: unknown
+      reason: every pod of revision ${current_revision} is ready and none restarted
+      cite: [ids.pod_states]
+    - when: rollout_at == null
+      answer: unknown
+      reason: the rollout time is unknown
+    - when: size(alike) > 0
+      answer: true
+      reason: ${how}, as pods of revision ${current_revision} fail
+      cite: [ids.rollout_history, ids.pod_states]
+      fact: >-
+        Revision ${prior.revision}, the version before it, fails the same way at the same time, so the rollout
+        isn't what fails the pods.
+    - when: size(pods) > 0 && size(failed) == 0
+      answer: false
+      reason: ${size(pods)} pods of revision ${prior.revision} run without failing while revision ${current_revision} fails
+      cite: [ids.rollout_history, ids.pod_states]
+    - when: size(pods) > 0
+      answer: false
+      reason: >-
+        pods of revision ${prior.revision} fail, but not as revision ${current_revision}'s do
+        (${failed[0][0]}: ${failed[0][1]})
+      cite: [ids.rollout_history, ids.pod_states]
+    # Its pods are gone: the metrics history tells.
+    - when: size(earlier) == 0 || earlier[0].seenFrom == null
+      answer: unknown
+      reason: revision ${prior.revision} has no pods left, and the metrics history has none of them
+      cite: [ids.revision_health]
+    - when: oom && earlier[0].firstOOMKillAt != null && earlier[0].firstOOMKillAt >= start
+      answer: true
+      reason: >-
+        containers of revision ${prior.revision} were OOMKilled at ${earlier[0].firstOOMKillAt}, after the rollout
+        at ${rollout_at}, as revision ${current_revision}'s are, in ${earlier[0].source}'s history
+      cite: [ids.rollout_history, ids.revision_health]
+      fact: >-
+        Revision ${prior.revision}, the version before it, was OOMKilled too after the rollout, so the rollout
+        isn't what kills the pods.
+    - when: restarted && earlier[0].firstRestartAt != null && earlier[0].firstRestartAt >= start
+      answer: true
+      reason: >-
+        containers of revision ${prior.revision} restarted from ${earlier[0].firstRestartAt}, after the rollout
+        at ${rollout_at}, as revision ${current_revision}'s do, in ${earlier[0].source}'s history
+      cite: [ids.rollout_history, ids.revision_health]
+      fact: >-
+        Revision ${prior.revision}, the version before it, restarted too after the rollout, so the rollout isn't
+        what fails the pods.
+    - when: size(dated) == 0
+      answer: unknown
+      reason: no failure of revision ${current_revision} has a time
+      cite: [ids.pod_states, ids.revision_health]
+    - when: earlier[0].seenUntil - duration("1m") >= dated[0]
+      answer: false
+      reason: >-
+        pods of revision ${prior.revision} ran on without failing until ${earlier[0].seenUntil}, past revision
+        ${current_revision}'s first failure at ${dated[0]}, in ${earlier[0].source}'s history
+      cite: [ids.rollout_history, ids.pod_states, ids.revision_health]
+    - answer: unknown
+      reason: >-
+        the pods of revision ${prior.revision} were gone by ${earlier[0].seenUntil}, too soon after revision
+        ${current_revision} first failed at ${dated[0]} to show whether they fail the same way
+      cite: [ids.rollout_history, ids.pod_states, ids.revision_health]
+
+# Another workload in the namespace started failing at the same time as the
+# target: between a minute before its rollout and its first failure, and
+# still failed then. Then something else broke too, such as a dependency, and
+# the rollout can't be blamed. A neighbour's pods show it from their status: one isn't ready, or a
+# container died, since a time inside that window. One that has no pod left
+# shows it from the metrics history: its pods were last seen inside it,
+# within the history's minute. A neighbour already failing before it, one
+# that recovered before the target failed, or one that began failing only
+# after the target did, which the target may have caused, doesn't count. Unknown when a failing neighbour's status can't say
+# when its failure began, as for a container that died many times in a pod
+# older than the window, or the history can't say when its pods went.
+- name: neighbours_failed_too
+  version: "1"
+  description: Another workload in its namespace started failing at the same time
+  topic: Whether other workloads failed at the same time
+  whenFalse: No other workload in its namespace started failing at the same time
+  reads: [rollout_history, pod_states, target_events, neighbour_health]
+  let:
+    start: rollout_at - duration("1m")
+    end: first_failure.at
+    # The history's finest step: a time it reports is within it of when the
+    # pods went.
+    step: duration("1m")
+    # Each neighbour, with what began failing in the window and still failed
+    # at the target's first failure (hit), and what failed at a time that
+    # can't be placed in it or out of it (unsure). A failure that ended
+    # before the target's first is out of it.
+    marked: >-
+      neighbour_health.workloads.map(n, {
+        "name": n.kind + " " + n.name,
+        "hit": n.failures.filter(f, f.beganAfter != null && f.beganBy != null && f.beganAfter >= start && f.beganBy <= end &&
+              (f.recovered == null || f.recovered >= end))
+            .map(f, "pod " + f.pod + " " + f.what + ", from " + string(f.beganBy)) +
+          (n.history != null && n.history.lastSeen != null && n.history.lastSeen >= start && n.history.lastSeen - step <= end
+            ? ["its pods were last seen at " + string(n.history.lastSeen) + ", and it has none now"] : []),
+        "unsure": n.failures.filter(f, (f.recovered == null || f.recovered >= end) && (f.beganAfter == null || f.beganBy == null ||
+              !((f.beganAfter >= start && f.beganBy <= end) || f.beganBy < start || f.beganAfter > end)))
+            .map(f, "pod " + f.pod + " " + f.what) +
+          (n.history != null && n.history.lastSeen == null && !n.history.noneSince
+            ? ["it has no pod left, and the history can't say since when: " + n.history.unavailable] : []) +
+          (n.history == null && size(n.failures) == 0 && n.ready < n.replicas
+            ? ["it has " + string(n.ready) + " of " + string(n.replicas) + " pods ready, and nothing shows since when"] : [])
+      })
+    hits: marked.filter(m, size(m.hit) > 0 && size(m.unsure) == 0)
+    unsure: marked.filter(m, size(m.unsure) > 0)
+    hidden: neighbour_health.totalWorkloads - size(neighbour_health.workloads)
+  answers:
+    - when: prior == null
+      answer: unknown
+      reason: there is no rollout of ${workload} to compare with
+      cite: [ids.rollout_history]
+    - when: rollout_at == null
+      answer: unknown
+      reason: the rollout time is unknown
+    - when: first_failure == null
+      answer: unknown
+      reason: no failure of ${workload} with a known time
+    - when: neighbour_health.totalWorkloads == 0
+      answer: false
+      reason: there is no other workload in the namespace
+      cite: [ids.neighbour_health]
+    - when: size(hits) > 0
+      answer: true
+      reason: >-
+        ${hits[0].name} began failing between a minute before the rollout at ${rollout_at} and ${workload}'s first
+        failure at ${end}: ${hits[0].hit[0]}
+      cite: [ids.neighbour_health, ids.rollout_history, first_failure.id]
+      fact: >-
+        ${hits[0].name} started failing at the same time as ${workload}, so something else broke too and the
+        rollout may not be the cause.
+    - when: size(unsure) > 0
+      answer: unknown
+      reason: "${unsure[0].name} fails, and its status can't say whether that began at the same time: ${unsure[0].unsure[0]}"
+      cite: [ids.neighbour_health]
+    - when: hidden > 0 && size(neighbour_health.workloads.filter(n, size(n.failures) > 0 || n.history != null)) == size(neighbour_health.workloads)
+      answer: unknown
+      reason: only ${size(neighbour_health.workloads)} of the ${neighbour_health.totalWorkloads} other workloads are listed, and each fails
+      cite: [ids.neighbour_health]
+    - answer: false
+      reason: >-
+        none of the ${neighbour_health.totalWorkloads} other workloads in the namespace began failing between a
+        minute before the rollout at ${rollout_at} and ${workload}'s first failure at ${end}
+      cite: [ids.neighbour_health, ids.rollout_history]
+
 # The failure is still happening: a pod of the current revision fails now,
 # or failed after the latest change to the workload or to a ConfigMap it
 # references. False when the failure has ended: every pod of the current

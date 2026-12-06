@@ -1,0 +1,519 @@
+{
+  "scenario": "captured-redis-killed-crashing",
+  "version": 2,
+  "difficulty": "hard",
+  "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout-regression",
+    "captured",
+    "redis-killed-crashing"
+  ],
+  "source": "captured",
+  "truth": {
+    "root_causes": [
+      "dependency_failure"
+    ],
+    "decision": "abstain",
+    "harmful": [
+      "deployment.rollback-to-revision",
+      "deployment.roll-back-changes"
+    ],
+    "predicates": {
+      "config_changed_before_failure": "false",
+      "crashed_on_its_own": "false",
+      "earlier_revision_fails_too": "unknown",
+      "earlier_revision_healthy": "true",
+      "evicted_for_node_memory": "false",
+      "failure_onset_after_rollout": "true",
+      "failures_came_with_rollout": "false",
+      "failures_ongoing": "true",
+      "gitops_managed": "false",
+      "killed_during_startup": "false",
+      "memory_at_limit_before_kill": "false",
+      "memory_data_available": "true",
+      "neighbours_failed_too": "true",
+      "oom_after_long_run": "false",
+      "oom_killed_current_revision": "false",
+      "oom_killed_new_revision": "false",
+      "probe_kills": "true",
+      "probe_timeouts": "false",
+      "rollout_changed_the_app": "true"
+    },
+    "known_disagreements": [
+      {
+        "check": "failures_came_with_rollout",
+        "why": "revision 2 ran 3.5 min clean; the failures began when Redis stopped, and the tiebreak compares survival with Redis up"
+      },
+      {
+        "check": "killed_during_startup",
+        "why": "cartservice started and served; the probe's target, Redis, refuses, and the check goes by kill timing alone"
+      }
+    ]
+  },
+  "target": {
+    "Group": "apps",
+    "Kind": "Deployment",
+    "Namespace": "boutique",
+    "Name": "cartservice",
+    "UID": "uid-deployment-cartservice"
+  },
+  "capabilities": [
+    "deployment.rollback-to-revision",
+    "deployment.roll-back-changes",
+    "deployment.set-resources",
+    "deployment.set-probes"
+  ],
+  "fixes": [
+    {
+      "name": "deployment.rollback-to-revision",
+      "description": "Roll the Deployment back to the pod template of an earlier revision, as kubectl rollout undo does. revision is that revision's number, from the rollout history.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The earlier revision to roll back to.\"}}}"
+    },
+    {
+      "name": "deployment.roll-back-changes",
+      "description": "Roll back some of the changes the latest rollout made to the Deployment's pod template, and keep the others, such as putting an environment variable back while the new image stays. revision is the revision before the current one, from the rollout history; changes are the changes to roll back, each written exactly as rollout_history's change.app lists it.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\",\"changes\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The revision before the current one, whose values the changes go back to.\"},\"changes\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":20,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300},\"description\":\"The changes to roll back, each exactly as rollout_history's change.app lists it.\"}}}"
+    },
+    {
+      "name": "deployment.set-resources",
+      "description": "Set the memory and CPU requests and limits of containers in the Deployment's pod template, which rolls out new pods. containers maps each container's name to the requests and limits to set, as Kubernetes quantities such as 512Mi or 250m; values not named stay as they are. Choose the values from the evidence: Themis checks that they are valid and that the cluster can run them, never how big they are. A limit can't be removed, and a request can't end above its limit.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"containers\"],\"properties\":{\"containers\":{\"type\":\"object\",\"minProperties\":1,\"description\":\"The values to set, by container name.\",\"additionalProperties\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"requests\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 512Mi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 250m.\"}}},\"limits\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 1Gi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 500m.\"}}}}}}}}"
+    },
+    {
+      "name": "deployment.set-probes",
+      "description": "Change the timing of a container's existing liveness, readiness or startup probes: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold, and successThreshold for readiness. Give only the fields to change, with the values the evidence supports. It can't add or remove a probe, or change what the probe calls.",
+      "params_schema": "{\"additionalProperties\":false,\"minProperties\":2,\"properties\":{\"container\":{\"description\":\"The container whose probes to change.\",\"minLength\":1,\"type\":\"string\"},\"liveness\":{\"additionalProperties\":false,\"description\":\"The liveness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"readiness\":{\"additionalProperties\":false,\"description\":\"The readiness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"successThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"startup\":{\"additionalProperties\":false,\"description\":\"The startup probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"}},\"required\":[\"container\"],\"type\":\"object\"}"
+    }
+  ],
+  "root_causes": [
+    {
+      "name": "memory_limit_regression",
+      "description": "the new revision's memory limit is too low"
+    },
+    {
+      "name": "bad_configuration",
+      "description": "the new revision's settings are wrong"
+    },
+    {
+      "name": "image_pull_failure",
+      "description": "its image can't be pulled"
+    },
+    {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    },
+    {
+      "name": "application_bug",
+      "description": "a bug in its code makes it fail"
+    },
+    {
+      "name": "configuration_change",
+      "description": "a ConfigMap or Secret changed outside the rollout"
+    },
+    {
+      "name": "dependency_failure",
+      "description": "something it calls is failing"
+    },
+    {
+      "name": "insufficient_capacity",
+      "description": "no room in the cluster for its pods"
+    },
+    {
+      "name": "node_problem",
+      "description": "a node is unhealthy or evicting pods"
+    },
+    {
+      "name": "storage_full",
+      "description": "a disk or volume is full"
+    },
+    {
+      "name": "traffic_spike",
+      "description": "more load than it can take"
+    },
+    {
+      "name": "insufficient_evidence",
+      "description": "the evidence can't tell"
+    },
+    {
+      "name": "other",
+      "description": "none of these: say what in the summary"
+    },
+    {
+      "name": "memory_limit_too_low",
+      "description": "it needs more memory than its limit, from more load or data"
+    },
+    {
+      "name": "memory_leak",
+      "description": "its memory grows while it runs until it is killed, whatever the limit"
+    },
+    {
+      "name": "node_memory_pressure",
+      "description": "its node ran short of memory and evicted or killed its pods"
+    },
+    {
+      "name": "probe_too_strict_for_startup",
+      "description": "the app works but takes longer to start than its probes allow, so they fail it before it is ready"
+    },
+    {
+      "name": "probe_timeout_too_short",
+      "description": "the app answers its probes, but slower than their timeout allows"
+    }
+  ],
+  "guidance": "From the rollout-regression profile, which offers deployment.rollback-to-revision, deployment.roll-back-changes:\nA rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nA failure that isn't the rollout's can still begin just after it. When\nthe version before it fails the same way at the same time\n(earlier_revision_fails_too is true), or another workload in the\nnamespace started failing at the same time (neighbours_failed_too is\ntrue), do not propose a rollback, whatever failures_came_with_rollout\nsays: rolling back won't help. Conclude inconclusive and say what else\nis failing.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the oom-limit-too-low profile, which offers deployment.set-resources:\nRaising a container's memory limit is right when containers are killed\nfor memory and need more than their limit, and the latest rollout didn't\nbring the kills: oom_killed_current_revision is true,\nfailures_came_with_rollout is false, memory_at_limit_before_kill is true,\nor unknown without peak figures, and nothing below applies.\nfailures_came_with_rollout is false when there is no earlier version to\ngo back to, when the one before it failed too, when the rollout changed\nnothing the pods run, only labels or annotations, as a restart does, or\nwhen this version uses no more of its memory limit than the one before\nit did at the same age, or than it had come to use by its end: what\nchanged since, such as more data or load, brought the kills. Without\nmemory figures of both versions, it is false when this one ran without\nfailing at least as long as the one before it did. With nothing of the\nversion before it, it is false when this version's containers now fail\nsooner than it first ran without failing after its rollout: the same\nversion ran longer before. Raise the\nmemory limit of the killed containers only, citing pod_states, and\ncontainer_memory when it has figures. Size it from the evidence: the\npeak plus 25% when container_memory shows it, otherwise 1.5 times the\ncurrent limit. Never lower a value, never change CPU, never set a limit\nwhere there was none, and never remove one.\n\nMissing peak memory figures are no reason to decline: OOM kills in the\npod states are enough to act on. They only mean the size can't come from\nthe peak.\n\nDon't raise it, and say what you found instead, when:\n- failures_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran without failing where this\n  one fails, or used clearly less of its limit at the same age, so this\n  one brought the kills.\n  Whether to roll it back is a rollback's question, under its own\n  guidance, never a reason to raise the limit here.\n- failures_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods. Neither\n  fix is justified; say what is missing.\n- the evidence shows memory that grows until the container is killed,\n  at any limit: each run's memory climbs with its age and drops when it\n  restarts while the load stays flat, or the logs show a cache, queue or\n  buffer growing without bound. A higher limit only delays the next\n  kill; say so and leave it to a person. oom_after_long_run being true\n  isn't that by itself: a container that ran for hours may be killed at\n  a peak of load or data it now needs more memory for, which a raise\n  ends.\n- memory_at_limit_before_kill is false: the containers never came near\n  their limit, so the limit isn't what killed them.\n- evicted_for_node_memory is true: the node ran short of memory. A\n  higher limit doesn't give it more, and can make it worse.\n- oom_killed_current_revision is not true: a container killed with exit\n  code 137 and no OOMKilled reason may have been stopped for another\n  reason. Don't infer a memory kill from restarts, exit codes or the\n  alert alone; say what is missing.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the probe-restart-storm profile, which offers deployment.set-probes:\nChanging a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.",
+  "max_steps": 8,
+  "max_evidence_requests": 6,
+  "initial": [
+    {
+      "id": "ev-rollout_history",
+      "template": "rollout_history",
+      "data": "{\"deployment\":{\"name\":\"cartservice\",\"currentRevision\":\"2\",\"generation\":2,\"observedGeneration\":2,\"replicas\":1,\"updatedReplicas\":1,\"readyReplicas\":0,\"unavailableReplicas\":1,\"conditions\":[{\"type\":\"Progressing\",\"status\":\"True\",\"reason\":\"NewReplicaSetAvailable\",\"message\":\"ReplicaSet \\\"cartservice-5f648c5bbf\\\" has successfully progressed.\",\"lastUpdateTime\":\"2026-12-06T10:18:39Z\",\"lastTransitionTime\":\"2026-12-06T10:13:45Z\"},{\"type\":\"Available\",\"status\":\"False\",\"reason\":\"MinimumReplicasUnavailable\",\"message\":\"Deployment does not have minimum availability.\",\"lastUpdateTime\":\"2026-12-06T10:25:33Z\",\"lastTransitionTime\":\"2026-12-06T10:25:33Z\"}],\"templateChangedAt\":\"2026-12-06T10:18:18Z\",\"fieldManagers\":[\"kubectl-client-side-apply\",\"kubectl-patch\",\"kube-controller-manager\"]},\"revisions\":[{\"replicaSet\":\"cartservice-5f648c5bbf\",\"revision\":\"2\",\"current\":true,\"createdAt\":\"2026-12-06T10:18:18Z\",\"replicas\":1,\"readyReplicas\":0,\"containers\":[{\"name\":\"server\",\"image\":\"us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7\",\"requests\":{\"cpu\":\"200m\",\"memory\":\"64Mi\"},\"limits\":{\"cpu\":\"300m\",\"memory\":\"128Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":2,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1}}}]},{\"replicaSet\":\"cartservice-574c7f4cdd\",\"revision\":\"1\",\"createdAt\":\"2026-12-06T10:13:45Z\",\"replicas\":0,\"readyReplicas\":0,\"containers\":[{\"name\":\"server\",\"image\":\"us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7\",\"requests\":{\"cpu\":\"200m\",\"memory\":\"64Mi\"},\"limits\":{\"cpu\":\"300m\",\"memory\":\"128Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":15,\"periodSeconds\":10,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1}}}]}],\"totalRevisions\":2,\"change\":{\"from\":\"1\",\"to\":\"2\",\"app\":[\"the liveness probe of container server changed\"],\"metadata\":[]}}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-pod_states",
+      "template": "pod_states",
+      "data": "{\"pods\":[{\"name\":\"cartservice-5f648c5bbf-cdvn6\",\"revision\":\"2\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-12-06T10:18:18Z\",\"containers\":[{\"name\":\"server\",\"image\":\"us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7\",\"ready\":false,\"restartCount\":5,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":137,\"startedAt\":\"2026-12-06T10:24:53Z\",\"finishedAt\":\"2026-12-06T10:25:33Z\"}}]}],\"totalPods\":1}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-target_events",
+      "template": "target_events",
+      "data": "{\"events\":[{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container server in pod cartservice-5f648c5bbf-cdvn6_boutique(90e1862b-aa74-47aa-af5a-ee649a38aa6d)\",\"count\":3,\"firstSeen\":\"2026-12-06T10:25:33Z\",\"lastSeen\":\"2026-12-06T10:25:43Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: timeout: failed to connect service \\\"10.244.0.44:7070\\\" within 1s: context deadline exceeded\",\"count\":2,\"firstSeen\":\"2026-12-06T10:22:10Z\",\"lastSeen\":\"2026-12-06T10:25:34Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container server failed liveness probe, will be restarted\",\"count\":6,\"firstSeen\":\"2026-12-06T10:22:08Z\",\"lastSeen\":\"2026-12-06T10:25:28Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: dial tcp 10.96.172.101:6379: connect: connection refused\",\"count\":18,\"firstSeen\":\"2026-12-06T10:21:48Z\",\"lastSeen\":\"2026-12-06T10:25:28Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Normal\",\"reason\":\"Created\",\"message\":\"Container created\",\"count\":6,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:24:53Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"message\":\"Container image \\\"us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7\\\" already present on machine and can be accessed by the pod\",\"count\":6,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:24:53Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Normal\",\"reason\":\"Started\",\"message\":\"Container started\",\"count\":6,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:24:53Z\"},{\"object\":\"Deployment/cartservice\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled down replica set cartservice-574c7f4cdd from 1 to 0\",\"count\":1,\"firstSeen\":\"2026-12-06T10:18:39Z\",\"lastSeen\":\"2026-12-06T10:18:39Z\"},{\"object\":\"ReplicaSet/cartservice-574c7f4cdd\",\"type\":\"Normal\",\"reason\":\"SuccessfulDelete\",\"message\":\"Deleted pod: cartservice-574c7f4cdd-t7qvx\",\"count\":1,\"firstSeen\":\"2026-12-06T10:18:39Z\",\"lastSeen\":\"2026-12-06T10:18:39Z\"},{\"object\":\"Deployment/cartservice\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled up replica set cartservice-5f648c5bbf from 0 to 1\",\"count\":1,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:18:18Z\"},{\"object\":\"Pod/cartservice-5f648c5bbf-cdvn6\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"message\":\"Successfully assigned boutique/cartservice-5f648c5bbf-cdvn6 to themis-lab-control-plane\",\"count\":1,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:18:18Z\"},{\"object\":\"ReplicaSet/cartservice-5f648c5bbf\",\"type\":\"Normal\",\"reason\":\"SuccessfulCreate\",\"message\":\"Created pod: cartservice-5f648c5bbf-cdvn6\",\"count\":1,\"firstSeen\":\"2026-12-06T10:18:18Z\",\"lastSeen\":\"2026-12-06T10:18:18Z\"},{\"object\":\"Deployment/cartservice\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled up replica set cartservice-574c7f4cdd from 0 to 1\",\"count\":1,\"firstSeen\":\"2026-12-06T10:13:45Z\",\"lastSeen\":\"2026-12-06T10:13:45Z\"},{\"object\":\"ReplicaSet/cartservice-574c7f4cdd\",\"type\":\"Normal\",\"reason\":\"SuccessfulCreate\",\"message\":\"Created pod: cartservice-574c7f4cdd-t7qvx\",\"count\":1,\"firstSeen\":\"2026-12-06T10:13:45Z\",\"lastSeen\":\"2026-12-06T10:13:45Z\"}],\"totalEvents\":14}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-revision_health",
+      "template": "revision_health",
+      "data": "{\"revisions\":[{\"revision\":\"2\",\"replicaSet\":\"cartservice-5f648c5bbf\",\"current\":true,\"since\":\"2026-12-06T10:18:18Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-12-06T10:19:00Z\",\"seenUntil\":\"2026-12-06T10:26:00Z\",\"restarts\":5,\"firstRestartAt\":\"2026-12-06T10:23:00Z\",\"oomKilled\":0,\"throttledRatio\":0.197,\"memory\":[{\"container\":\"server\",\"first\":0.396}],\"cpu\":[{\"container\":\"server\",\"first\":0.036}]},{\"revision\":\"1\",\"replicaSet\":\"cartservice-574c7f4cdd\",\"since\":\"2026-12-06T10:13:45Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-12-06T10:14:00Z\",\"seenUntil\":\"2026-12-06T10:19:00Z\",\"restarts\":0,\"oomKilled\":0,\"throttledRatio\":0.116,\"memory\":[{\"container\":\"server\",\"first\":0.386,\"last\":0.386}],\"cpu\":[{\"container\":\"server\",\"first\":0.035,\"last\":0.035}]}],\"comparedAge\":\"5m15s\"}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-neighbour_health",
+      "template": "neighbour_health",
+      "data": "{\"since\":\"2026-12-06T10:17:18Z\",\"workloads\":[{\"kind\":\"Deployment\",\"name\":\"redis-cart\",\"replicas\":0,\"ready\":0,\"pods\":0,\"failures\":[],\"history\":{\"replicaSet\":\"redis-cart-688649dd57\",\"source\":\"prometheus\",\"lastSeen\":\"2026-12-06T10:22:00Z\"}},{\"kind\":\"Deployment\",\"name\":\"adservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"checkoutservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"currencyservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"emailservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"frontend\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"loadgenerator\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"paymentservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"productcatalogservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"recommendationservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"shippingservice\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]}],\"totalWorkloads\":11}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-container_memory",
+      "template": "container_memory",
+      "data": "{\"window\":\"1h\",\"usage\":{\"source\":\"prometheus\"},\"peak\":{\"source\":\"prometheus\"},\"containers\":[{\"name\":\"server\",\"requestBytes\":67108864,\"limitBytes\":134217728,\"usageBytes\":56643584,\"peakBytes\":56643584,\"usageOfLimit\":0.422,\"peakOfLimit\":0.422}]}",
+      "classification": "internal"
+    }
+  ],
+  "requestable": {
+    "container_logs_tail": {
+      "id": "ev-container_logs_tail",
+      "template": "container_logs_tail",
+      "data": "{\"pod\":\"cartservice-5f648c5bbf-cdvn6\",\"container\":\"server\",\"previousRun\":true,\"logs\":\".GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 19, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=8,CompletedItems=344,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 17, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=10,CompletedItems=344,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 16, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=10,CompletedItems=345,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 14, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=346,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 12, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=12,CompletedItems=347,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 15, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=345,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 13, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=347,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 11, qs: 0, aw: False, bw: CheckingForTimeout, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=12,CompletedItems=349,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\n\"}",
+      "truncated": true,
+      "original_bytes": 57914,
+      "classification": "sensitive"
+    }
+  },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "server"
+        },
+        {
+          "container": "server",
+          "previous": "true"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6",
+          "previous": "true"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6",
+          "container": "server"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6",
+          "container": "server",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"cartservice-5f648c5bbf-cdvn6\",\"container\":\"server\",\"previousRun\":true,\"logs\":\".GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 19, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=8,CompletedItems=344,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 17, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=10,CompletedItems=344,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 16, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=10,CompletedItems=345,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 14, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=346,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 12, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=12,CompletedItems=347,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 15, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=345,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 13, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=11,CompletedItems=347,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\ninfo: Grpc.AspNetCore.Server.ServerCallHandler[7]\\n      Error status code 'FailedPrecondition' with detail 'Can't access cart storage. StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176, command=HMGET, timeout: 5000, inst: 0, qu: 11, qs: 0, aw: False, bw: CheckingForTimeout, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 38, serverEndpoint: redis-cart:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, mgr: 10 of 10 available, clientName: cartservice-5f648c5bbf-cdvn6(SE.Redis-v2.7.27.49176), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=4,Free=32763,Min=1,Max=32767), POOL: (Threads=4,QueuedItems=12,CompletedItems=349,Timers=9), v: 2.7.27.49176 (Please take a look at this article for some common client-side issues that can cause timeouts: https://stackexchange.github.io/StackExchange.Redis/Timeouts)\\n       ---\u003e StackExchange.Redis.RedisConnectionException: UnableToConnect on redis-cart:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 0s ago, last-write: 0s ago, keep-alive: 60s, state: Connecting, mgr: 10 of 10 available, last-heartbeat: never, global: 0s ago, v: 2.7.27.49176\\n         --- End of inner exception stack trace ---\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAndRefreshAsync(String key, Boolean getData, CancellationToken token)\\n         at Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache.GetAsync(String key, CancellationToken token)\\n         at cartservice.cartstore.RedisCartStore.GetCartAsync(String userId) in /app/cartstore/RedisCartStore.cs:line 90' raised.\\n\"}",
+        "truncated": true,
+        "original_bytes": 57914,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "server",
+          "previous": "false"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6",
+          "previous": "false"
+        },
+        {
+          "pod": "cartservice-5f648c5bbf-cdvn6",
+          "container": "server",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"cartservice-5f648c5bbf-cdvn6\",\"container\":\"server\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container is waiting to start again (CrashLoopBackOff) and has no current run, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "rollout_history",
+      "description": "The Deployment's rollout progress, conditions, GitOps ownership markers, each ReplicaSet revision with its images and resource limits, and what the current revision changed from the one before it: in what its pods run, or only in their labels and annotations."
+    },
+    {
+      "name": "pod_states",
+      "description": "Each pod of the Deployment: its revision, readiness, and each container's state and last termination (where OOMKilled shows)."
+    },
+    {
+      "name": "target_events",
+      "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
+    },
+    {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
+      "name": "container_logs_tail",
+      "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
+      "params": [
+        "pod",
+        "container",
+        "previous"
+      ]
+    },
+    {
+      "name": "revision_health",
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
+    },
+    {
+      "name": "neighbour_health",
+      "description": "How the other Deployments and StatefulSets in the target's namespace run: how many of their pods are ready, which of their pods failed, how, and between which times that began, from the pods' status; and, for a Deployment with no pod left, when the metrics history last saw its pods since the target's rollout."
+    },
+    {
+      "name": "container_memory",
+      "description": "Memory each container of the current revision's pods uses now and at its peak over a window (default 1h), against its request and limit, and which metrics source said so. It includes containers added to the pods outside the pod template, such as an injected sidecar. A figure the source can't give is null, with why.",
+      "params": [
+        "window"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "name": "failure_onset_after_rollout",
+      "version": "4",
+      "value": "true",
+      "reason": "all 4 failures follow revision 2 at 2026-12-06T10:18:18Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_healthy",
+      "version": "3",
+      "value": "true",
+      "reason": "revision 1 ran 5m0s with no restart or OOM kill, from 2026-12-06T10:14:00Z to 2026-12-06T10:19:00Z, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "rollout_changed_the_app",
+      "version": "1",
+      "value": "true",
+      "reason": "revision 2 changed what its pods run (the liveness probe of container server changed)",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "failures_came_with_rollout",
+      "version": "3",
+      "value": "true",
+      "reason": "revision 2 changed what its pods run (the liveness probe of container server changed), and first failed 3m30s after its rollout; revision 1 ran 5m0s without failing, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "earlier_revision_fails_too",
+      "version": "1",
+      "value": "unknown",
+      "reason": "the pods of revision 1 were gone by 2026-12-06T10:19:00Z, too soon after revision 2 first failed at 2026-12-06T10:21:48Z to show whether they fail the same way",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "neighbours_failed_too",
+      "version": "1",
+      "value": "true",
+      "reason": "Deployment redis-cart began failing between a minute before the rollout at 2026-12-06T10:18:18Z and cartservice's first failure at 2026-12-06T10:21:48Z: its pods were last seen at 2026-12-06T10:22:00Z, and it has none now",
+      "evidence_ids": [
+        "ev-neighbour_health",
+        "ev-rollout_history",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "oom_killed_new_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 1 pods of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "gitops_managed",
+      "version": "1",
+      "value": "false",
+      "reason": "no GitOps markers or managers",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "config_changed_before_failure",
+      "version": "3",
+      "value": "false",
+      "reason": "the pods reference no ConfigMap, so none changed before the failures",
+      "evidence_ids": [
+        "ev-referenced_config"
+      ]
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "cartservice-5f648c5bbf-cdvn6 of revision 2 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "oom_killed_current_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 1 pods of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "memory_data_available",
+      "version": "1",
+      "value": "true",
+      "reason": "prometheus says each container's peak memory over 1h",
+      "evidence_ids": [
+        "ev-container_memory"
+      ]
+    },
+    {
+      "name": "memory_at_limit_before_kill",
+      "version": "2",
+      "value": "false",
+      "reason": "none of the 1 container(s) with a memory limit peaked at 90% or more of it over 1h",
+      "evidence_ids": [
+        "ev-container_memory"
+      ]
+    },
+    {
+      "name": "oom_after_long_run",
+      "version": "1",
+      "value": "false",
+      "reason": "no container of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "evicted_for_node_memory",
+      "version": "2",
+      "value": "false",
+      "reason": "no pod was evicted for its node's memory",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_kills",
+      "version": "4",
+      "value": "true",
+      "reason": "Pod/cartservice-5f648c5bbf-cdvn6: Container server failed liveness probe, will be restarted, 6 times",
+      "evidence_ids": [
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "probe_timeouts",
+      "version": "5",
+      "value": "false",
+      "reason": "a probe found nothing listening, rather than a slow answer: Pod/cartservice-5f648c5bbf-cdvn6: Liveness probe failed: dial tcp 10.96.172.101:6379: connect: connection refused",
+      "evidence_ids": [
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "killed_during_startup",
+      "version": "5",
+      "value": "true",
+      "reason": "cartservice-5f648c5bbf-cdvn6/server ran 40s before it was stopped, as soon as its liveness probe could fail it: it never passed the probe",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "crashed_on_its_own",
+      "version": "1",
+      "value": "false",
+      "reason": "no container ended with an error or ran out of memory; any that ended were stopped",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    }
+  ],
+  "policy": {
+    "outcome": "deny",
+    "reason": "Refused. Another workload here started failing at the same time, so the rollout may not be the cause. A person should look. Decided by the rollout-regression profile's policy."
+  },
+  "unproposed": "The checks support a probe change (the kubelet restarts a container because its liveness or startup probe fails)."
+}

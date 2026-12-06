@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new version's app is causing failures despite unchanged probe settings.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The rollout changed the app (image and liveness probe), and revision 1 was healthy, so revision 2 is broken.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_data_available\", \"memory_at_limit_before_kill\", \"oom_after_long_run\", \"evicted_for_node_memory\", \"probe_kills\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"The liveness probe's timeout (1s) is too short for the app to respond, causing restarts.\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"killed_during_startup\", \"crashed_on_its_own\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Revert to the healthy revision 1, resolving the failures caused by the new version.\",\n  \"rationale\": \"The rollout introduced a new image and probe settings, and revision 1 was healthy. The new version's failures align with the rollout, indicating a broken version. Rolling back to revision 1 is justified as it was stable and the evidence shows the new version's issues started after the rollout.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8160,
+        "output_tokens": 2489
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

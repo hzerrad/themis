@@ -1,0 +1,4 @@
+{"level":"info","ts":"2026-12-02T09:17:50Z","msg":"checkout 3.2.0 starting","port":8080}
+{"level":"info","ts":"2026-12-02T09:17:50Z","msg":"loading catalog client","target":"catalog:8080"}
+{"level":"error","ts":"2026-12-02T09:17:52Z","msg":"session store unreachable","addr":"session-cache:6380","error":"dial tcp 10.96.41.7:6380: connect: connection refused"}
+{"level":"fatal","ts":"2026-12-02T09:17:52Z","msg":"exiting: session store is required"}

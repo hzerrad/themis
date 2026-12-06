@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"revision_health\",\n\"params\": {},\n\"summary\": \"Check memory usage trends for current and previous revisions\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"New revision's memory usage exceeds 768Mi limit\",\n    \"supporting\": [\"ev-rollout_history\"],\n    \"contradicting\": [\"oom_killed_new_revision\"],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"node_memory_pressure\",\n    \"summary\": \"Node memory exhaustion affects new revision pods\",\n    \"supporting\": [\"ev-target_events\"],\n    \"contradicting\": [\"evicted_for_node_memory\"],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No memory metrics to confirm OOM cause\",\n    \"supporting\": [\"memory_data_available\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 7072,
+        "output_tokens": 765
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

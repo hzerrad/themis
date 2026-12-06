@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"revision_health\",\n\"params\": {\n  \"deployment_name\": \"search-api\",\n  \"namespace\": \"shop\"\n}\n}",
+      "usage": {
+        "input_tokens": 6452,
+        "output_tokens": 442
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

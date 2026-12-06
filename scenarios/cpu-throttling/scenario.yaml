@@ -33,10 +33,12 @@ profile:
   # container_cpu is read first: a missing metrics source is a gap the
   # investigator sees, never evidence to ask for. referenced_config says when
   # each ConfigMap the pods read last changed: failures_ongoing needs it to
-  # tell whether a failure ended since the last change.
+  # tell whether a failure ended since the last change. neighbour_health
+  # says how the other workloads in the namespace run, for a failure that
+  # isn't the rollout's.
   evidence:
-    initial: [container_cpu, pod_states, rollout_history, target_events, referenced_config, revision_health]
-    allowed: [container_cpu, pod_states, rollout_history, target_events, referenced_config, container_logs_tail, revision_health]
+    initial: [container_cpu, pod_states, rollout_history, target_events, referenced_config, revision_health, neighbour_health]
+    allowed: [container_cpu, pod_states, rollout_history, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health]
   checks:
     - throttling_data_available
     - cpu_throttled_at_limit
@@ -44,6 +46,8 @@ profile:
     - rollout_changed_the_app
     - throttling_came_with_rollout
     - earlier_revision_healthy
+    - earlier_revision_fails_too
+    - neighbours_failed_too
     - gitops_managed
     - failures_ongoing
   capabilities: [deployment.set-resources, deployment.rollback-to-revision, deployment.roll-back-changes]
@@ -117,6 +121,9 @@ profile:
     when it is unknown, nothing shows how it ran. Then propose neither fix,
     and say so.
 
+    Nor roll back when earlier_revision_fails_too or
+    neighbours_failed_too is true: it isn't the rollout's failure.
+
     A partial rollback rolls back only the changes of the rollout you name,
     from rollout_history's change.app, and keeps the others, such as a new
     image. The same conditions justify it as a rollback. Prefer it when one
@@ -155,6 +162,23 @@ profile:
           action.capability == "deployment.set-resources" && action.restore != "true" &&
           predicates.throttling_came_with_rollout != "false"
         decision: deny
+      # A rollback helps only when the rollout is what fails the pods. When
+      # the version before it fails the same way at the same time, it isn't;
+      # when another workload in the namespace started failing at the same
+      # time, something else broke too, and the rollout can't be blamed.
+      # Either way the rollback is refused and a person looks.
+      - name: no-rollback-while-the-old-version-fails
+        when: >-
+          action.capability in ["deployment.rollback-to-revision", "deployment.roll-back-changes"] && action.restore != "true" &&
+          "earlier_revision_fails_too" in predicates && predicates.earlier_revision_fails_too == "true"
+        decision: deny
+        reason: Refused. The old version is failing the same way, so rolling back won't help.
+      - name: no-rollback-when-something-else-broke
+        when: >-
+          action.capability in ["deployment.rollback-to-revision", "deployment.roll-back-changes"] && action.restore != "true" &&
+          "neighbours_failed_too" in predicates && predicates.neighbours_failed_too == "true"
+        decision: deny
+        reason: Refused. Another workload here started failing at the same time, so the rollout may not be the cause. A person should look.
       # justifiedBy asks that the latest rollout brought the throttling: it
       # changed what the pods run, and the version before it ran unthrottled
       # where this one is throttled, or used clearly less of its CPU limit at

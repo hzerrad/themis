@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Readiness failures likely due to external dependency issue\",\"hypotheses\":[{\"root_cause_class\":\"dependency_failure\",\"summary\":\"Orders database unreachable causing readiness probe failures\",\"supporting\":[\"ev-container_logs_tail\",\"ev-target_events\"],\"contradicting\":[],\"missing\":[\"neighbour_health\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4598,
+        "output_tokens": 338
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

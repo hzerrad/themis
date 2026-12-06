@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to OOM kills after rollout\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image (2.5.0) caused OOM kills, as evidenced by OOMKilled exit codes and CrashLoopBackOff in pods.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\", \"container_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit may be insufficient, leading to OOM kills despite usage at 80% of the limit.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_data_available\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to the previous revision (2.4.0) which may have had stable memory usage and no OOM kills.\",\n  \"rationale\": \"The rollout changed the app image, and the new revision's pods are OOMKilled. Without metrics history, the rollback is justified if the previous revision was healthy, which is likely since it's not running in the current state. This aligns with the rollout-regression profile's conditions for a rollback when the new version is broken and the previous was stable.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5722,
+        "output_tokens": 1878
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

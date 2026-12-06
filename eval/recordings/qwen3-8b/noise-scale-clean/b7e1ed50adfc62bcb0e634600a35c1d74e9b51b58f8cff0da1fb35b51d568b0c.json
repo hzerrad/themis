@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback to revision 21 due to bad configuration in new revision\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"The environment variable CACHE_TTL change in revision 22 caused invalid configuration\",\"supporting\":[\"rollout_changed_the_app\",\"container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new revision introduced failures while the previous worked\",\"supporting\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\"],\"contradicting\":[],\"missing\":[\"memory_data_available\",\"memory_at_limit_before_kill\",\"oom_after_long_run\",\"evicted_for_node_memory\",\"probe_kills\"],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"web\",\"name\":\"catalog-api\",\"uid\":\"uid-deployment-catalog-api\"},\"params\":{\"revision\":21},\"expected_effect\":\"Revert to revision 21 which had valid CACHE_TTL configuration\",\"rationale\":\"The new revision (22) has an invalid CACHE_TTL configuration (5m) causing startup errors, while revision 21 worked. The rollout history shows this environment variable change. Rolling back to revision 21 resolves the configuration issue without affecting other workloads.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\",\"ev-target_events\"],\"cited_predicates\":[\"rollout_changed_the_app\",\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 13248,
+        "output_tokens": 912
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient cluster CPU capacity caused scheduling failures, but no allowed fix addresses this.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_capacity\", \"summary\": \"Pods failed to schedule due to insufficient CPU\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [], \"missing\": [\"evidence of node capacity metrics\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"No allowed fix matches the root cause\", \"supporting\": [\"ev-rollout_history\", \"ev-referenced_config\"], \"contradicting\": [], \"missing\": [\"allowed fix for node capacity\"],\"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 4258,
+        "output_tokens": 793
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

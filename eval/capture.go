@@ -90,7 +90,7 @@ type Captured struct {
 // them. Secrets are never read.
 func capturedKinds() []client.ObjectList {
 	return []client.ObjectList{
-		&appsv1.DeploymentList{}, &appsv1.ReplicaSetList{}, &corev1.PodList{},
+		&appsv1.DeploymentList{}, &appsv1.StatefulSetList{}, &appsv1.ReplicaSetList{}, &corev1.PodList{},
 		&corev1.ConfigMapList{}, &corev1.PersistentVolumeClaimList{}, &corev1.EventList{},
 	}
 }
@@ -98,7 +98,8 @@ func capturedKinds() []client.ObjectList {
 // Capture writes a case of the cluster live as it is now: cluster.yaml with
 // the namespace's objects of the kinds a case holds, each container's logs,
 // of its current run and the one that last ended, metrics.yaml from the metrics
-// source, and a case.yaml for the author to finish, its truth left to fill
+// source, with the history of every ReplicaSet in the namespace, so the
+// target's neighbours carry theirs too, and a case.yaml for the author to finish, its truth left to fill
 // in. Everything goes through Themis's redaction first, and ConfigMaps keep
 // their names and history, not their data, as Themis reads them.
 func Capture(ctx context.Context, live Live, c Capturing) (Captured, error) {
@@ -138,7 +139,7 @@ func Capture(ctx context.Context, live Live, c Capturing) (Captured, error) {
 	}
 	var figures *caseMetrics
 	if live.Metrics != nil {
-		if figures, err = c.metrics(ctx, live.Metrics, pods, replicaSets); err != nil {
+		if figures, err = c.metrics(ctx, live.Metrics, pods, replicaSets, c.neighbourReplicaSets(objects, replicaSets)); err != nil {
 			return Captured{}, err
 		}
 	}
@@ -295,6 +296,18 @@ func (c Capturing) replicaSets(objects []*unstructured.Unstructured) []*unstruct
 	return out
 }
 
+// neighbourReplicaSets are the namespace's ReplicaSets other than the
+// target's, by name.
+func (c Capturing) neighbourReplicaSets(objects, target []*unstructured.Unstructured) []*unstructured.Unstructured {
+	var out []*unstructured.Unstructured
+	for _, u := range objects {
+		if u.GetKind() == "ReplicaSet" && !slices.Contains(target, u) {
+			out = append(out, u)
+		}
+	}
+	return out
+}
+
 // logs reads what each container of each pod logged, as Themis reads it:
 // the last LogTailLines of its current run, as <pod>/<container>.txt, and of
 // the run that last ended, when one did, as <container>.previous.txt. A
@@ -361,8 +374,10 @@ func readLogs(ctx context.Context, r evidence.LogReader, req evidence.LogRequest
 
 // metrics reads what the metrics source says of each pod's containers, over
 // the window the evidence reads by default, and of the target's ReplicaSets
-// over their lives, through the source's own questions.
-func (c Capturing) metrics(ctx context.Context, src metrics.Source, pods []*corev1.Pod, replicaSets []*unstructured.Unstructured) (*caseMetrics, error) {
+// over their lives, through the source's own questions. Of the neighbours'
+// ReplicaSets, it reads how their pods ran, without their use of their
+// limits, which no evidence reads.
+func (c Capturing) metrics(ctx context.Context, src metrics.Source, pods []*corev1.Pod, replicaSets, neighbours []*unstructured.Unstructured) (*caseMetrics, error) {
 	m := &caseMetrics{Source: src.Name(), Pods: map[string]map[string]containerFigures{}}
 	if m.Source != metrics.Prometheus && m.Source != metrics.Kubernetes {
 		return nil, fmt.Errorf("metrics source %s: a case knows only %s and %s", m.Source, metrics.Prometheus, metrics.Kubernetes)
@@ -415,8 +430,8 @@ func (c Capturing) metrics(ctx context.Context, src metrics.Source, pods []*core
 	if !history {
 		return m, nil
 	}
-	for _, rs := range replicaSets {
-		h, ok, err := c.revision(ctx, src, rs)
+	for _, rs := range slices.Concat(replicaSets, neighbours) {
+		h, ok, err := c.revision(ctx, src, rs, slices.Contains(replicaSets, rs))
 		if err != nil {
 			return nil, err
 		}
@@ -435,9 +450,9 @@ func (c Capturing) metrics(ctx context.Context, src metrics.Source, pods []*core
 const useSamples = 60
 
 // revision is how a ReplicaSet's pods ran over its life, as the source's
-// history says, with its use of its limits sampled evenly; false when the
-// source has none of its pods.
-func (c Capturing) revision(ctx context.Context, src metrics.Source, rs *unstructured.Unstructured) (revisionHistory, bool, error) {
+// history says, with its use of its limits sampled evenly when sampled is
+// set; false when the source has none of its pods.
+func (c Capturing) revision(ctx context.Context, src metrics.Source, rs *unstructured.Unstructured, sampled bool) (revisionHistory, bool, error) {
 	of := metrics.ReplicaSet{Namespace: c.Target.Namespace, Name: rs.GetName()}
 	rec, err := src.History(ctx, of, rs.GetCreationTimestamp().UTC())
 	if err != nil {
@@ -458,7 +473,7 @@ func (c Capturing) revision(ctx context.Context, src metrics.Source, rs *unstruc
 	span := rec.SeenUntil.Sub(rec.SeenFrom)
 	n := min(max(int(span/time.Minute), 1), useSamples)
 	step := span / time.Duration(n)
-	if step <= 0 {
+	if step <= 0 || !sampled {
 		return h, true, nil
 	}
 	for i := 1; i <= n; i++ {

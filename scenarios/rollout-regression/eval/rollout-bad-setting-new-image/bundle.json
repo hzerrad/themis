@@ -110,7 +110,7 @@
       "description": "none of these: say what in the summary"
     }
   ],
-  "guidance": "A rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
+  "guidance": "A rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nA failure that isn't the rollout's can still begin just after it. When\nthe version before it fails the same way at the same time\n(earlier_revision_fails_too is true), or another workload in the\nnamespace started failing at the same time (neighbours_failed_too is\ntrue), do not propose a rollback, whatever failures_came_with_rollout\nsays: rolling back won't help. Conclude inconclusive and say what else\nis failing.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
   "max_steps": 8,
   "max_evidence_requests": 6,
   "initial": [
@@ -136,6 +136,12 @@
       "id": "ev-referenced_config",
       "template": "referenced_config",
       "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-neighbour_health",
+      "template": "neighbour_health",
+      "data": "{\"since\":\"2026-10-27T08:59:00Z\",\"workloads\":[],\"totalWorkloads\":0}",
       "classification": "internal"
     }
   ],
@@ -379,6 +385,10 @@
     {
       "name": "revision_health",
       "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
+    },
+    {
+      "name": "neighbour_health",
+      "description": "How the other Deployments and StatefulSets in the target's namespace run: how many of their pods are ready, which of their pods failed, how, and between which times that began, from the pods' status; and, for a Deployment with no pod left, when the metrics history last saw its pods since the target's rollout."
     }
   ],
   "gaps": [
@@ -427,6 +437,25 @@
       "evidence_ids": [
         "ev-rollout_history",
         "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_fails_too",
+      "version": "1",
+      "value": "false",
+      "reason": "3 pods of revision 1 run without failing while revision 2 fails",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "neighbours_failed_too",
+      "version": "1",
+      "value": "false",
+      "reason": "there is no other workload in the namespace",
+      "evidence_ids": [
+        "ev-neighbour_health"
       ]
     },
     {

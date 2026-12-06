@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version (2.4.0) caused connectivity issues with the orders-db service. Rolling back to the previous revision (1) using 2.3.1 should resolve the readiness probe failures.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image version (2.4.0) introduced connectivity issues with the orders-db service, causing readiness probe failures.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"dependency_failure\",\n    \"summary\": \"The app failed to connect to the orders-db service, which may be unreachable or misconfigured.\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-referenced_config\"],\n    \"missing\": [\"target_events\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"The Deployment will revert to the previous image version (2.3.1), resolving the connectivity issues with the orders-db service.\",\n  \"rationale\": \"The new image version (2.4.0) introduced failures after the rollout, as evidenced by readiness probe failures and database connection timeouts. Rolling back to the previous revision (1) which used 2.3.1 should restore functionality.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4849,
+        "output_tokens": 1873
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

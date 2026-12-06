@@ -117,29 +117,14 @@ func (revisionHealth) Params() []string { return nil }
 const minComparedAge = time.Minute
 
 func (h revisionHealth) Collect(ctx context.Context, _ client.Reader, w *workload.Workload, _ map[string]string) (Item, error) {
-	revisions, err := w.Revisions(ctx)
+	current, prior, err := currentAndPrior(ctx, w)
 	if err != nil {
 		return Item{}, err
-	}
-	var current, prior *workload.Revision
-	for i := range revisions {
-		r := &revisions[i]
-		switch {
-		case r.Number == w.Revision && w.Revision > 0:
-			current = r
-		case r.Number > 0 && r.Number < w.Revision && (prior == nil || r.Number > prior.Number):
-			prior = r
-		}
 	}
 	if current == nil {
 		return Item{}, ErrNoRevision
 	}
-	// The current revision rolled out when its ReplicaSet was made, or when
-	// a later template change took it up again.
-	since := current.Object.CreationTimestamp.UTC()
-	if w.WrittenAt.After(since) {
-		since = w.WrittenAt
-	}
+	since := rolledOut(w, current)
 	view := RevisionHealthView{}
 	var records []metrics.Record
 	answered := false

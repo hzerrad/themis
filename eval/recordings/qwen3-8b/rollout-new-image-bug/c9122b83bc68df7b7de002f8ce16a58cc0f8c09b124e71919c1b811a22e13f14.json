@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 to resolve the nil pointer dereference caused by the new version's code bug.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"The new image's code has a nil pointer dereference bug.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"The Deployment will revert to the healthy revision 1, resolving the code crash.\",\n  \"rationale\": \"The logs show a nil pointer dereference in the new image's code. Revision 1 is healthy, and the failure onset aligns with the rollout. Rolling back to revision 1 will restore functionality.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4653,
+        "output_tokens": 504
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

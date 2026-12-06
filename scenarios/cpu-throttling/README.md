@@ -20,6 +20,7 @@ Throttling can only be seen from a metrics source with history, such as Promethe
 | `rollout_history` | Which version runs, since when, each version's CPU limits, and what the latest rollout changed |
 | `target_events` | Probe failures and restarts: what the throttling costs |
 | `revision_health` | How the current version and the one before it ran, from Prometheus's history: when each was first throttled at its limit, and how much of its CPU limit each used at the same age. Without history, it is a gap that says why |
+| `neighbour_health` | Whether other workloads in the namespace started failing at the same time, for throttled pods that also fail |
 | `container_logs_tail` | Asked for when the pods' own words help, such as timeouts |
 
 ## Checks
@@ -32,6 +33,8 @@ Throttling can only be seen from a metrics source with history, such as Promethe
 | `rollout_changed_the_app` | Themis's own: the latest rollout changed what the pods run. False when it changed only labels and annotations |
 | `throttling_came_with_rollout` | The rollout changed what the pods run, and the version before it ran unthrottled where this one is throttled: after this one was first throttled, or using clearly less of its CPU limit at the same age and by its end, or, without those figures, for longer than this one ran before it was. False when the rollout changed nothing the pods run, there is no earlier version, it was throttled too, in the metrics history or by Themis's own record when this version is the raise Themis made for it, or this one uses no more of its limit than it did. With nothing of the earlier version, false when this one uses clearly more of its CPU limit since it was first throttled than before: the same version needs more now. Unknown otherwise, when nothing shows how the earlier version ran |
 | `earlier_revision_healthy` | Themis's own: the version before it ran without failing, by its pods while they run, or once they are gone, with no restart or OOM kill in the metrics history. False when there is none, or it failed; unknown with neither its pods nor a history of them |
+| `earlier_revision_fails_too` | Themis's own: the version before it fails the same way at the same time, so the rollout isn't what fails the pods |
+| `neighbours_failed_too` | Themis's own: another workload in the namespace started failing at the same time as the target's pods, so something else broke too |
 | `gitops_managed` | Themis's own: GitOps owns the Deployment, and would undo a change |
 | `failures_ongoing` | Themis's own: the failure goes on, as a pod of the current revision fails now, or failed after the latest change to the workload or a ConfigMap it references. False when every pod has run healthy since that change: the policy then refuses any fix. Unknown when the pods show no failure that ended, or a change can't be dated |
 
@@ -52,6 +55,8 @@ Themis never changes a Deployment GitOps manages, or may manage: GitOps would pu
 | Rule | Decision | Why |
 |---|---|---|
 | `no-raise-for-a-new-version` | deny | A raise, unless `throttling_came_with_rollout` is false. When it is true, the new version is what uses more CPU, and a rollback is the fix; when it is unknown, nothing shows which, and a person decides |
+| `no-rollback-while-the-old-version-fails` | deny | A rollback, whole or partial, when `earlier_revision_fails_too` is true: rolling back won't help |
+| `no-rollback-when-something-else-broke` | deny | A rollback, whole or partial, when `neighbours_failed_too` is true: something else broke at the same time, and a person looks |
 | `rollback-needs-a-bad-rollout` | deny | A rollback, whole or partial, unless `throttling_came_with_rollout`, `earlier_revision_healthy` and `cpu_throttled_at_limit` are all true: the new version brought the throttling, the version before it is one to go back to, and the container is still throttled at its limit |
 | `raise-a-cpu-limit-only` | deny | Unless the change raises a CPU limit that exists, and does nothing else: no memory, no lower value, and no new limit where there was none, which would throttle a container that wasn't |
 | `raise-needs-approval` | require_approval | A person approves every raise |

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"OOM kills in revision 14 likely due to memory limit being reached after long runtime. Increase memory limit for container 'app'.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"New revision's memory limit may be insufficient for its workload.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-referenced_config\", \"ev-target_events\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Recent rollout introduced a version with memory issues.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_leak\",\n    \"summary\": \"Memory usage grows over time until OOM kill.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"pricing\",\n    \"name\": \"pricing-engine\",\n    \"uid\": \"uid-deployment-pricing-engine\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"requests\": {\n          \"memory\": \"512Mi\"\n        },\n        \"limits\": {\n          \"memory\": \"1.5Gi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise memory limit for container 'app' to prevent OOM kills.\",\n  \"rationale\": \"Containers in revision 14 are being OOM killed at 89.3% of their 1Gi memory limit. Memory usage peaks at 958MB, and OOM kills occur after long runs. Increasing the limit to 1.5Gi provides 25% buffer beyond peak usage.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\", \"oom_after_long_run\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7056,
+        "output_tokens": 1247
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

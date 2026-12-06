@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust liveness probe timeout and initial delay to match application startup time\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout (1s) is too short for health check responses (2000ms).\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Liveness probe fails during startup despite application being ready by 10s.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-target_events\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"inventory\",\n    \"uid\": \"uid-deployment-inventory\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 10,\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Extend probe timeout to 5s (longer than 2s health check latency) and initial delay to 10s to align with startup readiness.\",\n  \"rationale\": \"Logs show health checks take 2000ms but probe timeout is 1s. Initial delay of 5s checks before app is ready (health checks start at 10s). Increasing timeout to 5s and initial delay to 10s prevents false timeouts.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"killed_during_startup\", \"probe_kills\", \"probe_timeouts\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7694,
+        "output_tokens": 2509
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

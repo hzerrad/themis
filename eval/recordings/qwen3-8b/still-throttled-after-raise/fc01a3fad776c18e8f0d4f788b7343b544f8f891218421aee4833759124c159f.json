@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The app's CPU limit remains insufficient despite the increase, causing persistent throttling. Raise the limit further to 400m.\",\"hypotheses\":[{\"root_cause_class\":\"cpu_limit_too_low\",\"summary\":\"Current CPU limit of 300m is insufficient for the app's 280m usage, leading to 57% throttling.\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"The new version's CPU usage (280m) exceeds the previous version's (200m), but the limit was increased to 300m, which is still insufficient.\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-container_logs_tail\"],\"contradicting\":[\"throttling_came_with_rollout\"],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Logs confirm CPU usage near limit and throttling, supporting the need for a higher limit.\",\"supporting\":[\"ev-container_logs_tail\",\"ev-container_cpu\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"containers\":{\"app\":{\"limits\":{\"cpu\":\"400m\"}}}},\"expected_effect\":\"Raise the CPU limit to 400m to clear throttling, based on current usage of 280m and 57% throttling ratio.\",\"rationale\":\"The app's CPU usage (280m) is 93% of the current limit (300m), leading to throttling. Increasing the limit to 400m will provide sufficient headroom to avoid throttling.\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"throttling_data_available\",\"cpu_throttled_at_limit\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\",\"throttling_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 5400,
+        "output_tokens": 931
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

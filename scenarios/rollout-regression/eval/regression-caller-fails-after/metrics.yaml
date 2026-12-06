@@ -1,0 +1,21 @@
+{
+  "source": "prometheus",
+  "pods": {},
+  "revisions": {
+    "checkout-8b5f6c9d7": {
+      "seenFrom": "2026-11-20T08:00:00Z",
+      "seenUntil": "2026-12-02T09:02:00Z",
+      "restarts": 0
+    },
+    "checkout-4d7e9a2c6": {
+      "seenFrom": "2026-12-02T09:00:00Z",
+      "seenUntil": "2026-12-02T09:20:00Z",
+      "restarts": 14,
+      "firstRestartAt": "2026-12-02T09:01:00Z"
+    },
+    "session-cache-6d9c7b8f5": {
+      "seenFrom": "2026-11-20T07:50:00Z",
+      "seenUntil": "2026-12-02T09:20:00Z"
+    }
+  }
+}

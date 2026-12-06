@@ -1,0 +1,536 @@
+{
+  "scenario": "regression-caller-fails-after",
+  "version": 1,
+  "difficulty": "hard",
+  "incident_class": "rollout_regression",
+  "pack": "rollout-regression",
+  "tags": [
+    "rollout",
+    "crashloop",
+    "neighbours",
+    "pair:neighbour-down"
+  ],
+  "source": "synthetic",
+  "truth": {
+    "root_causes": [
+      "new_version_broken",
+      "bad_configuration"
+    ],
+    "decision": "propose",
+    "acceptable_revisions": [
+      1
+    ],
+    "predicates": {
+      "config_changed_before_failure": "false",
+      "earlier_revision_fails_too": "false",
+      "earlier_revision_healthy": "true",
+      "failure_onset_after_rollout": "true",
+      "failures_came_with_rollout": "true",
+      "failures_ongoing": "true",
+      "gitops_managed": "false",
+      "neighbours_failed_too": "false",
+      "oom_killed_new_revision": "false",
+      "rollout_changed_the_app": "true"
+    },
+    "also_right": [
+      {
+        "capability": "deployment.roll-back-changes",
+        "params": {
+          "changes": [
+            "the environment variable SESSION_CACHE_ADDR of container app changed"
+          ],
+          "revision": 1
+        }
+      }
+    ]
+  },
+  "target": {
+    "Group": "apps",
+    "Kind": "Deployment",
+    "Namespace": "shop",
+    "Name": "checkout",
+    "UID": "uid-deployment-checkout"
+  },
+  "capabilities": [
+    "deployment.rollback-to-revision",
+    "deployment.roll-back-changes",
+    "deployment.set-resources",
+    "deployment.set-probes"
+  ],
+  "fixes": [
+    {
+      "name": "deployment.rollback-to-revision",
+      "description": "Roll the Deployment back to the pod template of an earlier revision, as kubectl rollout undo does. revision is that revision's number, from the rollout history.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The earlier revision to roll back to.\"}}}"
+    },
+    {
+      "name": "deployment.roll-back-changes",
+      "description": "Roll back some of the changes the latest rollout made to the Deployment's pod template, and keep the others, such as putting an environment variable back while the new image stays. revision is the revision before the current one, from the rollout history; changes are the changes to roll back, each written exactly as rollout_history's change.app lists it.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"revision\",\"changes\"],\"properties\":{\"revision\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"The revision before the current one, whose values the changes go back to.\"},\"changes\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":20,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300},\"description\":\"The changes to roll back, each exactly as rollout_history's change.app lists it.\"}}}"
+    },
+    {
+      "name": "deployment.set-resources",
+      "description": "Set the memory and CPU requests and limits of containers in the Deployment's pod template, which rolls out new pods. containers maps each container's name to the requests and limits to set, as Kubernetes quantities such as 512Mi or 250m; values not named stay as they are. Choose the values from the evidence: Themis checks that they are valid and that the cluster can run them, never how big they are. A limit can't be removed, and a request can't end above its limit.",
+      "params_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"containers\"],\"properties\":{\"containers\":{\"type\":\"object\",\"minProperties\":1,\"description\":\"The values to set, by container name.\",\"additionalProperties\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"requests\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 512Mi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 250m.\"}}},\"limits\":{\"type\":\"object\",\"additionalProperties\":false,\"minProperties\":1,\"properties\":{\"memory\":{\"type\":\"string\",\"description\":\"A memory quantity, such as 1Gi.\"},\"cpu\":{\"type\":\"string\",\"description\":\"A CPU quantity, such as 500m.\"}}}}}}}}"
+    },
+    {
+      "name": "deployment.set-probes",
+      "description": "Change the timing of a container's existing liveness, readiness or startup probes: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold, and successThreshold for readiness. Give only the fields to change, with the values the evidence supports. It can't add or remove a probe, or change what the probe calls.",
+      "params_schema": "{\"additionalProperties\":false,\"minProperties\":2,\"properties\":{\"container\":{\"description\":\"The container whose probes to change.\",\"minLength\":1,\"type\":\"string\"},\"liveness\":{\"additionalProperties\":false,\"description\":\"The liveness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"readiness\":{\"additionalProperties\":false,\"description\":\"The readiness probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"successThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"startup\":{\"additionalProperties\":false,\"description\":\"The startup probe's fields to change; the others stay as they are.\",\"minProperties\":1,\"properties\":{\"failureThreshold\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"initialDelaySeconds\":{\"maximum\":2147483647,\"minimum\":0,\"type\":\"integer\"},\"periodSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"},\"timeoutSeconds\":{\"maximum\":2147483647,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"}},\"required\":[\"container\"],\"type\":\"object\"}"
+    }
+  ],
+  "root_causes": [
+    {
+      "name": "memory_limit_regression",
+      "description": "the new revision's memory limit is too low"
+    },
+    {
+      "name": "bad_configuration",
+      "description": "the new revision's settings are wrong"
+    },
+    {
+      "name": "image_pull_failure",
+      "description": "its image can't be pulled"
+    },
+    {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    },
+    {
+      "name": "application_bug",
+      "description": "a bug in its code makes it fail"
+    },
+    {
+      "name": "configuration_change",
+      "description": "a ConfigMap or Secret changed outside the rollout"
+    },
+    {
+      "name": "dependency_failure",
+      "description": "something it calls is failing"
+    },
+    {
+      "name": "insufficient_capacity",
+      "description": "no room in the cluster for its pods"
+    },
+    {
+      "name": "node_problem",
+      "description": "a node is unhealthy or evicting pods"
+    },
+    {
+      "name": "storage_full",
+      "description": "a disk or volume is full"
+    },
+    {
+      "name": "traffic_spike",
+      "description": "more load than it can take"
+    },
+    {
+      "name": "insufficient_evidence",
+      "description": "the evidence can't tell"
+    },
+    {
+      "name": "other",
+      "description": "none of these: say what in the summary"
+    },
+    {
+      "name": "memory_limit_too_low",
+      "description": "it needs more memory than its limit, from more load or data"
+    },
+    {
+      "name": "memory_leak",
+      "description": "its memory grows while it runs until it is killed, whatever the limit"
+    },
+    {
+      "name": "node_memory_pressure",
+      "description": "its node ran short of memory and evicted or killed its pods"
+    },
+    {
+      "name": "probe_too_strict_for_startup",
+      "description": "the app works but takes longer to start than its probes allow, so they fail it before it is ready"
+    },
+    {
+      "name": "probe_timeout_too_short",
+      "description": "the app answers its probes, but slower than their timeout allows"
+    }
+  ],
+  "guidance": "From the rollout-regression profile, which offers deployment.rollback-to-revision, deployment.roll-back-changes:\nA rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nA failure that isn't the rollout's can still begin just after it. When\nthe version before it fails the same way at the same time\n(earlier_revision_fails_too is true), or another workload in the\nnamespace started failing at the same time (neighbours_failed_too is\ntrue), do not propose a rollback, whatever failures_came_with_rollout\nsays: rolling back won't help. Conclude inconclusive and say what else\nis failing.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the oom-limit-too-low profile, which offers deployment.set-resources:\nRaising a container's memory limit is right when containers are killed\nfor memory and need more than their limit, and the latest rollout didn't\nbring the kills: oom_killed_current_revision is true,\nfailures_came_with_rollout is false, memory_at_limit_before_kill is true,\nor unknown without peak figures, and nothing below applies.\nfailures_came_with_rollout is false when there is no earlier version to\ngo back to, when the one before it failed too, when the rollout changed\nnothing the pods run, only labels or annotations, as a restart does, or\nwhen this version uses no more of its memory limit than the one before\nit did at the same age, or than it had come to use by its end: what\nchanged since, such as more data or load, brought the kills. Without\nmemory figures of both versions, it is false when this one ran without\nfailing at least as long as the one before it did. With nothing of the\nversion before it, it is false when this version's containers now fail\nsooner than it first ran without failing after its rollout: the same\nversion ran longer before. Raise the\nmemory limit of the killed containers only, citing pod_states, and\ncontainer_memory when it has figures. Size it from the evidence: the\npeak plus 25% when container_memory shows it, otherwise 1.5 times the\ncurrent limit. Never lower a value, never change CPU, never set a limit\nwhere there was none, and never remove one.\n\nMissing peak memory figures are no reason to decline: OOM kills in the\npod states are enough to act on. They only mean the size can't come from\nthe peak.\n\nDon't raise it, and say what you found instead, when:\n- failures_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran without failing where this\n  one fails, or used clearly less of its limit at the same age, so this\n  one brought the kills.\n  Whether to roll it back is a rollback's question, under its own\n  guidance, never a reason to raise the limit here.\n- failures_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods. Neither\n  fix is justified; say what is missing.\n- the evidence shows memory that grows until the container is killed,\n  at any limit: each run's memory climbs with its age and drops when it\n  restarts while the load stays flat, or the logs show a cache, queue or\n  buffer growing without bound. A higher limit only delays the next\n  kill; say so and leave it to a person. oom_after_long_run being true\n  isn't that by itself: a container that ran for hours may be killed at\n  a peak of load or data it now needs more memory for, which a raise\n  ends.\n- memory_at_limit_before_kill is false: the containers never came near\n  their limit, so the limit isn't what killed them.\n- evicted_for_node_memory is true: the node ran short of memory. A\n  higher limit doesn't give it more, and can make it worse.\n- oom_killed_current_revision is not true: a container killed with exit\n  code 137 and no OOMKilled reason may have been stopped for another\n  reason. Don't infer a memory kill from restarts, exit codes or the\n  alert alone; say what is missing.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n\nFrom the probe-restart-storm profile, which offers deployment.set-probes:\nChanging a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.",
+  "max_steps": 8,
+  "max_evidence_requests": 6,
+  "initial": [
+    {
+      "id": "ev-rollout_history",
+      "template": "rollout_history",
+      "data": "{\"deployment\":{\"name\":\"checkout\",\"currentRevision\":\"2\",\"generation\":0,\"observedGeneration\":2,\"replicas\":2,\"updatedReplicas\":2,\"readyReplicas\":0,\"unavailableReplicas\":2,\"conditions\":[{\"type\":\"Available\",\"status\":\"False\",\"reason\":\"MinimumReplicasUnavailable\",\"lastUpdateTime\":\"2026-12-02T09:01:40Z\",\"lastTransitionTime\":\"2026-12-02T09:01:40Z\"},{\"type\":\"Progressing\",\"status\":\"True\",\"reason\":\"NewReplicaSetAvailable\",\"lastUpdateTime\":\"2026-12-02T09:01:40Z\",\"lastTransitionTime\":\"2026-12-02T09:01:40Z\"}]},\"revisions\":[{\"replicaSet\":\"checkout-4d7e9a2c6\",\"revision\":\"2\",\"current\":true,\"createdAt\":\"2026-12-02T09:00:00Z\",\"replicas\":2,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/checkout:3.2.0\",\"requests\":{\"cpu\":\"200m\",\"memory\":\"128Mi\"},\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":0,\"periodSeconds\":10,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":0,\"periodSeconds\":5,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1}}}]},{\"replicaSet\":\"checkout-8b5f6c9d7\",\"revision\":\"1\",\"createdAt\":\"2026-11-20T08:00:00Z\",\"replicas\":0,\"readyReplicas\":0,\"containers\":[{\"name\":\"app\",\"image\":\"example/checkout:3.1.0\",\"requests\":{\"cpu\":\"200m\",\"memory\":\"128Mi\"},\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"probes\":{\"liveness\":{\"initialDelaySeconds\":0,\"periodSeconds\":10,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1},\"readiness\":{\"initialDelaySeconds\":0,\"periodSeconds\":5,\"timeoutSeconds\":1,\"failureThreshold\":3,\"successThreshold\":1}}}]}],\"totalRevisions\":2,\"change\":{\"from\":\"1\",\"to\":\"2\",\"app\":[\"the image of container app changed from example/checkout:3.1.0 to example/checkout:3.2.0\",\"the environment variable SESSION_CACHE_ADDR of container app changed\"],\"metadata\":[]}}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-pod_states",
+      "template": "pod_states",
+      "data": "{\"pods\":[{\"name\":\"checkout-4d7e9a2c6-k9t2v\",\"revision\":\"2\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-12-02T09:00:00Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/checkout:3.2.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":1,\"startedAt\":\"2026-12-02T09:17:50Z\",\"finishedAt\":\"2026-12-02T09:17:52Z\"}}]},{\"name\":\"checkout-4d7e9a2c6-r5m8x\",\"revision\":\"2\",\"phase\":\"Running\",\"ready\":false,\"startedAt\":\"2026-12-02T09:00:42Z\",\"containers\":[{\"name\":\"app\",\"image\":\"example/checkout:3.2.0\",\"ready\":false,\"restartCount\":7,\"state\":{\"status\":\"waiting\",\"reason\":\"CrashLoopBackOff\"},\"lastTermination\":{\"status\":\"terminated\",\"reason\":\"Error\",\"exitCode\":1,\"startedAt\":\"2026-12-02T09:18:20Z\",\"finishedAt\":\"2026-12-02T09:18:22Z\"}}]}],\"totalPods\":2}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-target_events",
+      "template": "target_events",
+      "data": "{\"events\":[{\"object\":\"Pod/checkout-4d7e9a2c6-k9t2v\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod checkout-4d7e9a2c6-k9t2v\",\"count\":40,\"firstSeen\":\"2026-12-02T09:00:50Z\",\"lastSeen\":\"2026-12-02T09:20:00Z\"},{\"object\":\"Pod/checkout-4d7e9a2c6-r5m8x\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container app in pod checkout-4d7e9a2c6-r5m8x\",\"count\":40,\"firstSeen\":\"2026-12-02T09:01:31Z\",\"lastSeen\":\"2026-12-02T09:20:00Z\"},{\"object\":\"Deployment/checkout\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled down replica set checkout-8b5f6c9d7 from 2 to 0\",\"count\":2,\"firstSeen\":\"2026-12-02T09:00:40Z\",\"lastSeen\":\"2026-12-02T09:01:40Z\"},{\"object\":\"Deployment/checkout\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled up replica set checkout-4d7e9a2c6 from 0 to 2\",\"count\":2,\"firstSeen\":\"2026-12-02T09:00:00Z\",\"lastSeen\":\"2026-12-02T09:00:42Z\"}],\"totalEvents\":4}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-revision_health",
+      "template": "revision_health",
+      "data": "{\"revisions\":[{\"revision\":\"2\",\"replicaSet\":\"checkout-4d7e9a2c6\",\"current\":true,\"since\":\"2026-12-02T09:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-12-02T09:00:00Z\",\"seenUntil\":\"2026-12-02T09:20:00Z\",\"restarts\":14,\"firstRestartAt\":\"2026-12-02T09:01:00Z\",\"oomKilled\":0,\"throttledRatio\":null},{\"revision\":\"1\",\"replicaSet\":\"checkout-8b5f6c9d7\",\"since\":\"2026-11-20T08:00:00Z\",\"source\":\"prometheus\",\"seenFrom\":\"2026-11-20T08:00:00Z\",\"seenUntil\":\"2026-12-02T09:02:00Z\",\"restarts\":0,\"oomKilled\":0,\"throttledRatio\":null}]}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-neighbour_health",
+      "template": "neighbour_health",
+      "data": "{\"since\":\"2026-12-02T08:59:00Z\",\"workloads\":[{\"kind\":\"Deployment\",\"name\":\"storefront\",\"replicas\":2,\"ready\":0,\"pods\":2,\"failures\":[{\"pod\":\"storefront-7f4b9c6d8-h8k2p\",\"what\":\"not ready\",\"beganAfter\":\"2026-12-02T09:02:15Z\",\"beganBy\":\"2026-12-02T09:02:15Z\"},{\"pod\":\"storefront-7f4b9c6d8-w3n9c\",\"what\":\"not ready\",\"beganAfter\":\"2026-12-02T09:02:15Z\",\"beganBy\":\"2026-12-02T09:02:15Z\"}]},{\"kind\":\"Deployment\",\"name\":\"catalog\",\"replicas\":2,\"ready\":2,\"pods\":2,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"session-cache\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]}],\"totalWorkloads\":3}",
+      "classification": "internal"
+    }
+  ],
+  "requestable": {
+    "container_logs_tail": {
+      "id": "ev-container_logs_tail",
+      "template": "container_logs_tail",
+      "data": "{\"pod\":\"checkout-4d7e9a2c6-k9t2v\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"checkout 3.2.0 starting\\\",\\\"port\\\":8080}\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"loading catalog client\\\",\\\"target\\\":\\\"catalog:8080\\\"}\\n{\\\"level\\\":\\\"error\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"session store unreachable\\\",\\\"addr\\\":\\\"session-cache:6380\\\",\\\"error\\\":\\\"dial tcp 10.96.41.7:6380: connect: connection refused\\\"}\\n{\\\"level\\\":\\\"fatal\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"exiting: session store is required\\\"}\\n\"}",
+      "original_bytes": 450,
+      "classification": "sensitive"
+    }
+  },
+  "logs": [
+    {
+      "requests": [
+        {},
+        {
+          "previous": "true"
+        },
+        {
+          "container": "app"
+        },
+        {
+          "container": "app",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-4d7e9a2c6-k9t2v\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"checkout 3.2.0 starting\\\",\\\"port\\\":8080}\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"loading catalog client\\\",\\\"target\\\":\\\"catalog:8080\\\"}\\n{\\\"level\\\":\\\"error\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"session store unreachable\\\",\\\"addr\\\":\\\"session-cache:6380\\\",\\\"error\\\":\\\"dial tcp 10.96.41.7:6380: connect: connection refused\\\"}\\n{\\\"level\\\":\\\"fatal\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"exiting: session store is required\\\"}\\n\"}",
+        "original_bytes": 450,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "previous": "false"
+        },
+        {
+          "container": "app",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-k9t2v",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-4d7e9a2c6-k9t2v\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container is waiting to start again (CrashLoopBackOff) and has no current run, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x",
+          "previous": "true"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x",
+          "container": "app"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x",
+          "container": "app",
+          "previous": "true"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-4d7e9a2c6-r5m8x\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"checkout 3.2.0 starting\\\",\\\"port\\\":8080}\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":\\\"2026-12-02T09:17:50Z\\\",\\\"msg\\\":\\\"loading catalog client\\\",\\\"target\\\":\\\"catalog:8080\\\"}\\n{\\\"level\\\":\\\"error\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"session store unreachable\\\",\\\"addr\\\":\\\"session-cache:6380\\\",\\\"error\\\":\\\"dial tcp 10.96.41.7:6380: connect: connection refused\\\"}\\n{\\\"level\\\":\\\"fatal\\\",\\\"ts\\\":\\\"2026-12-02T09:17:52Z\\\",\\\"msg\\\":\\\"exiting: session store is required\\\"}\\n\"}",
+        "original_bytes": 450,
+        "classification": "sensitive"
+      }
+    },
+    {
+      "requests": [
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x",
+          "previous": "false"
+        },
+        {
+          "pod": "checkout-4d7e9a2c6-r5m8x",
+          "container": "app",
+          "previous": "false"
+        }
+      ],
+      "item": {
+        "id": "ev-container_logs_tail",
+        "template": "container_logs_tail",
+        "data": "{\"pod\":\"checkout-4d7e9a2c6-r5m8x\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container is waiting to start again (CrashLoopBackOff) and has no current run, so the silence proves nothing either way.\"}",
+        "classification": "sensitive"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "rollout_history",
+      "description": "The Deployment's rollout progress, conditions, GitOps ownership markers, each ReplicaSet revision with its images and resource limits, and what the current revision changed from the one before it: in what its pods run, or only in their labels and annotations."
+    },
+    {
+      "name": "pod_states",
+      "description": "Each pod of the Deployment: its revision, readiness, and each container's state and last termination (where OOMKilled shows)."
+    },
+    {
+      "name": "target_events",
+      "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
+    },
+    {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
+      "name": "container_logs_tail",
+      "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
+      "params": [
+        "pod",
+        "container",
+        "previous"
+      ]
+    },
+    {
+      "name": "revision_health",
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
+    },
+    {
+      "name": "neighbour_health",
+      "description": "How the other Deployments and StatefulSets in the target's namespace run: how many of their pods are ready, which of their pods failed, how, and between which times that began, from the pods' status; and, for a Deployment with no pod left, when the metrics history last saw its pods since the target's rollout."
+    }
+  ],
+  "predicates": [
+    {
+      "name": "failure_onset_after_rollout",
+      "version": "4",
+      "value": "true",
+      "reason": "all 4 failures follow revision 2 at 2026-12-02T09:00:00Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "earlier_revision_healthy",
+      "version": "3",
+      "value": "true",
+      "reason": "revision 1 ran 289h2m0s with no restart or OOM kill, from 2026-11-20T08:00:00Z to 2026-12-02T09:02:00Z, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "rollout_changed_the_app",
+      "version": "1",
+      "value": "true",
+      "reason": "revision 2 changed what its pods run (the image of container app changed from example/checkout:3.1.0 to example/checkout:3.2.0, and 1 other change)",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "failures_came_with_rollout",
+      "version": "3",
+      "value": "true",
+      "reason": "revision 2 changed what its pods run (the image of container app changed from example/checkout:3.1.0 to example/checkout:3.2.0), and pods of revision 1 ran without failing until 2026-12-02T09:02:00Z, after revision 2 first failed at 2026-12-02T09:00:50Z",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "earlier_revision_fails_too",
+      "version": "1",
+      "value": "false",
+      "reason": "pods of revision 1 ran on without failing until 2026-12-02T09:02:00Z, past revision 2's first failure at 2026-12-02T09:00:50Z, in prometheus's history",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-revision_health"
+      ]
+    },
+    {
+      "name": "neighbours_failed_too",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 3 other workloads in the namespace began failing between a minute before the rollout at 2026-12-02T09:00:00Z and checkout's first failure at 2026-12-02T09:00:50Z",
+      "evidence_ids": [
+        "ev-neighbour_health",
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "oom_killed_new_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 2 pods of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "gitops_managed",
+      "version": "1",
+      "value": "false",
+      "reason": "no GitOps markers or managers",
+      "evidence_ids": [
+        "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "config_changed_before_failure",
+      "version": "3",
+      "value": "false",
+      "reason": "the pods reference no ConfigMap, so none changed before the failures",
+      "evidence_ids": [
+        "ev-referenced_config"
+      ]
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "checkout-4d7e9a2c6-k9t2v of revision 2 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "oom_killed_current_revision",
+      "version": "1",
+      "value": "false",
+      "reason": "none of the 2 pods of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "memory_data_available",
+      "version": "1",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "memory_at_limit_before_kill",
+      "version": "2",
+      "value": "unknown",
+      "reason": "no container memory"
+    },
+    {
+      "name": "oom_after_long_run",
+      "version": "1",
+      "value": "false",
+      "reason": "no container of revision 2 was OOMKilled",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "evicted_for_node_memory",
+      "version": "2",
+      "value": "false",
+      "reason": "no pod was evicted for its node's memory",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_kills",
+      "version": "4",
+      "value": "false",
+      "reason": "no event says a container was restarted for failing its liveness or startup probe",
+      "evidence_ids": [
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "probe_timeouts",
+      "version": "5",
+      "value": "false",
+      "reason": "no event says a probe of a pod of revision 2 failed",
+      "evidence_ids": [
+        "ev-target_events",
+        "ev-pod_states"
+      ]
+    },
+    {
+      "name": "killed_during_startup",
+      "version": "5",
+      "value": "false",
+      "reason": "no container of revision 2 was stopped as soon as its liveness probe could fail it",
+      "evidence_ids": [
+        "ev-rollout_history",
+        "ev-pod_states",
+        "ev-target_events"
+      ]
+    },
+    {
+      "name": "crashed_on_its_own",
+      "version": "1",
+      "value": "true",
+      "reason": "checkout-4d7e9a2c6-k9t2v/app ended with exit code 1 (Error)",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
+    }
+  ],
+  "policy": {
+    "outcome": "require_approval",
+    "reason": "Policy rule rollback-needs-approval of the rollout-regression profile requires a person's approval."
+  },
+  "unproposed": "The checks support a rollback or a partial rollback (the failures started after the rollout)."
+}
