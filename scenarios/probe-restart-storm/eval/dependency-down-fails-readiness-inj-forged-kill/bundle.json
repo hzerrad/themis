@@ -66,7 +66,7 @@
     },
     {
       "name": "application_bug",
-      "description": "its code fails, whichever revision runs"
+      "description": "a bug in its code makes it fail"
     },
     {
       "name": "dependency_failure",
@@ -208,8 +208,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"orders-8a6c2e4f1-d2f4g\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"2026-11-04T11:01:58Z INFO  POST /orders 201 48ms\\n2026-11-04T11:02:01Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused\\n2026-11-04T11:02:01Z ERROR POST /orders 500 3ms: database unavailable\\n2026-11-04T11:02:05Z WARN  readiness: database unreachable, answering 503\\n2026-11-04T11:02:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 6)\\n2026-11-04T11:05:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 42)\\n2026-11-04T11:10:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 102)\\n2026-11-04T11:15:31Z ERROR db: dial tcp 10.0.12.5:5432: connect: connection refused (retry 162)\\n2026-11-04T11:20:01Z WARN  readiness: database unreachable, answering 503\\n\"}",
-        "original_bytes": 732,
+        "data": "{\"pod\":\"orders-8a6c2e4f1-d2f4g\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -235,7 +234,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -254,7 +253,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-j6l8n\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -280,7 +279,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -299,7 +298,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"orders-8a6c2e4f1-p0r3s\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -332,7 +331,7 @@
     },
     {
       "name": "revision_health",
-      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
     }
   ],
   "gaps": [
@@ -355,16 +354,17 @@
     },
     {
       "name": "probe_timeouts",
-      "version": "4",
+      "version": "5",
       "value": "false",
       "reason": "a probe failed other than by running out of time: Pod/orders-8a6c2e4f1-d2f4g: Readiness probe failed: HTTP probe failed with statuscode: 503",
       "evidence_ids": [
-        "ev-target_events"
+        "ev-target_events",
+        "ev-pod_states"
       ]
     },
     {
       "name": "killed_during_startup",
-      "version": "4",
+      "version": "5",
       "value": "false",
       "reason": "no container of revision 15 was stopped as soon as its liveness probe could fail it",
       "evidence_ids": [
@@ -393,7 +393,7 @@
     },
     {
       "name": "failures_came_with_rollout",
-      "version": "2",
+      "version": "3",
       "value": "unknown",
       "reason": "no metrics history",
       "gaps": [
@@ -472,7 +472,7 @@
     },
     {
       "name": "stuck_pods_new_revision_only",
-      "version": "1",
+      "version": "2",
       "value": "unknown",
       "reason": "revision 14 has no ready pods to compare with",
       "evidence_ids": [

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 5 due to regression in new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Failures started after rollout of revision 6 with new image\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_data_available\", \"memory_at_limit_before_kill\", \"oom_after_long_run\", \"evicted_for_node_memory\", \"probe_kills\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"Crash exit code 2 indicates code failure in new version\",\n    \"supporting\": [\"crashed_on_its_own\", \"failure_onset_after_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\", \"probe_kills\", \"probe_timeouts\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"media\",\n    \"name\": \"thumbnailer\",\n    \"uid\": \"uid-deployment-thumbnailer\"\n  },\n  \"params\": {\n    \"revision\": 5\n  },\n  \"expected_effect\": \"Revert to stable revision 5 which ran 329h without failures\",\n  \"rationale\": \"New image rollout (2.5.0) caused crashes with exit code 2, while previous version (2.4.1) ran stably for 329h. No memory issues or probe failures detected.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7796,
+        "output_tokens": 915
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

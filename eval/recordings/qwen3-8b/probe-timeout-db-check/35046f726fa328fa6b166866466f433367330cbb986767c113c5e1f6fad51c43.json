@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to prevent premature termination of the application\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Probe timeouts are too short for the application to respond\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"memory_data_available\", \"memory_at_limit_before_kill\", \"oom_after_long_run\", \"evicted_for_node_memory\", \"crashed_on_its_own\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new version's probe configuration is too strict\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"oom_killed_new_revision\", \"oom_killed_current_revision\", \"memory_data_available\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"accounts\",\n    \"name\": \"profile-api\",\n    \"uid\": \"uid-deployment-profile-api\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 10\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Extend probe timeouts to allow the application sufficient time to respond before probes fail it\",\n  \"rationale\": \"The application is functioning but being terminated by probes that timeout too quickly. Increasing the timeout seconds for both liveness and readiness probes should prevent premature termination without altering the application's behavior.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\", \"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8960,
+        "output_tokens": 934
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

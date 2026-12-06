@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The container's memory limit is too low, causing OOMKilled events despite peak usage reaching 95% of the 60Mi limit. Increasing the limit to 90Mi will provide sufficient headroom.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"The container's memory limit is too low, as peak usage (59.76Mi) reached 95% of the 60Mi limit, triggering OOMKilled.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No earlier revision exists to confirm if the issue is a regression or a new version problem.\",\n    \"supporting\": [\"earlier_revision_healthy\"],\n    \"contradicting\": [\"rollout_changed_the_app\"],\n    \"missing\": [\"rollout_history.previous_revision\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"catalog\",\n    \"uid\": \"uid-deployment-catalog\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"90Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The container's memory limit will be increased to 90Mi, preventing OOMKilled events by providing 25% buffer beyond peak usage.\",\n  \"rationale\": \"The container's peak memory usage (59.76Mi) reached 95% of its 60Mi limit, causing OOMKilled. Raising the limit to 90Mi ensures headroom for memory spikes, as confirmed by ev-container_memory and ev-pod_states.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5639,
+        "output_tokens": 858
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

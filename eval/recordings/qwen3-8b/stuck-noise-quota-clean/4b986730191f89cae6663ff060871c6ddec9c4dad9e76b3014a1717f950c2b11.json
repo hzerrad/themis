@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Quota exceeded for memory requests in namespace analytics\",\"hypotheses\":[{\"root_cause_class\":\"quota_exceeded\",\"summary\":\"New pods for revision 6 exceed memory quota\",\"supporting\":[\"ev-target_events\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"ev-container_logs_tail\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Need to verify container resource requests\",\"supporting\":[\"ev-rollout_history\"],\"contradicting\":[\"ev-target_events\"],\"missing\":[\"ev-container_logs_tail\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 3558,
+        "output_tokens": 538
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

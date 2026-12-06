@@ -127,8 +127,14 @@
 # unthrottled decide, as a tiebreak. With no earlier revision, or one
 # throttled too, the rollout didn't bring it: Themis's own record says so
 # when the current revision is the fix Themis made for that throttling.
+#
+# When the history has nothing of the version before it, the current one is
+# compared with itself: it ran unthrottled from its rollout until it was
+# first throttled. Using clearly more of its CPU limit since than before,
+# the same version needs more now, so more load since brought the
+# throttling, not the rollout. Without that rise, nothing tells.
 - name: throttling_came_with_rollout
-  version: "2"
+  version: "3"
   description: The throttling came with the latest rollout, where the version before it ran unthrottled
   topic: Whether the rollout brought the throttling
   whenFalse: The throttling didn't come with the latest rollout
@@ -153,6 +159,16 @@
     # by a few hundredths of the limit, from where the samples fall. Within
     # it, two versions use the same.
     noise: "0.05"
+    # The current revision against itself, when the history has nothing of
+    # the one before it: how much of its CPU limit each container used before
+    # it was first throttled and since, and the one that uses the most now.
+    own: >-
+      size(latest) > 0 && latest[0].ownUse != null ?
+        latest[0].ownUse.cpu.filter(u, u.first != null && u.last != null) : []
+    own_top: own.filter(u, own.all(o, o.last <= u.last))
+    own_rose: own_top[0].last > own_top[0].first + noise
+    own_pct: >-
+      [own_top[0].first, own_top[0].last, noise].map(v, string(int(v * 100.0 + 0.5)) + "%")
     now_use: top[0].first
     at_start: then[0].first
     at_end: then[0].last
@@ -205,6 +221,21 @@
         (${themis_fix.found.filter(f, f.check == "cpu_throttled_at_limit")[0].reason})
       cite: [ids.rollout_history, themis_fix.id]
       fact: Revision ${prior.revision}, the version before it, was throttled too, before Themis's fix replaced it.
+    # Nothing shows how the version before it ran: the current one is
+    # compared with itself, before it was first throttled and since.
+    - when: (size(earlier) == 0 || earlier[0].seenFrom == null) && size(own_top) > 0 && own_rose
+      answer: false
+      reason: >-
+        the metrics history has none of the pods of revision ${prior.revision}, but revision ${current.revision}
+        ran unthrottled until ${latest[0].ownUse.until}, and ${own_top[0].container} used
+        ${own_pct[0]} of its CPU limit on average before then and ${own_pct[1]} since, more than measurement
+        noise (${own_pct[2]} of the limit): the same version uses more now, so more load since brought the
+        throttling, in ${latest[0].source}'s history
+      cite: [ids.rollout_history, ids.revision_health]
+      fact: >-
+        Revision ${current.revision} ran unthrottled until ${latest[0].ownUse.until}. `${own_top[0].container}`
+        used ${own_pct[0]} of its CPU limit before then and ${own_pct[1]} since, so more load, not the rollout,
+        brought the throttling.
     - when: size(earlier) == 0 || earlier[0].seenFrom == null
       answer: unknown
       reason: the metrics history has none of the pods of revision ${prior.revision}

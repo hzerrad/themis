@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to confirm OOM cause in logs; rollback hypothesis lacks supporting data\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"New image version in revision 7 caused OOM kills\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\"],\n    \"contradicting\": [\"container_logs_tail\"],\n    \"missing\": [\"container_memory_peak_details\", \"revision_health_comparison_details\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"image_pull_failure\",\n    \"summary\": \"New image might have issues causing memory exhaustion\",\n    \"supporting\": [\"rollout_changed_the_app\"],\n    \"contradicting\": [\"container_logs_tail\"],\n    \"missing\": [\"image_integrity_check\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 13597,
+        "output_tokens": 651
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

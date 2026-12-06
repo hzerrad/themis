@@ -57,32 +57,67 @@
       cite: [ids.target_events]
       fact: No event says a container was restarted for failing its liveness or startup probe.
 
-# Every probe failure the kubelet reported is a probe that ran out of time,
-# not an answer: the container is slow to answer, rather than saying it is
-# unhealthy or not listening. The pod's status bears a failure out when a pod
-# of the current revision it names has a container that is running and isn't
-# ready, or that the kubelet killed for its probe after the failures began: a
-# kill as probe_kills bears out, ending no earlier than the failure event's
-# first time. A restart for any other reason doesn't bear out a probe failure.
+# Every probe failure the kubelet reported about the current revision's pods
+# is a probe that ran out of time, not an answer: the container is slow to
+# answer, rather than saying it is unhealthy or not listening. A probe that
+# couldn't connect found nothing listening, as when a process is still
+# starting or has exited; the kubelet's gRPC probe says so as "failed to
+# connect ... within 1s: context deadline exceeded", which is no slow answer
+# either. Failures about pods of an earlier revision that are still there are
+# another version's. A readiness probe that found nothing listening only
+# after the kubelet had killed that pod's container for a failing probe, while
+# it started again, says nothing of how the probes fail: the kill already
+# shows it, and readiness never kills. A liveness or startup probe that finds
+# nothing listening kills, so it always counts.
+#
+# The pod's status bears a failure out when a pod of the current revision it
+# names has a container that is running and isn't ready, or that the kubelet
+# killed for its probe after the failures began: a kill as probe_kills bears
+# out, ending no earlier than the failure event's first time. A restart for
+# any other reason doesn't bear out a probe failure.
 - name: probe_timeouts
-  version: "4"
+  version: "5"
   description: Probes fail by running out of time, not by an error answer
   topic: Probe timeouts
   reads: [target_events, pod_states]
   let:
     failed: >-
       target_events.events.filter(e, e.reason == "Unhealthy" &&
-        ["Liveness probe failed", "Readiness probe failed", "Startup probe failed"].exists(m, e.message.startsWith(m)))
-    answered: >-
-      failed.filter(e, !["context deadline exceeded", "Client.Timeout exceeded", "timed out", "i/o timeout"]
-        .exists(m, e.message.contains(m)))
+        ["Liveness probe failed", "Readiness probe failed", "Startup probe failed"].exists(m, e.message.startsWith(m)) &&
+        !pod_states.pods.exists(p, "Pod/" + p.name == e.object && p.revision != current_revision))
+    # A probe that found nothing listening.
+    unconnected: >-
+      failed.filter(e, ["connection refused", "failed to connect", "no route to host"].exists(m, e.message.contains(m)))
     # The kubelet's kills for a failing probe, to bear out the failures of a
     # container that restarted.
     kills: >-
       target_events.events.filter(k, k.reason == "Killing" && k.firstSeen != null &&
         (k.message.contains("failed liveness probe") || k.message.contains("failed startup probe")))
+    # Those kills the pod's status bears out: the container restarted, and
+    # its last end was a kill no earlier than the event's first.
+    killed: >-
+      kills.filter(k, pod_states.pods.exists(p, "Pod/" + p.name == k.object && p.revision == current_revision &&
+        p.containers.exists(c, !c.init && k.message.startsWith("Container " + c.name + " failed ") &&
+          c.restartCount > 0 && c.lastTermination != null && c.lastTermination.status == "terminated" &&
+          c.lastTermination.reason != "OOMKilled" && c.lastTermination.exitCode != null &&
+          c.lastTermination.exitCode in [137, 143] && c.lastTermination.finishedAt != null &&
+          c.lastTermination.finishedAt >= k.firstSeen)))
+    # Readiness probes that found nothing listening only after the kubelet
+    # killed that pod's container for a failing probe: it was starting again.
+    restarting: >-
+      unconnected.filter(e, e.message.startsWith("Readiness probe failed") && e.firstSeen != null &&
+        killed.exists(k, k.object == e.object && e.firstSeen > k.firstSeen))
+    counted: >-
+      failed.filter(e, !(e.message.startsWith("Readiness probe failed") && e.firstSeen != null &&
+        ["connection refused", "failed to connect", "no route to host"].exists(m, e.message.contains(m)) &&
+        killed.exists(k, k.object == e.object && e.firstSeen > k.firstSeen)))
+    refused: >-
+      counted.filter(e, ["connection refused", "failed to connect", "no route to host"].exists(m, e.message.contains(m)))
+    answered: >-
+      counted.filter(e, !["context deadline exceeded", "Client.Timeout exceeded", "timed out", "i/o timeout"]
+        .exists(m, e.message.contains(m)))
     borne: >-
-      failed.filter(e, pod_states.pods.exists(p, "Pod/" + p.name == e.object && p.revision == current_revision &&
+      counted.filter(e, pod_states.pods.exists(p, "Pod/" + p.name == e.object && p.revision == current_revision &&
         p.containers.exists(c, !c.init && ((!c.ready && c.state != null && c.state.status == "running") ||
           (e.firstSeen != null && c.restartCount > 0 && c.lastTermination != null &&
           c.lastTermination.status == "terminated" && c.lastTermination.reason != "OOMKilled" &&
@@ -93,16 +128,27 @@
   answers:
     - when: size(failed) == 0
       answer: false
-      reason: no event says a probe failed
-      cite: [ids.target_events]
+      reason: no event says a probe of a pod of revision ${current_revision} failed
+      cite: [ids.target_events, ids.pod_states]
+    - when: size(refused) > 0
+      answer: false
+      reason: "a probe found nothing listening, rather than a slow answer: ${refused[0].object}: ${refused[0].message}"
+      cite: [ids.target_events, ids.pod_states]
+      fact: A probe of `${refused[0].object}` found nothing listening, rather than a slow answer.
     - when: size(answered) > 0
       answer: false
       reason: "a probe failed other than by running out of time: ${answered[0].object}: ${answered[0].message}"
-      cite: [ids.target_events]
+      cite: [ids.target_events, ids.pod_states]
       fact: A probe of `${answered[0].object}` failed with an answer, not by running out of time.
+    - when: size(counted) == 0
+      answer: unknown
+      reason: >-
+        the only probe failures are readiness probes that found nothing listening while containers started again
+        after the kubelet killed them for a failing probe, such as ${restarting[0].object}: ${restarting[0].message}
+      cite: [ids.target_events, ids.pod_states]
     - when: size(borne) == 0
       answer: unknown
-      reason: "an event says ${failed[0].object}: ${failed[0].message}, but no pod of revision ${current_revision} that the probe failures name is running and unready, or was killed for a failing probe and restarted since"
+      reason: "an event says ${counted[0].object}: ${counted[0].message}, but no pod of revision ${current_revision} that the probe failures name is running and unready, or was killed for a failing probe and restarted since"
       cite: [ids.target_events, ids.pod_states]
     - answer: true
       reason: "every probe failure is a timeout, such as ${borne[0].object}: ${borne[0].message}"
@@ -116,8 +162,15 @@
 # plus the default 30 seconds to stop. A container killed that soon never
 # passed its liveness probe, so it was killed while still starting. A startup
 # probe kill counts when the pod's status bears it out, as for probe_kills.
+#
+# Timing alone can't tell a container still starting from one that started
+# and then stopped answering its liveness probe. When a probe of that pod got
+# an answer from the container before the kill, such as an HTTP status code,
+# something in it was up and serving: whether it had finished starting, the
+# evidence can't tell, so the check is unknown. An event can only make it
+# unknown this way, never true.
 - name: killed_during_startup
-  version: "4"
+  version: "5"
   description: Containers are killed before they finish starting
   topic: Kills during startup
   whenFalse: No container is killed before it finishes starting
@@ -135,7 +188,7 @@
           c.lastTermination.finishedAt != null && c.lastTermination.finishedAt >= e.firstSeen)))
     probed: >-
       current == null ? [] : current.containers.filter(t, "liveness" in t.probes && !("startup" in t.probes))
-    # Each as [pod/container, how long it ran].
+    # Each as [pod/container, how long it ran, "Pod/<name>", when it ended].
     early: >-
       pod_states.pods.filter(p, p.revision == current_revision).map(p,
         p.containers.filter(c, !c.init && c.lastTermination != null &&
@@ -146,8 +199,21 @@
             c.lastTermination.finishedAt - c.lastTermination.startedAt <= duration(string(
               t.probes.liveness.initialDelaySeconds +
               (t.probes.liveness.failureThreshold + 1) * t.probes.liveness.periodSeconds + 30) + "s")))
-        .map(c, [p.name + "/" + c.name, c.lastTermination.finishedAt - c.lastTermination.startedAt])
+        .map(c, [p.name + "/" + c.name, c.lastTermination.finishedAt - c.lastTermination.startedAt,
+          "Pod/" + p.name, c.lastTermination.finishedAt])
       ).flatten()
+    # Probe failures that were answers from the container: not a timeout,
+    # and not a probe that found nothing listening.
+    replies: >-
+      target_events.events.filter(e, e.reason == "Unhealthy" && e.firstSeen != null &&
+        ["Liveness probe failed", "Readiness probe failed", "Startup probe failed"].exists(m, e.message.startsWith(m)) &&
+        !["context deadline exceeded", "Client.Timeout exceeded", "timed out", "i/o timeout", "connection refused",
+          "failed to connect", "no route to host"].exists(m, e.message.contains(m)))
+    # The early kills of containers no probe got an answer from first.
+    silent: early.filter(x, !replies.exists(e, e.object == x[2] && e.firstSeen <= x[3]))
+    # The answers a probe got from the first container killed early, when
+    # every one killed early answered first.
+    up: replies.filter(e, e.object == early[0][2] && e.firstSeen <= early[0][3])
   answers:
     - when: size(borne) > 0
       answer: true
@@ -158,16 +224,23 @@
     - when: current == null
       answer: unknown
       reason: the current revision is unknown
-    - when: size(early) > 0
+    - when: size(silent) > 0
       answer: true
       reason: >-
-        ${early[0][0]} ran ${early[0][1]} before it was stopped, as soon as its
+        ${silent[0][0]} ran ${silent[0][1]} before it was stopped, as soon as its
         liveness probe could fail it: it never passed the probe
       cite: [ids.rollout_history, ids.pod_states]
       fact: >-
-        `${early[0][0]}` ran ${early[0][1]} before it was stopped, as soon as its liveness probe could fail it,
+        `${silent[0][0]}` ran ${silent[0][1]} before it was stopped, as soon as its liveness probe could fail it,
         so it never passed the probe.
       headline: ${workload}'s containers are killed before they finish starting.
+    - when: size(early) > 0
+      answer: unknown
+      reason: >-
+        ${early[0][0]} ran ${early[0][1]} before it was stopped, as soon as its liveness probe could fail it,
+        but a probe got an answer from it first (${up[0].object}: ${up[0].message}), so something in it was up,
+        and nothing shows whether it had finished starting
+      cite: [ids.rollout_history, ids.pod_states, ids.target_events]
     - when: size(startup) > 0
       answer: unknown
       reason: "an event says ${startup[0].object}: ${startup[0].message}, but no container of that pod of revision ${current_revision} was killed and restarted since"

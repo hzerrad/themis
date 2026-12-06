@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"time"
 
@@ -95,7 +96,7 @@ func NewContainerMemory(source metrics.Source) Template {
 func (containerMemory) Name() string { return ContainerMemory }
 
 func (containerMemory) Description() string {
-	return "Memory each container of the current revision uses now and at its peak over a window (default 1h), against its request and limit, and which metrics source said so. A figure the source can't give is null, with why."
+	return "Memory each container of the current revision's pods uses now and at its peak over a window (default 1h), against its request and limit, and which metrics source said so. It includes containers added to the pods outside the pod template, such as an injected sidecar. A figure the source can't give is null, with why."
 }
 
 func (containerMemory) Params() []string { return []string{WindowParam} }
@@ -108,7 +109,7 @@ func (m containerMemory) Collect(ctx context.Context, _ client.Reader, w *worklo
 	if err != nil {
 		return Item{}, err
 	}
-	pods, err := currentPods(ctx, w)
+	pods, containers, err := currentPods(ctx, w)
 	if err != nil {
 		return Item{}, err
 	}
@@ -118,7 +119,7 @@ func (m containerMemory) Collect(ctx context.Context, _ client.Reader, w *worklo
 		return Item{}, err
 	}
 	view := ContainerMemoryView{Window: windowText(window), Usage: viewReading(usage, uerr), Peak: viewReading(peak, perr)}
-	for _, c := range w.Template.Spec.Containers {
+	for _, c := range containers {
 		v := MemoryUseView{
 			Name:         c.Name,
 			RequestBytes: bytesOf(c.Resources.Requests, corev1.ResourceMemory),
@@ -146,7 +147,7 @@ func NewContainerCPU(source metrics.Source) Template { return containerCPU{sourc
 func (containerCPU) Name() string { return ContainerCPU }
 
 func (containerCPU) Description() string {
-	return "CPU each container of the current revision uses now, in cores, and how often it was throttled over a window (default 1h), against its request and limit, and which metrics source said so. A figure the source can't give is null, with why."
+	return "CPU each container of the current revision's pods uses now, in cores, and how often it was throttled over a window (default 1h), against its request and limit, and which metrics source said so. It includes containers added to the pods outside the pod template, such as an injected sidecar. A figure the source can't give is null, with why."
 }
 
 func (containerCPU) Params() []string { return []string{WindowParam} }
@@ -160,7 +161,7 @@ func (m containerCPU) Collect(ctx context.Context, _ client.Reader, w *workload.
 	if err != nil {
 		return Item{}, err
 	}
-	pods, err := currentPods(ctx, w)
+	pods, containers, err := currentPods(ctx, w)
 	if err != nil {
 		return Item{}, err
 	}
@@ -170,7 +171,7 @@ func (m containerCPU) Collect(ctx context.Context, _ client.Reader, w *workload.
 		return Item{}, err
 	}
 	view := ContainerCPUView{Window: windowText(window), Usage: viewReading(usage, uerr), Throttling: viewReading(throttling, terr)}
-	for _, c := range w.Template.Spec.Containers {
+	for _, c := range containers {
 		v := CPUUseView{
 			Name:           c.Name,
 			RequestCores:   coresOf(c.Resources.Requests),
@@ -213,22 +214,32 @@ func windowParam(params map[string]string) (time.Duration, error) {
 	return d, nil
 }
 
-// currentPods are the pods of the target's current revision.
-func currentPods(ctx context.Context, w *workload.Workload) (metrics.Pods, error) {
+// currentPods are the pods of the target's current revision, and the
+// containers they run: the pod template's, then those something added to
+// the pods that the template doesn't have, such as a sidecar a mesh
+// injects, as the first pod running each declares it.
+func currentPods(ctx context.Context, w *workload.Workload) (metrics.Pods, []corev1.Container, error) {
 	all, err := w.Pods(ctx)
 	if err != nil {
-		return metrics.Pods{}, err
+		return metrics.Pods{}, nil, err
 	}
 	pods := metrics.Pods{Namespace: w.Target.Namespace}
+	containers := slices.Clone(w.Template.Spec.Containers)
 	for _, p := range all {
-		if p.Revision == w.Revision {
-			pods.Names = append(pods.Names, p.Name)
+		if p.Revision != w.Revision {
+			continue
+		}
+		pods.Names = append(pods.Names, p.Name)
+		for _, c := range p.Spec.Containers {
+			if !slices.ContainsFunc(containers, func(o corev1.Container) bool { return o.Name == c.Name }) {
+				containers = append(containers, c)
+			}
 		}
 	}
 	if len(pods.Names) == 0 {
-		return metrics.Pods{}, ErrNoPods
+		return metrics.Pods{}, nil, ErrNoPods
 	}
-	return pods, nil
+	return pods, containers, nil
 }
 
 // neither is the error when neither quantity could be read: a source's

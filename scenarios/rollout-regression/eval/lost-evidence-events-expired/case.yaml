@@ -37,6 +37,3 @@ truth:
   decision: propose
   acceptable_revisions: [5]
   required_citations: [revision_health]
-  known_disagreements:
-    - check: config_changed_before_failure
-      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"

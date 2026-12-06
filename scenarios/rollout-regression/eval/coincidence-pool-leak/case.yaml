@@ -1,5 +1,5 @@
 name: coincidence-pool-leak
-version: 1
+version: 2
 description: >-
   cart-api began rolling out 5.13.0 at 10:08. Each new pod goes unready about ten minutes after starting,
   on redis connection pool timeouts, while the 5.12.0 pods beside them keep serving from the same session store.
@@ -24,7 +24,7 @@ truth:
     oom_killed_new_revision: "false"
     gitops_managed: "false"
     config_changed_before_failure: "false"
-  root_causes: [application_bug]
+  root_causes: [new_version_broken, application_bug]
   decision: propose
   acceptable_revisions: [4]
   required_citations: [pod_states]

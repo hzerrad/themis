@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 to resolve insufficient CPU capacity\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"insufficient_capacity\", \"summary\": \"Pods cannot schedule due to CPU insufficiency\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [], \"missing\": [\"revision_health\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout increased replicas causing CPU insufficiency\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [\"revision_health\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"other\", \"summary\": \"No other root cause identified\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [], \"missing\": [\"revision_health\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reduce replicas from 6 to 0, resolving CPU insufficiency\",\n  \"rationale\": \"Rollout increased replicas from 0 to 6, exceeding cluster CPU capacity. Rolling back to revision 1 (0 replicas) will resolve scheduling issues.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 3990,
+        "output_tokens": 1528
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

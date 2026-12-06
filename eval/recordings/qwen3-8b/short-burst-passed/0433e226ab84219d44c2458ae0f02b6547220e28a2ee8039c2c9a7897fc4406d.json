@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: throttling ratio increased in new version but not at limit, no node metrics. Need data on previous version's CPU usage or node contention.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling ratio increased in new version (0.11) vs previous (0.07), but not at limit (cpu_throttled_at_limit=false). No node metrics to check contention.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"node_cpu_metrics\", \"cpu_usage_comparison_between_revisions\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"Possible node CPU contention or other factors not captured in evidence. No logs or metrics showing node-level resource issues.\",\n    \"supporting\": [\"ev-target_events\", \"ev-referenced_config\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"node_cpu_metrics\", \"container_logs_tail\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5186,
+        "output_tokens": 1305
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

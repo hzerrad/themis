@@ -9,14 +9,37 @@
 # current revision isn't ready, or a container of one restarted. A
 # Deployment's first revision replaced none, so its failures followed no
 # rollout.
+#
+# A warning about a pod before the rollout is where the failures began only
+# if that pod didn't recover from it. A pod that is ready now, whose
+# containers have run since before the warning without a restart, and whose
+# warnings all ended before the rollout, recovered: a probe failing in its
+# first seconds, or a blip that cleared, is not the failure the rollout is
+# blamed for. Its status says so, and the warnings' own times. A container
+# that died before the rollout still counts, from the status.
 - name: failure_onset_after_rollout
-  version: "3"
+  version: "4"
   description: The failures started after the rollout
   topic: When the failures started
   whenFalse: The failures didn't start after a rollout
   reads: [rollout_history, pod_states, target_events]
   let:
-    early: failures.filter(f, f.at != null && f.at < rollout_at)
+    # The pods that recovered, before the rollout, from every warning about
+    # them, as "Pod/<name>".
+    recovered: >-
+      pod_states.pods.filter(p, p.ready &&
+        p.containers.filter(c, !c.init).all(c, c.ready && c.state != null && c.state.status == "running" &&
+          c.state.startedAt != null) &&
+        target_events.events.filter(e, e.type == "Warning" && e.object == "Pod/" + p.name).all(e,
+          e.firstSeen != null && e.lastSeen != null && e.lastSeen < rollout_at &&
+          p.containers.filter(c, !c.init).all(c, c.state.startedAt <= e.firstSeen))
+      ).map(p, "Pod/" + p.name)
+    # Containers that died before the rollout, from the pods' status, then
+    # warnings before it about pods that didn't recover.
+    died: failures.filter(f, f.at != null && f.at < rollout_at && !f.what.contains(" on Pod/"))
+    early: >-
+      failures.filter(f, f.at != null && f.at < rollout_at && f.what.contains(" on Pod/") &&
+        !recovered.exists(r, f.what.endsWith(" on " + r)))
     undated: failures.filter(f, f.at == null)
     shown: >-
       pod_states.pods.exists(p, p.revision == current_revision &&
@@ -30,6 +53,11 @@
       reason: there is no revision before revision ${current.revision}, so no rollout came before the failures
       cite: [ids.rollout_history]
       fact: Revision ${current.revision} is the first revision, so there is no earlier version to roll back to.
+    - when: size(died) > 0
+      answer: false
+      reason: ${died[0].what} at ${died[0].at} predates revision ${current.revision} at ${rollout_at}
+      cite: [ids.rollout_history, "died[0].id"]
+      fact: The failures started at ${died[0].at}, before revision ${current.revision} rolled out at ${rollout_at}.
     - when: size(early) > 0
       answer: false
       reason: ${early[0].what} at ${early[0].at} predates revision ${current.revision} at ${rollout_at}
@@ -104,15 +132,18 @@
 # same release: tools apply a release's objects in any order. The first
 # failure is dated by the pods' status, and by events only where the status
 # agrees, so an event anyone may write can't move it earlier. Secrets are
-# never read, so a change to one can't be seen, and the reason says so.
+# never read, so a change to one can't be seen, and the reason says so. Pods
+# that reference no ConfigMap have none that could have changed before
+# failures that have times, even when the first of them can't be dated.
 - name: config_changed_before_failure
-  version: "2"
+  version: "3"
   description: Its config changed before the failures began
   topic: Config changes before the failures
   whenFalse: Its config didn't change before the failures began
   reads: [referenced_config, rollout_history, pod_states]
   let:
-    absent: referenced_config.refs.filter(r, r.kind == "ConfigMap" && r.missing && !r.optional)
+    configs: referenced_config.refs.filter(r, r.kind == "ConfigMap")
+    absent: configs.filter(r, r.missing && !r.optional)
     # The first ConfigMap that settles it: one that doesn't say when it last
     # changed, or one that changed between the rollout and the first failure.
     settling: >-
@@ -125,6 +156,12 @@
       reason: ConfigMap ${absent[0].name} is referenced but doesn't exist
       cite: [ids.referenced_config]
       fact: ConfigMap `${absent[0].name}` is referenced but doesn't exist.
+    - when: size(configs) == 0 && size(failures) > 0 && failures.all(f, f.at != null)
+      answer: false
+      reason: >-
+        the pods reference no ConfigMap, so none changed before the
+        failures${secrets > 0 ? "; " + string(secrets) + " referenced Secret(s) can't be checked" : ""}
+      cite: [ids.referenced_config]
     - when: rollout_at == null
       answer: unknown
       reason: the rollout time is unknown

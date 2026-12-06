@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to new version's excessive CPU usage causing throttling.\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Throttling_came_with_rollout and earlier_revision_healthy confirm the new version uses more CPU.\",\"supporting\":[\"throttling_came_with_rollout\",\"earlier_revision_healthy\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No additional evidence contradicts the rollback hypothesis.\",\"supporting\":[\"throttling_came_with_rollout\",\"earlier_revision_healthy\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"revision\":1},\"expected_effect\":\"Revert to revision 1's healthy state, resolving CPU throttling from the new version.\",\"rationale\":\"The new version (revision 2) uses 88% of its CPU limit on average, compared to 45% in revision 1, confirming higher CPU demand. Throttling began after the rollout, and revision 1 ran unthrottled. Readiness failures and throttling metrics align with CPU contention from the new version. Rolling back to revision 1 restores the healthy state.\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\",\"ev-target_events\"],\"cited_predicates\":[\"throttling_came_with_rollout\",\"earlier_revision_healthy\",\"cpu_usage_near_limit\",\"cpu_throttled_at_limit\"]}}",
+      "usage": {
+        "input_tokens": 5946,
+        "output_tokens": 720
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

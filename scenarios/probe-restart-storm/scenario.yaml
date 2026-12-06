@@ -17,7 +17,7 @@ rootCauses:
   - name: new_version_broken
     description: a recent rollout brought a version that fails, where the one before it worked
   - name: application_bug
-    description: its code fails, whichever revision runs
+    description: a bug in its code makes it fail
   - name: dependency_failure
     description: something it calls is failing
   - name: insufficient_evidence

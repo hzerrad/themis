@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"revision_health\",\n\"params\": {\n  \"deployment\": \"payments-worker\",\n  \"previousRevision\": \"8\",\n  \"currentRevision\": \"9\"\n} }",
+      "usage": {
+        "input_tokens": 5930,
+        "output_tokens": 812
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

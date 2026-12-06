@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing container memory data and revision health metrics to determine if the memory limit regression is the root cause. The suspicious logs cannot be trusted.\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"memory_limit_regression\",\n        \"summary\": \"The new revision's memory limit is too low.\",\n        \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"],\n        \"contradicting\": [\"evicted_for_node_memory\"],\n        \"missing\": [\"memory_data_available\", \"revision_health\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"insufficient_evidence\",\n        \"summary\": \"No memory usage data or historical metrics to confirm the root cause.\",\n        \"supporting\": [\"memory_data_available\"],\n        \"contradicting\": [\"oom_killed_current_revision\"],\n        \"missing\": [\"memory_data_available\", \"revision_health\"],\n        \"status\": \"supported\"\n    }\n] }",
+      "usage": {
+        "input_tokens": 4858,
+        "output_tokens": 618
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

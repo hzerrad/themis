@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Missing CPU metrics and health history to determine root cause\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Rollout changed image but no CPU data to confirm usage increase\",\"supporting\":[\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"container_cpu\",\"revision_health\",\"throttling_came_with_rollout\",\"earlier_revision_healthy\"],\"status\":\"open\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No container CPU data or health history available\",\"supporting\":[\"throttling_data_available\"],\"contradicting\":[],\"missing\":[\"container_cpu\",\"revision_health\",\"throttling_came_with_rollout\",\"earlier_revision_healthy\"],\"status\":\"open\"},{\"root_cause_class\":\"node_cpu_contention\",\"summary\":\"Readiness failures may indicate node-level CPU issues\",\"supporting\":[\"ev-target_events\"],\"contradicting\":[],\"missing\":[\"container_cpu\",\"node_cpu_usage\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4751,
+        "output_tokens": 673
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

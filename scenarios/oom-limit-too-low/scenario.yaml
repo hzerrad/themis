@@ -74,7 +74,10 @@ profile:
     it did at the same age, or than it had come to use by its end: what
     changed since, such as more data or load, brought the kills. Without
     memory figures of both versions, it is false when this one ran without
-    failing at least as long as the one before it did. Raise the
+    failing at least as long as the one before it did. With nothing of the
+    version before it, it is false when this version's containers now fail
+    sooner than it first ran without failing after its rollout: the same
+    version ran longer before. Raise the
     memory limit of the killed containers only, citing pod_states, and
     container_memory when it has figures. Size it from the evidence: the
     peak plus 25% when container_memory shows it, otherwise 1.5 times the
@@ -95,10 +98,14 @@ profile:
     - failures_came_with_rollout is unknown: nothing shows how the version
       before this one ran, such as no metrics history of its pods. Neither
       fix is justified; say what is missing.
-    - oom_after_long_run is true, the containers are killed again and again
-      after hours of running, and the limit held for days before: memory
-      that grows until the container is killed, at any limit. A higher limit
-      only delays the next kill; say so and leave it to a person.
+    - the evidence shows memory that grows until the container is killed,
+      at any limit: each run's memory climbs with its age and drops when it
+      restarts while the load stays flat, or the logs show a cache, queue or
+      buffer growing without bound. A higher limit only delays the next
+      kill; say so and leave it to a person. oom_after_long_run being true
+      isn't that by itself: a container that ran for hours may be killed at
+      a peak of load or data it now needs more memory for, which a raise
+      ends.
     - memory_at_limit_before_kill is false: the containers never came near
       their limit, so the limit isn't what killed them.
     - evicted_for_node_memory is true: the node ran short of memory. A

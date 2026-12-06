@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Increase probe timeouts to accommodate the new version's startup time\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"The new version (5.4.1) takes longer than the 1s timeout to respond to probes, causing timeouts and restarts.\",\n    \"supporting\": [\"probe_timeouts\", \"rollout_changed_the_app\", \"ev-rollout_history\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"crashed_on_its_own\", \"killed_during_startup\"],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"The liveness/readiness probes fail before the app (5.4.1) completes startup, even though it works eventually.\",\n    \"supporting\": [\"probe_kills\", \"ev-target_events\", \"ev-pod_states\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"killed_during_startup\"],\n    \"missing\": [],\n    \"status\": \"open\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search-api\",\n    \"uid\": \"uid-deployment-search-api\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Longer timeouts allow the app to respond to probes before being restarted, reducing probe failures and restarts.\",\n  \"rationale\": \"The logs show the app (5.4.1) takes several seconds to start and respond to probes, but the current 1s timeout is too short. Increasing timeouts to 5s gives the app sufficient time to respond before probes fail, preventing premature restarts and readiness issues. This aligns with the observed probe timeouts and kills without indicating application bugs or external failures.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\", \"ev-container_logs_tail\", \"probe_timeouts\", \"probe_kills\", \"rollout_changed_the_app\", \"crashed_on_its_own\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\", \"rollout_changed_the_app\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6272,
+        "output_tokens": 824
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

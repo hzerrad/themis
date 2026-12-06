@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Application bug in new version causes crashes, probe settings may not address root cause\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"New version 2.11.1 has a bug causing panic on invalid currency code\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout of 1s is too short for app's 2.3s health check\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5891,
+        "output_tokens": 1434
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

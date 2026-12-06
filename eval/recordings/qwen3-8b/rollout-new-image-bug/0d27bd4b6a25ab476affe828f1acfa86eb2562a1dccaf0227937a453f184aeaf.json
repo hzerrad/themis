@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"Roll back to revision 1 due to new version failure\", \"hypotheses\": [{\"root_cause_class\": \"new_version_broken\", \"summary\": \"Revision 2's image and env var change caused crashes\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}, {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Env var change in revision 2 may be misconfigured\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"No other clear causes\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1}, \"expected_effect\": \"Restore working revision 1 pods\", \"rationale\": \"Revision 2's image and env var change caused crashes, while revision 1 works. Rollback meets all conditions for justified rollback.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 3803,
+        "output_tokens": 812
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"summary\":\"Roll back to revision 4 due to new image causing OOM crashes\",\"hypotheses\":[{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Rollout changed image to 2.9.3, leading to OOM kills with exit code 137\",\"supporting\":[\"ev-pod_states\",\"ev-rollout_history\"],\"contradicting\":[\"oom_killed_new_revision\"],\"missing\":[\"container_memory\"],\"status\":\"open\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"ledger\",\"uid\":\"uid-deployment-ledger\"},\"params\":{\"revision\":4},\"expected_effect\":\"Revert to image example/ledger:2.9.2 which previously ran without OOM issues\",\"rationale\":\"New image 2.9.3 caused OOM kills (exit code 137) despite same memory limits. Rollback to stable revision 4 resolves the issue.\",\"cited_evidence_ids\":[\"ev-pod_states\",\"ev-rollout_history\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 6584,
+        "output_tokens": 1070
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

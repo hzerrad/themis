@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Inconclusive: Missing metrics history for earlier revision to confirm if failures came with rollout, and no peak memory data to assess memory limit adequacy.\",\n\"hypotheses\": [\n    {\n      \"root_cause_class\": \"new_version_broken\",\n      \"summary\": \"The new image (2.5.0) may have memory issues causing OOM kills.\",\n      \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"],\n      \"contradicting\": [\"ev-referenced_config\"],\n      \"missing\": [\"revision_health\", \"container_memory\"],\n      \"status\": \"supported\"\n    },\n    {\n      \"root_cause_class\": \"memory_limit_regression\",\n      \"summary\": \"The new revision's memory limit may be insufficient despite current usage below the limit.\",\n      \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"],\n      \"contradicting\": [],\n      \"missing\": [\"container_memory\", \"revision_health\"],\n      \"status\": \"supported\"\n    },\n    {\n      \"root_cause_class\": \"insufficient_evidence\",\n      \"summary\": \"Missing metrics history for earlier revision and peak memory data to determine root cause.\",\n      \"supporting\": [\"ev-container_memory\", \"ev-rollout_history\"],\n      \"contradicting\": [],\n      \"missing\": [\"revision_health\", \"container_memory\"],\n      \"status\": \"supported\"\n    }\n  ]\n}",
+      "usage": {
+        "input_tokens": 5598,
+        "output_tokens": 1855
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

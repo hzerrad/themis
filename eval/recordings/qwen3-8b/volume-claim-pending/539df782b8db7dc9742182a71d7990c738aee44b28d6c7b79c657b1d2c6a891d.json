@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Pod cannot be scheduled due to unbound PersistentVolumeClaim\", \"hypotheses\": [{\"root_cause_class\": \"volume_unavailable\", \"summary\": \"Pod/ledger-84d6c9f7b-h2j3k has unbound PVCs, scheduler rejected scheduling\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [\"evidence of PV existence\"],\"status\": \"open\"}, {\"root_cause_class\": \"other\", \"summary\": \"No other evidence points to different causes\", \"supporting\": [\"ev-rollout_history\", \"ev-referenced_config\"], \"contradicting\": [], \"missing\": [],\"status\": \"open\"}]}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The pod is pending due to unbound PersistentVolumeClaims, indicating a volume availability issue.\", \"hypotheses\": [{\"root_cause_class\": \"volume_unavailable\", \"summary\": \"Pod/ledger-84d6c9f7b-h2j3k failed scheduling due to unbound PVCs (ev-pod_states, ev-target_events).\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [\"evidence of PV existence or binding issues\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"No other evidence points to image pull, init containers, or config errors.\", \"supporting\": [\"ev-pod_states\", \"ev-referenced_config\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"evidence of PV binding issues\"], \"status\": \"supported\"}]}",
       "usage": {
         "input_tokens": 2214,
-        "output_tokens": 498
+        "output_tokens": 504
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

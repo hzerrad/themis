@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Insufficient evidence to confirm OOM cause without container_memory metrics\",\"hypotheses\":[{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Logs lack OOM evidence\",\"supporting\":[],\"contradicting\":[],\"missing\":[\"ev-container_memory\"],\"status\":\"refuted\"},{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"No memory usage data provided\",\"supporting\":[],\"contradicting\":[],\"missing\":[\"ev-container_memory\"],\"status\":\"refuted\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 14233,
+        "output_tokens": 508
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

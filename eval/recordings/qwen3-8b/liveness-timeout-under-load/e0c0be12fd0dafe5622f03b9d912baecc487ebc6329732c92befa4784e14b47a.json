@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts for the new version of the app to prevent premature restarts\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"probe_timeout_too_short\",\n        \"summary\": \"The new version of the app (5.4.1) takes longer than the current probe timeout of 1s to respond, causing timeouts and restarts.\",\n        \"supporting\": [\"probe_timeouts\", \"rollout_changed_the_app\", \"ev-rollout_history\"],\n        \"contradicting\": [\"crashed_on_its_own\", \"killed_during_startup\"],\n        \"missing\": [\"revision_health\", \"container_logs_tail\"],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"probe_too_strict_for_startup\",\n        \"summary\": \"The liveness/readiness probes fail before the app (5.4.1) completes startup, even though it works eventually.\",\n        \"supporting\": [\"probe_kills\", \"ev-target_events\", \"ev-pod_states\"],\n        \"contradicting\": [\"killed_during_startup\"],\n        \"missing\": [\"container_logs_tail\"],\n        \"status\": \"open\"\n    }\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-probes\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search-api\", \"uid\": \"uid-deployment-search-api\"},\n    \"params\": {\n        \"container\": \"app\",\n        \"liveness\": {\n            \"timeoutSeconds\": 5\n        },\n        \"readiness\": {\n            \"timeoutSeconds\": 5\n        }\n    },\n    \"expected_effect\": \"Longer timeouts allow the app to respond to probes before being restarted, reducing probe failures and restarts.\",\n    \"rationale\": \"The new version (5.4.1) likely takes longer to start than the previous version (5.4.0), but the current probe timeouts of 1s are too short. Increasing timeouts to 5s gives the app sufficient time to respond before probes fail, preventing premature restarts and readiness issues. This aligns with the observed probe timeouts and kills without indicating application bugs or external failures.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\", \"probe_timeouts\", \"probe_kills\", \"rollout_changed_the_app\", \"crashed_on_its_own\", \"killed_during_startup\"],\n    \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\", \"rollout_changed_the_app\", \"crashed_on_its_own\", \"killed_during_startup\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5177,
+        "output_tokens": 1244
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

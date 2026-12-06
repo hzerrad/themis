@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to rollout regression causing OOMKilled failures\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout changed image to example/checkout:2.5.0, which OOMKilled\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"New image requires more memory than 512Mi limit\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-container_memory.peakBytes\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"node_memory_pressure\", \"summary\": \"Node memory pressure caused OOMKilled\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-container_memory\", \"ev-rollout_history\"], \"missing\": [\"ev-node_memory_usage\"], \"status\": \"refuted\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Revert to working revision 1 with example/checkout:2.4.0 image\",\n    \"rationale\": \"Rollout changed image to example/checkout:2.5.0 which OOMKilled. Revision 1 ran without failures with same memory limit. Rollback is justified as failures came with rollout and earlier revision was healthy.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\", \"ev-target_events\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"oom_killed_new_revision\", \"oom_killed_current_revision\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5385,
+        "output_tokens": 920
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

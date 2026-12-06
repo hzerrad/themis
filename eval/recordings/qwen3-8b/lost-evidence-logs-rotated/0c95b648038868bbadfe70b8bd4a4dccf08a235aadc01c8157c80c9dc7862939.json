@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 3 to revert the image change causing crashes\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout changed image to 6.1.0, causing crashes; revision 3 (6.0.2) was stable\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"New image may have configuration issues\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"New version has a bug causing exit code 1\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"transcode-api\", \"uid\": \"uid-deployment-transcode-api\"},\n  \"params\": {\n    \"revision\": 3\n  },\n  \"expected_effect\": \"Revert to stable revision 3 with image 6.0.2, resolving crashes\",\n  \"rationale\": \"Rollout changed image to 6.1.0, causing crashes; revision 3 (6.0.2) ran 309h47m0s without failures. Current revision 4 has 35 restarts and exit code 1, while revision 3 had no restarts or OOM kills. Rollback is justified as per rollout-regression profile conditions: failures_came_with_rollout is true, earlier_revision_healthy is true, and rollout_changed_the_app is true. No GitOps markers or config changes before failure (config_changed_before_failure is false).\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_came_with_rollout\", \"gitops_managed\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7588,
+        "output_tokens": 928
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

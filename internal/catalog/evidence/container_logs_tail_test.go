@@ -245,6 +245,38 @@ func TestLogsTail_EmptyLogsAreExplained(t *testing.T) {
 	}
 }
 
+// The note on silence says only what applies: memory only for a run killed
+// for it, and a run that doesn't exist is said not to.
+func TestLogsTail_SilenceExplainedByTheRun(t *testing.T) {
+	const oomPod, healthy = "checkout-7d9f8b6c4-x2kqp", "checkout-5c6a1e2f3-a1b2c"
+	for name, c := range map[string]struct {
+		logs   fakeLogs
+		params map[string]string
+		want   string
+		not    string
+	}{
+		"a run killed for memory": {
+			fakeLogs{oomPod + "/app/previous": ""}, map[string]string{"pod": oomPod}, "too much memory", "",
+		},
+		"a run that wasn't": {
+			fakeLogs{healthy + "/app": ""}, map[string]string{"pod": healthy}, "wrote nothing in this run", "memory",
+		},
+		"no run ended before": {
+			fakeLogs{}, map[string]string{"pod": healthy, "previous": "true"}, "never restarted", "memory",
+		},
+		"waiting to start again": {
+			fakeLogs{oomPod + "/app": ""}, map[string]string{"pod": oomPod, "previous": "false"}, "waiting to start again (CrashLoopBackOff)", "memory",
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			view := logsView(t, c.logs, c.params)
+			if !strings.Contains(view.Note, c.want) || (c.not != "" && strings.Contains(view.Note, c.not)) {
+				t.Errorf("Note = %q, want it to say %q and not %q", view.Note, c.want, c.not)
+			}
+		})
+	}
+}
+
 // A missing log file is reported with its path, which names the pod.
 func TestLogsTail_GoneLogFileOfThisPodIsExplained(t *testing.T) {
 	target := loadScenario1(t)

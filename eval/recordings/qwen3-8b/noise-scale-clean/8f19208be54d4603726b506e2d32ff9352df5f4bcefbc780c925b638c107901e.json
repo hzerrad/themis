@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"summary\":\"Roll back to revision 21 to fix the invalid CACHE_TTL configuration\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"The new revision's environment variable CACHE_TTL is invalid (5m instead of seconds)\",\"supporting\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new revision introduced a configuration error causing immediate crash\",\"supporting\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"web\",\"name\":\"catalog-api\",\"uid\":\"uid-deployment-catalog-api\"},\"params\":{\"revision\":21},\"expected_effect\":\"Revert to the working revision 21, resolving the invalid CACHE_TTL configuration error\",\"rationale\":\"The new revision (22) contains an invalid CACHE_TTL value of \\\"5m\\\" which causes a configuration error and crash. Revision 21 ran successfully with the same image but different environment variable values. Rolling back to revision 21 will restore functionality without requiring further investigation into the new version's issues.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"rollout_changed_the_app\",\"earlier_revision_healthy\",\"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 12946,
+        "output_tokens": 946
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

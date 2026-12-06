@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Throttling data is unavailable, and revision health metrics are missing. Cannot determine if the CPU limit or rollout caused the issue.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling_data_available is false, and revision_health is missing. Cannot confirm if CPU limits or rollout caused the issue.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_data_available\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (4.2.0) may use more CPU than the limit, but throttling data is missing to confirm.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-container_cpu\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_data_available\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 5553,
+        "output_tokens": 641
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

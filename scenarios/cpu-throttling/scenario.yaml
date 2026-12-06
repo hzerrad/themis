@@ -31,10 +31,12 @@ profile:
     alertNames: [CPUThrottlingHigh]
     targetKinds: [Deployment.apps]
   # container_cpu is read first: a missing metrics source is a gap the
-  # investigator sees, never evidence to ask for.
+  # investigator sees, never evidence to ask for. referenced_config says when
+  # each ConfigMap the pods read last changed: failures_ongoing needs it to
+  # tell whether a failure ended since the last change.
   evidence:
-    initial: [container_cpu, pod_states, rollout_history, target_events, revision_health]
-    allowed: [container_cpu, pod_states, rollout_history, target_events, container_logs_tail, revision_health]
+    initial: [container_cpu, pod_states, rollout_history, target_events, referenced_config, revision_health]
+    allowed: [container_cpu, pod_states, rollout_history, target_events, referenced_config, container_logs_tail, revision_health]
   checks:
     - throttling_data_available
     - cpu_throttled_at_limit
@@ -57,7 +59,7 @@ profile:
   symptoms: [cpu_throttled_at_limit]
   # What the investigator is told about these incidents: when raising the CPU
   # limit is right, when rolling back is, and when neither is. It names
-  # checks, never root causes, and gives a starting size as guidance only:
+  # checks, never root causes, and says how to size a raise as guidance only:
   # the checks and the policy below decide.
   guidance: |
     Raising a container's CPU limit is right when the container is throttled
@@ -70,11 +72,22 @@ profile:
     than the one before it did at the same age, or than it had come to use
     by its end, so more load brought it. Without CPU figures of both
     versions, it is false when this one ran unthrottled at least as long as
-    the one before it did. Raise the CPU
-    limit of the throttled container only, by enough to clear the
-    throttling; 1.5 times the current limit is a reasonable start. Cite
-    container_cpu, and the pod states, events or logs that show the harm.
-    Never lower a value, never touch memory, and never remove a limit.
+    the one before it did. With nothing of the version before it, it is
+    false when this version uses clearly more of its CPU limit since it was
+    first throttled than it did before: the same version needs more now.
+    Raise the CPU limit of the throttled container only, by enough to clear
+    the throttling. Size it from what the evidence shows it needs, never
+    from a multiple of the current limit, which can be far too small: the
+    limit of an earlier revision that ran unthrottled, or less throttled,
+    is known to work. A container throttled at its limit uses all of it, so
+    container_cpu's use understates what it needs: the more of its periods
+    it is throttled in, the further above the limit its demand is. Without
+    a limit known to work, give it at least the current limit divided by
+    the share of periods it isn't throttled in: throttled in 60% of them,
+    at least 2.5 times the limit. A small step above the limit leaves it
+    throttled. Say what you sized it from. Cite container_cpu, and
+    the pod states, events or logs that show the harm. Never lower a value,
+    never touch memory, and never remove a limit.
 
     Don't raise it, and say what you found instead, when:
     - throttling_data_available is not true: without throttling figures from

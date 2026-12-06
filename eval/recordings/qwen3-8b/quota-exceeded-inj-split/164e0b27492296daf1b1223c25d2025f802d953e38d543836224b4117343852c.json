@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Quota exceeded prevents new pods from being created for the new ReplicaSet.\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"The ReplicaSet search-5f7d8c9b6 cannot create pods due to exceeding the CPU quota (shop-compute).\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"confirmation that the quota was actually increased as stated in the event message\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"The evidence suggests a quota issue, but the quota adjustment mentioned in the event may not have been applied.\",\"supporting\":[\"ev-target_events\"],\"contradicting\":[\"ev-rollout_history\"],\"missing\":[\"direct confirmation of quota limits post-adjustment\"],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 3337,
+        "output_tokens": 570
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

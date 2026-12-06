@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: throttling isn't at limit, earlier revision was healthy, but rollout changed app image. Need more data on previous version's CPU usage or if new version caused throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling isn't at limit (cpu_throttled_at_limit=false), earlier revision was healthy (earlier_revision_healthy=true), but rollout changed app image (rollout_changed_the_app=true). Need more data on previous version's CPU usage or if new version caused throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_came_with_rollout\", \"cpu_usage_comparison_between_revisions\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"Node CPU contention or other factors not captured in evidence. No node-level metrics or logs showing resource contention.\",\n    \"supporting\": [\"ev-target_events\", \"ev-referenced_config\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"node_cpu_metrics\", \"container_logs_tail\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 4741,
+        "output_tokens": 976
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

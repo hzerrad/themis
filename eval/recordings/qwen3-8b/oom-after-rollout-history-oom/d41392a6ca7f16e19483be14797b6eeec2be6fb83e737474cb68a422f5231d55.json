@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 to resolve OOM kills caused by the new image.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image (example/checkout:2.5.0) causes OOM kills despite the same memory limit as revision 1.\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [\"container_memory_comparison_between_revisions\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is insufficient for its workload, despite matching the previous revision's limit.\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"container_memory_comparison_between_revisions\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Missing comparison of memory usage between revisions to confirm if the limit is the issue.\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [\"ev-container_memory\"], \"missing\": [\"container_memory_comparison_between_revisions\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Rolling back to revision 1 should stop the OOM kills if the new image is the root cause.\",\n    \"rationale\": \"The new revision's pods are OOM killed despite the same memory limit as revision 1. The previous revision also had OOM kills, but the current revision's memory usage is at the limit, suggesting a possible memory leak or higher memory usage in the new version. Rolling back to revision 1 would resolve the issue if the new image is the cause.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-container_memory\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"oom_killed_current_revision\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6262,
+        "output_tokens": 2278
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

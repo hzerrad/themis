@@ -65,5 +65,3 @@ truth:
   known_disagreements:
     - check: failures_came_with_rollout
       why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"
-    - check: memory_at_limit_before_kill
-      why: "the OOM kills are hours old, outside the check's 1h peak window; a kill for memory means the limit was reached"

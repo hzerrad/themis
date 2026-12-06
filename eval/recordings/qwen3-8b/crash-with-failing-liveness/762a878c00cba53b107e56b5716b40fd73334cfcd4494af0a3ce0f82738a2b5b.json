@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Application bug in new image version, no allowed fix to address code issues\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"application_bug\",\n        \"summary\": \"Currency code validation bug in new image version (2.11.1)\",\n        \"supporting\": [\"ev-container_logs_tail\", \"ev-rollout_history\"],\n        \"contradicting\": [],\n        \"missing\": [],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"probe_too_strict_for_startup\",\n        \"summary\": \"Liveness probe kills pod before app recovers from crash\",\n        \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n        \"contradicting\": [\"crashed_on_its_own\"],\n        \"missing\": [\"container_logs_tail\"],\n        \"status\": \"open\"\n    }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 5985,
+        "output_tokens": 537
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

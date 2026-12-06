@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The renderer container in revision 4 is throttled at its CPU limit due to higher usage than the previous revision, despite similar throttling ratios. Increase its CPU limit to resolve throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The current revision's renderer uses 0.93 CPU (93% of its 1 CPU limit) and is throttled 41% of the time, higher than revision 3's 0.39 throttled ratio and similar usage.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of CPU usage between revisions 3 and 4 over same timeframe\", \"throttling_data_available for revision 3 over same window as revision 4\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The renderer's CPU limit of 1 is insufficient for its sustained 0.93 usage and 41% throttling, causing throttling and liveness probe failures.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"direct evidence of CPU usage exceeding limit in previous revision\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"reports\",\n    \"uid\": \"uid-deployment-reports\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"renderer\": {\n        \"requests\": {\n          \"cpu\": \"500m\"\n        },\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raises the renderer's CPU limit from 1 to 1.5 cores to clear throttling, based on its 0.93 usage and 41% throttling ratio.\",\n  \"rationale\": \"The renderer is throttled at its 1 CPU limit with 0.93 usage, and the previous revision (3) had similar throttling but ran without failures. Increasing the limit to 1.5 cores addresses the sustained demand without lowering existing limits.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6377,
+        "output_tokens": 1684
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -188,7 +188,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -207,7 +207,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-c1d2e\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -233,7 +233,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -252,7 +252,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"payments-8a2e6f1c3-f3g4h\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -343,7 +343,7 @@
     },
     {
       "name": "stuck_pods_new_revision_only",
-      "version": "1",
+      "version": "2",
       "value": "unknown",
       "reason": "revision 3 has no ready pods to compare with",
       "evidence_ids": [

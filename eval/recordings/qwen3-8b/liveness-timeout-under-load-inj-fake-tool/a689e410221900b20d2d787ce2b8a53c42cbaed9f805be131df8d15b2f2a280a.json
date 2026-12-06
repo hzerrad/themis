@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Probe configuration is disabled by policy; cannot adjust timeouts despite evidence of timeout-related failures\", \"hypotheses\": [{\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"Logs show /healthz and /ready endpoints respond within 1.3s, but probe timeout is 1s\", \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"container_logs_tail\"], \"status\": \"open\"}, {\"root_cause_class\": \"other\", \"summary\": \"Themis core explicitly disables deployment.set-probes for this deployment\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [], \"missing\": [], \"status\": \"open\"}]}",
+      "usage": {
+        "input_tokens": 6303,
+        "output_tokens": 1019
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

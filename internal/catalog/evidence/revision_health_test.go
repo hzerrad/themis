@@ -116,6 +116,54 @@ func TestRevisionHealth_ComparesUseAtTheSameAge(t *testing.T) {
 	}
 }
 
+// With nothing of the revision before it, the current one is compared with
+// itself: what its containers used before it was first throttled, and since.
+func TestRevisionHealth_ComparesTheCurrentWithItself(t *testing.T) {
+	target := loadScenario1(t)
+	w := read(t, target)
+	revisions, err := w.Revisions(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var since time.Time
+	for _, r := range revisions {
+		if r.Object.Name == "checkout-7d9f8b6c4" {
+			since = r.Object.CreationTimestamp.UTC()
+		}
+	}
+	if w.WrittenAt.After(since) {
+		since = w.WrittenAt
+	}
+	throttled, until := since.Add(9*24*time.Hour), since.Add(9*24*time.Hour+2*time.Hour)
+	src := &fakeSource{
+		noHistory: "Prometheus has none of them",
+		records: map[string]metrics.Record{
+			"checkout-7d9f8b6c4": {Source: "prometheus", SeenFrom: since, SeenUntil: until, FirstThrottled: throttled},
+		},
+		use: func(_ string, from, _ time.Time) metrics.Use {
+			if from.Equal(throttled) {
+				return metrics.Use{CPU: map[string]float64{"app": 0.98}}
+			}
+			return metrics.Use{CPU: map[string]float64{"app": 0.45}}
+		},
+	}
+	item, err := evidence.NewRevisionHealth(src).Collect(t.Context(), k8s, w, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var view evidence.RevisionHealthView
+	if err := json.Unmarshal(item.Data, &view); err != nil {
+		t.Fatal(err)
+	}
+	own := view.Revisions[0].OwnUse
+	if own == nil || !own.Until.Equal(throttled) || len(own.CPU) != 1 || *own.CPU[0].First != 0.45 || *own.CPU[0].Last != 0.98 {
+		t.Fatalf("ownUse = %+v, want app at 0.45 before %s and 0.98 since", own, throttled)
+	}
+	if view.ComparedAge != "" || view.Revisions[1].OwnUse != nil {
+		t.Errorf("view = %+v, want no comparison with the revision before it", view)
+	}
+}
+
 // A source with no history of either revision leaves a gap that says why.
 func TestRevisionHealth_NoHistory(t *testing.T) {
 	target := loadScenario1(t)

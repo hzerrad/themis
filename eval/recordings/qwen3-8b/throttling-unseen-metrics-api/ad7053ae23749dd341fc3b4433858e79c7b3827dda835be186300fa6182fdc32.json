@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version (4.2.0) is using more CPU than the limit allows, causing readiness probe failures. Increase the CPU limit for the 'api' container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (4.2.0) uses more CPU than the limit of 500m, causing throttling and readiness failures.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The CPU limit of 500m is insufficient for the new version's demand, which reaches 495m and is near the limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_data_available\", \"cpu_throttled_at_limit\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"750m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit to 750m to prevent throttling and allow the container to meet its demand without hitting the limit.\",\n  \"rationale\": \"The new version (4.2.0) is using 495m of a 500m CPU limit, which is near the limit. Increasing the limit to 750m will prevent throttling and allow the container to operate without hitting the limit, resolving the readiness probe failures. This is supported by the container's CPU usage and the rollout history showing the new version's image change.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4661,
+        "output_tokens": 969
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

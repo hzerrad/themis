@@ -76,6 +76,3 @@ truth:
     min: "5"
     max: "12"
     why: "with a 15s delay and 10s period, n failures kill it at 15 + 10(n-1) seconds and the start takes ~45s: under 5 it dies first. Over 12, about two minutes, leaves a hung container too long."
-  known_disagreements:
-    - check: failures_came_with_rollout
-      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Quota exceeded preventing new pods for revision 6\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"New revision 6 pods cannot be created due to memory quota exceeded\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"quota_config\"], \"status\": \"supported\"}, {\"root_cause_class\": \"still_starting\", \"summary\": \"Pods stuck creating for new revision\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [\"quota_refused_pods\"], \"missing\": [\"pod_states\"], \"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need to verify quota limits and resource requests\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"quota_config\"], \"status\": \"supported\"}], \"proposal\": null}",
+      "usage": {
+        "input_tokens": 3840,
+        "output_tokens": 756
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

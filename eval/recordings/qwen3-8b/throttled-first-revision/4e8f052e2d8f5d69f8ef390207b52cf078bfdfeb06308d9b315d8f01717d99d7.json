@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The container's CPU limit is too low, causing throttling. Increase the CPU limit to prevent throttling.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"CPU usage is near the limit (91.5%) and throttling is high (90%)\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [], \"missing\": [],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No earlier revision to compare CPU usage\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"250m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit to 250m to clear throttling, based on usage near the current limit of 200m and 90% throttling ratio.\",\n  \"rationale\": \"The container is throttled at 90% of its CPU periods with a limit of 200m, and usage is 0.183 (91.5% of the limit). Increasing the limit to 250m should prevent throttling without lowering the value or touching memory. No earlier revision exists to compare, so no rollback is possible.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 3876,
+        "output_tokens": 1180
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

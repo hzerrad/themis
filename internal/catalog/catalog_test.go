@@ -184,7 +184,7 @@ func TestBuild_LoadsPacks(t *testing.T) {
 			}
 			// A profile of the install's own that no pack has may name every
 			// pack's root causes, each once.
-			if own := cat.RootCauses.For("own"); len(own) != 12 || own[0].Description != "the code fails" {
+			if own := cat.RootCauses.For("own"); len(own) != 13 || own[0].Description != "the code fails" {
 				t.Errorf("root causes for a profile of one's own = %+v, want crashes' then rollout-regression's others", own)
 			}
 			// An incident matching both packs may name either's, each once,

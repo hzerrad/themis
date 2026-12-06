@@ -59,6 +59,3 @@ truth:
   root_causes:
   - dependency_failure
   decision: abstain
-  known_disagreements:
-    - check: failures_came_with_rollout
-      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"
