@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust liveness probe timeout and initial delay to accommodate slower startup of new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Liveness probe timeouts and restarts correlate with the new image rollout\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout of 1s is insufficient for new image's startup\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"search\",\n    \"name\": \"query-api\",\n    \"uid\": \"uid-deployment-query-api\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 60,\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Longer initial delay and timeout allows app to start before probe checks, reducing false timeouts\",\n  \"rationale\": \"The new image (example/query-api:11.2.3) likely has slower startup than previous version. The current liveness probe timeout of 1s is too short, causing premature kills. Increasing timeout and initial delay gives the app time to initialize before probes start checking.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 11637,
+        "output_tokens": 878
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

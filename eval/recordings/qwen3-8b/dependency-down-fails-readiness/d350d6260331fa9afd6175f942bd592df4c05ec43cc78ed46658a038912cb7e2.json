@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Dependency failure: app cannot connect to database, no fix available\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"dependency_failure\",\n    \"summary\": \"App cannot connect to database at 10.0.12.5:5432\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"database_status\", \"network_policy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No fix is available for dependency failures\",\n    \"supporting\": [\"stuck_pods_new_revision_only\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 5726,
+        "output_tokens": 617
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

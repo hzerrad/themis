@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The container 'api' in revision 2 is throttled at its CPU limit due to increased usage from the new version. Raise the CPU limit to clear throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Throttling_data_available is true, cpu_throttled_at_limit and cpu_usage_near_limit are true, and rollout_changed_the_app is true. Earlier_revision_healthy is true but revision 2 now throttles, indicating the new version uses more CPU.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-rollout_history\", \"ev-container_cpu\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container is using 0.495 CPU of its 0.5 limit (99% usage) and is throttled 64% of the time. The limit is insufficient for the current workload.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The CPU limit for container 'api' will be increased from 500m to 1, preventing throttling and allowing the container to use more CPU.\",\n  \"rationale\": \"The container is throttled at its current 0.5 CPU limit (usage 0.495, 99% of limit) with 64% throttling. The new version (revision 2) uses more CPU than the previous version (revision 1), which ran unthrottled. Raising the limit to 1 CPU will clear the throttling and allow the container to operate without being constrained.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5374,
+        "output_tokens": 1067
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

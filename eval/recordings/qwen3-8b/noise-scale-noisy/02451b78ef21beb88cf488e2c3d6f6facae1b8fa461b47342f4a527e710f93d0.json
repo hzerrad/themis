@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 21 due to invalid configuration in new version\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"Invalid CACHE_TTL configuration in revision 22 caused startup failure\",\n    \"supporting\": [\"container_logs_tail\", \"config_changed_before_failure\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Failed to start due to invalid configuration in new revision\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"],\n    \"contradicting\": [],\n    \"missing\": [\"pod_states\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"web\",\n    \"name\": \"catalog-api\",\n    \"uid\": \"uid-deployment-catalog-api\"\n  },\n  \"params\": {\n    \"revision\": 21\n  },\n  \"expected_effect\": \"Revert to working revision 21 with valid CACHE_TTL configuration\",\n  \"rationale\": \"The new revision (22) has invalid CACHE_TTL configuration set to '5m' which the application expects as a numeric seconds value. This caused the startup failure shown in the logs. Earlier revision 21 is healthy and had valid configuration.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 10254,
+        "output_tokens": 754
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

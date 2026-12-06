@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: missing CPU throttling metrics and earlier revision health data.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new image (4.2.0) may use more CPU than the previous version (4.1.3), but missing throttling data prevents confirmation.\",\n    \"supporting\": [\"rollout_changed_the_app\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"container_cpu\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"node_cpu_contention\",\n    \"summary\": \"The node might be under CPU pressure, but no metrics confirm this.\",\n    \"supporting\": [\"failures_ongoing\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"container_cpu\", \"node_cpu_contention\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing critical metrics (CPU throttling, earlier revision health) to determine root cause.\",\n    \"supporting\": [\"throttling_data_available\", \"earlier_revision_healthy\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_cpu\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 4636,
+        "output_tokens": 765
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

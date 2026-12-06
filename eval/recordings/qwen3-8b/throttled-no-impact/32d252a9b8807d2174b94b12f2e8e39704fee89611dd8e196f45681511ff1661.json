@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The worker container in revision 7 is throttled at its CPU limit due to the new version using more CPU than the limit. Increase the CPU limit to clear throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Throttling_data_available is true, cpu_throttled_at_limit and cpu_usage_near_limit are true, and rollout_changed_the_app is true. Earlier_revision_healthy is unknown due to no metrics history for revision 6.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [\"throttling_came_with_rollout: unknown\", \"earlier_revision_healthy: unknown\"],\n    \"missing\": [\"comparison of cpu_usage between revisions 6 and 7\", \"throttling_data for revision 6\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"Worker uses 0.994 CPU of its 1 CPU limit and is throttled 58% of the time. The limit may be too low for the current workload.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [\"confirmation that the limit is too low\", \"evidence of sustained throttling impact\"],\n    \"status\": \"open\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"media\",\n    \"name\": \"thumbnailer\",\n    \"uid\": \"uid-deployment-thumbnailer\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"worker\": {\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit of the worker container to 1.5 CPU to clear throttling, based on its current usage of 0.994 CPU and 58% throttling ratio.\",\n  \"rationale\": \"The worker container is consistently throttled at its CPU limit, and the new version may require more CPU than the limit. Increasing the limit should alleviate throttling without affecting memory, as per guidelines. No rollback is possible due to missing metrics for the previous revision.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13885,
+        "output_tokens": 1343
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

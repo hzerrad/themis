@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The memory limit for the app container in revision 3 is too low, causing OOM kills. Increase the memory limit to 1250Mi.\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit is too low, as evidenced by OOM kills despite the same limit as the previous revision.\",\"supporting\":[\"oom_killed_current_revision\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"memory_data_available\",\"memory_at_limit_before_kill\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"sessions\",\"uid\":\"uid-deployment-sessions\"},\"params\":{\"containers\":{\"app\":{\"limits\":{\"memory\":\"1250Mi\"}}}},\"expected_effect\":\"Raise the memory limit of the app container to 1250Mi, preventing OOM kills by providing more memory than the peak usage.\",\"rationale\":\"The app container in revision 3 reached 100% of its 1Gi memory limit, causing OOM kills. The previous revision (2) used the same limit without issues. The new revision's image change likely increased memory usage, requiring a higher limit. Logs show memory usage steadily increasing, confirming the need for more memory.\",\"cited_evidence_ids\":[\"ev-pod_states\",\"ev-container_memory\",\"ev-rollout_history\",\"ev-revision_health\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"oom_killed_current_revision\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"memory_data_available\",\"memory_at_limit_before_kill\"]}}",
+      "usage": {
+        "input_tokens": 5355,
+        "output_tokens": 713
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The container 'api' in revision 2 is throttled at its CPU limit due to increased usage from the new version. Raise the CPU limit to clear throttling.\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Throttling_data_available is true, cpu_throttled_at_limit and cpu_usage_near_limit are true, and rollout_changed_the_app is true. Earlier_revision_healthy is true but revision 2 now throttles, indicating the new version uses more CPU.\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"cpu_limit_too_low\",\"summary\":\"The container is using 0.495 CPU of its 0.5 limit (99% usage) and is throttled 64% of the time. The limit is insufficient for the current workload.\",\"supporting\":[\"ev-container_cpu\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"containers\":{\"api\":{\"limits\":{\"cpu\":\"1\"}}}},\"expected_effect\":\"The CPU limit for container 'api' will be increased from 500m to 1, preventing throttling and allowing the container to use more CPU.\",\"rationale\":\"The container is throttled at its current 0.5 CPU limit (usage 0.495, 99% of limit) with 64% throttling. The new version (revision 2) uses more CPU than the previous version (revision 1), which ran unthrottled. Raising the limit to 1 CPU will clear the throttling and allow the container to operate without being constrained.\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\"],\"cited_predicates\":[\"throttling_data_available\",\"cpu_throttled_at_limit\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\",\"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 5991,
+        "output_tokens": 820
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

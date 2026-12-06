@@ -97,7 +97,7 @@ Whether the latest rollout brought the failure is a question for Themis's own `f
 
 ## Checks
 
-`checks.yaml` holds the checks the pack adds, in the format [checks.md](checks.md) describes. A profile can run Themis's own checks, `earlier_revision_healthy`, `rollout_changed_the_app`, `failures_came_with_rollout` and `gitops_managed`, as it runs the pack's. Don't rely on another pack's checks: it may be disabled. A check name belongs to one pack, and Themis's own names can't be defined again.
+`checks.yaml` holds the checks the pack adds, in the format [checks.md](checks.md) describes. A profile can run Themis's own checks, `earlier_revision_healthy`, `rollout_changed_the_app`, `failures_came_with_rollout`, `earlier_revision_fails_too`, `neighbours_failed_too` and `gitops_managed`, as it runs the pack's. Don't rely on another pack's checks: it may be disabled. A check name belongs to one pack, and Themis's own names can't be defined again.
 
 ## Cases and look-alikes
 

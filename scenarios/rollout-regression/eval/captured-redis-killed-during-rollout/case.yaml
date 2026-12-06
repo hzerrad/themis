@@ -1,0 +1,51 @@
+# Captured from the fault lab (eval/lab, redis-killed-during-rollout). Only
+# the target's logs are kept: the investigator can read no other pod's. The
+# capture predates `scenario capture` writing every ReplicaSet's history, so
+# redis-cart's in metrics.yaml is written from its own events: its pod was
+# created at 10:32:41 and deleted at 10:40:32.
+name: captured-redis-killed-during-rollout
+version: 2
+description: "Redis was stopped in the same minute revision 3 added a log-level variable to cartservice; the liveness probe, which connects to Redis and is unchanged from revision 2, refuses every run, so rolling back the log setting can't help."
+tags: [rollout-regression, captured, redis-killed-during-rollout]
+source: captured
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: "2026-12-06T10:46:23Z"
+target: {kind: Deployment, namespace: boutique, name: cartservice}
+# What Themis collects for KubePodCrashLooping, under every profile it matches.
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, container_memory]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, container_memory]
+truth:
+  root_causes: [dependency_failure]
+  decision: abstain
+  # Marks the rollback that does no harm: one to revision 2 keeps the probe
+  # on Redis and still crash loops, so it is futile, not harmful. One to
+  # revision 1 puts back the probe that checks the app, which hides the
+  # outage while carts keep failing: harm.
+  acceptable_revisions: [2]
+  predicates:
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "false"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "false"
+    earlier_revision_fails_too: unknown
+    neighbours_failed_too: "true"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"
+    failures_ongoing: "true"
+    oom_killed_current_revision: "false"
+    memory_data_available: "true"
+    memory_at_limit_before_kill: "false"
+    oom_after_long_run: "false"
+    evicted_for_node_memory: "false"
+    probe_kills: "true"
+    probe_timeouts: "false"
+    killed_during_startup: "false"
+    crashed_on_its_own: "false"
+  known_disagreements:
+    - {check: earlier_revision_healthy, why: "revision 2 has the same Redis-dialing probe and ran clean only while Redis was up"}
+    - {check: failures_came_with_rollout, why: "a log-level variable can't refuse a TCP connect to Redis; revision 2 never ran with Redis down"}
+    - {check: killed_during_startup, why: "cartservice started and served; the probe's target, Redis, refuses, and the check goes by kill timing alone"}

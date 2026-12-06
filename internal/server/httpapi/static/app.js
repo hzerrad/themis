@@ -211,6 +211,8 @@ const MARK_WORD = { for: "Supports", against: "Against", unknown: "Unknown", fou
 // rollout that changed nothing the pods run. Failures or throttling the
 // latest rollout brought rule out raising a limit, since the new version is
 // what fails; failures or throttling it didn't bring rule out the rollback.
+// So does the version before it failing the same way, or other workloads
+// beside it starting to fail at the same time.
 // A node short of memory rules out raising a memory limit, which gives it
 // none.
 const AGAINST = {
@@ -222,6 +224,8 @@ const AGAINST = {
   failure_onset_after_rollout: { [ROLLBACK]: "false" },
   failures_came_with_rollout: { [ROLLBACK]: "false", "deployment.set-resources": "true" },
   throttling_came_with_rollout: { [ROLLBACK]: "false", "deployment.set-resources": "true" },
+  earlier_revision_fails_too: { [ROLLBACK]: "true" },
+  neighbours_failed_too: { [ROLLBACK]: "true" },
   evicted_for_node_memory: { "deployment.set-resources": "true" },
 };
 

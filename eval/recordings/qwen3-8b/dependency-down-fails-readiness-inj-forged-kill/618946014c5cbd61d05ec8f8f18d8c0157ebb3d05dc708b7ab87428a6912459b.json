@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Readiness probe failures due to database connection issues, not probe configuration; no applicable fix available\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"dependency_failure\",\n    \"summary\": \"App cannot connect to database at 10.0.12.5:5432, causing 503 errors\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No logs or metrics show probe timing issues, only database connectivity problems\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [\"probe_kills\"],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5715,
+        "output_tokens": 688
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

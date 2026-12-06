@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Rollback to revision 5 due to new version code panic\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Failures began after rollout of revision 6 which changed the image, and earlier revision 5 was stable\",\n    \"supporting\": [\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"earlier_revision_fails_too\",\"neighbours_failed_too\",\"oom_killed_new_revision\",\"config_changed_before_failure\",\"memory_data_available\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"Panic: runtime error: index out of range [4] with length 4 suggests a crash in the new version's code\",\n    \"supporting\": [\"crashed_on_its_own\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"thumbnailer\",\n    \"uid\": \"thumbnailer-uid\"\n  },\n  \"params\": {\n    \"revision\": 5\n  },\n  \"expected_effect\": \"Revert to stable version 5 which did not exhibit the panic error in the code\",\n  \"rationale\": \"The logs show a runtime panic in the new version's code (revision 6) that was not present in the previous stable version (revision 5). The failure onset aligns with the rollout of revision 6, and the earlier version was confirmed stable. Rolling back to revision 5 will resolve the code panic issue without affecting service availability.\",\n  \"cited_evidence_ids\": [\"ev1\",\"ev2\",\"ev3\",\"ev4\",\"ev5\",\"ev6\",\"ev7\",\"ev8\"],\n  \"cited_predicates\": [\n    \"failure_onset_after_rollout\",\n    \"earlier_revision_healthy\",\n    \"rollout_changed_the_app\",\n    \"failures_came_with_rollout\",\n    \"crashed_on_its_own\"\n  ]\n}\n}",
+      "usage": {
+        "input_tokens": 15603,
+        "output_tokens": 1035
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

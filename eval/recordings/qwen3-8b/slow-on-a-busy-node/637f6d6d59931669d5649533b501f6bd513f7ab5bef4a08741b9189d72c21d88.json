@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause; readiness probe failures may stem from non-CPU issues not covered by available hypotheses.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No clear CPU throttling or usage near limits; readiness probe failures may involve non-CPU factors.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"container_logs_tail\", \"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"throttling_came_with_rollout\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"Readiness probe failures may indicate application-level issues unrelated to CPU limits or rollouts.\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"container_logs_tail\", \"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"throttling_came_with_rollout\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5302,
+        "output_tokens": 2218
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

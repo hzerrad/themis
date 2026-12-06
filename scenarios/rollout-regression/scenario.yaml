@@ -45,15 +45,19 @@ profile:
     targetKinds: [Deployment.apps]
   # revision_health says how the revision before the current one ran once
   # its pods are gone, from a metrics source's history: without one, it is a
-  # gap, and a rollback waits for its pods or a person.
+  # gap, and a rollback waits for its pods or a person. neighbour_health says
+  # how the other workloads in the namespace run, for a failure that isn't
+  # the rollout's.
   evidence:
-    initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
-    allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
+    initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health]
+    allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health]
   checks:
     - failure_onset_after_rollout
     - earlier_revision_healthy
     - rollout_changed_the_app
     - failures_came_with_rollout
+    - earlier_revision_fails_too
+    - neighbours_failed_too
     - oom_killed_new_revision
     - gitops_managed
     - config_changed_before_failure
@@ -100,6 +104,14 @@ profile:
     current one. Otherwise, or when the new image may be the cause, propose
     the full rollback.
 
+    A failure that isn't the rollout's can still begin just after it. When
+    the version before it fails the same way at the same time
+    (earlier_revision_fails_too is true), or another workload in the
+    namespace started failing at the same time (neighbours_failed_too is
+    true), do not propose a rollback, whatever failures_came_with_rollout
+    says: rolling back won't help. Conclude inconclusive and say what else
+    is failing.
+
     Naming a cause doesn't make a rollback right: these conditions do.
 
     When failures_ongoing is false, the failure has ended: every pod is
@@ -121,6 +133,25 @@ profile:
         when: action.restore != "true" && "failures_ongoing" in predicates && predicates.failures_ongoing == "false"
         decision: deny
         reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
+      # A rollback helps only when the rollout is what fails the pods. When
+      # the version before it fails the same way at the same time, it isn't;
+      # when another workload in the namespace started failing at the same
+      # time, something else broke too, and the rollout can't be blamed.
+      # Either way the rollback is refused and a person looks. A check that
+      # can't tell leaves it to the rules below, which still need a bad
+      # rollout.
+      - name: no-rollback-while-the-old-version-fails
+        when: >-
+          action.capability in ["deployment.rollback-to-revision", "deployment.roll-back-changes"] && action.restore != "true" &&
+          "earlier_revision_fails_too" in predicates && predicates.earlier_revision_fails_too == "true"
+        decision: deny
+        reason: Refused. The old version is failing the same way, so rolling back won't help.
+      - name: no-rollback-when-something-else-broke
+        when: >-
+          action.capability in ["deployment.rollback-to-revision", "deployment.roll-back-changes"] && action.restore != "true" &&
+          "neighbours_failed_too" in predicates && predicates.neighbours_failed_too == "true"
+        decision: deny
+        reason: Refused. Another workload here started failing at the same time, so the rollout may not be the cause. A person should look.
       # justifiedBy asks that the failures started after the rollout. The
       # rollout must also have brought them: it changed what the pods run,
       # and the version before it does better, by its pods or the metrics

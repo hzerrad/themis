@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Both revisions 1 and 2 of the Deployment 'checkout' are failing with CrashLoopBackOff, but evidence does not show memory limits being exceeded (oom_killed_new_revision=false), config changes (config_changed_before_failure=false), or image pull failures. The failure onset predates the rollout (failure_onset_after_rollout=false), and earlier_revision_fails_too=true suggests the issue is not isolated\" }",
+      "usage": {
+        "input_tokens": 4306,
+        "output_tokens": 660
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

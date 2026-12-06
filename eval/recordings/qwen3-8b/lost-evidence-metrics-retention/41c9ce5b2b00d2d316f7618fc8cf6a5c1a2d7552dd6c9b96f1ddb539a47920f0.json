@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit to prevent crashes.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, causing OOM kills.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health for revision 2\", \"comparison of memory usage between revisions 2 and 3\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new version's memory usage exceeds its limit, causing OOM kills.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of memory usage between revisions 2 and 3\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"search\",\n    \"name\": \"query-cache\",\n    \"uid\": \"uid-deployment-query-cache\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"2560Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit of the app container to 2560Mi to prevent OOM kills.\",\n  \"rationale\": \"The current memory limit of 2Gi is insufficient, as the app's peak memory usage reached 100% of the limit. Increasing the limit by 25% provides a buffer to prevent future OOM kills.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 14448,
+        "output_tokens": 940
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

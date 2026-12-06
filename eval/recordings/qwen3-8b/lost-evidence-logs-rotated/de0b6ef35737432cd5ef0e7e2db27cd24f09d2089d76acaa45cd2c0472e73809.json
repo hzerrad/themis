@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 3 to revert the image change causing crashes\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Rollout to revision 4 introduced a broken image causing crashes\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"New image may have configuration issues\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-referenced_config\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"media\",\n    \"name\": \"transcode-api\",\n    \"uid\": \"uid-deployment-transcode-api\"\n  },\n  \"params\": {\n    \"revision\": 3\n  },\n  \"expected_effect\": \"Revert to the working revision 3 which ran 309h47m0s without failures\",\n  \"rationale\": \"The rollout to revision 4 changed the image to 6.1.0, which started causing crashes with exit code 1. Revision 3 ran successfully for over 300 hours without issues, indicating the new version is broken.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8083,
+        "output_tokens": 902
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+# Neighbours of scenario 1's checkout, in the same namespace: a cache scaled
+# to zero, a web front end that restarted once and recovered, a database
+# crash-looping since before anything here, and an idle Deployment that runs
+# nothing.
+#
+# Load with kubetest.Env.Load after scenario 1, into its namespace.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cache
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: cache
+  template:
+    metadata:
+      labels:
+        app: cache
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4.2-alpine
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: cache-5f6d7c8b9
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: cache
+      controller: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: cache
+      pod-template-hash: 5f6d7c8b9
+  template:
+    metadata:
+      labels:
+        app: cache
+        pod-template-hash: 5f6d7c8b9
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4.1-alpine
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: cache-9a8b7c6d5
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: cache
+      controller: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: cache
+      pod-template-hash: 9a8b7c6d5
+  template:
+    metadata:
+      labels:
+        app: cache
+        pod-template-hash: 9a8b7c6d5
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4.2-alpine
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: example/web:1.0.0
+status:
+  replicas: 1
+  readyReplicas: 1
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: web-7c6b5a4d3
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: web
+      controller: true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+      pod-template-hash: 7c6b5a4d3
+  template:
+    metadata:
+      labels:
+        app: web
+        pod-template-hash: 7c6b5a4d3
+    spec:
+      containers:
+        - name: web
+          image: example/web:1.0.0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-7c6b5a4d3-q1w2e
+  labels:
+    app: web
+    pod-template-hash: 7c6b5a4d3
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: web-7c6b5a4d3
+      controller: true
+spec:
+  containers:
+    - name: web
+      image: example/web:1.0.0
+status:
+  phase: Running
+  startTime: "2026-10-27T08:00:00Z"
+  conditions:
+    - type: Ready
+      status: "True"
+      lastTransitionTime: "2026-10-27T09:05:10Z"
+  containerStatuses:
+    - name: web
+      image: example/web:1.0.0
+      imageID: example/web@sha256:4444444444444444444444444444444444444444444444444444444444444444
+      ready: true
+      started: true
+      restartCount: 1
+      state:
+        running:
+          startedAt: "2026-10-27T09:05:02Z"
+      lastState:
+        terminated:
+          exitCode: 137
+          reason: OOMKilled
+          startedAt: "2026-10-27T08:00:01Z"
+          finishedAt: "2026-10-27T09:05:00Z"
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+spec:
+  replicas: 1
+  serviceName: db
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: db
+          image: example/db:15
+status:
+  replicas: 1
+  readyReplicas: 0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: db-0
+  labels:
+    app: db
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: db
+      controller: true
+spec:
+  containers:
+    - name: db
+      image: example/db:15
+status:
+  phase: Running
+  startTime: "2026-10-27T08:00:00Z"
+  conditions:
+    - type: Ready
+      status: "False"
+      lastTransitionTime: "2026-10-27T09:04:00Z"
+  containerStatuses:
+    - name: db
+      image: example/db:15
+      imageID: example/db@sha256:5555555555555555555555555555555555555555555555555555555555555555
+      ready: false
+      started: false
+      restartCount: 3
+      state:
+        waiting:
+          reason: CrashLoopBackOff
+      lastState:
+        terminated:
+          exitCode: 1
+          reason: Error
+          startedAt: "2026-10-27T09:12:00Z"
+          finishedAt: "2026-10-27T09:12:05Z"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: idle
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: idle
+  template:
+    metadata:
+      labels:
+        app: idle
+    spec:
+      containers:
+        - name: app
+          image: example/idle:1.0.0
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: idle-3e4f5a6b7
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: idle
+      controller: true
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: idle
+      pod-template-hash: 3e4f5a6b7
+  template:
+    metadata:
+      labels:
+        app: idle
+        pod-template-hash: 3e4f5a6b7
+    spec:
+      containers:
+        - name: app
+          image: example/idle:1.0.0

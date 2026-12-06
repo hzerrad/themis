@@ -98,6 +98,7 @@ func Build(logs evidence.LogReader, usage metrics.Source, packs fs.FS, disabled 
 		evidence.NewContainerMemory(usage),
 		evidence.NewContainerCPU(usage),
 		evidence.NewRevisionHealth(usage),
+		evidence.NewNeighbourHealth(usage),
 	)
 	found, err := readPacks(packs)
 	if err != nil {

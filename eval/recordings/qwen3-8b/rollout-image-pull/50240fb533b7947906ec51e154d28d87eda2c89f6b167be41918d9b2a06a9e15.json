@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The new image version 2.4.O cannot be pulled, causing ImagePullBackOff. Rolling back to revision 1 will resolve this.\", \"hypotheses\": [{\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The new image version 2.4.O is not available in the registry, leading to ImagePullBackOff errors.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1}, \"expected_effect\": \"The Deployment will revert to the working image version 2.3.1, resolving the ImagePullBackOff error.\",\"rationale\": \"The new image version 2.4.O is not available, causing the pods to fail to start. Reverting to the previous revision with the functional image will restore service.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 4112,
+        "output_tokens": 686
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

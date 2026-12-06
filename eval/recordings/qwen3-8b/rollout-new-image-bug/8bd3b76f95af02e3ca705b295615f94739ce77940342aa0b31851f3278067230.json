@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"Roll back to revision 1 to resolve the CrashLoopBackOff issue caused by the new image and environment variable change.\", \"hypotheses\": [{\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new revision's image and environment variable change caused the failure.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1}, \"expected_effect\": \"The Deployment will revert to the previous revision, which is known to be healthy.\",\"rationale\": \"The failure onset occurred after the rollout, and the previous revision is healthy. Rolling back to revision 1 will restore functionality.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 4095,
+        "output_tokens": 700
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

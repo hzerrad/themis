@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The renderer container in revision 4 is throttled at its CPU limit due to increased usage from the new image, requiring a higher CPU limit to resolve throttling and liveness probe failures.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new image in revision 4 uses more CPU than revision 3, despite similar limits, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of CPU usage between revisions 3 and 4 over same timeframe\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The CPU limit of 1 CPU is insufficient for the new workload, causing throttling and probe failures.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"direct comparison of CPU usage between revisions 3 and 4\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"reports\",\n    \"uid\": \"uid-deployment-reports\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"renderer\": {\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Increasing the CPU limit from 1 to 1.5 CPUs should reduce throttling and allow the renderer container to meet its CPU demands without hitting the limit.\",\n  \"rationale\": \"The renderer container is using 93% of its 1 CPU limit and is throttled 41% of the time, causing liveness probe failures. Raising the limit to 1.5 CPUs would provide sufficient headroom to avoid throttling and ensure stable operation.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-target_events\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6454,
+        "output_tokens": 1220
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

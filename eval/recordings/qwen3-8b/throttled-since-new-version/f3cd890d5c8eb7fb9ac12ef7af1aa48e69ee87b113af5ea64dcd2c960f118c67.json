@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 2 as the new version introduced CPU throttling\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Throttling started with the rollout (ev-rollout_history) and earlier revision was healthy (ev-revision_health).\",\n    \"supporting\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison_of_cpu_usage_between_revisions\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"node_cpu_contention\",\n    \"summary\": \"Node CPU contention is unlikely as earlier revision 2 ran unthrottled (ev-revision_health).\",\n    \"supporting\": [\"earlier_revision_healthy\"],\n    \"contradicting\": [\"throttling_came_with_rollout\"],\n    \"missing\": [],\n    \"status\": \"refuted\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 2\n  },\n  \"expected_effect\": \"Resolves CPU throttling by reverting to a stable revision\",\n  \"rationale\": \"Throttling began with the rollout (ev-rollout_history) and earlier revision 2 ran unthrottled (ev-revision_health). Rolling back to revision 2 will restore stable CPU usage.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-container_cpu\"],\n  \"cited_predicates\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"cpu_throttled_at_limit\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5746,
+        "output_tokens": 901
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

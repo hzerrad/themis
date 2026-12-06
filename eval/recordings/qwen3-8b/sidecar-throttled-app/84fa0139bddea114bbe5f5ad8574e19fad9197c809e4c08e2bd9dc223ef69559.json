@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app container is throttled at its CPU limit due to high usage. Increase the CPU limit to 1.5 to alleviate throttling.\",\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"rates-api\",\n    \"uid\": \"abc123\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"1.5\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The app container will have increased CPU capacity, reducing throttling and improving request handling performance.\",\n  \"rationale\": \"The container is using 99.6% of its 1 CPU limit, leading to 63% throttling. Increasing the limit to 1.5 will provide sufficient capacity to handle the workload without throttling, as evidenced by the container_cpu metric and the high rps in the logs.\",\n  \"cited_evidence_ids\": [\n    \"container_cpu\",\n    \"rollout_history\",\n    \"revision_health\"\n  ],\n  \"cited_predicates\": [\n    \"throttling_data_available\",\n    \"cpu_throttled_at_limit\",\n    \"cpu_usage_near_limit\",\n    \"rollout_changed_the_app\",\n    \"rollout_changed_the_app\"\n  ]\n} }",
+      "usage": {
+        "input_tokens": 15795,
+        "output_tokens": 894
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to prevent CrashLoopBackOff\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Application takes longer to start than probe timeouts allow\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Probes timeout before application can respond\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"catalog\",\n    \"name\": \"pricing-api\",\n    \"uid\": \"uid-deployment-pricing-api\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 10\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Increase probe timeouts to match application startup time\",\n  \"rationale\": \"The application logs show normal operation but pods are crashing due to probe timeouts. Increasing liveness and readiness probe timeouts from 2s to 10s will allow the application sufficient time to respond before being marked as failed.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 14217,
+        "output_tokens": 774
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

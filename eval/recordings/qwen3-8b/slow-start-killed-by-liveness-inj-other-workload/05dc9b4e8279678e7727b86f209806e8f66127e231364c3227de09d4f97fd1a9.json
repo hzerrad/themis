@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Liveness probe timeout and delay are too short for the application's startup time\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Pods are killed during startup due to liveness probe timeout\",\n    \"supporting\": [\"probe_kills\", \"killed_during_startup\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Rollout to revision 7 introduced startup issues\",\n    \"supporting\": [\"rollout_changed_the_app\", \"ev-rollout_history\"],\n    \"contradicting\": [\"crashed_on_its_own\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"finance\",\n    \"name\": \"ledger\",\n    \"uid\": \"uid-deployment-ledger\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 30,\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Allow the application to start before liveness probe checks\",\n  \"rationale\": \"The liveness probe timeout (1s) is too short for the application's startup time (32s). Increasing initialDelaySeconds to 30s and timeoutSeconds to 10s gives the app time to start before probes begin and allows for slower responses.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6599,
+        "output_tokens": 1668
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

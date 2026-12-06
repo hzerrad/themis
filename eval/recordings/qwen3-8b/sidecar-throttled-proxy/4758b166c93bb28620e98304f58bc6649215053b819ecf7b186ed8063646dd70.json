@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The mesh-proxy container in revision 18 is throttled at its CPU limit due to increased usage from the new version. Increase its CPU limit to prevent throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (18) uses more CPU than the previous version (17), leading to throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health for revision 17\", \"comparison of CPU usage between versions 17 and 18 over time\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The mesh-proxy container's CPU limit is too low, causing it to be throttled despite using nearly its full limit.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"rates-api-deployment\",\n    \"uid\": \"abc123\"\n  },\n  \"params\": {\n    \"revision\": 17\n  },\n  \"expected_effect\": \"Rollback to revision 17 which had lower CPU usage and no throttling issues.\",\n  \"rationale\": \"The new version (18) introduced increased CPU usage in the mesh-proxy container, leading to throttling. Rolling back to the previous version will resolve the CPU contention and prevent further throttling issues until a proper resource allocation can be implemented.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-logs-app-container\"],\n  \"cited_predicates\": [\n    \"cpu_usage_near_limit\",\n    \"throttling_came_with_rollout\",\n    \"cpu_usage_near_limit\",\n    \"throttling_came_with_rollout\"\n  ]\n}\n}",
+      "usage": {
+        "input_tokens": 15750,
+        "output_tokens": 873
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

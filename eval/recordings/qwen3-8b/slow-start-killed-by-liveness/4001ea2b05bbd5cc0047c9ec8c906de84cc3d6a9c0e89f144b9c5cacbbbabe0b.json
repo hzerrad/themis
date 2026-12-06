@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Adjust liveness probe timeout to match new version's startup time\",\"hypotheses\":[{\"root_cause_class\":\"probe_too_strict_for_startup\",\"summary\":\"Liveness probe kills pods during slow startup\",\"supporting\":[\"probe_kills\",\"killed_during_startup\",\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\"],\"contradicting\":[\"probe_timeouts\"],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Image upgrade introduced slower startup than previous version\",\"supporting\":[\"rollout_changed_the_app\",\"killed_during_startup\",\"ev-rollout_history\",\"ev-container_logs_tail\"],\"contradicting\":[\"crashed_on_its_own\"],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-probes\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"finance\",\"name\":\"ledger\",\"uid\":\"uid-deployment-ledger\"},\"params\":{\"container\":\"app\",\"liveness\":{\"initialDelaySeconds\":30,\"timeoutSeconds\":10}},\"expected_effect\":\"Allow 30s startup delay and 10s timeout for new version's slower startup\",\"rationale\":\"Pods take 32s to start but liveness probe times out after 1s, killing them before they're ready. Increasing initial delay and timeout aligns with observed startup time and prevents premature termination.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-target_events\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"probe_kills\",\"killed_during_startup\"]}}",
+      "usage": {
+        "input_tokens": 6471,
+        "output_tokens": 702
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

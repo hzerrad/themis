@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback to revision 1 due to OOM kills from new image\",\"hypotheses\":[{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new image (2.5.0) caused OOM kills, as evidenced by OOMKilled exit codes and CrashLoopBackOff in pods.\",\"supporting\":[\"ev-pod_states\",\"ev-rollout_history\",\"ev-target_events\"],\"contradicting\":[],\"missing\":[\"revision_health\"],\"status\":\"supported\"},{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit may be insufficient, leading to OOM kills despite usage at 80% of the limit.\",\"supporting\":[\"ev-container_memory\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[\"memory_data_available\"],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Reverts to the previous revision (2.4.0) which may have had stable memory usage and no OOM kills.\",\"rationale\":\"The rollout changed the app image, and the new revision's pods are OOMKilled. Without metrics history, the rollback is justified if the previous revision was healthy, which is likely since it's not running in the current state. This aligns with the rollout-regression profile's conditions for a rollback when the new version is broken and the previous was stable.\",\"cited_evidence_ids\":[\"ev-pod_states\",\"ev-rollout_history\",\"ev-target_events\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"oom_killed_new_revision\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 6242,
+        "output_tokens": 822
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -24,6 +24,7 @@ evidence:
   - target_events
   - referenced_config
   - revision_health
+  - neighbour_health
   allowed:
   - container_cpu
   - pod_states
@@ -32,6 +33,7 @@ evidence:
   - referenced_config
   - container_logs_tail
   - revision_health
+  - neighbour_health
 fix:
   capability: deployment.set-resources
   params:

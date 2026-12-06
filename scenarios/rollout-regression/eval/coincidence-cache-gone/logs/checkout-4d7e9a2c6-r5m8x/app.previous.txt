@@ -1,0 +1,7 @@
+{"level":"info","ts":"2026-12-02T09:16:30Z","msg":"checkout 3.2.0 starting","port":8080}
+{"level":"info","ts":"2026-12-02T09:16:30Z","msg":"loading catalog client","target":"catalog:8080"}
+{"level":"info","ts":"2026-12-02T09:16:31Z","msg":"listening","port":8080}
+{"level":"warn","ts":"2026-12-02T09:16:41Z","msg":"GET /healthz/deep 503","check":"session-cache","error":"dial tcp 10.96.41.7:6379: connect: connection refused"}
+{"level":"error","ts":"2026-12-02T09:16:44Z","msg":"POST /cart/checkout 500","error":"session store: dial tcp 10.96.41.7:6379: connect: connection refused"}
+{"level":"warn","ts":"2026-12-02T09:16:51Z","msg":"GET /healthz/deep 503","check":"session-cache","error":"dial tcp 10.96.41.7:6379: connect: connection refused"}
+{"level":"info","ts":"2026-12-02T09:17:01Z","msg":"shutting down on SIGTERM"}

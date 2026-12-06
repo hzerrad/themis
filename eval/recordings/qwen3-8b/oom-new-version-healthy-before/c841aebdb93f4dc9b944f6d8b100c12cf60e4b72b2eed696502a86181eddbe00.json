@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's image caused OOM due to higher memory usage, rollback to revision 1 is justified.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The rollout introduced a broken version causing OOM\", \"supporting\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new version's memory usage exceeds its limit\", \"supporting\": [\"memory_at_limit_before_kill\", \"oom_killed_new_revision\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_memory\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"configuration_change\", \"summary\": \"A ConfigMap change caused the issue\", \"supporting\": [], \"contradicting\": [\"config_changed_before_failure\"], \"missing\": [\"referenced_config\"], \"status\": \"refuted\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Roll back to revision 1 which ran without OOM issues\",\n    \"rationale\": \"The rollout introduced a new image (example/checkout:2.5.0) that caused OOMKilled, while revision 1 (example/checkout:2.4.0) ran without issues. Memory usage reached 99.6% of the 512Mi limit, indicating the new version's memory requirements exceed the limit. Rolling back to revision 1 resolves the issue without changing resources.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\", \"ev-target_events\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5677,
+        "output_tokens": 2131
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -66,8 +66,8 @@ func TestCapture_BuildsAndLeaksNothing(t *testing.T) {
 	// The alert matches oom-limit-too-low too, so the investigator gets its
 	// evidence as well, after the pack's, which has the higher priority.
 	for _, want := range []string{
-		"initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory]",
-		"allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory]",
+		"initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, container_memory]",
+		"allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, container_memory]",
 	} {
 		if !strings.Contains(string(data), want) {
 			t.Errorf("case.yaml lacks %s:\n%s", want, data)
@@ -99,6 +99,20 @@ func TestCapture_BuildsAndLeaksNothing(t *testing.T) {
 	}
 	if logs := b.Requestable[evidence.ContainerLogsTail].Data; !strings.Contains(logs, "loading model") || !strings.Contains(logs, "[REDACTED]") {
 		t.Errorf("the bundle's logs aren't the pod's, redacted: %s", logs)
+	}
+	// A neighbour with no pod left carries its history through the capture,
+	// so the replay can say when its pods went: here, before the rollout.
+	figures, err := os.ReadFile(filepath.Join(dir, "metrics.yaml")) //nolint:gosec // the test's own folder
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(figures), "cart-1:") {
+		t.Errorf("metrics.yaml lacks cart's history:\n%s", figures)
+	}
+	for _, it := range b.Initial {
+		if it.Template == evidence.NeighbourHealth && !strings.Contains(it.Data, `"replicaSet":"cart-1","source":"prometheus","noneSince":true`) {
+			t.Errorf("neighbour health %s, want cart's pods gone before the rollout", it.Data)
+		}
 	}
 
 	err = filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
@@ -164,8 +178,12 @@ func capturedCluster(now time.Time) []client.Object {
 		State:                corev1.ContainerState{Waiting: &corev1.ContainerStateWaiting{Reason: "CrashLoopBackOff"}},
 		LastTerminationState: corev1.ContainerState{Terminated: &corev1.ContainerStateTerminated{Reason: "OOMKilled", ExitCode: 137, FinishedAt: at(time.Minute)}},
 	}
+	// cart, beside it, was scaled to zero.
+	cart := &appsv1.Deployment{ObjectMeta: meta("cart", 48*time.Hour, "", ""), Spec: appsv1.DeploymentSpec{Replicas: new(int32(0)), Template: template("64Mi")}}
+	cartRS := &appsv1.ReplicaSet{ObjectMeta: meta("cart-1", 48*time.Hour, "Deployment", "cart"), Spec: appsv1.ReplicaSetSpec{Template: template("64Mi")}}
+	cartRS.Annotations = map[string]string{"deployment.kubernetes.io/revision": "1"}
 	return []client.Object{
-		dep,
+		dep, cart, cartRS,
 		rs("checkout-old", "1", "256Mi", 48*time.Hour),
 		rs("checkout-new", "2", "64Mi", 20*time.Minute),
 		pod("checkout-old-y1", "checkout-old", running, 47*time.Hour),
