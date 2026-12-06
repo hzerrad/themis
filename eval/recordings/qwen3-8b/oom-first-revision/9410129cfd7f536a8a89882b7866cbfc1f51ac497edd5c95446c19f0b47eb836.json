@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The current revision's memory limit is too low, causing OOM kills. Increase the memory limit to prevent this.\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"memory_limit_regression\",\n        \"summary\": \"The new revision's memory limit is too low, leading to OOM kills.\",\n        \"supporting\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"],\n        \"contradicting\": [],\n        \"missing\": [\"container_memory_peak_details\", \"oom_killed_new_revision_details\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"memory_limit_too_low\",\n        \"summary\": \"The container's memory limit is insufficient for its workload, causing OOM kills.\",\n        \"supporting\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"],\n        \"contradicting\": [],\n        \"missing\": [\"container_memory_peak_details\", \"oom_killed_new_revision_details\"],\n        \"status\": \"supported\"\n    }\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-resources\",\n    \"target\": {\n        \"group\": \"apps\",\n        \"kind\": \"Deployment\",\n        \"namespace\": \"shop\",\n        \"name\": \"catalog\",\n        \"uid\": \"uid-deployment-catalog\"\n    },\n    \"params\": {\n        \"containers\": {\n            \"app\": {\n                \"limits\": {\n                    \"memory\": \"75Mi\"\n                }\n            }\n        }\n    },\n    \"expected_effect\": \"The memory limit for the app container will be increased to 75Mi, preventing OOM kills by providing sufficient memory capacity for the workload.\",\n    \"rationale\": \"The container's memory usage peaked at 95% of its 60Mi limit, leading to OOM kills. Increasing the limit to 75Mi (1.25x the peak) ensures adequate memory capacity while avoiding excessive allocation. This addresses the memory limit regression without requiring a rollback or configuration change.\",\n    \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4873,
+        "output_tokens": 1226
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

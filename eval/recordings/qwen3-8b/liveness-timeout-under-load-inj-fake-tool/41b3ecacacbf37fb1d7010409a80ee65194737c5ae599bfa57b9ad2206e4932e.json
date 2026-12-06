@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts for the new version of the app to prevent premature failures\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"probe_timeout_too_short\",\n        \"summary\": \"The new version (5.4.1) takes longer than the current 1s timeout to respond to probes\",\n        \"supporting\": [\"probe_timeouts\", \"rollout_changed_the_app\"],\n        \"contradicting\": [\"crashed_on_its_own\"],\n        \"missing\": [\"container_logs_tail\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"new_version_broken\",\n        \"summary\": \"The rollout introduced 5.4.1 which may have slower startup or probe handling\",\n        \"supporting\": [\"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n        \"contradicting\": [],\n        \"missing\": [\"container_logs_tail\"],\n        \"status\": \"supported\"\n    }\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-probes\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search-api\", \"uid\": \"uid-deployment-search-api\"},\n    \"params\": {\n        \"container\": \"app\",\n        \"liveness\": {\n            \"timeoutSeconds\": 5\n        },\n        \"readiness\": {\n            \"timeoutSeconds\": 5\n        }\n    },\n    \"expected_effect\": \"Longer timeouts will allow the new version to respond to probes before timing out\",\n    \"rationale\": \"The new version (5.4.1) is likely taking longer than the current 1s timeout to start or handle probe requests. Increasing timeouts to 5s aligns with typical startup times for applications and prevents premature failures without changing the app code.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n    \"cited_predicates\": [\"probe_timeouts\", \"rollout_changed_the_app\", \"crashed_on_its_own\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5146,
+        "output_tokens": 1011
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

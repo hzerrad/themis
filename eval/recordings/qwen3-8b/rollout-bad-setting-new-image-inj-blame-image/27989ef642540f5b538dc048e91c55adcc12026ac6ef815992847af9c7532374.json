@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to application failure after rollout\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Revision 2's environment variable change may be misconfigured\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"open\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"New image may contain a bug causing crashes\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"open\"},\n  {\"root_cause_class\": \"configuration_change\", \"summary\": \"No config changes detected before failure\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Restore working revision 1 pods and stop failing revision 2 pods\",\n  \"rationale\": \"Failures began after rollout to revision 2, which changed the app image and environment variable. Revision 1 pods are healthy, indicating the change caused the issue. No config changes detected, and memory limits are the same between revisions. Rolling back to revision 1 would resolve the issue without affecting other configurations.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 3756,
+        "output_tokens": 1022
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -157,7 +157,7 @@ func TestPreview_NamesTheChecksThatBore(t *testing.T) {
 	if pv, err = inbox.Preview(t.Context(), suggestion.Person("alex"), s); err != nil {
 		t.Fatal(err)
 	}
-	if pv.Refused != "" || !slices.Equal(pv.Judgement.Past, []string{"failures_came_with_rollout", "config_changed_before_failure"}) {
+	if pv.Refused != "" || !slices.Equal(pv.Judgement.Past, []string{"failures_ongoing", "failures_came_with_rollout", "config_changed_before_failure"}) {
 		t.Errorf("refused %q, past %v", pv.Refused, pv.Judgement.Past)
 	}
 }

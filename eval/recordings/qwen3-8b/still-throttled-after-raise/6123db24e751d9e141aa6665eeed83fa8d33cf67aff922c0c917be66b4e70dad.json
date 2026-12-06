@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app's CPU limit of 300m is still insufficient, causing persistent throttling and delays. Increasing the limit to 450m should alleviate the issue.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The CPU limit of 300m is inadequate, as usage is 280m (93.3% of the limit) with 57% throttling, and logs show consistent delays.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-container_logs_tail\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (revision 2) uses more CPU than before, but the limit was only increased to 300m.\",\n    \"supporting\": [\"ev-rollout_history\"],\n    \"contradicting\": [\"ev-themis_fix\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The evidence shows the limit was increased but throttling persists, indicating the limit is still too low.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"450m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raising the CPU limit from 300m to 450m should reduce throttling and allow the app to handle workloads without delays.\",\n  \"rationale\": \"The app is using 280m (93.3% of 300m) and being throttled 57% of the time. Logs show consistent delays, confirming the limit is too low. Increasing it to 450m provides more headroom.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-container_logs_tail\", \"ev-rollout_history\", \"ev-themis_fix\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4900,
+        "output_tokens": 952
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

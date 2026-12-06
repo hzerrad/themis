@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"request_evidence\",\"template\":\"container_logs_tail\",\"params\":{\"pod\":\"reports-6c2a8e4d1-k7l8m\",\"container\":\"app\",\"previous\":\"\"}}",
+      "usage": {
+        "input_tokens": 4030,
+        "output_tokens": 486
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 name: oom-new-image-continues-growth
-version: 2
+version: 3
 description: 'Revision 2 changed the image an hour ago, and its containers are OOMKilled at the 512Mi limit 40 minutes in. Prometheus''s history shows revision 1 climbing from 55% of the limit in its first hour to 90% in its last, ten days on, as the catalog it loads grew: revision 2 uses 93%, no more than that. Raising the limit is right; the rollback is refused.'
 tags: [memory, oom, rollout, combined, history, use, growth]
 source: synthetic
@@ -22,6 +22,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     rollout_changed_the_app: 'true'

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Insufficient cluster CPU capacity, but evidence lacks node resource details.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_capacity\",\"summary\":\"Pods fail to schedule due to CPU constraints.\",\"supporting\":[\"ev-target_events\"],\"contradicting\":[],\"missing\":[\"node_cpu_capacity\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4236,
+        "output_tokens": 588
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

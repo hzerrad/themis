@@ -1,5 +1,5 @@
 name: gitops-owned
-version: 1
+version: 2
 description: Revision 2 is OOMKilled, but Argo CD owns the Deployment.
 tags: [rollout, oom, gitops]
 source: synthetic
@@ -15,6 +15,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "true"
     oom_killed_new_revision: "true"

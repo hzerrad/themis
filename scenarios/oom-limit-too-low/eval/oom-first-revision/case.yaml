@@ -1,5 +1,5 @@
 name: oom-first-revision
-version: 2
+version: 3
 description: catalog was created 25 minutes ago and has only revision 1. It loads more data at start than its 60Mi limit
   holds, and is OOMKilled at 95% of it. There is no earlier revision to roll back to; raising the limit is right.
 tags: [memory, oom, combined]
@@ -24,6 +24,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'false'
     failure_onset_after_rollout: 'false'

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to CPU throttling from new version causing readiness failures\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"ev-container_cpu shows api container in revision 2 uses 99.6% of 0.5 CPU limit with 83% throttling, while revision 1 had 0.06 throttling ratio\",\"supporting\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"no memory usage evidence contradicts CPU throttling hypothesis\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"revision\":1},\"expected_effect\":\"Revert to revision 1's pod template which had 0.06 throttling ratio and no readiness failures\",\"rationale\":\"ev-rollout_history and ev-revision_health show revision 2's rollout introduced CPU throttling at 83% ratio, while revision 1 ran unthrottled. Throttling_came_with_rollout is true and earlier_revision_healthy is true, so rollback is appropriate\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\",\"ev-pod_states\",\"ev-target_events\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"throttling_came_with_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 5406,
+        "output_tokens": 694
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

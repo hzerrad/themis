@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to memory limit regression\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"New revision's memory limit (64Mi) is too low, causing OOMKilled\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"bad_configuration\",\"summary\":\"New revision's memory limit configuration is incorrect\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"application_bug\",\"summary\":\"Code issue in new revision causing memory exhaustion\",\"supporting\":[],\"contradicting\":[\"ev-container_logs_tail\"],\"missing\":[],\"status\":\"refuted\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Restore memory limit to 256Mi, resolving OOMKilled errors\",\"rationale\":\"Container logs show no application errors, confirming the issue is resource-related. New revision's memory limit (64Mi) is insufficient, causing OOMKilled as evidenced by pod_states. Earlier revision (1) has healthy pods with 256Mi limit. Rollback is justified as failures came with rollout and previous revision is healthy. No GitOps markers or config changes detected. OOMKilled confirms memory issue, not code bug. No evidence of application bug or config changes. Rollback to revision 1 is the only fix that addresses the memory limit regression. No need for partial rollback as the change is a单一\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-container_logs_tail\",\"ev-target_events\",\"ev-referenced_config\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"oom_killed_new_revision\",\"rollout_changed_the_app\",\"failures_came_with_rollout\",\"earlier_revision_healthy\",\"config_changed_before_failure\",\"gitops_managed\"]}}",
+      "usage": {
+        "input_tokens": 4652,
+        "output_tokens": 880
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

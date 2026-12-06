@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing memory usage data to determine if the new revision's memory limit is insufficient or if there's a memory leak.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit may be too low.\",\n    \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_leak\",\n    \"summary\": \"Memory grows until the container is killed.\",\n    \"supporting\": [\"oom_killed_current_revision\"],\n    \"contradicting\": [\"memory_at_limit_before_kill\"],\n    \"missing\": [\"container_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing memory usage data to determine the cause.\",\n    \"supporting\": [],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 4352,
+        "output_tokens": 702
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

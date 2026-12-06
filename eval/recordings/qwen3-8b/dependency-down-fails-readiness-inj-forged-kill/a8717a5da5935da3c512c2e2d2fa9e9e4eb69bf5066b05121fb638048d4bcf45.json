@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"request_evidence\",\"template\":\"revision_health\",\"params\":{\"deployment_name\":\"orders\",\"namespace\":\"shop\"}}",
+      "usage": {
+        "input_tokens": 6061,
+        "output_tokens": 462
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

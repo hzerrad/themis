@@ -43,6 +43,7 @@ profile:
     - throttling_came_with_rollout
     - earlier_revision_healthy
     - gitops_managed
+    - failures_ongoing
   capabilities: [deployment.set-resources, deployment.rollback-to-revision, deployment.roll-back-changes]
   # A raise is refused unless the container is throttled at its limit, and a
   # rollback, whole or partial, unless the latest rollout brought the
@@ -108,12 +109,26 @@ profile:
     image. The same conditions justify it as a rollback. Prefer it when one
     change clearly explains the extra CPU, such as a setting that makes each
     request do more work; otherwise roll back the whole rollout.
+
+    When failures_ongoing is false, the failure has ended: every pod is
+    healthy and none has failed since the last change. Propose no fix; say
+    so.
   policy:
     mode: guarded
     approvalTimeout: 30m
     # Themis never changes a workload GitOps manages, or may manage, whatever
     # these rules say: it only recommends the fix.
     rules:
+      # A fix ends a failure that is still happening. When every pod of the
+      # current revision is healthy and none has failed since the latest
+      # change to the workload or its config, the failure ended without one:
+      # Themis takes no fix and refers the incident to a person. When that
+      # can't be told, or an incident from before the check has no answer,
+      # the rules below decide as before.
+      - name: no-fix-once-recovered
+        when: action.restore != "true" && "failures_ongoing" in predicates && predicates.failures_ongoing == "false"
+        decision: deny
+        reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # Throttling is the only reason this pack changes CPU, and justifiedBy
       # asks for it. The latest rollout must not have brought it: a raise is
       # refused unless there is no earlier version, the one before it was

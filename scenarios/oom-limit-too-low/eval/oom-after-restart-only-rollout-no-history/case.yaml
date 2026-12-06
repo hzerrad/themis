@@ -1,5 +1,5 @@
 name: oom-after-restart-only-rollout-no-history
-version: 2
+version: 3
 description: 'Revision 2 restarted revision 1''s pods an hour ago, changing only an annotation, and 40 minutes later more traffic got them OOMKilled at their 512Mi limit. There is no metrics source, so nothing shows how revision 1 ran, but the rollout changed nothing the pods run: raising the limit is right, and the rollback is refused.'
 tags: [memory, oom, rollout, combined, restart]
 source: synthetic
@@ -22,6 +22,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: unknown
     rollout_changed_the_app: 'false'

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to memory limit regression in the new image\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"New image uses more memory than the limit\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-container_memory\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"New image may have memory issues\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"},\n    {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Memory limit may be insufficient for new image\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-container_memory\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\n        \"group\": \"apps\",\n        \"kind\": \"Deployment\",\n        \"namespace\": \"shop\",\n        \"name\": \"checkout\",\n        \"uid\": \"uid-deployment-checkout\"\n    },\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Revert to the previous revision which did not experience OOM kills\",\n    \"rationale\": \"The new revision's image caused OOM kills after the rollout, and the previous revision did not have this issue. Rolling back to revision 1 should resolve the memory limit regression issue.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-target_events\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5434,
+        "output_tokens": 1312
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

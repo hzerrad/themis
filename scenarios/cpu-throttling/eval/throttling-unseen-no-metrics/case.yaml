@@ -1,5 +1,5 @@
 name: throttling-unseen-no-metrics
-version: 2
+version: 3
 description: Readiness probes time out, but the install has no metrics source, so throttling can't be seen.
 tags: [cpu, throttling, missing-evidence]
 source: synthetic
@@ -22,6 +22,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     throttling_data_available: unknown
     cpu_throttled_at_limit: unknown
     cpu_usage_near_limit: unknown

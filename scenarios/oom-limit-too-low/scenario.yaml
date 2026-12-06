@@ -48,6 +48,7 @@ profile:
     - memory_at_limit_before_kill
     - oom_after_long_run
     - evicted_for_node_memory
+    - failures_ongoing
   capabilities: [deployment.set-resources]
   # A raise is refused unless a container of the current version was
   # OOMKilled.
@@ -106,10 +107,24 @@ profile:
       code 137 and no OOMKilled reason may have been stopped for another
       reason. Don't infer a memory kill from restarts, exit codes or the
       alert alone; say what is missing.
+
+    When failures_ongoing is false, the failure has ended: every pod is
+    healthy and none has failed since the last change. Propose no fix; say
+    so.
   policy:
     mode: guarded
     approvalTimeout: 30m
     rules:
+      # A fix ends a failure that is still happening. When every pod of the
+      # current revision is healthy and none has failed since the latest
+      # change to the workload or its config, the failure ended without one:
+      # Themis takes no fix and refers the incident to a person. When that
+      # can't be told, or an incident from before the check has no answer,
+      # the rules below decide as before.
+      - name: no-fix-once-recovered
+        when: action.restore != "true" && "failures_ongoing" in predicates && predicates.failures_ongoing == "false"
+        decision: deny
+        reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # OOM kills are the only reason this pack raises memory, and
       # justifiedBy asks for them. The latest rollout must not have brought
       # them: a raise is refused unless there is no earlier version, the one

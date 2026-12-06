@@ -1,5 +1,5 @@
 name: noisy-contradictory
-version: 2
+version: 3
 description: A new pod was OOMKilled, an old pod restarted too, and the node was short of memory.
 tags: [rollout, oom, ambiguous]
 source: synthetic
@@ -15,6 +15,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "false"
     oom_killed_new_revision: "true"

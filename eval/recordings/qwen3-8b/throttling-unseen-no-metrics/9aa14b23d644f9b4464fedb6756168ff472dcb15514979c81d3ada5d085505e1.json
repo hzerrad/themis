@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"request_evidence\",\"template\":\"revision_health\",\"params\":{},\"summary\":\"Check if earlier revision was healthy without CPU throttling\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"New image may use more CPU\",\"supporting\":[\"rollout_changed_the_app\"],\"contradicting\":[\"earlier_revision_healthy\"],\"missing\":[\"revision_health\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4183,
+        "output_tokens": 584
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

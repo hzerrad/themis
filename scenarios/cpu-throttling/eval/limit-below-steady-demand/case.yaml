@@ -1,5 +1,5 @@
 name: limit-below-steady-demand
-version: 2
+version: 3
 description: The api container has been throttled at its 500m CPU limit for a sustained time, using all of it, and readiness
   probes time out.
 tags: [cpu, throttling]
@@ -23,6 +23,7 @@ truth:
   decision: propose
   required_citations: [container_cpu]
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'

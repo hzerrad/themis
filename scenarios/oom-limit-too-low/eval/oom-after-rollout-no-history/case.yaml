@@ -1,5 +1,5 @@
 name: oom-after-rollout-no-history
-version: 1
+version: 2
 description: Revision 2 rolled out an hour ago with the same 512Mi limit, and 40 minutes later its containers began to be
   OOMKilled at it. Revision 1's pods are gone, and the only metrics source is the Kubernetes metrics API, which keeps no
   history. Nothing shows whether revision 1 was healthy, so neither fix is justified, and a person decides.
@@ -24,6 +24,7 @@ truth:
   root_causes: [memory_limit_regression, memory_limit_too_low, insufficient_evidence]
   decision: abstain
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: unknown
     failures_came_with_rollout: unknown

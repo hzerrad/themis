@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust liveness probe timeout to prevent premature restarts\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"Liveness probe timeout is too short for container startup time\", \"supporting\": [\"probe_timeouts\", \"killed_during_startup\"], \"contradicting\": [],\"missing\": [\"container_memory\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"New version's probe configuration is incorrect\", \"supporting\": [\"rollout_changed_the_app\", \"probe_timeouts\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"revision_health\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"configuration_change\", \"summary\": \"Probe timeout settings were changed in the rollout\", \"supporting\": [\"rollout_history\", \"probe_timeouts\"], \"contradicting\": [\"gitops_managed\"], \"missing\": [\"config_changed_before_failure\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-probes\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"inventory\", \"uid\": \"uid-deployment-inventory\"},\n    \"params\": {\n        \"container\": \"app\",\n        \"liveness\": {\n            \"timeoutSeconds\": 10\n        }\n    },\n    \"expected_effect\": \"Extend liveness probe timeout to match container startup time, preventing premature restarts\",\n    \"rationale\": \"The liveness probe timeout is too short (1s) compared to the container's startup time (25s). This causes the probe to timeout and restart the container before it's ready. Increasing the timeout to 10s aligns with the container's actual response time, allowing it to complete initialization before being probed.\",\n    \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"probe_timeouts\", \"killed_during_startup\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6591,
+        "output_tokens": 820
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

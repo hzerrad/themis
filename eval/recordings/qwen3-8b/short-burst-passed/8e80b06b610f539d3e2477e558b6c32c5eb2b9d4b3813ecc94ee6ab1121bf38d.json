@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Insufficient evidence to determine root cause: throttling_came_with_rollout remains unknown and cpu_throttled_at_limit is false.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Throttling data exists but not at limit, and rollout's impact on throttling is unresolved.\",\"supporting\":[\"throttling_data_available\",\"cpu_throttled_at_limit\",\"earlier_revision_healthy\"],\"contradicting\":[],\"missing\":[\"throttling_came_with_rollout\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4775,
+        "output_tokens": 669
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

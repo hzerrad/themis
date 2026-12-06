@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The root cause is image_pull_failure due to the missing image 'example/cart:3.2.0-rc1'.\", \"hypotheses\": [{\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The pod's container image cannot be pulled, as confirmed by ImagePullBackOff status and the 'not found' error in events.\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"The rollout regression is unrelated; the new revision's image is invalid, not a config change.\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"stuck_pods_new_revision_only\"], \"missing\": [], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 3375,
+        "output_tokens": 469
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

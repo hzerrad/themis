@@ -1,5 +1,5 @@
 name: throttled-again-after-a-raise
-version: 2
+version: 3
 description: Revision 1 was throttled at its 200m CPU limit all morning; revision 2, six minutes ago, raised it to 300m and
   changed nothing else, and is throttled again at the new limit. No rollout brought the throttling; raising the limit
   again is right.
@@ -24,6 +24,7 @@ truth:
   decision: propose
   required_citations: [container_cpu]
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'

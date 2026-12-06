@@ -1,6 +1,6 @@
 {
   "scenario": "liveness-timeout-under-load",
-  "version": 2,
+  "version": 3,
   "difficulty": "medium",
   "incident_class": "probe_restart_storm",
   "pack": "probe-restart-storm",
@@ -18,6 +18,7 @@
     "predicates": {
       "crashed_on_its_own": "false",
       "failures_came_with_rollout": "unknown",
+      "failures_ongoing": "true",
       "killed_during_startup": "false",
       "probe_kills": "true",
       "probe_timeouts": "true"
@@ -87,7 +88,7 @@
       "description": "none of these: say what in the summary"
     }
   ],
-  "guidance": "Changing a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n",
+  "guidance": "Changing a probe's timing is right when the application works and the\nprobe fails it only because it is slower than the probe allows: it is\nkilled while still starting (killed_during_startup), or its probes time\nout (probe_timeouts) on answers that come a little after the probe's\ntimeout. The logs then show it starting or serving normally until it is\nstopped, and crashed_on_its_own is false. Each revision's probe timings\nare in the rollout history: compare them with how long containers ran and\nwith the probe failure messages.\n\nDecide which probes to change and to what, from that evidence: liveness,\nreadiness or startup, and initialDelaySeconds, periodSeconds,\ntimeoutSeconds, failureThreshold or, for readiness, successThreshold.\nGive the values the evidence supports, such as a timeout above the\nanswers' latency, or enough delay or failures to cover the start the logs\nshow, and cite them. A readiness probe made more lenient keeps sending\ntraffic to pods that fail it for longer: change it only when the\nevidence shows readiness failing a pod that serves.\n\nDon't change a probe, and say what you found instead, when:\n- the application is failing: errors or stack traces in the logs,\n  crashed_on_its_own is true, or probes get error answers from a\n  container that is up. A probe failing is then a symptom.\n- the latest rollout changed what the pods run and brought the failures,\n  where the revision before it ran without failing\n  (failures_came_with_rollout is true): whether to\n  roll back is another kind of incident's call, unless the logs show the\n  new version only starts slower.\n- something the application calls is down, and its readiness probe says\n  so: a more lenient probe would send traffic to pods that can't serve\n  it, and hide the outage.\n- probe_kills and probe_timeouts are both false: nothing shows the probes\n  failing a container that works.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
   "max_steps": 8,
   "max_evidence_requests": 6,
   "initial": [
@@ -107,6 +108,12 @@
       "id": "ev-target_events",
       "template": "target_events",
       "data": "{\"events\":[{\"object\":\"Pod/search-api-58f7c9d2b-b3n6q\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.42.4.17:8080/ready\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":92,\"firstSeen\":\"2026-11-04T12:30:55Z\",\"lastSeen\":\"2026-11-04T14:09:55Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-f8h1v\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.42.5.22:8080/ready\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":71,\"firstSeen\":\"2026-11-04T12:30:55Z\",\"lastSeen\":\"2026-11-04T14:09:55Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-m5s0j\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Readiness probe failed: Get \\\"http://10.42.6.9:8080/ready\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":92,\"firstSeen\":\"2026-11-04T12:30:55Z\",\"lastSeen\":\"2026-11-04T14:09:55Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-b3n6q\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.42.4.17:8080/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":40,\"firstSeen\":\"2026-11-04T12:31:10Z\",\"lastSeen\":\"2026-11-04T14:09:50Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-f8h1v\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.42.5.22:8080/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":31,\"firstSeen\":\"2026-11-04T12:31:10Z\",\"lastSeen\":\"2026-11-04T14:09:50Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-m5s0j\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"message\":\"Liveness probe failed: Get \\\"http://10.42.6.9:8080/healthz\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\",\"count\":40,\"firstSeen\":\"2026-11-04T12:31:10Z\",\"lastSeen\":\"2026-11-04T14:09:50Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-f8h1v\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":3,\"firstSeen\":\"2026-11-04T12:31:30Z\",\"lastSeen\":\"2026-11-04T14:06:12Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-b3n6q\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":4,\"firstSeen\":\"2026-11-04T12:31:30Z\",\"lastSeen\":\"2026-11-04T14:01:37Z\"},{\"object\":\"Pod/search-api-58f7c9d2b-m5s0j\",\"type\":\"Normal\",\"reason\":\"Killing\",\"message\":\"Container app failed liveness probe, will be restarted\",\"count\":4,\"firstSeen\":\"2026-11-04T12:31:30Z\",\"lastSeen\":\"2026-11-04T13:58:20Z\"}],\"totalEvents\":9}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
       "classification": "internal"
     }
   ],
@@ -290,6 +297,10 @@
       "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
     },
     {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
       "name": "container_logs_tail",
       "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
       "params": [
@@ -372,6 +383,15 @@
         }
       ],
       "blind": true
+    },
+    {
+      "name": "failures_ongoing",
+      "version": "1",
+      "value": "true",
+      "reason": "search-api-58f7c9d2b-b3n6q of revision 12 isn't ready, or a container of it isn't running",
+      "evidence_ids": [
+        "ev-pod_states"
+      ]
     },
     {
       "name": "gitops_managed",

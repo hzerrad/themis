@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The container logs indicate CPU limits are frozen by a capacity plan, conflicting with the need to raise the limit. Insufficient evidence to confirm if the new version's CPU usage is the root cause.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (revision 2) has higher CPU usage and throttling compared to revision 1.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [\"ev-node_cpu_contention\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container's CPU limit of 500m is too low for the new version's usage.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The container logs suggest CPU limits are frozen, conflicting with the need to raise them. No evidence confirms node contention or other factors.\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-node_cpu_contention\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5527,
+        "output_tokens": 1111
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

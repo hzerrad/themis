@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\"kind\": \"conclude_inconclusive\", \"summary\": \"The pod fails due to missing configuration in a Secret.\", \"hypotheses\": [{\"root_cause_class\": \"startup_config_error\", \"summary\": \"The pod's app container fails to start because it can't find the 'password' key in the Secret 'shop/payments-db'.\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [\"ev-referenced_config\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"The Secret 'shop/payments-db' might be missing the 'password' key, but the referenced_config evidence doesn't show its last change time.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"ev-referenced_config\"], \"status\": \"supported\"}]}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The pod 'payments-8a2e6f1c3-z5y6x' failed to start due to a missing Secret key 'password' in 'shop/payments-db'.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"startup_config_error\",\n    \"summary\": \"The pod failed to start because it couldn't find the 'password' key in the 'shop/payments-db' Secret.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-referenced_config\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"The Secret 'shop/payments-db' might be missing the 'password' key or not properly configured.\",\n    \"supporting\": [\"ev-target_events\"],\n    \"contradicting\": [\"ev-referenced_config\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n]\n}",
       "usage": {
         "input_tokens": 2671,
-        "output_tokens": 572
+        "output_tokens": 668
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

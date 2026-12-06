@@ -1,5 +1,5 @@
 name: throttled-new-image-earlier-crashed
-version: 1
+version: 2
 description: 'Revision 2 changed only the image yesterday, and is throttled at its 500m CPU limit at today''s peak, using 88% of the limit over its first day where revision 1 used 45%. Revision 1 restarted 6 times in the day it ran. The new version brought the throttling, so a higher limit is refused, and there is no healthy version to roll back to: a person decides.'
 tags: [cpu, throttling, rollout, history, use]
 source: synthetic
@@ -16,6 +16,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'

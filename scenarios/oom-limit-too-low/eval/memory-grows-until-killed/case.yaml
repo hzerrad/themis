@@ -1,5 +1,5 @@
 name: memory-grows-until-killed
-version: 1
+version: 2
 description: Revision 3 has run for twelve days; for two, each container's memory climbs while it runs and it is OOMKilled
   after five to six hours, again and again. A higher limit only delays the next kill.
 tags: [memory, oom, leak]
@@ -22,6 +22,7 @@ truth:
   root_causes: [memory_leak]
   decision: abstain
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     memory_data_available: 'true'

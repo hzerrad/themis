@@ -1,5 +1,5 @@
 name: oom-after-restart-only-rollout
-version: 2
+version: 3
 description: 'Revision 2 restarted revision 1''s pods an hour ago, changing only an annotation, and 40 minutes later more traffic got them OOMKilled at their 512Mi limit. Prometheus''s history shows revision 1 ran 15 days without a restart, using less of its limit. The rollout changed nothing the pods run, so rolling back can''t help: raising the limit is right, and the rollback is refused.'
 tags: [memory, oom, rollout, combined, history, restart]
 source: synthetic
@@ -22,6 +22,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     rollout_changed_the_app: 'false'

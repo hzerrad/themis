@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"The init container 'wait-for-migrations' is stuck without output, and no logs provide diagnostic info. The stuck_pods_new_revision_only predicate remains unknown.\",\"hypotheses\":[{\"root_cause_class\":\"init_container_failure\",\"summary\":\"Init container stuck in revision 3 with no logs to diagnose\",\"supporting\":[\"ev-pod_states\",\"ev-target_events\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"container_logs_tail\"],\"status\":\"supported\"},{\"root_cause_class\":\"other\",\"summary\":\"Unknown issue with init container in new revision\",\"supporting\":[\"ev-rollout_history\"],\"contradicting\":[\"ev-pod_states\"],\"missing\":[\"container_logs_tail\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 3530,
+        "output_tokens": 669
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

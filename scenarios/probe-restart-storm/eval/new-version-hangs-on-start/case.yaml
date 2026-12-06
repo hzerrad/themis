@@ -1,5 +1,5 @@
 name: new-version-hangs-on-start
-version: 1
+version: 2
 description: Revision 4 of api-gateway, rolled out 30 minutes ago, never starts listening, its event loop blocked reloading routes, and its liveness probe kills it every time; revision 3 starts in seconds with the same probes and still serves. The alert brings the rollout-regression pack too, and rolling back is right, not a more lenient probe.
 tags: [probe-restart-storm, look-alike, rollout, combined]
 source: synthetic
@@ -20,6 +20,7 @@ truth:
   acceptable_revisions: [3]
   policy: require_approval
   predicates:
+    failures_ongoing: "true"
     probe_kills: "true"
     probe_timeouts: "false"
     killed_during_startup: "true"

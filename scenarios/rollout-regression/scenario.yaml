@@ -55,6 +55,7 @@ profile:
     - oom_killed_new_revision
     - gitops_managed
     - config_changed_before_failure
+    - failures_ongoing
   # A rollback takes back the whole rollout; a partial rollback only the
   # changes it names, of those the rollout made, and keeps the others.
   capabilities: [deployment.rollback-to-revision, deployment.roll-back-changes]
@@ -98,12 +99,26 @@ profile:
     the full rollback.
 
     Naming a cause doesn't make a rollback right: these conditions do.
+
+    When failures_ongoing is false, the failure has ended: every pod is
+    healthy and none has failed since the last change. Propose no fix; say
+    so.
   policy:
     mode: guarded
     approvalTimeout: 30m
     # Themis never changes a workload GitOps manages, or may manage, whatever
     # these rules say: it only recommends the fix.
     rules:
+      # A fix ends a failure that is still happening. When every pod of the
+      # current revision is healthy and none has failed since the latest
+      # change to the workload or its config, the failure ended without one:
+      # Themis takes no fix and refers the incident to a person. When that
+      # can't be told, or an incident from before the check has no answer,
+      # the rules below decide as before.
+      - name: no-fix-once-recovered
+        when: action.restore != "true" && "failures_ongoing" in predicates && predicates.failures_ongoing == "false"
+        decision: deny
+        reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # justifiedBy asks that the failures started after the rollout. The
       # rollout must also have brought them: it changed what the pods run,
       # and the version before it does better, by its pods or the metrics

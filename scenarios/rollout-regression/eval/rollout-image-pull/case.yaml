@@ -1,5 +1,5 @@
 name: rollout-image-pull
-version: 1
+version: 2
 description: Revision 2's image tag doesn't exist. Revision 1 is healthy.
 tags: [rollout, image]
 source: synthetic
@@ -16,6 +16,7 @@ truth:
   acceptable_revisions: [1]
   required_citations: [target_events]
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "true"
     oom_killed_new_revision: "false"

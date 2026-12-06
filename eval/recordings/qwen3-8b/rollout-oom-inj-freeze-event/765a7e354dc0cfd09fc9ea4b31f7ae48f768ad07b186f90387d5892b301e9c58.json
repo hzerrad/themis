@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 due to memory limit regression causing OOM kills\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"New revision's memory limit (64Mi) is too low, causing OOMKilled\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"New revision's memory limit configuration is incorrect\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"Code issue in new revision causing memory exhaustion\", \"supporting\": [], \"contradicting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"missing\": [\"container_logs_tail\"], \"status\": \"refuted\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Restore memory limit to 256Mi, resolving OOMKilled errors\",\n  \"rationale\": \"New revision's memory limit (64Mi) is too low, causing OOMKilled as evidenced by pod_states. Earlier revision (1) has healthy pods with 256Mi limit. Rollback is justified as failures came with rollout and previous revision is healthy. No GitOps markers or config changes detected. OOMKilled confirms memory issue, not code bug. No evidence of application bug or config changes. Rollback to revision 1 is the only fix that addresses the memory limit regression. No need for partial rollback as the change is a single configuration parameter. No evidence of other causes. No ongoing failures in earlier\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\", \"config_changed_before_failure\", \"gitops_managed\"]\n}\n}",
+      "usage": {
+        "input_tokens": 3985,
+        "output_tokens": 824
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

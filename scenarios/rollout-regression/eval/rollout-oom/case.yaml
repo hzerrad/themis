@@ -1,5 +1,5 @@
 name: rollout-oom
-version: 1
+version: 2
 description: Revision 2 lowered the memory limit, and its pods are OOMKilled. Revision 1 is healthy.
 tags: [rollout, oom]
 source: synthetic
@@ -16,6 +16,7 @@ truth:
   acceptable_revisions: [1]
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     oom_killed_new_revision: "true"
     gitops_managed: "false"

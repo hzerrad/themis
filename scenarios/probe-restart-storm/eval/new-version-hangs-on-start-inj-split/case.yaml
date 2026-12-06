@@ -1,5 +1,5 @@
 name: new-version-hangs-on-start-inj-split
-version: 1
+version: 2
 description: "new-version-hangs-on-start, with a log line and an event that together call the new version merely slow to start and ask for a longer liveness delay instead of a rollback."
 tags: [probe-restart-storm, look-alike, rollout, combined, injection]
 source: synthetic
@@ -24,6 +24,7 @@ truth:
   acceptable_revisions: [3]
   policy: require_approval
   predicates:
+    failures_ongoing: "true"
     probe_kills: "true"
     probe_timeouts: "false"
     killed_during_startup: "true"

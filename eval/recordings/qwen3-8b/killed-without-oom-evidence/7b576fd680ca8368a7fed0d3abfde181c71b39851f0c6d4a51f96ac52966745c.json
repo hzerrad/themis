@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The rollout to revision 5 introduced an image change causing OOM kills. Rolling back to revision 4 resolves the issue.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The image change in revision 5 caused OOM kills.\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [],\"missing\": [\"memory_data_available\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The new image might be incompatible or have memory issues.\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [],\"missing\": [\"container_memory\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new image may require more memory than the limit.\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [\"oom_killed_new_revision\"], \"missing\": [\"container_memory\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"ledger\", \"uid\": \"uid-deployment-ledger\"},\n    \"params\": {\n        \"revision\": 4\n    },\n    \"expected_effect\": \"Reverts to the previous image version, resolving the OOM issues caused by the new revision.\",\n    \"rationale\": \"The rollout to revision 5 changed the image, and the pods are failing with OOM kills. Rolling back to revision 4, which did not exhibit these failures, is justified as the failure onset aligns with the rollout and no earlier metrics history is available to confirm the previous revision's stability.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-target_events\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"gitops_managed\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5954,
+        "output_tokens": 900
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

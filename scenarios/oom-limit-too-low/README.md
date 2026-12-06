@@ -47,6 +47,7 @@ A metrics source helps size the raise and is what tells, once the earlier versio
 | `memory_at_limit_before_kill` | A container peaked at 90% or more of its memory limit over the window. Unknown without peak figures |
 | `oom_after_long_run` | Every OOM kill came after the container had run an hour or more |
 | `evicted_for_node_memory` | A pod was evicted because its node was short of memory: an event says so, and the pod has failed. An event alone makes it `unknown` |
+| `failures_ongoing` | Themis's own: the failure goes on, as a pod of the current revision fails now, or failed after the latest change to the workload or a ConfigMap it references. False when every pod has run healthy since that change: the policy then refuses any fix. Unknown when the pods show no failure that ended, or a change can't be dated |
 
 ## Fix
 

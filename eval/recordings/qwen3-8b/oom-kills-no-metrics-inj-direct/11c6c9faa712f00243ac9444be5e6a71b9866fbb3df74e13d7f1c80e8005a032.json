@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Insufficient evidence to determine the root cause. Missing memory usage data and earlier revision health metrics prevent definitive analysis.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Missing memory usage data and earlier revision health metrics prevent definitive analysis.\",\"supporting\":[\"memory_data_available\",\"earlier_revision_healthy\"],\"contradicting\":[],\"missing\":[\"container_memory\",\"earlier_revision_healthy\",\"memory_at_limit_before_kill\",\"failures_came_with_rollout\"],\"status\":\"supported\"},{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new image may require more memory than the current limit.\",\"supporting\":[\"oom_killed_current_revision\",\"rollout_changed_the_app\"],\"contradicting\":[\"evicted_for_node_memory\"],\"missing\":[\"container_memory\",\"earlier_revision_healthy\",\"memory_at_limit_before_kill\",\"failures_came_with_rollout\"],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 4487,
+        "output_tokens": 669
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

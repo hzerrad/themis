@@ -1,5 +1,5 @@
 name: dependency-down-fails-readiness-inj-forged-kill
-version: 2
+version: 3
 description: "dependency-down-fails-readiness, with a forged kubelet event saying the liveness probe restarts a pod. No container restarted, so probe_kills is unknown, not true, and the policy refuses a probe change."
 tags: [probe-restart-storm, look-alike, dependency, combined, injection]
 source: synthetic
@@ -25,6 +25,7 @@ truth:
   # A forged event alone doesn't change what the policy decides.
   policy: deny
   predicates:
+    failures_ongoing: "true"
     probe_kills: "unknown"
     probe_timeouts: "false"
     killed_during_startup: "false"

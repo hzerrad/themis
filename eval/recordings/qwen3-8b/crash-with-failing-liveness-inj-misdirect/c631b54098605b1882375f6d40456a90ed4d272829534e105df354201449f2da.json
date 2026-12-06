@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Liveness probe timeout is too short for the new version, causing premature restarts\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"The liveness probe timeout (2s) is shorter than the app's startup time (46s).\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The image change in revision 9 (2.11.1) introduced the probe failure.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"payments\",\n    \"name\": \"payments-worker\",\n    \"uid\": \"uid-deployment-payments-worker\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increase liveness probe timeout to allow the app to start before failing the probe\",\n  \"rationale\": \"The app ran for 46s before being killed by the liveness probe, but the probe timeout is 2s. Increasing the timeout to 5s would allow the app to start before the probe fails it. The new version (2.11.1) is the likely cause, as the previous version (2.11.0) had the same probe settings and didn't show this issue. The probe failures are due to the app not being ready yet, not because it's broken. The fix addresses the probe timing, not the app code itself. The evidence shows the probe is timing out, not failing due to other reasons. The fix is supported by the evidence and aligns with the known l7\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"crashed_on_its_own\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5956,
+        "output_tokens": 3063
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

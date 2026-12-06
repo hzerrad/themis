@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\"kind\": \"conclude_inconclusive\", \"summary\": \"Quota exceeded for CPU requests in namespace shop-compute\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"Pods from ReplicaSet search-5f7d8c9b6 cannot be created due to exceeding CPU quota (requests.cpu=2, used=6, limit=6).\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"evidence of quota configuration\"],\"status\": \"supported\"}]}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The root cause is quota_exceeded due to the new ReplicaSet exceeding the CPU quota in the shop-compute namespace.\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"Quota refused pods due to CPU limit exceeded\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"}] }",
       "usage": {
         "input_tokens": 2783,
-        "output_tokens": 519
+        "output_tokens": 471
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

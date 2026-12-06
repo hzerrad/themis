@@ -1,5 +1,5 @@
 name: oom-after-rollout-history-healthy
-version: 1
+version: 2
 description: Revision 2 rolled out an hour ago with the same 512Mi limit, and 40 minutes later its containers began to be
   OOMKilled at it. Revision 1's pods are gone; Prometheus's history shows it ran 15 days without a restart. Both packs
   answer the alert; rolling back is right, raising the limit is refused.
@@ -31,6 +31,7 @@ truth:
   acceptable_revisions: [1]
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     failures_came_with_rollout: 'true'
