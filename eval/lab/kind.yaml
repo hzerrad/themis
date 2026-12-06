@@ -1,0 +1,6 @@
+# The fault lab's cluster: one node is enough for the app, Prometheus and
+# the faults, and keeps the lab light.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane

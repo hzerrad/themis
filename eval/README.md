@@ -38,6 +38,8 @@ revisions:                # what Prometheus's history says of each ReplicaSet's 
 
 A figure left out is one the source has none of, and a ReplicaSet left out of `revisions` one whose pods Prometheus keeps none of, as when they were gone before its retention began. `use` gives each container's share of its memory and CPU limits, 1 being the limit, at the times sampled: asked how much a ReplicaSet's containers used over a span, the source answers each one's average of the samples then, as Prometheus averages what it scraped, and has no figures for a span with no samples. Space the samples evenly, since each counts as much as any other. Each container's figure in the evidence is the highest among the current revision's pods, as with a real source. For `kubernetes`, the real metrics API source reads the figures, and needs both `memory` and `cpu`.
 
+A case can also be captured from a live cluster: [the fault lab](lab/README.md) breaks a real application on kind, and `make scenario-capture` writes what it left behind as a case, `source: captured`, its truth left for the author.
+
 Run `make eval-bundles` after changing a case, or code that changes what evidence looks like, and review the diff. `make scenario-check` and `go test ./eval` fail if a bundle is stale, or if a check disagrees with `truth.predicates`.
 
 Change `version` whenever you change `truth`, so results are never compared across different answers.

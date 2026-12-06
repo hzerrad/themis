@@ -277,6 +277,27 @@ monitoring-up: ## Install Prometheus and Alertmanager on kind; Themis installed 
 monitoring-down: ## Uninstall the monitoring stack from kind
 	helm --kube-context kind-$(KIND_CLUSTER) uninstall monitoring -n monitoring
 
+# The fault lab: a realistic app on its own kind cluster, broken on purpose,
+# and captured as evaluation cases; see eval/lab/README.md.
+.PHONY: lab-up lab-down lab-reset lab-fault scenario-capture
+lab-up: ## Bring up the fault lab: kind, Prometheus and Online Boutique under load
+	PROMETHEUS_CHART=$(PROMETHEUS_CHART) eval/lab/up.sh
+
+lab-down: ## Delete the fault lab's cluster
+	eval/lab/down.sh
+
+lab-reset: ## Put Online Boutique back as lab-up deploys it, before the next fault
+	eval/lab/reset.sh
+
+lab-fault: ## Break the lab's app: make lab-fault FAULT=redis-killed (a name from eval/lab/faults)
+	@test -n "$(FAULT)" -a -f eval/lab/faults/$(FAULT).sh || { echo "set FAULT to one of: $(basename $(notdir $(wildcard eval/lab/faults/*.sh)))"; exit 1; }
+	eval/lab/faults/$(FAULT).sh
+
+scenario-capture: ## Write a case of a live cluster: make scenario-capture PACK=... CASE=... NAMESPACE=... DEPLOYMENT=... [CONTEXT=...] [OUT=...]
+	@test -n "$(PACK)" -a -n "$(CASE)" -a -n "$(NAMESPACE)" -a -n "$(DEPLOYMENT)" || { echo "set PACK, CASE, NAMESPACE and DEPLOYMENT"; exit 1; }
+	go run ./scripts/scenario capture -pack $(PACK) -case $(CASE) -namespace $(NAMESPACE) -deployment $(DEPLOYMENT) \
+		$(if $(CONTEXT),-context $(CONTEXT)) $(if $(OUT),-out $(OUT))
+
 # A sample workload in namespace shop for each scenario pack, on the kind
 # cluster. Every command names the kind context, so the current kubectl
 # context, which may be a real cluster, is never touched.
