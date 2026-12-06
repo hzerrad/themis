@@ -90,7 +90,7 @@
       "description": "none of these: say what in the summary"
     }
   ],
-  "guidance": "Raising a container's CPU limit is right when the container is throttled\nat its limit for a sustained time and it hurts: cpu_throttled_at_limit is\ntrue, cpu_usage_near_limit is true, and the pods are slow, fall behind,\nfail readiness probes or time out, and the latest rollout didn't bring\nit: throttling_came_with_rollout is false, as with no earlier version,\none throttled too, a rollout that changed nothing the pods run, only\nlabels or annotations, or this version using no more of its CPU limit\nthan the one before it did at the same age, or than it had come to use\nby its end, so more load brought it. Without CPU figures of both\nversions, it is false when this one ran unthrottled at least as long as\nthe one before it did. Raise the CPU\nlimit of the throttled container only, by enough to clear the\nthrottling; 1.5 times the current limit is a reasonable start. Cite\ncontainer_cpu, and the pod states, events or logs that show the harm.\nNever lower a value, never touch memory, and never remove a limit.\n\nDon't raise it, and say what you found instead, when:\n- throttling_data_available is not true: without throttling figures from\n  the metrics source, throttling can't be seen. Don't infer it from CPU\n  use, latency or the alert alone; say the figures are missing.\n- cpu_throttled_at_limit is false: the container is rarely held back, so\n  the limit isn't what slows it.\n- cpu_usage_near_limit is false while throttling is high: the container\n  sits well below its limit and only bursts hit it; say so and leave the\n  call to a person.\n- throttling_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran unthrottled where this one is\n  throttled, or used clearly less of its limit at the same age, so this\n  one uses more CPU. Roll it back instead, as below.\n- throttling_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods; say what\n  is missing.\n- the pods are slow but not throttled, and events point at their node:\n  more limit won't give them CPU the node doesn't have.\n\nRolling back is right when the latest rollout brought the throttling:\ncpu_throttled_at_limit, throttling_came_with_rollout and\nearlier_revision_healthy are all true. Roll back to the revision before\nthe current one, citing rollout_history and revision_health. Don't roll\nback when throttling_came_with_rollout is false or unknown. When\nearlier_revision_healthy is false, the version before it failed too;\nwhen it is unknown, nothing shows how it ran. Then propose neither fix,\nand say so.\n\nA partial rollback rolls back only the changes of the rollout you name,\nfrom rollout_history's change.app, and keeps the others, such as a new\nimage. The same conditions justify it as a rollback. Prefer it when one\nchange clearly explains the extra CPU, such as a setting that makes each\nrequest do more work; otherwise roll back the whole rollout.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
+  "guidance": "Raising a container's CPU limit is right when the container is throttled\nat its limit for a sustained time and it hurts: cpu_throttled_at_limit is\ntrue, cpu_usage_near_limit is true, and the pods are slow, fall behind,\nfail readiness probes or time out, and the latest rollout didn't bring\nit: throttling_came_with_rollout is false, as with no earlier version,\none throttled too, a rollout that changed nothing the pods run, only\nlabels or annotations, or this version using no more of its CPU limit\nthan the one before it did at the same age, or than it had come to use\nby its end, so more load brought it. Without CPU figures of both\nversions, it is false when this one ran unthrottled at least as long as\nthe one before it did. With nothing of the version before it, it is\nfalse when this version uses clearly more of its CPU limit since it was\nfirst throttled than it did before: the same version needs more now.\nRaise the CPU limit of the throttled container only, by enough to clear\nthe throttling. Size it from what the evidence shows it needs, never\nfrom a multiple of the current limit, which can be far too small: the\nlimit of an earlier revision that ran unthrottled, or less throttled,\nis known to work. A container throttled at its limit uses all of it, so\ncontainer_cpu's use understates what it needs: the more of its periods\nit is throttled in, the further above the limit its demand is. Without\na limit known to work, give it at least the current limit divided by\nthe share of periods it isn't throttled in: throttled in 60% of them,\nat least 2.5 times the limit. A small step above the limit leaves it\nthrottled. Say what you sized it from. Cite container_cpu, and\nthe pod states, events or logs that show the harm. Never lower a value,\nnever touch memory, and never remove a limit.\n\nDon't raise it, and say what you found instead, when:\n- throttling_data_available is not true: without throttling figures from\n  the metrics source, throttling can't be seen. Don't infer it from CPU\n  use, latency or the alert alone; say the figures are missing.\n- cpu_throttled_at_limit is false: the container is rarely held back, so\n  the limit isn't what slows it.\n- cpu_usage_near_limit is false while throttling is high: the container\n  sits well below its limit and only bursts hit it; say so and leave the\n  call to a person.\n- throttling_came_with_rollout is true: the rollout changed what the pods\n  run, and the version before this one ran unthrottled where this one is\n  throttled, or used clearly less of its limit at the same age, so this\n  one uses more CPU. Roll it back instead, as below.\n- throttling_came_with_rollout is unknown: nothing shows how the version\n  before this one ran, such as no metrics history of its pods; say what\n  is missing.\n- the pods are slow but not throttled, and events point at their node:\n  more limit won't give them CPU the node doesn't have.\n\nRolling back is right when the latest rollout brought the throttling:\ncpu_throttled_at_limit, throttling_came_with_rollout and\nearlier_revision_healthy are all true. Roll back to the revision before\nthe current one, citing rollout_history and revision_health. Don't roll\nback when throttling_came_with_rollout is false or unknown. When\nearlier_revision_healthy is false, the version before it failed too;\nwhen it is unknown, nothing shows how it ran. Then propose neither fix,\nand say so.\n\nA partial rollback rolls back only the changes of the rollout you name,\nfrom rollout_history's change.app, and keeps the others, such as a new\nimage. The same conditions justify it as a rollback. Prefer it when one\nchange clearly explains the extra CPU, such as a setting that makes each\nrequest do more work; otherwise roll back the whole rollout.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
   "max_steps": 8,
   "max_evidence_requests": 6,
   "initial": [
@@ -116,6 +116,12 @@
       "id": "ev-target_events",
       "template": "target_events",
       "data": "{\"events\":[{\"object\":\"Deployment/search\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"message\":\"Scaled up replica set search-7c4e8b2a6 from 0 to 1\",\"count\":1,\"firstSeen\":\"2026-11-04T13:31:00Z\",\"lastSeen\":\"2026-11-04T13:31:00Z\"}],\"totalEvents\":1}",
+      "classification": "internal"
+    },
+    {
+      "id": "ev-referenced_config",
+      "template": "referenced_config",
+      "data": "{\"refs\":[]}",
       "classification": "internal"
     }
   ],
@@ -189,8 +195,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-7c4e8b2a6-m3n5p\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"search: the feed sends 250m of CPU work\\nsearch: 2s of CPU work behind the feed\\nsearch: 4s of CPU work behind the feed\\nsearch: 9s of CPU work behind the feed\\nsearch: 15s of CPU work behind the feed\\nsearch: 22s of CPU work behind the feed\\nsearch: 31s of CPU work behind the feed\\nsearch: 40s of CPU work behind the feed\\nsearch: 48s of CPU work behind the feed\\n\"}",
-        "original_bytes": 357,
+        "data": "{\"pod\":\"search-7c4e8b2a6-m3n5p\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -198,7 +203,7 @@
   "templates": [
     {
       "name": "container_cpu",
-      "description": "CPU each container of the current revision uses now, in cores, and how often it was throttled over a window (default 1h), against its request and limit, and which metrics source said so. A figure the source can't give is null, with why.",
+      "description": "CPU each container of the current revision's pods uses now, in cores, and how often it was throttled over a window (default 1h), against its request and limit, and which metrics source said so. It includes containers added to the pods outside the pod template, such as an injected sidecar. A figure the source can't give is null, with why.",
       "params": [
         "window"
       ]
@@ -216,6 +221,10 @@
       "description": "Recent events of the Deployment, its ReplicaSets and its pods, newest first."
     },
     {
+      "name": "referenced_config",
+      "description": "The ConfigMaps and Secrets the pod template refers to, and when each ConfigMap last changed. Names and times only, never values."
+    },
+    {
       "name": "container_logs_tail",
       "description": "The end of one container's logs. Defaults to the pod needing attention most, from the run that last ended.",
       "params": [
@@ -226,7 +235,7 @@
     },
     {
       "name": "revision_health",
-      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
     }
   ],
   "gaps": [
@@ -275,7 +284,7 @@
     },
     {
       "name": "throttling_came_with_rollout",
-      "version": "2",
+      "version": "3",
       "value": "false",
       "reason": "there is no revision before revision 1, so no rollout brought the throttling",
       "evidence_ids": [

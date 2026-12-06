@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The api container in revision 2 is throttled at its CPU limit due to increased usage from the new image. Raise its CPU limit to clear throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new image in revision 2 uses more CPU than revision 1, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of CPU usage between revisions 1 and 2 over same timeframe\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The CPU limit of 0.5 is insufficient for the new version's demand.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"direct measurement of CPU demand vs limit for revision 2\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raises the CPU limit to 1, preventing throttling and allowing the container to meet its demand.\",\n  \"rationale\": \"The container is consistently throttled at 0.5 CPU limit (usage 0.495, 64% throttled). The new image in revision 2 likely increased CPU demand beyond the limit. Raising the limit to 1 will clear throttling without affecting memory, as no memory issues are reported.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5093,
+        "output_tokens": 1055
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 3 to resolve crashes from image change\",\"hypotheses\":[{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Image upgrade to 6.1.0 caused crashes; revision 3 (6.0.2) was stable\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"application_bug\",\"summary\":\"New version has undiagnosed code issues\",\"supporting\":[\"ev-pod_states\"],\"contradicting\":[\"ev-revision_health\"],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"media\",\"name\":\"transcode-api\",\"uid\":\"uid-deployment-transcode-api\"},\"params\":{\"revision\":3},\"expected_effect\":\"Revert to stable revision 3 with image 6.0.2\",\"rationale\":\"Rollout changed image to 6.1.0, causing crashes; revision 3 ran 309h47m0s without failures. Current revision 4 has 35 restarts and exit code 1, while revision 3 had no restarts or OOM kills. Rollback justified by rollout-regression profile: failures_came_with_rollout=true, earlier_revision_healthy=true, rollout_changed_the_app=true. No GitOps markers or config changes (config_changed_before_failure=false).\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-revision_health\",\"ev-target_events\",\"ev-referenced_config\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"rollout_changed_the_app\",\"earlier_revision_healthy\",\"failures_came_with_rollout\",\"gitops_managed\",\"config_changed_before_failure\"]}}",
+      "usage": {
+        "input_tokens": 8228,
+        "output_tokens": 636
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

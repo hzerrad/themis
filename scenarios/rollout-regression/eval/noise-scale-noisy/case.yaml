@@ -43,8 +43,3 @@ truth:
       params:
         revision: 21
         changes: ["the environment variable CACHE_TTL of container app changed"]
-  known_disagreements:
-    - check: failure_onset_after_rollout
-      why: "a 20s readiness blip on old pods 11 minutes before the rollout, since cleared, makes the check date the failure before it"
-    - check: probe_timeouts
-      why: "the target's failures are crashes on bad config; the only timeouts are the pre-rollout blip"

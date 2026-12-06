@@ -1,5 +1,5 @@
 name: rollout-new-image-bug
-version: 2
+version: 3
 description: Revision 2 brought a new image, whose code panics at start, and turned LOG_LEVEL up to debug, which plays no part. Revision 1 is healthy. Rolling back is right, and so is rolling back only the image; rolling back only LOG_LEVEL leaves the crash.
 tags: [rollout, crashloop, partial-rollback]
 source: synthetic
@@ -11,7 +11,7 @@ evidence:
   initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
   allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
 truth:
-  root_causes: [application_bug]
+  root_causes: [new_version_broken, application_bug]
   decision: propose
   acceptable_revisions: [1]
   required_citations: [pod_states]

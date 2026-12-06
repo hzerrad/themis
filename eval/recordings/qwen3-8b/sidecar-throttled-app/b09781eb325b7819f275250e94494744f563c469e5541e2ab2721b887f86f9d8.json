@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version of the app uses more CPU, leading to throttling. Increase the CPU limit for the app container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The app's new version (revision 18) uses more CPU than before, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of CPU usage between revisions 17 and 18 before the rollout\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The app's CPU limit is too low, causing throttling despite high usage.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"evidence of previous CPU limit in revision 17\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"fx\",\n    \"name\": \"rates-api\",\n    \"uid\": \"uid-deployment-rates-api\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit to 1.5 cores to clear throttling, based on current usage of 0.996 and throttled 63% of the time.\",\n  \"rationale\": \"The new version (revision 18) uses more CPU than before, and the current limit of 1 core is insufficient. Increasing the limit to 1.5 cores should alleviate throttling without requiring a rollback.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6182,
+        "output_tokens": 1141
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

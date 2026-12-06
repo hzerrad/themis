@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Liveness probe timeout is too short for the new version's startup time\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"probe_too_strict_for_startup\",\n        \"summary\": \"Pods are killed during startup due to liveness probe timeout\",\n        \"supporting\": [\"probe_kills\", \"killed_during_startup\", \"ev-rollout_history\", \"ev-target_events\"],\n        \"contradicting\": [\"probe_timeouts\"],\n        \"missing\": [\"container_logs_tail\", \"revision_health\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"new_version_broken\",\n        \"summary\": \"Image change introduced startup delay exceeding probe timeout\",\n        \"supporting\": [\"rollout_changed_the_app\", \"killed_during_startup\", \"ev-rollout_history\"],\n        \"contradicting\": [\"crashed_on_its_own\"],\n        \"missing\": [\"container_logs_tail\", \"revision_health\"],\n        \"status\": \"supported\"\n    }\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-probes\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"finance\", \"name\": \"ledger\", \"uid\": \"uid-deployment-ledger\"},\n    \"params\": {\n        \"container\": \"app\",\n        \"liveness\": {\n            \"timeoutSeconds\": 5\n        }\n    },\n    \"expected_effect\": \"Allow 5 seconds for liveness probe to wait for the app to start before timing out\",\n    \"rationale\": \"The liveness probe timeout of 1 second is too short for the new version's startup time of 32 seconds. Increasing it to 5 seconds allows the app to start before the probe fails.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n    \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5666,
+        "output_tokens": 811
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

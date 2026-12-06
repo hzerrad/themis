@@ -62,8 +62,3 @@ truth:
     min: "640Mi"
     max: "1536Mi"
     why: "use sits at 86-97% of the 512Mi limit since 6 Nov and peaks at it: 640Mi gives a quarter over the peaks. Over 1536Mi, three times the limit, is more than any figure shows."
-  known_disagreements:
-    - check: config_changed_before_failure
-      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"
-    - check: failures_came_with_rollout
-      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

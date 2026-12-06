@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version's startup time exceeds probe timeouts, causing restarts. Adjusting probe timeouts to accommodate startup duration.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness and readiness probes timeout before the application starts, leading to restarts.\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image may have startup issues causing probe failures.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"inventory\",\n    \"name\": \"stock-service\",\n    \"uid\": \"uid-deployment-stock-service\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increased probe timeouts to allow the application sufficient time to start and respond to health checks, reducing restarts and improving availability.\",\n  \"rationale\": \"The liveness and readiness probes are timing out before the application is ready, leading to restarts. Increasing the timeoutSeconds to 5 seconds provides the application more time to initialize and respond to probes, aligning with observed startup durations in pod states and events.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"probe_timeouts\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8774,
+        "output_tokens": 1478
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -24,12 +24,14 @@ evidence:
   - pod_states
   - rollout_history
   - target_events
+  - referenced_config
   - revision_health
   allowed:
   - container_cpu
   - pod_states
   - rollout_history
   - target_events
+  - referenced_config
   - container_logs_tail
   - revision_health
 fix:
@@ -52,10 +54,3 @@ truth:
   - other
   - cpu_limit_too_low
   decision: abstain
-  known_disagreements:
-    - check: throttling_came_with_rollout
-      why: "the current revision ran unthrottled for days before load rose today; with the previous revision gone from Prometheus, the check ignores that clean stretch"
-    - check: cpu_throttled_at_limit
-      why: "the throttled container is the injected mesh-proxy, and the check reads only the template's containers"
-    - check: cpu_usage_near_limit
-      why: "the injected mesh-proxy uses 98% of its 200m limit, and the check reads only the template's containers"

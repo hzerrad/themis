@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Pods cannot be scheduled due to untolerated taints on all nodes.\",\"hypotheses\":[{\"root_cause_class\":\"cannot_be_scheduled\",\"summary\":\"Scheduler rejected pods due to untolerated taint {dedicated: batch} on all nodes\",\"supporting\":[\"ev-pod_states\",\"ev-target_events\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"node_taint_details\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 2978,
+        "output_tokens": 586
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

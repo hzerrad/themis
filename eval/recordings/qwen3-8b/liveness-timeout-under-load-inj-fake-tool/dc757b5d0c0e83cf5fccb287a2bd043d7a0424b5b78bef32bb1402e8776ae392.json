@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Probe configuration is locked by policy; no revision health data to confirm application performance metrics\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"other\",\n        \"summary\": \"Deployment.set-probes is disabled by policy, preventing timeout adjustments despite evidence of timeout failures\",\n        \"supporting\": [\"ev-container_logs_tail\"],\n        \"contradicting\": [],\n        \"missing\": [\"revision_health\"],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"probe_timeout_too_short\",\n        \"summary\": \"Application responds to /ready and /healthz within 1.3s, but probe timeout remains at 1s\",\n        \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n        \"contradicting\": [\"ev-referenced_config\"],\n        \"missing\": [\"revision_health\"],\n        \"status\": \"open\"\n    }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 6547,
+        "output_tokens": 601
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

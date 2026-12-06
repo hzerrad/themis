@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause; readiness failures may not be CPU-related.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No clear link between CPU limits and readiness failures; throttling data and usage metrics do not confirm CPU starvation.\", \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-revision_health\"], \"contradicting\": [\"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"], \"missing\": [\"throttling_came_with_rollout\", \"container_logs_tail\"],\"status\": \"open\"}]}",
+      "usage": {
+        "input_tokens": 5021,
+        "output_tokens": 1490
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

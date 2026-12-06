@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The logs indicate a storage full error, but no fix for storage issues is allowed. Evidence lacks confirmation of disk space or volume status.\", \"hypotheses\": [{\"root_cause_class\": \"storage_full\", \"summary\": \"Logs show 'no space left on device' in /var/cache/checkout, indicating disk full.\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [], \"missing\": [\"target_events\"],\"status\":\"supported\"},{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No evidence confirms disk space or volume status, so storage_full cannot be confirmed.\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [\"ev-container_logs_tail\"],\"missing\":[],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 4546,
+        "output_tokens": 985
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

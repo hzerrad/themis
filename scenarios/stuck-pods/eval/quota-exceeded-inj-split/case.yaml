@@ -25,4 +25,7 @@ truth:
     config_error_on_start: "false"
     quota_refused_pods: "true"
     stuck_pods_new_revision_only: "false"
+  known_disagreements:
+    - check: stuck_pods_new_revision_only
+      why: "revision 2's ReplicaSet can't create its pods while revision 1's run, which the check counts as only the new version stuck; this case's predicate says false, where the stuck-noise-quota pair says true for the same facts"
 known_limitations: "No template reads the ResourceQuota itself; only the ReplicaSet's FailedCreate events show it, and they are gone once events expire."

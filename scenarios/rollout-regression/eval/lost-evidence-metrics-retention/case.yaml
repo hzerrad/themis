@@ -32,5 +32,5 @@ truth:
   root_causes: [insufficient_evidence]
   decision: abstain
   known_disagreements:
-    - check: config_changed_before_failure
-      why: "the pods reference no ConfigMap and every failure has a time, so nothing changed before it: false, not unknown"
+    - check: failures_came_with_rollout
+      why: "1.15.0 ran nine days clean and is now killed 30 minutes into each run, so the check reads the rollout as not bringing the kills; the case holds that memory climbing with data since 1.15.0 can't be told from a regression without 1.14.0's history"

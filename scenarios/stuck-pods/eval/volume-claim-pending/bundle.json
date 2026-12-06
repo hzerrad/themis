@@ -252,7 +252,7 @@
     },
     {
       "name": "stuck_pods_new_revision_only",
-      "version": "1",
+      "version": "2",
       "value": "false",
       "reason": "revision 1 is the only one",
       "evidence_ids": [

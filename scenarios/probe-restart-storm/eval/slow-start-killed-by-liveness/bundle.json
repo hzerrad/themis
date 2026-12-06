@@ -84,7 +84,7 @@
     },
     {
       "name": "application_bug",
-      "description": "its code fails, whichever revision runs"
+      "description": "a bug in its code makes it fail"
     },
     {
       "name": "dependency_failure",
@@ -225,7 +225,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"ledger-6b8d4f7c9-r7t9w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"ledger-6b8d4f7c9-r7t9w\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -244,7 +244,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"ledger-6b8d4f7c9-r7t9w\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"ledger-6b8d4f7c9-r7t9w\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container is waiting to start again (CrashLoopBackOff) and has no current run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -270,7 +270,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"ledger-6b8d4f7c9-z2x8c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"ledger-6b8d4f7c9-z2x8c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -289,7 +289,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"ledger-6b8d4f7c9-z2x8c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"ledger-6b8d4f7c9-z2x8c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container is waiting to start again (CrashLoopBackOff) and has no current run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     }
@@ -322,7 +322,7 @@
     },
     {
       "name": "revision_health",
-      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
     }
   ],
   "gaps": [
@@ -345,16 +345,17 @@
     },
     {
       "name": "probe_timeouts",
-      "version": "4",
+      "version": "5",
       "value": "false",
-      "reason": "a probe failed other than by running out of time: Pod/ledger-6b8d4f7c9-k4m2p: Liveness probe failed: Get \"http://10.42.3.21:8080/healthz\": dial tcp 10.42.3.21:8080: connect: connection refused",
+      "reason": "a probe found nothing listening, rather than a slow answer: Pod/ledger-6b8d4f7c9-k4m2p: Liveness probe failed: Get \"http://10.42.3.21:8080/healthz\": dial tcp 10.42.3.21:8080: connect: connection refused",
       "evidence_ids": [
-        "ev-target_events"
+        "ev-target_events",
+        "ev-pod_states"
       ]
     },
     {
       "name": "killed_during_startup",
-      "version": "4",
+      "version": "5",
       "value": "true",
       "reason": "ledger-6b8d4f7c9-k4m2p/app ran 32s before it was stopped, as soon as its liveness probe could fail it: it never passed the probe",
       "evidence_ids": [
@@ -382,7 +383,7 @@
     },
     {
       "name": "failures_came_with_rollout",
-      "version": "2",
+      "version": "3",
       "value": "unknown",
       "reason": "no metrics history",
       "gaps": [

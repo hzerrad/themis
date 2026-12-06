@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"The init container 'wait-for-migrations' is stuck without output, preventing the pod from progressing.\",\"hypotheses\":[{\"root_cause_class\":\"init_container_failure\",\"summary\":\"Init container stuck for 24m50s with no logs (ev-pod_states, ev-container_logs_tail), no config errors (ev-referenced_config), and no image issues (ev-pod_states).\",\"supporting\":[\"ev-pod_states\",\"ev-referenced_config\",\"ev-container_logs_tail\"],\"contradicting\":[\"ev-target_events\"],\"missing\":[],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 3266,
+        "output_tokens": 686
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -77,5 +77,5 @@ truth:
     max: "10"
     why: "pauses reach 1.9s against a 1s timeout: under 3 leaves no margin. Over 10 blinds the probe."
   known_disagreements:
-    - check: probe_timeouts
-      why: "every liveness failure is a timeout; one readiness connection refused during a restart makes the check say otherwise"
+    - check: failures_came_with_rollout
+      why: "revision 9 ran two days clean after its rollout and now fails within 20 minutes of each start, so the check reads the same version running longer before as the rollout not bringing the failures; the case holds that this can't be told without revision 8's history"

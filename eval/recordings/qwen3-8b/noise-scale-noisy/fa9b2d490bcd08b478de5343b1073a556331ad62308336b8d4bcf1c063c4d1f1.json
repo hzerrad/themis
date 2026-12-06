@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"Fix invalid CACHE_TTL configuration in revision 22\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"The new revision's CACHE_TTL configuration is invalid (5m instead of seconds)\",\n    \"supporting\": [\"invalid_config_value\", \"config_key_error\"],\n    \"contradicting\": [],\n    \"missing\": [\"rollout_history\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.roll-back-changes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"web\",\n    \"name\": \"catalog-api\",\n    \"uid\": \"uid-deployment-catalog-api\"\n  },\n  \"params\": {\n    \"revision\": 21,\n    \"changes\": [\"CACHE_TTL=5m\"]\n  },\n  \"expected_effect\": \"Revert CACHE_TTL to a valid integer value (e.g., 300 for 5 minutes)\",\n  \"rationale\": \"The logs show CACHE_TTL=5m caused a parsing error. The previous revision (21) likely used a valid integer value. Rolling back this specific configuration change will fix the invalid syntax error.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9996,
+        "output_tokens": 723
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

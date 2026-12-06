@@ -60,7 +60,5 @@ truth:
   - application_bug
   decision: abstain
   known_disagreements:
-    - check: failures_came_with_rollout
-      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"
     - check: killed_during_startup
-      why: "the app logged it started in 11.8s and passed readiness once, then deadlocked; the check goes by kill timing alone"
+      why: "the app logged it started in 11.8s, then deadlocked; the check sees readiness answer 503 before each kill and says unknown, since only the logs show it had finished starting"

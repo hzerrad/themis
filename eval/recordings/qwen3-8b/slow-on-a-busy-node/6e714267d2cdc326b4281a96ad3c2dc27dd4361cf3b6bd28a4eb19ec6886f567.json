@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Readiness failures may stem from non-CPU issues; insufficient data to confirm root cause.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No direct link between CPU metrics and readiness failures; logs are silent, and node-level contention isn't documented.\",\"supporting\":[\"ev-container_cpu\",\"ev-pod_states\",\"ev-target_events\"],\"contradicting\":[\"cpu_throttled_at_limit\",\"cpu_usage_near_limit\"],\"missing\":[\"node_cpu_contention\",\"container_logs_tail\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5345,
+        "output_tokens": 1005
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

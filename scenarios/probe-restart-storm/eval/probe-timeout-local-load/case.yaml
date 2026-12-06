@@ -65,6 +65,3 @@ truth:
     min: "3"
     max: "10"
     why: "healthz answers in 0.9-1.9s (event loop delay p99 up to 1.45s, max 1.9s) against a 1s timeout: under 3 leaves no margin over the 1.9s max. Over 10 leaves a hung process unchecked for long."
-  known_disagreements:
-    - check: failures_came_with_rollout
-      why: "the current version ran days clean before failing and the logs show the trigger; with the previous revision gone from Prometheus, the check ignores that clean stretch"

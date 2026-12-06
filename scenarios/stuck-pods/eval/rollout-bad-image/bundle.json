@@ -188,7 +188,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -207,7 +207,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -233,7 +233,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -252,7 +252,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -278,7 +278,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -297,7 +297,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"cart-2f6c8d4b1-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"cart-2f6c8d4b1-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -389,7 +389,7 @@
     },
     {
       "name": "stuck_pods_new_revision_only",
-      "version": "1",
+      "version": "2",
       "value": "true",
       "reason": "the 1 pod(s) that aren't ready are all of revision 2, and 3 pod(s) of revision 1 are ready",
       "evidence_ids": [

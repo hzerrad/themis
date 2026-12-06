@@ -25,7 +25,13 @@
       "scheduler_rejected_pods": "false",
       "stuck_pods_new_revision_only": "false",
       "volume_not_bound": "false"
-    }
+    },
+    "known_disagreements": [
+      {
+        "check": "stuck_pods_new_revision_only",
+        "why": "revision 2's ReplicaSet can't create its pods while revision 1's run, which the check counts as only the new version stuck; this case's predicate says false, where the stuck-noise-quota pair says true for the same facts"
+      }
+    ]
   },
   "target": {
     "Group": "apps",
@@ -107,7 +113,7 @@
     "container_logs_tail": {
       "id": "ev-container_logs_tail",
       "template": "container_logs_tail",
-      "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+      "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
       "classification": "sensitive"
     }
   },
@@ -145,7 +151,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -171,7 +177,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -197,7 +203,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -216,7 +222,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -242,7 +248,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -261,7 +267,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"search-4c8e2a7d1-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"search-4c8e2a7d1-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -351,10 +357,11 @@
     },
     {
       "name": "stuck_pods_new_revision_only",
-      "version": "1",
-      "value": "false",
-      "reason": "every pod is ready",
+      "version": "2",
+      "value": "true",
+      "reason": "the Deployment says ReplicaSet search-5f7d8c9b6 of revision 2 can't create its pods, and 3 pod(s) of revision 1 are ready",
       "evidence_ids": [
+        "ev-rollout_history",
         "ev-pod_states"
       ]
     }

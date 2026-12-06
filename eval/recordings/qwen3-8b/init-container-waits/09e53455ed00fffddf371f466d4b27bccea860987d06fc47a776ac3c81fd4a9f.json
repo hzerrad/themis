@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The init container 'wait-for-migrations' is stuck and has not completed, preventing the main container from starting. This is the most likely root cause.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"init_container_failure\",\n    \"summary\": \"The init container 'wait-for-migrations' has been running for 24m50s without finishing, preventing the pod from proceeding to the Running phase.\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"still_starting\",\n    \"summary\": \"The pod is taking longer than expected to start, but no failures have been reported yet.\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [\"init_container_stuck\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The logs of the init container are not available to determine why it is stuck.\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "content": "{\"kind\": \"conclude_inconclusive\", \"summary\": \"The init container 'wait-for-migrations' is stuck and preventing the pod from becoming ready.\", \"hypotheses\": [{\"root_cause_class\": \"init_container_failure\", \"summary\": \"Init container stuck at 24m50s without finishing (ev-pod_states), no config errors (ev-referenced_config), and no image pull issues (ev-pod_states).\", \"supporting\": [\"ev-pod_states\", \"ev-referenced_config\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"container_logs_tail\"],\"status\": \"open\"}]}",
       "usage": {
         "input_tokens": 2935,
-        "output_tokens": 1200
+        "output_tokens": 538
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOMKilled. Increase the memory limit for the app container.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low.\", \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"], \"contradicting\": [\"memory_data_available\"], \"missing\": [\"memory_data_available\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"node_memory_pressure\", \"summary\": \"Node memory pressure caused evictions.\", \"supporting\": [\"evicted_for_node_memory\"], \"contradicting\": [\"evicted_for_node_memory\"], \"missing\": [\"evicted_for_node_memory\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Missing memory usage data for both revisions.\", \"supporting\": [\"memory_data_available\"], \"contradicting\": [\"memory_data_available\"], \"missing\": [\"memory_data_available\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"reports\", \"uid\": \"uid-deployment-reports\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"1.5Gi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit of the app container to 1.5Gi to prevent OOMKilled errors caused by the new revision's memory requirements exceeding the current limit.\",\n  \"rationale\": \"The new revision (4) has a different image than the previous one (3), and the current pods are being OOMKilled. Without memory usage data, the memory limit may be too low for the new version. Increasing the limit to 1.5Gi addresses the likely memory regression in the new revision.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\", \"evicted_for_node_memory\"]\n}\n}",
+      "usage": {
+        "input_tokens": 3946,
+        "output_tokens": 1067
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

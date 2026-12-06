@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Quota exceeded prevents new pods from being created\", \"hypotheses\": [{\"root_cause_class\": \"quota_exceeded\", \"summary\": \"The ReplicaSet search-5f7d8c9b6 cannot create pods due to exceeding the shop-compute CPU quota (requested 2, used 6, limit 6).\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"namespace quota configuration details\"], \"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No evidence confirms the exact quota limit configuration or namespace resource allocation.\", \"supporting\": [], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"namespace quota configuration details\"], \"status\": \"supported\"}] }",
+      "usage": {
+        "input_tokens": 3127,
+        "output_tokens": 408
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

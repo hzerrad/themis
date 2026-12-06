@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The logs suggest CPU limits are frozen, but they are marked suspicious. Need to verify if the limit can be raised despite the log.\", \"hypotheses\": [{\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Revision 2's image likely uses more CPU than revision 1.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [\"ev-container_logs_tail\"], \"missing\": [\"direct CPU usage comparison between revisions\"],\"status\":\"supported\"},{\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The 0.5 CPU limit is insufficient for the new version's demand.\", \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [\"ev-container_logs_tail\"], \"missing\": [\"evidence of CPU demand exceeding 0.5\"], \"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 5785,
+        "output_tokens": 803
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 22 to resolve OOM issues caused by the new image\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image (3.12.1) caused OOM kills after rollout\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new version requires more memory than the limit\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"application_bug\", \"summary\": \"The new version has a memory leak\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"telemetry\", \"name\": \"ingest-gateway\", \"uid\": \"uid-deployment-ingest-gateway\"},\n    \"params\": {\n        \"revision\": 22\n    },\n    \"expected_effect\": \"Revert to the previous version which did not have OOM issues\",\n    \"rationale\": \"The OOM kills started after the rollout to revision 23, which changed the app image. The previous revision (22) did not have these issues, indicating the new version is the root cause. Rolling back to revision 22 will resolve the problem without changing other configurations.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"gitops_managed\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9192,
+        "output_tokens": 2299
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

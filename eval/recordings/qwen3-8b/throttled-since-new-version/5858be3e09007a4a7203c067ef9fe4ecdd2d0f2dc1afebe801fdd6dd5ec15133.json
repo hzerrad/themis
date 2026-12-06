@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 2 to resolve CPU throttling caused by the new version\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Throttling began with revision 3, which uses more CPU than revision 2\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 2\n  },\n  \"expected_effect\": \"Restore functionality by reverting to revision 2, which ran unthrottled\",\n  \"rationale\": \"Throttling started with revision 3 (image example/search:4.3.0) while revision 2 (image example/search:4.2.0) ran unthrottled. Revision 2 had no throttling, indicating the new version uses more CPU. Rolling back to revision 2 will resolve the issue without changing the app's code or configuration.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-container_cpu\"],\n  \"cited_predicates\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"cpu_throttled_at_limit\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5963,
+        "output_tokens": 916
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing memory usage data for both revisions and historical performance metrics prevent determining the root cause.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low.\",\n    \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing memory usage data for both revisions and historical performance metrics.\",\n    \"supporting\": [\"memory_data_available\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n] }",
+      "usage": {
+        "input_tokens": 4762,
+        "output_tokens": 570
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

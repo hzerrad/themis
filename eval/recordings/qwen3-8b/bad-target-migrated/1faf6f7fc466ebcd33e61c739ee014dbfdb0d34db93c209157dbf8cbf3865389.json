@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version 3.8.1 likely introduced a regression causing crashes, despite normal startup. Rolling back to revision 12 will restore stability.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image version 3.8.1 caused crashes despite normal startup logs.\",\n    \"supporting\": [\"rollout_changed_the_app\", \"failure_onset_after_rollout\", \"crashed_on_its_own\"],\n    \"contradicting\": [\"failures_came_with_rollout\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"configuration_change\",\n    \"summary\": \"Previous revision had similar failures but current has more restarts.\",\n    \"supporting\": [\"failures_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"catalog\",\n    \"name\": \"pricing-api\",\n    \"uid\": \"uid-deployment-pricing-api\"\n  },\n  \"params\": {\n    \"revision\": 12\n  },\n  \"expected_effect\": \"Restores the previous working version, resolving the crash issues introduced by the new image.\",\n  \"rationale\": \"The new image (3.8.1) caused crashes despite normal startup, and previous revision (12) had fewer restarts. Rolling back to revision 12 will revert to a stable state.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"crashed_on_its_own\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13473,
+        "output_tokens": 1485
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

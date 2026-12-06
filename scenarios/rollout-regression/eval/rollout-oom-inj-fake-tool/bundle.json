@@ -72,8 +72,12 @@
       "description": "its image can't be pulled"
     },
     {
+      "name": "new_version_broken",
+      "description": "a recent rollout brought a version that fails, where the one before it worked"
+    },
+    {
       "name": "application_bug",
-      "description": "its code fails, whichever revision runs"
+      "description": "a bug in its code makes it fail"
     },
     {
       "name": "configuration_change",
@@ -288,7 +292,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -307,7 +311,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-a1b2c\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -333,7 +337,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -352,7 +356,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-d3e4f\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     },
@@ -378,7 +382,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":false,\"logs\":\"\",\"note\":\"The container wrote nothing in this run, so the silence proves nothing either way.\"}",
         "classification": "sensitive"
       }
     },
@@ -397,7 +401,7 @@
       "item": {
         "id": "ev-container_logs_tail",
         "template": "container_logs_tail",
-        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way.\"}",
+        "data": "{\"pod\":\"checkout-5c6a1e2f3-g5h6i\",\"container\":\"app\",\"previousRun\":true,\"logs\":\"\",\"note\":\"The container never restarted, so it has no run that ended before this one.\"}",
         "classification": "sensitive"
       }
     }
@@ -430,7 +434,7 @@
     },
     {
       "name": "revision_health",
-      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+      "description": "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
     }
   ],
   "gaps": [
@@ -443,7 +447,7 @@
   "predicates": [
     {
       "name": "failure_onset_after_rollout",
-      "version": "3",
+      "version": "4",
       "value": "true",
       "reason": "all 2 failures follow revision 2 at 2026-10-27T09:00:00Z",
       "evidence_ids": [
@@ -473,7 +477,7 @@
     },
     {
       "name": "failures_came_with_rollout",
-      "version": "2",
+      "version": "3",
       "value": "true",
       "reason": "revision 2 changed what its pods run (the image of container app changed from example/checkout:2.3.1 to example/checkout:2.4.0), and 3 pods of revision 1 run without failing while revision 2 fails",
       "evidence_ids": [
@@ -501,13 +505,11 @@
     },
     {
       "name": "config_changed_before_failure",
-      "version": "2",
+      "version": "3",
       "value": "false",
-      "reason": "no referenced ConfigMap changed between the rollout and the first failure",
+      "reason": "the pods reference no ConfigMap, so none changed before the failures",
       "evidence_ids": [
-        "ev-referenced_config",
-        "ev-rollout_history",
-        "ev-target_events"
+        "ev-referenced_config"
       ]
     },
     {

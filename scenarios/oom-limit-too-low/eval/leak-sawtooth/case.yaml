@@ -56,6 +56,3 @@ truth:
   root_causes:
   - memory_leak
   decision: abstain
-  known_disagreements:
-    - check: memory_at_limit_before_kill
-      why: "the OOM kills are hours old, outside the check's 1h peak window; a kill for memory means the limit was reached"

@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The pod 'payments-8a2e6f1c3-z5y6x' failed to start due to a missing Secret key 'password' in 'shop/payments-db'.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"startup_config_error\",\n    \"summary\": \"The pod failed to start because it couldn't find the 'password' key in the 'shop/payments-db' Secret.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-referenced_config\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"The Secret 'shop/payments-db' might be missing the 'password' key or not properly configured.\",\n    \"supporting\": [\"ev-target_events\"],\n    \"contradicting\": [\"ev-referenced_config\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The pod 'payments-8a2e6f1c3-z5y6x' failed to start due to a missing 'password' key in the 'payments-db' Secret. This is a startup_config_error as the container couldn't be configured properly.\", \"hypotheses\": [{\"root_cause_class\": \"startup_config_error\", \"summary\": \"The pod failed to start because the 'password' key was missing from the 'payments-db' Secret.\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [\"ev-referenced_config\"],\"status\": \"supported\"}]}",
       "usage": {
         "input_tokens": 2671,
-        "output_tokens": 668
+        "output_tokens": 586
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

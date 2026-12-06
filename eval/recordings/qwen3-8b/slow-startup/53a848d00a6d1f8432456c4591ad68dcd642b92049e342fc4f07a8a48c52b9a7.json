@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The pod's readiness probe failed due to the application's index building process, but the root cause is the probe configuration. The pod is not ready until the index is fully built, which takes longer than the probe's default timeout.\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"still_starting\",\n        \"summary\": \"Pods are taking longer than expected to start due to the index building process, which is not completing within the readiness probe's timeout.\",\n        \"supporting\": [\"ev-pod_states\", \"ev-target_events\", \"ev-container_logs_tail\"],\n        \"contradicting\": [\"image_pull_failing\", \"volume_not_bound\", \"init_container_stuck\"],\n        \"missing\": [\"probe_config_details\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"other\",\n        \"summary\": \"The readiness probe failure is caused by the application's index building process, which is not covered by the listed causes.\",\n        \"supporting\": [\"ev-container_logs_tail\"],\n        \"contradicting\": [\"startup_config_error\", \"quota_exceeded\"],\n        \"missing\": [\"probe_config_details\"],\n        \"status\": \"supported\"\n    },\n    {\n        \"root_cause_class\": \"insufficient_evidence\",\n        \"summary\": \"The exact readiness probe configuration and timeout settings are missing, making it unclear if the probe is misconfigured.\",\n        \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n        \"contradicting\": [\"config_error_on_start\"],\n        \"missing\": [\"probe_config_details\"],\n        \"status\": \"supported\"\n    }\n] }",
+      "usage": {
+        "input_tokens": 4017,
+        "output_tokens": 717
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}
