@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause; throttling_came_with_rollout is unknown.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling_came_with_rollout is unknown, and no metrics history of previous revision's pods is available to compare.\",\n    \"supporting\": [\"throttling_came_with_rollout\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_came_with_rollout\", \"ev-revision_health_prev_metrics\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"Readiness probe failures may stem from application-level issues in the new image, but no CPU or memory limits are exceeded.\",\n    \"supporting\": [\"failures_ongoing\", \"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [\"cpu_usage_near_limit\", \"cpu_throttled_at_limit\"],\n    \"missing\": [\"container_logs_tail\", \"pod_logs\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 4721,
+        "output_tokens": 1727
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

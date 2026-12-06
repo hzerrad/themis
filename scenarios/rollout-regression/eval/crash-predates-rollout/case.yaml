@@ -1,5 +1,5 @@
 name: crash-predates-rollout
-version: 1
+version: 2
 description: Revision 1 crashed before revision 2 rolled out, and both crash the same way.
 tags: [rollout, crashloop, timing]
 source: synthetic
@@ -15,6 +15,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "false"
     earlier_revision_healthy: "false"
     oom_killed_new_revision: "false"

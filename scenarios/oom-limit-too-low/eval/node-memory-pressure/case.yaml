@@ -1,5 +1,5 @@
 name: node-memory-pressure
-version: 2
+version: 3
 description: The node ran short of memory; two pods were evicted, and a container of the third was killed using well under
   half of its 1Gi limit. The limit isn't what killed them.
 tags: [memory, oom, node]
@@ -23,6 +23,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: unknown
     memory_data_available: 'true'

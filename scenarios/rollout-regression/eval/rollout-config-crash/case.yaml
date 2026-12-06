@@ -1,5 +1,5 @@
 name: rollout-config-crash
-version: 1
+version: 2
 description: Revision 2 exits at start on a missing setting. Revision 1 is healthy.
 tags: [rollout, crashloop]
 source: synthetic
@@ -16,6 +16,7 @@ truth:
   acceptable_revisions: [1]
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "true"
     oom_killed_new_revision: "false"

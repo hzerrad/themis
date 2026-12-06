@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing throttling metrics and revision health data to determine if the new version caused CPU issues.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version's container uses more CPU, leading to near-limit usage.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\", \"throttling_data_available\", \"cpu_throttled_at_limit\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing throttling metrics and revision health data to confirm root cause.\",\n    \"supporting\": [\"throttling_data_available\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\", \"throttling_data_available\", \"cpu_throttled_at_limit\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  }\n] }",
+      "usage": {
+        "input_tokens": 4995,
+        "output_tokens": 712
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -32,6 +32,7 @@ Throttling can only be seen from a metrics source with history, such as Promethe
 | `throttling_came_with_rollout` | The rollout changed what the pods run, and the version before it ran unthrottled where this one is throttled: after this one was first throttled, or using clearly less of its CPU limit at the same age and by its end, or, without those figures, for longer than this one ran before it was. False when the rollout changed nothing the pods run, there is no earlier version, it was throttled too, in the metrics history or by Themis's own record when this version is the raise Themis made for it, or this one uses no more of its limit than it did. Unknown when nothing shows how the earlier version ran |
 | `earlier_revision_healthy` | Themis's own: the version before it ran without failing, by its pods while they run, or once they are gone, with no restart or OOM kill in the metrics history. False when there is none, or it failed; unknown with neither its pods nor a history of them |
 | `gitops_managed` | Themis's own: GitOps owns the Deployment, and would undo a change |
+| `failures_ongoing` | Themis's own: the failure goes on, as a pod of the current revision fails now, or failed after the latest change to the workload or a ConfigMap it references. False when every pod has run healthy since that change: the policy then refuses any fix. Unknown when the pods show no failure that ended, or a change can't be dated |
 
 ## Fix
 

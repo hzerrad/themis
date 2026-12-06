@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"Rollback to revision 1 due to failed rollout changes\", \"hypotheses\": [{\"root_cause_class\": \"bad_configuration\", \"summary\": \"Revision 2's environment variable change or image caused failures\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}, {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"New image may have issues\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-pod_states\"], \"missing\": [],\"status\": \"supported\"}, {\"root_cause_class\": \"configuration_change\", \"summary\": \"No config changes detected\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1}, \"expected_effect\": \"Restore working revision 1 pods\", \"rationale\": \"Revision 2's image and environment variable changes caused failures, while revision 1 is healthy.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-referenced_config\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 3756,
+        "output_tokens": 839
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's liveness probe timeout is too short, causing premature restarts during startup. Adjusting probe timing to accommodate slower startup.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout of 1s is too short for the new version's startup time.\",\n    \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Application takes longer than probe's timeout to start, leading to repeated kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"edge\",\n    \"name\": \"api-gateway\",\n    \"uid\": \"uid-deployment-api-gateway\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increased probe timeout to allow the application time to start before failing probes.\",\n  \"rationale\": \"The new revision's liveness probe timeout of 1s is too short, causing premature restarts during startup. Increasing the timeout to 5s will allow the application to start before failing probes, as evidenced by the 1m2s startup time before the first kill.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"killed_during_startup\", \"probe_kills\", \"probe_timeouts\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6917,
+        "output_tokens": 1459
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

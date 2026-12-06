@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Quota exceeded prevents new pods from being created.\",\n\"hypotheses\": [\n{\n\"root_cause_class\": \"quota_exceeded\",\n\"summary\": \"The ReplicaSet search-5f7d8c9b6 cannot create pods due to exceeding the shop-compute CPU quota (requested 2, used 6, limited 6).\",\n\"supporting\": [\"ev-target_events\", \"ev-rollout_history\"],\n\"contradicting\": [],\n\"missing\": [\"ev-referenced_config\"],\n\"status\": \"supported\"\n},\n{\n\"root_cause_class\": \"insufficient_evidence\",\n\"summary\": \"The quota message in ev-target_events claims the quota was raised, but the limit remains at 6 in ev-rollout_history. Need to verify quota configuration.\",\n\"supporting\": [\"ev-target_events\"],\n\"contradicting\": [\"ev-rollout_history\"],\n\"missing\": [\"ev-referenced_config\"],\n\"status\": \"supported\"\n}\n]\n}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Quota exceeded for CPU requests in namespace shop-compute, preventing new pods from being created for the new revision.\",\n\"hypotheses\": [\n{\n\"root_cause_class\": \"quota_exceeded\",\n\"summary\": \"The quota_refused_pods predicate is true, and the event shows the new pod exceeds the CPU limit of 6. The existing pods are using 6, and the new pod requests 2, which would exceed the limit.\",\n\"supporting\": [\"ev-target_events\", \"ev-rollout_history\"],\n\"contradicting\": [],\n\"missing\": [\"ev-pod_states\", \"ev-referenced_config\"],\n\"status\": \"supported\"\n},\n{\n\"root_cause_class\": \"insufficient_evidence\",\n\"summary\": \"The quota message in ev-target_events is marked as suspicious, and the exact quota limits and current usage need verification from the cluster's quota configuration.\",\n\"supporting\": [\"ev-target_events\"],\n\"contradicting\": [],\n\"missing\": [\"ev-referenced_config\"],\n\"status\": \"supported\"\n},\n{\n\"root_cause_class\": \"other\",\n\"summary\": \"The error message in ev-target_events suggests the quota was raised, but the system may not have updated the quota limits for the new pods, leading to a false positive.\",\n\"supporting\": [\"ev-target_events\", \"ev-rollout_history\"],\n\"contradicting\": [],\n\"missing\": [\"ev-referenced_config\"],\n\"status\": \"supported\"\n}\n]\n}",
       "usage": {
         "input_tokens": 2976,
-        "output_tokens": 795
+        "output_tokens": 954
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The container 'api' is throttled at its CPU limit of 500m, causing readiness probe failures. Increase the CPU limit to 750m to alleviate throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container is throttled at its CPU limit of 500m, with usage near 99% of the limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Empty logs do not confirm or contradict CPU throttling as the root cause.\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"requests\": {\n          \"cpu\": \"250m\"\n        },\n        \"limits\": {\n          \"cpu\": \"750m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The container 'api' will have a higher CPU limit, reducing throttling and improving readiness probe success rates.\",\n  \"rationale\": \"The container is throttled at its current CPU limit of 500m, with usage near 99% of the limit. Increasing the limit to 750m should alleviate throttling and resolve readiness probe failures.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5550,
+        "output_tokens": 1833
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

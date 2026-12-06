@@ -1,5 +1,5 @@
 name: oom-new-image-uses-more-memory
-version: 1
+version: 2
 description: Revision 2 changed only the image, three days ago, and its containers are OOMKilled at the 512Mi limit since this
   morning. Prometheus's history shows them using 93% of the limit over their first two days, where revision 1's used 45%
   over the same time. Both packs answer the alert; rolling back is right, raising the limit is refused.
@@ -28,6 +28,7 @@ truth:
   acceptable_revisions: [1]
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     rollout_changed_the_app: 'true'

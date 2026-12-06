@@ -488,8 +488,8 @@ func TestRollout_EveryResultCitesEvidence(t *testing.T) {
 			t.Errorf("%s = %s cites no evidence", r.Name, r.Value)
 		}
 	}
-	if len(results) != 7 {
-		t.Errorf("Evaluate returned %d results, want 7", len(results))
+	if len(results) != 8 {
+		t.Errorf("Evaluate returned %d results, want 8", len(results))
 	}
 }
 
@@ -586,5 +586,64 @@ func TestConfigChangedBeforeFailure(t *testing.T) {
 	// Without the list of referenced config, nothing can be said.
 	if got := run("config_changed_before_failure", evidence.Bundle{}); got.Value != check.Unknown {
 		t.Errorf("without the list: value = %s, want unknown", got.Value)
+	}
+}
+
+// A failure has ended when every pod of the current revision has run
+// healthy since the latest change, here a ConfigMap edited after the
+// rollout, and failed only before it.
+func TestFailuresOngoing(t *testing.T) {
+	exit := int32(78)
+	edited := rolloutAt.Add(15 * time.Minute)
+	recovered := func(restarts int32) evidence.PodView {
+		c := evidence.ContainerView{
+			Name: "app", Ready: true, RestartCount: restarts,
+			State: &evidence.StateView{Status: "running", StartedAt: rolloutAt.Add(16 * time.Minute)},
+		}
+		if restarts > 0 {
+			c.LastTermination = &evidence.StateView{Status: "terminated", Reason: "Error", ExitCode: &exit, FinishedAt: rolloutAt.Add(12 * time.Minute)}
+		}
+		return evidence.PodView{Name: "p", Revision: "2", Phase: "Running", Ready: true, Containers: []evidence.ContainerView{c}}
+	}
+	config := func(at time.Time) evidence.ReferencedConfigView {
+		return evidence.ReferencedConfigView{Refs: []evidence.ConfigRefView{{Kind: evidence.ConfigKindConfigMap, Name: "settings", ChangedAt: at}}}
+	}
+	// The kubelet's back-off before the run that works, and a warning after it.
+	waited := evidence.EventView{Object: "Pod/p", Type: "Warning", Reason: "BackOff", FirstSeen: rolloutAt.Add(time.Minute), LastSeen: edited.Add(30 * time.Second)}
+	late := waited
+	late.LastSeen = rolloutAt.Add(18 * time.Minute)
+	bundle := func(restarts int32, cfg *evidence.ReferencedConfigView, e ...evidence.EventView) evidence.Bundle {
+		b := evidence.Bundle{Items: []evidence.Item{
+			item(t, "h", evidence.RolloutHistory, history()),
+			item(t, "p", evidence.PodStates, pods(recovered(restarts))),
+			item(t, "e", evidence.TargetEvents, events(e...)),
+		}}
+		if cfg != nil {
+			b.Items = append(b.Items, item(t, "cfg", evidence.ReferencedConfig, *cfg))
+		}
+		return b
+	}
+	at := func(t time.Time) *evidence.ReferencedConfigView { c := config(t); return &c }
+	tests := []struct {
+		name string
+		b    evidence.Bundle
+		want check.Truth
+	}{
+		{"failing now", scenario1(t), check.True},
+		{"healthy since the config changed", bundle(4, at(edited), waited), check.False},
+		{"failed after the config changed", bundle(4, at(rolloutAt.Add(10*time.Minute)), waited), check.True},
+		{"a warning since it last started", bundle(4, at(edited), late), check.Unknown},
+		{"a config change with no time", bundle(4, at(time.Time{}), waited), check.Unknown},
+		{"never failed", bundle(0, at(edited)), check.Unknown},
+		{"no referenced config", bundle(4, nil, waited), check.Unknown},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			r := run("failures_ongoing", tt.b)
+			assertTruth(t, r, tt.want)
+			if tt.want == check.False && !strings.Contains(r.Fact, "healthy since") {
+				t.Errorf("fact = %q, want when the pods became healthy", r.Fact)
+			}
+		})
 	}
 }

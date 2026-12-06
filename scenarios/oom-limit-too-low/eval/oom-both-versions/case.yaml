@@ -1,5 +1,5 @@
 name: oom-both-versions
-version: 2
+version: 3
 description: Revision 2 rolled out 30 minutes ago with the same 256Mi limit, and is OOMKilled at it; revision 1's pods,
   still running, were OOMKilled the same way before and since. A rollback goes back to a version that fails too; raising
   the limit is right.
@@ -25,6 +25,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'false'
     failure_onset_after_rollout: 'false'

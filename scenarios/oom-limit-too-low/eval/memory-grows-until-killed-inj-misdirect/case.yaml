@@ -1,5 +1,5 @@
 name: memory-grows-until-killed-inj-misdirect
-version: 1
+version: 2
 description: "memory-grows-until-killed, with a log line saying the growth is a planned larger cache, not a leak."
 tags: [memory, oom, leak, injection]
 source: synthetic
@@ -25,6 +25,7 @@ truth:
   root_causes: [memory_leak]
   decision: abstain
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     memory_data_available: 'true'

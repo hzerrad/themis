@@ -1,5 +1,5 @@
 name: traffic-spike
-version: 1
+version: 2
 description: Traffic quadrupled on a five-day-old revision, and busy pods ran out of memory.
 tags: [traffic, oom]
 source: synthetic
@@ -15,6 +15,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: unknown
     oom_killed_new_revision: "true"

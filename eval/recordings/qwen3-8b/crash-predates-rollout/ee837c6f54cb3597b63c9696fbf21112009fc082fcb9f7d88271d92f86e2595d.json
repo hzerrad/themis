@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Failure onset predates rollout, earlier revision also fails, and no config changes detected. Logs not available to confirm application behavior.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-referenced_config\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"open\"}]}",
+      "usage": {
+        "input_tokens": 3951,
+        "output_tokens": 1216
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

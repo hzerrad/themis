@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause; readiness failures may not be CPU-related.\", \"hypotheses\": [{\"root_cause_class\": \"other\", \"summary\": \"Readiness probe failures may stem from application issues unrelated to CPU limits.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-container_cpu\"], \"missing\": [\"throttling_came_with_rollout\"],\"status\": \"supported\"}, {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"New version may use more CPU than before, but usage isn't near limit.\", \"supporting\": [\"rollout_changed_the_app\"], \"contradicting\": [\"cpu_usage_near_limit\"], \"missing\": [\"throttling_came_with_rollout\"],\"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Throttling data for new version is unknown; cannot confirm rollout impact.\", \"supporting\": [\"throttling_came_with_rollout\"], \"contradicting\": [], \"missing\": [\"throttling_came_with_rollout\"],\"status\": \"supported\"}] }",
+      "usage": {
+        "input_tokens": 4721,
+        "output_tokens": 1430
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

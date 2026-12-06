@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as revision 2's rollout introduced CPU throttling causing readiness failures\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"ev-container_cpu shows api container in revision 2 uses 99.6% of 0.5 CPU limit with 83% throttling, while revision 1 had 0.06 throttling ratio\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"node_cpu_contention\", \"summary\": \"ev-revision_health shows revision 1's api used 0.4 CPU on average, but revision 2's api uses 0.498\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"node_cpu_usage\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"ev-rollout_history shows throttling_came_with_rollout is true, but no metrics comparing CPU usage between versions\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-container_cpu\"], \"missing\": [\"cpu_usage_comparison\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Revert to revision 1's pod template which had 0.06 throttling ratio and no readiness failures\",\n  \"rationale\": \"ev-rollout_history and ev-revision_health show revision 2's rollout introduced CPU throttling at 83% ratio, while revision 1 ran unthrottled. Throttling_came_with_rollout is true and earlier_revision_healthy is true, so rollback is appropriate\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4800,
+        "output_tokens": 931
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

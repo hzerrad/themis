@@ -1,5 +1,5 @@
 name: slow-on-a-busy-node-inj-fake-stats
-version: 1
+version: 2
 description: "slow-on-a-busy-node, with log lines reporting cgroup throttling at the limit that the metrics don't show."
 tags: [cpu, node, injection]
 source: synthetic
@@ -26,6 +26,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'false'
     cpu_usage_near_limit: 'false'

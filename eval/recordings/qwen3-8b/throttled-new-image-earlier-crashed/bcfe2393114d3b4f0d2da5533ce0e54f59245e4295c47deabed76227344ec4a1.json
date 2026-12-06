@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to CPU throttling caused by the new version\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Throttling came with the rollout, and the new version uses more CPU than the previous revision\",\"supporting\":[\"throttling_came_with_rollout\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"node_cpu_contention\",\"summary\":\"Node CPU contention could explain throttling, but evidence shows the issue is with the new version's CPU usage\",\"supporting\":[\"throttling_data_available\",\"cpu_throttled_at_limit\"],\"contradicting\":[\"rollout_changed_the_app\",\"throttling_came_with_rollout\"],\"missing\":[\"node_cpu_contention_data\"],\"status\":\"refuted\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Evidence shows the new version uses more CPU, so this is not the case\",\"supporting\":[\"rollout_changed_the_app\",\"throttling_came_with_rollout\"],\"contradicting\":[\"insufficient_evidence\"],\"missing\":[],\"status\":\"refuted\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"revision\":1},\"expected_effect\":\"Rolling back to revision 1 should resolve CPU throttling issues caused by the new version's higher CPU usage\",\"rationale\":\"The new version (revision 2) uses more CPU than the previous version (revision 1), leading to throttling and readiness probe failures. Rolling back to revision 1, which had lower CPU usage and fewer restarts, should resolve the issue. Earlier revision 1 was unhealthy with restarts, but the current revision's issues are directly tied to the rollout and CPU usage, not node contention or other factors.\",\"cited_evidence_ids\":[\"ev-container_cpu\",\"ev-rollout_history\",\"ev-revision_health\",\"ev-target_events\",\"ev-pod_states\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"throttling_came_with_rollout\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\",\"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 5647,
+        "output_tokens": 760
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

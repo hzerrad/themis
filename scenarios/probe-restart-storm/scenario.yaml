@@ -36,8 +36,8 @@ profile:
     alertNames: [KubePodCrashLooping, KubePodNotReady]
     targetKinds: [Deployment.apps]
   evidence:
-    initial: [rollout_history, pod_states, target_events, revision_health]
-    allowed: [rollout_history, pod_states, target_events, container_logs_tail, revision_health]
+    initial: [rollout_history, pod_states, target_events, referenced_config, revision_health]
+    allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health]
   checks:
     - probe_kills
     - probe_timeouts
@@ -45,6 +45,7 @@ profile:
     - crashed_on_its_own
     - rollout_changed_the_app
     - failures_came_with_rollout
+    - failures_ongoing
   capabilities: [deployment.set-probes]
   # A probe change is refused unless one of these is true: probes restart the
   # container, or they time out.
@@ -89,12 +90,26 @@ profile:
       it, and hide the outage.
     - probe_kills and probe_timeouts are both false: nothing shows the probes
       failing a container that works.
+
+    When failures_ongoing is false, the failure has ended: every pod is
+    healthy and none has failed since the last change. Propose no fix; say
+    so.
   policy:
     mode: guarded
     approvalTimeout: 30m
     # Themis itself refuses any fix on a Deployment GitOps owns, for every
     # pack, so no rule here repeats it.
     rules:
+      # A fix ends a failure that is still happening. When every pod of the
+      # current revision is healthy and none has failed since the latest
+      # change to the workload or its config, the failure ended without one:
+      # Themis takes no fix and refers the incident to a person. When that
+      # can't be told, or an incident from before the check has no answer,
+      # the rules below decide as before.
+      - name: no-fix-once-recovered
+        when: action.restore != "true" && "failures_ongoing" in predicates && predicates.failures_ongoing == "false"
+        decision: deny
+        reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # A container that exits with an error or runs out of memory fails by
       # itself: no probe timing fixes that.
       - name: probe-change-cannot-fix-a-crash

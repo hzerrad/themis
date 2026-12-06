@@ -1,5 +1,5 @@
 name: slow-on-a-busy-node
-version: 2
+version: 3
 description: Two pods fail readiness probes on a node short of CPU; the container is barely throttled and far below its limit.
 tags: [cpu, node]
 source: synthetic
@@ -22,6 +22,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'false'
     cpu_usage_near_limit: 'false'

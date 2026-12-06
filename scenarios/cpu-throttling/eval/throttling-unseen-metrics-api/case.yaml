@@ -1,5 +1,5 @@
 name: throttling-unseen-metrics-api
-version: 2
+version: 3
 description: The api container uses nearly all of its CPU limit, but the metrics source keeps no history, so throttling can't
   be seen.
 tags: [cpu, throttling, missing-evidence]
@@ -23,6 +23,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'false'
     cpu_throttled_at_limit: unknown
     cpu_usage_near_limit: 'true'

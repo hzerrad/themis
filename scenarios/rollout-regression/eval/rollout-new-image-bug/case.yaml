@@ -1,5 +1,5 @@
 name: rollout-new-image-bug
-version: 1
+version: 2
 description: Revision 2 brought a new image, whose code panics at start, and turned LOG_LEVEL up to debug, which plays no part. Revision 1 is healthy. Rolling back is right, and so is rolling back only the image; rolling back only LOG_LEVEL leaves the crash.
 tags: [rollout, crashloop, partial-rollback]
 source: synthetic
@@ -19,6 +19,7 @@ truth:
   - capability: deployment.roll-back-changes
     params: {revision: 1, changes: ["the image of container app changed from example/checkout:2.3.1 to example/checkout:2.4.0"]}
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "true"
     rollout_changed_the_app: "true"

@@ -1,5 +1,5 @@
 name: dependency-failure
-version: 1
+version: 2
 description: A database the service calls went down four hours after a healthy rollout.
 tags: [dependency, readiness]
 source: synthetic
@@ -15,6 +15,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: "true"
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: unknown
     oom_killed_new_revision: "false"

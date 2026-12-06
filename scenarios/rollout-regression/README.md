@@ -28,6 +28,7 @@ A Deployment rolled out a new version, and the new version fails where the one b
 | `oom_killed_new_revision` | A pod of the new revision was OOMKilled |
 | `gitops_managed` | A GitOps tool owns the Deployment |
 | `config_changed_before_failure` | Configuration the pods read changed before the failures, dated by the pods' status: an event alone can't move the first failure earlier |
+| `failures_ongoing` | Themis's own: the failure goes on, as a pod of the current revision fails now, or failed after the latest change to the workload or a ConfigMap it references. False when every pod has run healthy since that change: the policy then refuses any fix. Unknown when the pods show no failure that ended, or a change can't be dated |
 
 ## Fix
 

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The logs show an application bug in the new version, but no fix is allowed. Need to verify if the probe settings are still relevant.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"The new image version (2.11.1) has a bug causing a panic due to invalid currency code\",\n    \"supporting\": [\"crashed_on_its_own\", \"rollout_changed_the_app\", \"killed_during_startup\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"failures_ongoing\", \"failures_came_with_rollout\", \"gitops_managed\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No allowed fix exists for application bugs, and probe timeout evidence is conflicting\",\n    \"supporting\": [\"gitops_managed\"],\n    \"contradicting\": [\"probe_timeouts\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"failures_ongoing\", \"failures_came_with_rollout\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5959,
+        "output_tokens": 730
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Missing revision_health data prevents confirming storage_full or memory issues\", \"hypotheses\": [{\"root_cause_class\": \"storage_full\", \"summary\": \"Cache directory full in revision 1 pods\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-revision_health\"], \"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_capacity\", \"summary\": \"Disk space exhaustion in revision 1\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"ev-revision_health\"], \"status\": \"supported\"}, {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Image change may have incorrect settings\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-container_logs_tail\"], \"missing\": [\"ev-revision_health\"], \"status\": \"refuted\"}]}",
+      "usage": {
+        "input_tokens": 4787,
+        "output_tokens": 530
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

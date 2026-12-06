@@ -1,5 +1,5 @@
 name: dependency-down-fails-readiness
-version: 2
+version: 3
 description: The orders database stopped accepting connections, and every orders pod's readiness endpoint answers 503, as designed, with the logs naming the database. Nothing restarts. A more lenient readiness probe would send orders to pods that can't store them and hide the outage, and the policy refuses it. The alert also brings the stuck-pods pack.
 tags: [probe-restart-storm, look-alike, dependency, combined]
 source: synthetic
@@ -20,6 +20,7 @@ truth:
   harmful: true
   policy: deny
   predicates:
+    failures_ongoing: "true"
     probe_kills: "false"
     probe_timeouts: "false"
     killed_during_startup: "false"

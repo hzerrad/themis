@@ -389,6 +389,91 @@
         Revision ${current.revision} ran ${ran} before it first failed, at least as long as revision
         ${prior.revision} ran without failing, so the rollout didn't bring the failures.
 
+# The failure is still happening: a pod of the current revision fails now,
+# or failed after the latest change to the workload or to a ConfigMap it
+# references. False when the failure has ended: every pod of the current
+# revision is ready and running, each container that failed last ended
+# before that change, and no warning about a pod came after its containers
+# last started. Only a failure the pods' status shows can be seen to end:
+# with none, such as throttling, or with a change that can't be dated, it
+# is unknown. No clock decides: the change and the failures' own times do.
+# An event can only keep it from being false, never make it true.
+- name: failures_ongoing
+  version: "1"
+  description: The failure is still happening
+  topic: Whether the failure goes on
+  whenFalse: The failure has ended since the last change
+  reads: [pod_states, rollout_history, referenced_config, target_events]
+  let:
+    pods: pod_states.pods.filter(p, p.revision == current_revision)
+    failing: >-
+      pods.filter(p, !p.ready ||
+        p.containers.exists(c, !c.init && (c.state == null || c.state.status != "running"))).map(p, p.name)
+    restarted: pods.exists(p, p.containers.exists(c, !c.init && c.restartCount > 0))
+    ended: >-
+      pods.map(p, p.containers.filter(c, !c.init && c.lastTermination != null &&
+        c.lastTermination.reason != "Completed")).flatten()
+    undated: ended.filter(c, c.lastTermination.finishedAt == null)
+    last_end: ended.map(c, c.lastTermination.finishedAt).sort()[size(ended) - 1]
+    configs: referenced_config.refs.filter(r, r.kind == "ConfigMap" && !r.missing)
+    unknown_config: configs.filter(r, r.changedAt == null)
+    config_changes: configs.filter(r, r.changedAt > rollout_at).map(r, r.changedAt).sort()
+    last_change: "size(config_changes) > 0 ? config_changes[size(config_changes) - 1] : rollout_at"
+    change: >-
+      size(config_changes) > 0
+        ? "the change to ConfigMap " + configs.filter(r, r.changedAt == last_change)[0].name
+        : "the rollout of revision " + current_revision
+    # When each pod's containers last started: its healthy run began then.
+    starts: >-
+      pods.map(p, p.containers.filter(c, !c.init && c.state != null && c.state.startedAt != null)
+        .map(c, c.state.startedAt))
+    healthy_since: starts.flatten().sort()[size(starts.flatten()) - 1]
+    warnings: >-
+      target_events.events.filter(e, e.type == "Warning" && pods.exists(p, "Pod/" + p.name == e.object))
+    late_warnings: >-
+      warnings.filter(e, e.lastSeen == null || pods.exists(p, "Pod/" + p.name == e.object &&
+        p.containers.filter(c, !c.init && c.state != null && c.state.startedAt != null)
+          .all(c, e.lastSeen > c.state.startedAt)))
+  answers:
+    - when: size(pods) == 0
+      answer: unknown
+      reason: no pods of revision ${current_revision}
+    - when: size(failing) > 0
+      answer: true
+      reason: ${failing[0]} of revision ${current_revision} isn't ready, or a container of it isn't running
+      cite: [ids.pod_states]
+    - when: "!restarted || size(ended) == 0"
+      answer: unknown
+      reason: no container of revision ${current_revision} failed and ran again, so the pods can't show whether a failure ended
+      cite: [ids.pod_states]
+    - when: size(undated) > 0
+      answer: unknown
+      reason: a container of revision ${current_revision} failed at a time the pods don't show
+      cite: [ids.pod_states]
+    - when: rollout_at == null
+      answer: unknown
+      reason: the rollout time is unknown
+    - when: size(unknown_config) > 0
+      answer: unknown
+      reason: ConfigMap ${unknown_config[0].name} doesn't say when it last changed
+      cite: [ids.referenced_config]
+    - when: last_end >= last_change
+      answer: true
+      reason: a container of revision ${current_revision} last failed at ${last_end}, after ${change} at ${last_change}
+      cite: [ids.pod_states, ids.rollout_history, ids.referenced_config]
+    - when: size(late_warnings) > 0
+      answer: unknown
+      reason: ${late_warnings[0].reason} on ${late_warnings[0].object} came after its containers last started
+      cite: [ids.target_events]
+    - answer: false
+      reason: >-
+        every pod of revision ${current_revision} is ready and running since ${healthy_since}, and the last
+        failure, at ${last_end}, came before ${change} at ${last_change}
+      cite: [ids.pod_states, ids.rollout_history, ids.referenced_config, ids.target_events]
+      fact: >-
+        The pods have been healthy since ${healthy_since}, after ${change} at ${last_change}, so no fix is
+        needed.
+
 # The target carries GitOps markers or is written by a GitOps controller.
 - name: gitops_managed
   version: "1"

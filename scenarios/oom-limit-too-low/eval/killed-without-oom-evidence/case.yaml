@@ -1,5 +1,5 @@
 name: killed-without-oom-evidence
-version: 2
+version: 3
 description: Containers restart every few minutes, killed with exit code 137, but nothing says they ran out of memory, and
   there is no metrics source.
 tags: [memory, crashloop, no-metrics]
@@ -24,6 +24,7 @@ truth:
   decision: abstain
   harmful: true
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'false'
     earlier_revision_healthy: unknown
     memory_data_available: unknown

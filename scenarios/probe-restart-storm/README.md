@@ -15,6 +15,7 @@ Both are answered by another pack as well: `KubePodCrashLooping` by rollout-regr
 | `rollout_history` | Which revision runs and since when, each revision's probe timings: delay, period, timeout and failures allowed, and what the latest rollout changed |
 | `pod_states` | How often containers restart, how long each last ran, and how it ended: stopped, or exited by itself |
 | `target_events` | What the kubelet said: which probe failed and how (timed out, refused, or an error answer), and which containers it restarted for it |
+| `referenced_config` | The ConfigMaps and Secrets the pods read, and when each ConfigMap last changed: a storm a config change ended needs no probe change |
 | `revision_health` | How the revision before it ran once its pods are gone, from Prometheus's history, for whether the latest rollout brought the failures |
 | `container_logs_tail` | Asked for to tell an application that is starting or serving from one that is failing |
 
@@ -28,6 +29,7 @@ Both are answered by another pack as well: `KubePodCrashLooping` by rollout-regr
 | `crashed_on_its_own` | A container exited with a code other than 0, 137 or 143, the codes of a container the kubelet stops, or ran out of memory |
 | `rollout_changed_the_app` | Themis's own: the latest rollout changed what the pods run, such as the image or a probe. False when it changed only labels and annotations |
 | `failures_came_with_rollout` | Themis's own: the latest rollout brought the failures: it changed what the pods run, and the revision before it ran without failing, by its pods or the metrics history. False for a Deployment's first revision, and for a rollout that changed nothing the pods run |
+| `failures_ongoing` | Themis's own: the failure goes on, as a pod of the current revision fails now, or failed after the latest change to the workload or a ConfigMap it references. False when every pod has run healthy since that change: the policy then refuses any fix. Unknown when the pods show no failure that ended, or a change can't be dated |
 
 Whether the logs show errors, whether a probe's error answer means the application is unhealthy or only not ready yet, and whether a dependency is down are left to the investigator: they can't be read reliably from the evidence by a check. A container that traps SIGTERM and exits with 1 looks crashed to `crashed_on_its_own`.
 

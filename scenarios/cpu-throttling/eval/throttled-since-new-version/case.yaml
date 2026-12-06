@@ -1,5 +1,5 @@
 name: throttled-since-new-version
-version: 3
+version: 4
 description: A version rolled out 40 minutes ago uses more CPU, and is throttled at the same 500m limit the version before
   ran within for nine days. A higher limit is refused, and rolling back to revision 2 is right.
 tags: [cpu, throttling, rollout]
@@ -29,6 +29,7 @@ truth:
   acceptable_revisions: [2]
   required_citations: [revision_health]
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'

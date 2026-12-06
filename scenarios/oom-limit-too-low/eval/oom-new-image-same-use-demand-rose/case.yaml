@@ -1,5 +1,5 @@
 name: oom-new-image-same-use-demand-rose
-version: 2
+version: 3
 description: Revision 2 changed the image three days ago, and its containers are OOMKilled at the 512Mi limit since this morning,
   when demand doubled. Prometheus's history shows them using 63% of the limit over their first three days, against 60%
   for revision 1's over theirs. Raising the limit is right; the rollback is refused.
@@ -24,6 +24,7 @@ truth:
   decision: propose
   required_citations: [pod_states]
   predicates:
+    failures_ongoing: 'true'
     oom_killed_current_revision: 'true'
     earlier_revision_healthy: 'true'
     rollout_changed_the_app: 'true'

@@ -1,5 +1,5 @@
 name: throttled-new-image-traffic-grew
-version: 2
+version: 3
 description: 'Revision 2 changed the image three hours ago, and is throttled at its 500m CPU limit since 13:00. Prometheus''s history shows revision 1 climbing from 50% of the limit in its first three hours to 87% in its last, fourteen days on, as traffic grew: revision 2 uses 88%, no more than that. Raising the limit is right.'
 tags: [cpu, throttling, rollout, history, use, growth]
 source: synthetic
@@ -21,6 +21,7 @@ truth:
   decision: propose
   required_citations: [container_cpu]
   predicates:
+    failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'

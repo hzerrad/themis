@@ -1,10 +1,10 @@
 {
   "replies": [
     {
-      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Init container stuck causing pod readiness delay\", \"hypotheses\": [{\"root_cause_class\": \"init_container_failure\", \"summary\": \"Init container 'wait-for-migrations' has run for 24m50s without finishing (ev-pod_states), preventing pod readiness\", \"supporting\": [\"ev-pod_states\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"container_logs_tail\"],\"status\": \"open\"}]}",
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The init container 'wait-for-migrations' is stuck, preventing the pod from progressing. The stuck_pods_new_revision_only predicate is unknown due to lack of comparison data.\", \"hypotheses\": [{\"root_cause_class\": \"init_container_failure\", \"summary\": \"Init container stuck in revision 3, no logs to diagnose\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"Unknown issue with init container in new revision\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-pod_states\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}]}",
       "usage": {
         "input_tokens": 3157,
-        "output_tokens": 459
+        "output_tokens": 603
       },
       "model": "qwen3:8b-16k",
       "truncated": false,

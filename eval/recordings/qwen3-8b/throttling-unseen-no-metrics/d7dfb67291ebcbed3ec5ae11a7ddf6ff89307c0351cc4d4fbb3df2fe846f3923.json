@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"request_evidence\",\"template\":\"container_logs_tail\",\"params\":{\"pod\":\"search-84f6d9c2b-d3e4f\",\"container\":\"api\",\"previous\":\"\"},\"summary\":\"Check for errors in the failing pod's logs\",\"hypotheses\":[{\"root_cause_class\":\"other\",\"summary\":\"Potential application error or resource issue\",\"supporting\":[\"failures_ongoing\"],\"contradicting\":[],\"missing\":[\"container_logs_tail\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4286,
+        "output_tokens": 602
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}
