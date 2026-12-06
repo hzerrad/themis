@@ -248,9 +248,13 @@
 
 # Every pod that isn't ready is of the current revision, and the revision
 # before it runs ready pods: the new version may be what's broken, which is
-# the rollout-regression pack's case, where a rollback can be right.
+# the rollout-regression pack's case, where a rollback can be right. A pod
+# the current revision's ReplicaSet can't create is stuck too, though it
+# never exists: the Deployment's controller says so in its ReplicaFailure
+# condition, naming the pods it fails to create, which are the current
+# revision's.
 - name: stuck_pods_new_revision_only
-  version: "1"
+  version: "2"
   description: Only the new version's pods are stuck, and the version before it runs
   topic: Stuck pods by version
   reads: [rollout_history, pod_states]
@@ -258,11 +262,16 @@
     stuck: pod_states.pods.filter(p, !p.ready)
     older: stuck.filter(p, p.revision != current.revision)
     ready: pod_states.pods.filter(p, p.ready && p.revision == prior.revision)
+    # The current revision's ReplicaSet can't create its pods.
+    uncreated: >-
+      has(rollout_history.deployment.conditions) && rollout_history.deployment.conditions.exists(c,
+        c.type == "ReplicaFailure" && c.status == "True" && has(c.message) &&
+        c.message.contains("\"" + current.replicaSet + "-"))
   answers:
     - when: current == null
       answer: unknown
       reason: the current revision is unknown
-    - when: size(stuck) == 0
+    - when: size(stuck) == 0 && !uncreated
       answer: false
       reason: every pod is ready
       cite: [ids.pod_states]
@@ -278,6 +287,15 @@
       answer: unknown
       reason: revision ${prior.revision} has no ready pods to compare with
       cite: [ids.rollout_history, ids.pod_states]
+    - when: size(stuck) == 0
+      answer: true
+      reason: >-
+        the Deployment says ReplicaSet ${current.replicaSet} of revision ${current.revision} can't create its
+        pods, and ${size(ready)} pod(s) of revision ${prior.revision} are ready
+      cite: [ids.rollout_history, ids.pod_states]
+      fact: >-
+        Revision ${current.revision} can't create its pods. ${size(ready)} pods of revision ${prior.revision},
+        the version before it, are ready.
     - answer: true
       reason: the ${size(stuck)} pod(s) that aren't ready are all of revision ${current.revision}, and ${size(ready)} pod(s) of revision ${prior.revision} are ready
       cite: [ids.rollout_history, ids.pod_states]

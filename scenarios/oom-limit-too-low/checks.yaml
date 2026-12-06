@@ -68,15 +68,33 @@
 # A container with a memory limit used 90% or more of it at its peak. A
 # container the kernel kills for its limit got there; one that never came
 # close was killed for something else, such as its node running short.
+# container_memory covers every container of the pods, those injected beside
+# the template's too.
+#
+# The peak covers only its window. When every OOM kill of a container with a
+# limit ended before the window began, the peak says nothing of how close
+# the container came then: the kubelet's OOMKilled, written in the pod's
+# status, is what shows it reached its limit.
 - name: memory_at_limit_before_kill
-  version: "1"
+  version: "2"
   description: A container's memory reached its limit at its peak
   topic: Memory at the limit
   whenFalse: No container's memory reached its limit at its peak
-  reads: [container_memory]
+  reads: [container_memory, pod_states]
   let:
     limited: container_memory.containers.filter(c, c.limitBytes != null)
     measured: limited.filter(c, c.peakOfLimit != null)
+    # The OOM kills of the current revision's containers with a memory
+    # limit, each as [pod/container, when it ended].
+    kills: >-
+      pod_states.pods.filter(p, p.revision == current_revision).map(p,
+        p.containers.filter(c, !c.init && limited.exists(l, l.name == c.name)).map(c,
+          [c.state, c.lastTermination].filter(s, s != null && s.reason == "OOMKilled" && s.finishedAt != null)
+            .map(s, [p.name + "/" + c.name, s.finishedAt])
+        ).flatten()
+      ).flatten()
+    since: now - duration(container_memory.window)
+    covered: kills.filter(k, k[1] >= since)
     near: >-
       measured.filter(c, c.peakOfLimit >= 0.9).map(c,
         c.name + " peaked at " + string(int(c.peakOfLimit * 100.0 + 0.5)) + "% of its memory limit of " +
@@ -100,6 +118,15 @@
       fact: >-
         The memory of `${top[0].name}` peaked at `${string((top[0].peakBytes + 524288) / 1048576)}Mi` of its
         `${string(top[0].limitBytes / 1048576)}Mi` limit over ${container_memory.window}.
+    - when: size(kills) > 0 && size(covered) == 0
+      answer: true
+      reason: >-
+        ${kills[0][0]} was OOMKilled at ${kills[0][1]}, before the peak's window of ${container_memory.window}
+        began, so the peak can't show how close it came; the kubelet's OOMKilled says it reached its limit
+      cite: [ids.pod_states, ids.container_memory]
+      fact: >-
+        `${kills[0][0]}` was OOMKilled at ${kills[0][1]}, which the peak over the last ${container_memory.window}
+        can't show, so its memory reached its limit then.
     - when: size(measured) == 0
       answer: unknown
       reason: no peak memory figure for the ${size(limited)} container(s) with a memory limit

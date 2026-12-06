@@ -180,8 +180,17 @@
 # failures other than OOM kills, does how long each ran without failing
 # decide, as a tiebreak: the version before ran without failing for longer
 # than the current one did before its first failure.
+#
+# When nothing shows how the version before it ran, the current version is
+# compared with itself. It ran from its rollout without failing until its
+# first failure. A container of it that started again after that and failed
+# sooner than the version ran clean shows what fails it now isn't the
+# version: the same version ran longer without failing before. Something
+# that changed after the rollout brought the failures. A failure that comes
+# only after as long a run as the first, as memory growing until it is
+# killed does, can't tell, and the check stays unknown.
 - name: failures_came_with_rollout
-  version: "2"
+  version: "3"
   description: The failures came with the latest rollout, where the version before it ran without failing
   topic: Whether the rollout brought the failures
   whenFalse: The failures didn't come with the latest rollout
@@ -208,6 +217,18 @@
         + (first_failure != null ? [first_failure.at] : [])).filter(t, t != null).sort()
     ran: dated[0] - rollout_at
     seen: earlier[0].seenUntil - earlier[0].seenFrom
+    # Runs of the current revision that started after its first failure and
+    # ended in a failure sooner than it ran from its rollout before that
+    # failure, each as [pod/container, how long it ran].
+    quicker: >-
+      pod_states.pods.filter(p, p.revision == current_revision).map(p,
+        p.containers.filter(c, !c.init).map(c,
+          [c.state, c.lastTermination].filter(s, s != null && s.status == "terminated" &&
+            s.reason != "Completed" && s.startedAt != null && s.finishedAt != null &&
+            s.startedAt >= dated[0] && s.finishedAt - s.startedAt < ran)
+          .map(s, [p.name + "/" + c.name, s.finishedAt - s.startedAt])
+        ).flatten()
+      ).flatten()
     # The current revision's containers were OOMKilled.
     oom: >-
       pod_states.pods.exists(p, p.revision == current_revision &&
@@ -295,6 +316,21 @@
         incident ${themis_fix.incident} replaced it (${themis_fix.found[0].reason})
       cite: [ids.rollout_history, themis_fix.id]
       fact: Revision ${prior.revision}, the version before it, failed too, before Themis's fix replaced it.
+    # Nothing shows how the version before it ran: the current one is
+    # compared with itself, before and since its first failure.
+    - when: >-
+        (size(earlier) == 0 || earlier[0].seenFrom == null) && rollout_at != null && size(dated) > 0 &&
+        dated[0] >= rollout_at && size(quicker) > 0
+      answer: false
+      reason: >-
+        revision ${current.revision} ran ${ran} from its rollout before its first failure, at ${dated[0]}, and
+        since then its containers fail sooner (${quicker[0][0]} failed after ${quicker[0][1]}), so what fails
+        them came after the rollout, not with it
+      cite: [ids.rollout_history, ids.pod_states, ids.revision_health]
+      fact: >-
+        Revision ${current.revision} ran ${ran} without failing after it rolled out. Since its first failure, its
+        containers fail sooner, such as `${quicker[0][0]}` after ${quicker[0][1]}, so the rollout didn't bring
+        the failures.
     - when: size(earlier) == 0 || earlier[0].seenFrom == null
       answer: unknown
       reason: revision ${prior.revision} has no pods left, and the metrics history has none of them

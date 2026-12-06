@@ -162,6 +162,40 @@ func TestFailureOnsetAfterRollout(t *testing.T) {
 	}
 	assertTruth(t, run("failure_onset_after_rollout", replace(t, b, evidence.TargetEvents, events(backOff, early))), check.False)
 
+	// A warning before the rollout about a pod of revision 1 counts only if
+	// the pod didn't recover from it: ready since, its container running from
+	// before the warning, and the warning over before the rollout.
+	blip := evidence.EventView{
+		Object: "Pod/checkout-5c6a1e2f3-a1b2c", Type: "Warning", Reason: "Unhealthy",
+		FirstSeen: rolloutAt.Add(-11 * time.Minute), LastSeen: rolloutAt.Add(-10 * time.Minute),
+	}
+	podStartedAt := func(started time.Time) evidence.PodView {
+		p := healthyPod("checkout-5c6a1e2f3-a1b2c", "1")
+		p.Containers = []evidence.ContainerView{{Name: "app", Ready: true, State: &evidence.StateView{Status: "running", StartedAt: started}}}
+		return p
+	}
+	onset := func(p evidence.PodView, e evidence.EventView) evidence.Bundle {
+		return replace(t, replace(t, b, evidence.TargetEvents, events(backOff, e)), evidence.PodStates, pods(oomPod(), p))
+	}
+	for _, tt := range []struct {
+		name  string
+		pod   evidence.PodView
+		event evidence.EventView
+		want  check.Truth
+	}{
+		{"recovered from a blip", podStartedAt(rolloutAt.Add(-24 * time.Hour)), blip, check.True},
+		{"restarted after the warning", podStartedAt(rolloutAt.Add(-5 * time.Minute)), blip, check.False},
+		{
+			"warned until after the rollout", podStartedAt(rolloutAt.Add(-24 * time.Hour)),
+			evidence.EventView{Object: blip.Object, Type: "Warning", Reason: "Unhealthy", FirstSeen: blip.FirstSeen, LastSeen: rolloutAt.Add(time.Minute)},
+			check.False,
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			assertTruth(t, run("failure_onset_after_rollout", onset(tt.pod, tt.event)), tt.want)
+		})
+	}
+
 	assertTruth(t, run("failure_onset_after_rollout", without(b, evidence.RolloutHistory)), check.Unknown)
 
 	// Anyone may write an event: one the pods don't bear out, ready and never
@@ -327,6 +361,31 @@ func TestFailuresCameWithRollout(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			assertTruth(t, run("failures_came_with_rollout", scaledDown(t, tt.earlier)), tt.want)
+		})
+	}
+
+	// With nothing of revision 1, revision 2 is compared with itself. It ran
+	// 14 minutes before its first OOM kill: a run that started after that
+	// and failed sooner shows something since brought the failures; a kill
+	// at the end of its first run, as long, can't tell.
+	gone := evidence.RevisionRecordView{Unavailable: "Prometheus has no pods of it"}
+	runFrom := func(start, end time.Duration) evidence.PodView {
+		p := oomPod()
+		p.Containers[0].RestartCount = 1
+		p.Containers[0].LastTermination.StartedAt = rolloutAt.Add(start)
+		p.Containers[0].LastTermination.FinishedAt = rolloutAt.Add(end)
+		return p
+	}
+	for _, tt := range []struct {
+		name string
+		pod  evidence.PodView
+		want check.Truth
+	}{
+		{"fails sooner since its first failure", runFrom(16*time.Minute, 18*time.Minute), check.False},
+		{"killed only at the end of its first run", runFrom(time.Minute, 14*time.Minute), check.Unknown},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			assertTruth(t, run("failures_came_with_rollout", replace(t, scaledDown(t, gone), evidence.PodStates, pods(tt.pod))), tt.want)
 		})
 	}
 
@@ -565,6 +624,9 @@ func TestConfigChangedBeforeFailure(t *testing.T) {
 		{"restarted many times, dated by an event", []evidence.ConfigRefView{cm(rolloutAt.Add(5 * time.Minute))}, check.False, "", 7, early},
 		{"restarted twice, its event just after its last end", nil, check.False, "", 2, late},
 		{"restarted many times, no event", []evidence.ConfigRefView{cm(rolloutAt.Add(5 * time.Minute))}, check.Unknown, "no failure with a known time", 7, nil},
+		// With no ConfigMap referenced, none changed, though the first of
+		// failures that have times can't be dated.
+		{"nothing referenced, restarted many times, no event", nil, check.False, "reference no ConfigMap", 7, nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
