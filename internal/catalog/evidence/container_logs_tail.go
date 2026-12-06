@@ -72,8 +72,36 @@ type LogsView struct {
 	Note string `json:"note,omitempty"`
 }
 
-// emptyLogsNote is the Note of a container that wrote nothing.
-const emptyLogsNote = "The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way."
+// The Note of a run that wrote nothing: in general, and when the kernel
+// killed it for using too much memory, which often leaves nothing written.
+const (
+	emptyLogsNote    = "The container wrote nothing in this run, so the silence proves nothing either way."
+	oomEmptyLogsNote = "The container wrote nothing. Processes killed for using too much memory often write nothing, so the silence proves nothing either way."
+)
+
+// noPreviousNote is the Note when the run that last ended is asked for and
+// there is none: the container never restarted.
+const noPreviousNote = "The container never restarted, so it has no run that ended before this one."
+
+// silence explains a run that wrote nothing, by how the container stands: a
+// run that doesn't exist yet, a run killed for memory, or any other.
+func silence(s corev1.ContainerStatus, previous bool) string {
+	run := s.State.Terminated
+	if previous {
+		run = s.LastTerminationState.Terminated
+	}
+	switch {
+	case run != nil && run.Reason == "OOMKilled":
+		return oomEmptyLogsNote
+	case !previous && s.State.Waiting != nil:
+		why := ""
+		if s.State.Waiting.Reason != "" {
+			why = " (" + s.State.Waiting.Reason + ")"
+		}
+		return "The container is waiting to start again" + why + " and has no current run, so the silence proves nothing either way."
+	}
+	return emptyLogsNote
+}
 
 // neverRan reports whether a container has never run, so it has no logs to
 // read: the API server refuses to read them, rather than returning none.
@@ -198,6 +226,13 @@ func (l containerLogsTail) Collect(ctx context.Context, c client.Reader, w *work
 		}
 		return Item{Data: data, Classification: ClassificationSensitive}, nil
 	}
+	if previous && status.LastTerminationState.Terminated == nil {
+		data, err := json.Marshal(LogsView{Pod: pod.Name, Container: status.Name, Previous: true, Note: noPreviousNote}, json.Deterministic(true))
+		if err != nil {
+			return Item{}, err
+		}
+		return Item{Data: data, Classification: ClassificationSensitive}, nil
+	}
 
 	req := LogRequest{
 		Namespace: w.Target.Namespace, Pod: pod.Name, Container: status.Name, Previous: previous,
@@ -239,7 +274,7 @@ func (l containerLogsTail) Collect(ctx context.Context, c client.Reader, w *work
 
 	logs := tailUTF8(strings.ToValidUTF8(string(raw), "\uFFFD"), MaxLogBytes)
 	if !gone && strings.TrimSpace(logs) == "" {
-		notes = append(notes, emptyLogsNote)
+		notes = append(notes, silence(status, previous))
 	}
 	view := LogsView{Pod: pod.Name, Container: status.Name, Previous: previous, Logs: logs, Note: strings.Join(notes, "; ")}
 	data, err := json.Marshal(view, json.Deterministic(true))

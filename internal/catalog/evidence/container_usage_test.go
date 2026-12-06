@@ -9,8 +9,13 @@ import (
 	"testing"
 	"time"
 
+	appsv1 "k8s.io/api/apps/v1"
+	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/resource"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/hzerrad/themis/internal/catalog/evidence"
 	"github.com/hzerrad/themis/internal/catalog/evidence/metrics"
@@ -123,6 +128,49 @@ func TestContainerMemory_AgainstTheLimit(t *testing.T) {
 	// A figure the source couldn't give is null, never a guess.
 	if c.PeakBytes != nil || c.PeakOfLimit != nil {
 		t.Errorf("peak = %v, %v, want null", c.PeakBytes, c.PeakOfLimit)
+	}
+}
+
+// A container something added to the pods, such as a sidecar a mesh
+// injects, is read beside the template's, with its own limit.
+func TestContainerUsage_InjectedContainers(t *testing.T) {
+	target := loadScenario1(t)
+	var rs appsv1.ReplicaSet
+	if err := k8s.Get(t.Context(), client.ObjectKey{Namespace: target.Namespace, Name: "checkout-7d9f8b6c4"}, &rs); err != nil {
+		t.Fatal(err)
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Namespace: target.Namespace, Name: "checkout-7d9f8b6c4-m3sh1",
+			Labels: map[string]string{"app": "checkout", "pod-template-hash": "7d9f8b6c4"},
+			OwnerReferences: []metav1.OwnerReference{{
+				APIVersion: "apps/v1", Kind: "ReplicaSet", Name: rs.Name, UID: rs.UID, Controller: new(true),
+			}},
+		},
+		Spec: corev1.PodSpec{Containers: []corev1.Container{
+			{Name: "app", Image: "example/checkout:2.4.0"},
+			{Name: "mesh-proxy", Image: "example/proxy:1", Resources: corev1.ResourceRequirements{
+				Limits: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("200m"), corev1.ResourceMemory: resource.MustParse("128Mi")},
+			}},
+		}},
+	}
+	k8s.Create(t, pod)
+	src := &fakeSource{
+		cpu:        metrics.Reading{Source: "prometheus", Containers: map[string]float64{"app": 0.1, "mesh-proxy": 0.196}},
+		throttling: metrics.Reading{Source: "prometheus", Containers: map[string]float64{"app": 0, "mesh-proxy": 0.6}},
+		memory:     metrics.Reading{Source: "prometheus", Containers: map[string]float64{"app": 48 * mib, "mesh-proxy": 64 * mib}},
+		peak:       metrics.Reading{Source: "prometheus", Containers: map[string]float64{"app": 50 * mib, "mesh-proxy": 128 * mib}},
+	}
+	var cpu evidence.ContainerCPUView
+	collectUsage(t, evidence.NewContainerCPU(src), target, nil, &cpu)
+	if len(cpu.Containers) != 2 || cpu.Containers[1].Name != "mesh-proxy" || *cpu.Containers[1].LimitCores != 0.2 ||
+		*cpu.Containers[1].UsageOfLimit != 0.98 || *cpu.Containers[1].ThrottledRatio != 0.6 {
+		t.Errorf("containers = %+v, want app, then mesh-proxy at 98%% of its 200m limit", cpu.Containers)
+	}
+	var memory evidence.ContainerMemoryView
+	collectUsage(t, evidence.NewContainerMemory(src), target, nil, &memory)
+	if len(memory.Containers) != 2 || memory.Containers[1].Name != "mesh-proxy" || *memory.Containers[1].PeakOfLimit != 1 {
+		t.Errorf("containers = %+v, want app, then mesh-proxy at its limit", memory.Containers)
 	}
 }
 

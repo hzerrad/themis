@@ -68,6 +68,20 @@ type RevisionRecordView struct {
 	// container with no limit.
 	Memory []UseView `json:"memory,omitempty"`
 	CPU    []UseView `json:"cpu,omitempty"`
+
+	// OwnUse compares the current revision with itself, when the history
+	// has nothing of the one before it: how much of its limits each
+	// container used before it was first throttled, and since.
+	OwnUse *OwnUseView `json:"ownUse,omitempty"`
+}
+
+// OwnUseView is how much of its limits each container of a revision used
+// on average before Until, when it was first throttled, as First, and since,
+// as Last, 1 being the limit.
+type OwnUseView struct {
+	Until  time.Time `json:"until"`
+	Memory []UseView `json:"memory,omitempty"`
+	CPU    []UseView `json:"cpu,omitempty"`
 }
 
 // UseView is how much of its limit one container used on average, from 0 to
@@ -93,7 +107,7 @@ func NewRevisionHealth(source metrics.Source) Template {
 func (revisionHealth) Name() string { return RevisionHealth }
 
 func (revisionHealth) Description() string {
-	return "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. A source without history says so."
+	return "How the pods of the current revision and of the one before it ran, from the metrics source's history: when it first and last has them, their restarts and OOM kills, and their CPU throttling, each with when it first showed; and how much of its memory and CPU limits each container used on average, over the same time since each revision started, and for the one before, over its last that long. When the history has nothing of the one before it, how much of its limits the current one used before it was first throttled, and since. A source without history says so."
 }
 
 func (revisionHealth) Params() []string { return nil }
@@ -171,8 +185,11 @@ func (h revisionHealth) Collect(ctx context.Context, _ client.Reader, w *workloa
 // used over the same time since each started, and the earlier one over its
 // last that long too, once the history has both.
 func (h revisionHealth) compare(ctx context.Context, w *workload.Workload, current, prior *workload.Revision, records []metrics.Record, view *RevisionHealthView) error {
-	if len(records) < 2 || records[0].SeenFrom.IsZero() || records[1].SeenFrom.IsZero() {
+	if len(records) == 0 || records[0].SeenFrom.IsZero() {
 		return nil
+	}
+	if len(records) < 2 || records[1].SeenFrom.IsZero() {
+		return h.compareOwn(ctx, w, current, records[0], view)
 	}
 	now, before := view.Revisions[0], view.Revisions[1]
 	age := min(records[0].SeenUntil.Sub(now.Since), records[1].SeenUntil.Sub(before.Since))
@@ -198,6 +215,36 @@ func (h revisionHealth) compare(ctx context.Context, w *workload.Workload, curre
 	view.ComparedAge = windowText(age)
 	view.Revisions[0].Memory, view.Revisions[0].CPU = uses(cur.Memory, nil), uses(cur.CPU, nil)
 	view.Revisions[1].Memory, view.Revisions[1].CPU = uses(first.Memory, last.Memory), uses(first.CPU, last.CPU)
+	return nil
+}
+
+// compareOwn reads how much of their limits the current revision's
+// containers used before it was first throttled, and since, once the
+// history shows both spans: with nothing of the revision before it, the
+// current one is compared with itself.
+func (h revisionHealth) compareOwn(ctx context.Context, w *workload.Workload, current *workload.Revision, rec metrics.Record, view *RevisionHealthView) error {
+	until := rec.FirstThrottled
+	from := view.Revisions[0].Since
+	if rec.SeenFrom.After(from) {
+		from = rec.SeenFrom
+	}
+	if until.IsZero() || !until.After(from) || !rec.SeenUntil.After(until) {
+		return nil
+	}
+	before, err := h.source.Use(ctx, replicaSetOf(w, current), from, until)
+	if err != nil {
+		return err
+	}
+	since, err := h.source.Use(ctx, replicaSetOf(w, current), until, rec.SeenUntil)
+	if err != nil {
+		return err
+	}
+	if !before.Answered() || !since.Answered() {
+		return nil
+	}
+	view.Revisions[0].OwnUse = &OwnUseView{
+		Until: until, Memory: uses(before.Memory, since.Memory), CPU: uses(before.CPU, since.CPU),
+	}
 	return nil
 }
 
