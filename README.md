@@ -16,7 +16,7 @@ Governance engine for AI-proposed fixes to Kubernetes incidents and workloads.
 Themis turns alerts about Kubernetes workloads into incidents, collects evidence from the cluster, and decides whether a proposed fix may be applied. A fix can come from an engineer, from an external AI SRE agent such as HolmesGPT, or from Themis's built-in investigator. Themis applies it only when its checks justify it, policy allows it and a person approves it, then verifies the result.
 
 > [!WARNING]
-> Themis is in alpha (`v0.1.0-alpha2`). Configuration and APIs may change between releases. It is not ready for production use.
+> Themis is in alpha (`v0.1.0-alpha3`). Configuration and APIs may change between releases. It is not ready for production use.
 
 Investigation and governance are separate:
 
@@ -38,7 +38,7 @@ You need Kubernetes 1.35, 1.36 or 1.37, Helm, and Alertmanager in the cluster.
 **1. Install Themis** for the namespaces it should watch. They must exist first. It installs read-only:
 
 ```sh
-helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
+helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   --namespace themis --create-namespace \
   --set enrolledNamespaces='{payments,orders}'
 ```
@@ -59,13 +59,13 @@ Open http://localhost:8080 and sign in with that password. Creating the admin ac
 ```sh
 # Claude, through Anthropic's API
 kubectl -n themis create secret generic model-key --from-literal=apiKey=<your Anthropic API key>
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set investigator.enabled=true --set investigator.model.provider=anthropic \
   --set investigator.model.name=claude-haiku-5-5 --set investigator.model.apiKeySecret=model-key
 
 # Or any OpenAI-compatible endpoint, such as OpenAI, Ollama or vLLM, with model-key holding its key if it needs one.
 # schemaDialect=openai-strict is for OpenAI only
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set investigator.enabled=true --set investigator.model.baseURL=https://api.openai.com/v1 \
   --set investigator.model.name=gpt-4.1 --set investigator.model.apiKeySecret=model-key \
   --set investigator.model.schemaDialect=openai-strict
@@ -75,14 +75,14 @@ An existing HolmesGPT (0.25 or later) can suggest fixes instead, through an adap
 
 ```sh
 kubectl -n themis create secret generic holmes-key --from-literal=apiKey=<HolmesGPT's API key>
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set holmesgpt.enabled=true --set holmesgpt.url=http://holmes-holmes.holmes --set holmesgpt.apiKeySecret=holmes-key
 ```
 
 **4. Optional: turn on fixes.** Themis then applies each fix a person approves, only in the namespaces you list:
 
 ```sh
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set executor.enabled=true --set executor.namespaces='{payments}'
 ```
 
@@ -112,7 +112,7 @@ The incident page at the approval step:
 
 ## Capabilities
 
-This section lists what `v0.1.0-alpha2` supports. More alert sources and workload kinds are planned.
+This section lists what `v0.1.0-alpha3` supports. More alert sources and workload kinds are planned.
 
 **Alert sources.** Alertmanager, read through its API or received by webhook.
 

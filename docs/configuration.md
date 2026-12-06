@@ -232,7 +232,7 @@ externalProposals:
 
 ```bash
 kubectl -n themis create secret generic holmes-key --from-literal=apiKey=...   # HolmesGPT's HOLMES_API_KEY
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set holmesgpt.enabled=true --set holmesgpt.url=http://holmes-holmes.holmes --set holmesgpt.apiKeySecret=holmes-key
 ```
 
