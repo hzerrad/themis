@@ -51,7 +51,7 @@ The limits come from what the services used with 100 shoppers on the lab's clust
 | `cluster.yaml` | Every Deployment, ReplicaSet, pod, ConfigMap, PersistentVolumeClaim and event in the namespace, as the API server returned them, with IDs removed and owners linked by kind and name. ConfigMaps keep their names and history, not their data. Secrets are never read |
 | `logs/<pod>/<container>.txt` | Each container's last 500 lines of its current run, and in `<container>.previous.txt` of the run that last ended, when one did |
 | `metrics.yaml` | What Themis's Prometheus source says of each pod, over the last hour, and of each of the target's ReplicaSets over its life, with its use of its limits sampled up to 60 times |
-| `case.yaml` | The target, `now`, the pack's evidence, `source: captured`, and the alert that fired, when the pack answers it. `truth` is left for the author, marked TODO |
+| `case.yaml` | The target, `now`, the evidence Themis collects for the alert, from every profile it matches (the pack's alone without one), `source: captured`, and the alert that fired, when the pack answers it. `truth` is left for the author, marked TODO |
 
 Logs and every object go through Themis's redaction. Read the case before committing it anyway: everything in `scenarios/` is public.
 

@@ -63,6 +63,16 @@ func TestCapture_BuildsAndLeaksNothing(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The alert matches oom-limit-too-low too, so the investigator gets its
+	// evidence as well, after the pack's, which has the higher priority.
+	for _, want := range []string{
+		"initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, container_memory]",
+		"allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, container_memory]",
+	} {
+		if !strings.Contains(string(data), want) {
+			t.Errorf("case.yaml lacks %s:\n%s", want, data)
+		}
+	}
 	filled := strings.NewReplacer(
 		`difficulty: "TODO: easy, medium or hard"`, "difficulty: easy",
 		"root_causes: []", "root_causes: [memory_limit_regression]",

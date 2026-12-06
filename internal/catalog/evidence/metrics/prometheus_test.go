@@ -4,13 +4,17 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/prometheus/prometheus/promql/promqltest"
 
 	"github.com/hzerrad/themis/internal/catalog/evidence/metrics"
 	"github.com/hzerrad/themis/internal/config"
@@ -85,7 +89,7 @@ func TestPrometheus_Queries(t *testing.T) {
 		},
 		"cpu": {
 			func() (metrics.Reading, error) { return src.CPU(t.Context(), dotted, time.Hour) },
-			[]string{"avg_over_time((max by (pod, container) (deriv(container_cpu_usage_seconds_total{", "[2m])))[5m:])"},
+			[]string{"avg_over_time((max by (pod, container) (deriv(container_cpu_usage_seconds_total{", "[120s])))[5m:])"},
 		},
 		"throttling": {
 			func() (metrics.Reading, error) { return src.Throttling(t.Context(), dotted, time.Hour) },
@@ -295,11 +299,9 @@ func TestPrometheus_Use(t *testing.T) {
 	if fake.at != fmt.Sprint(from.Add(48*time.Hour).Unix()) {
 		t.Errorf("asked as of %q, want the span's end", fake.at)
 	}
-	// Two days at a thousand steps is a step of 173 seconds.
-	for _, want := range []string{
-		`owner_kind="ReplicaSet"`, `owner_name="checkout-5c6a1e2f3"`, "container_memory_working_set_bytes{", "rate(container_cpu_usage_seconds_total{",
-		`kube_pod_container_resource_limits{namespace="shop", resource="memory"} > 0`, `resource="cpu"`, "avg_over_time(", "[172800s:173s]",
-	} {
+	// Two days at a thousand steps is a step of 173 seconds, and CPU use at
+	// each step is over the whole step.
+	for _, want := range []string{"[172800s:173s]", "deriv(container_cpu_usage_seconds_total{namespace=\"shop\", container!=\"\", container!=\"POD\"}[173s])"} {
 		if !strings.Contains(fake.query, want) {
 			t.Errorf("query %s lacks %s", fake.query, want)
 		}
@@ -309,6 +311,111 @@ func TestPrometheus_Use(t *testing.T) {
 	u, err = src.Use(t.Context(), rs, from, from.Add(time.Hour))
 	if err != nil || u.Answered() || !strings.Contains(u.Unavailable, "checkout-5c6a1e2f3 from 2026-10-20T08:00:00Z to 2026-10-20T09:00:00Z") {
 		t.Errorf("use = %+v, %v, want it to say Prometheus has no figures then", u, err)
+	}
+}
+
+// promQLServer answers queries as Prometheus would, from the series load
+// writes, in promqltest's load format, from the epoch.
+func promQLServer(t *testing.T, load string) *httptest.Server {
+	t.Helper()
+	store := promqltest.LoadedStorage(t, load)
+	engine := promqltest.NewTestEngine(t, false, 0, 10_000_000)
+	fake := &promServer{}
+	fake.reply = func(query string) (int, string) {
+		at, err := strconv.ParseInt(fake.at, 10, 64)
+		if err != nil {
+			return http.StatusBadRequest, err.Error()
+		}
+		q, err := engine.NewInstantQuery(t.Context(), store, nil, query, time.Unix(at, 0))
+		if err != nil {
+			return http.StatusBadRequest, fmt.Sprintf(`{"status":"error","error":%q}`, err.Error())
+		}
+		defer q.Close()
+		v, err := q.Exec(t.Context()).Vector()
+		if err != nil {
+			return http.StatusBadRequest, fmt.Sprintf(`{"status":"error","error":%q}`, err.Error())
+		}
+		out := make([]string, 0, len(v))
+		for _, s := range v {
+			m, _ := json.Marshal(s.Metric.Map()) //nolint:errchkjson // a map of strings
+			out = append(out, fmt.Sprintf(`{"metric":%s,"value":[%d,"%g"]}`, m, at, s.F))
+		}
+		return http.StatusOK, vector(out...)
+	}
+	srv := httptest.NewServer(fake)
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+// A container's share of its CPU limit is what it used, however short its
+// runs and however young its pod: cAdvisor starts a series at each run of a
+// container, and a rate over minutes reads a run of 30 seconds, or a pod 2
+// minutes old, as idle for the rest.
+func TestPrometheus_UseOfShortRuns(t *testing.T) {
+	const limit = 0.01 // 10m, scraped every 15s
+	var load strings.Builder
+	load.WriteString("load 15s\n")
+	series := func(name, labels string, values []string) {
+		fmt.Fprintf(&load, "  %s{namespace=\"shop\", %s} %s\n", name, labels, strings.Join(values, " "))
+	}
+	// at is a series over 20 minutes, from sample start on, else none.
+	const samples = 80
+	at := func(start int, value func(i int) float64) []string {
+		out := make([]string, samples)
+		for i := range out {
+			out[i] = "_"
+			if i >= start {
+				out[i] = strconv.FormatFloat(value(i-start), 'g', -1, 64)
+			}
+		}
+		return out
+	}
+	pod := func(rs, pod string, start int) {
+		series("kube_pod_owner", fmt.Sprintf(`owner_kind="ReplicaSet", owner_name=%q, pod=%q`, rs, pod), at(start, func(int) float64 { return 1 }))
+		for resource, v := range map[string]float64{"cpu": limit, "memory": 100} {
+			series("kube_pod_container_resource_limits", fmt.Sprintf(`pod=%q, container="app", resource=%q`, pod, resource), at(start, func(int) float64 { return v }))
+		}
+	}
+	// crashing's container runs for 30 seconds at all of its limit, then
+	// restarts: each run is a series of two samples, then goes stale.
+	pod("crashing", "crashing-a", 0)
+	for run := range 40 {
+		values := at(samples, nil)
+		values[2*run], values[2*run+1] = "0", strconv.FormatFloat(15*limit, 'g', -1, 64)
+		if 2*run+2 < len(values) {
+			values[2*run+2] = "stale"
+		}
+		runs := fmt.Sprintf(`pod="crashing-a", container="app", id="run-%d"`, run)
+		series("container_cpu_usage_seconds_total", runs, values)
+		values[2*run], values[2*run+1] = "50", "50"
+		series("container_memory_working_set_bytes", runs, values)
+	}
+	// young's pod started 2 minutes before the end, and uses 40% of its limit.
+	pod("young", "young-a", 72)
+	series("container_cpu_usage_seconds_total", `pod="young-a", container="app", id="run-0"`, at(72, func(i int) float64 { return float64(i) * 15 * 0.4 * limit }))
+
+	src := newPrometheus(t, promQLServer(t, load.String()), nil)
+	end := time.Unix((samples-1)*15, 0)
+	for name, tc := range map[string]struct {
+		rs          string
+		from        time.Time
+		cpu, memory float64
+	}{
+		"restarting every 30s": {rs: "crashing", from: end.Add(-10 * time.Minute), cpu: 1, memory: 0.5},
+		"2 minutes old":        {rs: "young", from: end.Add(-2 * time.Minute), cpu: 0.4},
+	} {
+		t.Run(name, func(t *testing.T) {
+			u, err := src.Use(t.Context(), metrics.ReplicaSet{Namespace: "shop", Name: tc.rs}, tc.from, end)
+			if err != nil || !u.Answered() {
+				t.Fatalf("use = %+v, %v", u, err)
+			}
+			if got := u.CPU["app"]; math.Abs(got-tc.cpu) > 0.02 {
+				t.Errorf("CPU share = %v, want %v", got, tc.cpu)
+			}
+			if got := u.Memory["app"]; tc.memory != 0 && math.Abs(got-tc.memory) > 0.02 {
+				t.Errorf("memory share = %v, want %v", got, tc.memory)
+			}
+		})
 	}
 }
 

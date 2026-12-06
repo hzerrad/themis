@@ -142,7 +142,7 @@ func Capture(ctx context.Context, live Live, c Capturing) (Captured, error) {
 			return Captured{}, err
 		}
 	}
-	c.alerts(cat, profile, live.Alerts, replicaSets, &out)
+	matched := c.alerts(cat, profile, live.Alerts, replicaSets, &out)
 
 	if err := os.MkdirAll(out.Dir, 0o755); err != nil { //nolint:gosec // a case folder
 		return Captured{}, err
@@ -173,7 +173,7 @@ func Capture(ctx context.Context, live Live, c Capturing) (Captured, error) {
 		}
 	}
 	out.Objects, out.Pods, out.Logs, out.Metrics = len(objects), len(pods), len(logs), figures != nil
-	return out, write(filepath.Join(out.Dir, "case.yaml"), caseYAML(c, profile, out))
+	return out, write(filepath.Join(out.Dir, "case.yaml"), caseYAML(c, matched, out))
 }
 
 // objects lists the namespace's objects of the kinds a case holds, as
@@ -501,8 +501,10 @@ func shares(m map[string]float64) map[string]float64 {
 }
 
 // alerts finds the alerts firing about the target, and of those, the first
-// the pack's profile answers, as the case's alert.
-func (c Capturing) alerts(cat catalog.Catalog, profile config.Profile, alerts []Alert, replicaSets []*unstructured.Unstructured, out *Captured) {
+// the pack's profile answers, as the case's alert. It returns every profile
+// that alert matches, as Themis would combine them for the incident, or only
+// the pack's without one.
+func (c Capturing) alerts(cat catalog.Catalog, profile config.Profile, alerts []Alert, replicaSets []*unstructured.Unstructured, out *Captured) config.Matched {
 	target := incident.TargetRef{Group: appsv1.GroupName, Kind: c.Target.Kind, Namespace: c.Target.Namespace, Name: c.Target.Name}
 	about := func(a Alert) bool {
 		if a.Labels["deployment"] == c.Target.Name {
@@ -524,9 +526,10 @@ func (c Capturing) alerts(cat catalog.Catalog, profile config.Profile, alerts []
 		matched := config.MatchProfiles(cat.Profiles, name, nil, target)
 		if slices.ContainsFunc(matched, func(p config.Profile) bool { return p.Name == profile.Name }) {
 			out.Alert = name
-			return
+			return matched
 		}
 	}
+	return config.Matched{profile}
 }
 
 func clusterYAML(c Capturing, objects []*unstructured.Unstructured, skipped []string) ([]byte, error) {
@@ -550,7 +553,7 @@ func clusterYAML(c Capturing, objects []*unstructured.Unstructured, skipped []st
 	return []byte(b.String()), nil
 }
 
-func caseYAML(c Capturing, profile config.Profile, out Captured) []byte {
+func caseYAML(c Capturing, matched config.Matched, out Captured) []byte {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# Captured by `scenario capture` from a live cluster at %s.\n", c.Now.Format(time.RFC3339))
 	if len(out.Firing) > 0 {
@@ -572,9 +575,10 @@ func caseYAML(c Capturing, profile config.Profile, out Captured) []byte {
 	}
 	fmt.Fprintf(&b, "now: %q\n", c.Now.Format(time.RFC3339))
 	fmt.Fprintf(&b, "target: {kind: %s, namespace: %s, name: %s}\n", c.Target.Kind, c.Target.Namespace, c.Target.Name)
-	b.WriteString("# As in the pack's profile.\nevidence:\n")
-	fmt.Fprintf(&b, "  initial: [%s]\n", strings.Join(profile.Evidence.Initial, ", "))
-	fmt.Fprintf(&b, "  allowed: [%s]\n", strings.Join(profile.Evidence.Allowed, ", "))
+	fmt.Fprintf(&b, "# What Themis collects under %s.\nevidence:\n", config.Named(matched.Names()))
+	ev := matched.Evidence()
+	fmt.Fprintf(&b, "  initial: [%s]\n", strings.Join(ev.Initial, ", "))
+	fmt.Fprintf(&b, "  allowed: [%s]\n", strings.Join(ev.Allowed, ", "))
 	b.WriteString("truth:\n")
 	b.WriteString("  # TODO: the root causes accepted as correct, from rootCauses in the\n")
 	b.WriteString("  # pack's scenario.yaml.\n")

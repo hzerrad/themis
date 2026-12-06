@@ -114,17 +114,27 @@ const slopeWindow = 2 * time.Minute
 
 // CPU is the CPU each container used over the last RateWindow, from the
 // stretches of it Prometheus has samples of: the average, over the window,
-// of the slope of its CPU time over each slopeWindow. A gap in Prometheus's
-// data, as when Prometheus or the whole cluster stopped running for a few
-// minutes, has no samples, so it counts for nothing. A rate over the window
-// would count it as idle: a container using all of its limit read as using a
-// tenth of it, until the window passed the gap. cAdvisor's CPU time is a
-// series per run of a container, so it never goes down, and its slope is
-// what the container used.
+// of its slope over each slopeWindow. A gap in Prometheus's data, as when
+// Prometheus or the whole cluster stopped running for a few minutes, has no
+// samples, so it counts for nothing. A rate over the window would count it as
+// idle: a container using all of its limit read as using a tenth of it, until
+// the window passed the gap.
 func (p promQL) CPU(ctx context.Context, pods Pods, window time.Duration) (Reading, error) {
-	slope := fmt.Sprintf("max by (pod, container) (deriv(container_cpu_usage_seconds_total{%s}[%s]))", selector(pods), promDuration(slopeWindow))
-	now := fmt.Sprintf("avg_over_time((%s)[%s:])", slope, promDuration(RateWindow))
+	now := fmt.Sprintf("avg_over_time((%s)[%s:])", cpuSlope(selector(pods), slopeWindow), promDuration(RateWindow))
 	return p.latest(ctx, now, window, NoCPUFigures)
+}
+
+// cpuSlope is the CPU each container the selector picks used at each moment:
+// the slope of its CPU time over the stretch before. cAdvisor's CPU time is a
+// series per run of a container, so it never goes down, and the slope of any
+// run's samples is what the container used while it ran. A run shorter than
+// the stretch, as when a container restarts every 30 seconds, or a pod younger
+// than it, reads what it used, where a rate over the stretch would count the
+// rest as idle: a container using all of its limit read as using a tenth of
+// it. The runs of one container never overlap, so the one using most is the
+// container's use.
+func cpuSlope(containers string, over time.Duration) string {
+	return fmt.Sprintf("max by (pod, container) (deriv(container_cpu_usage_seconds_total{%s}[%s]))", containers, seconds(over))
 }
 
 // latest reads now, a query of each pod's containers, as of now. Just after a
@@ -273,7 +283,10 @@ func (p promQL) seen(ctx context.Context, rs ReplicaSet, span, step time.Duratio
 // on average from from to to: cAdvisor's working set and CPU use over
 // kube-state-metrics' limits, at each step of the span, for the pods
 // kube_pod_owner says rs owns then. Each container's average is that of the
-// pod where it was highest.
+// pod where it was highest. CPU use at each step is its slope since the step
+// before, over slopeWindow at least, as CPU reads it, so restarts and a young
+// pod read what they used, and the steps cover the whole span. Memory needs
+// no such care: a working set is a gauge, and a run that ended goes stale.
 func (p promQL) Use(ctx context.Context, rs ReplicaSet, from, to time.Time) (Use, error) {
 	span := max(to.Sub(from), minStep)
 	step := max((span / historySteps).Round(time.Second), minStep)
@@ -285,7 +298,7 @@ func (p promQL) Use(ctx context.Context, rs ReplicaSet, from, to time.Time) (Use
 	containers := fmt.Sprintf(`namespace=%s, container!="", container!="POD"`, ns)
 	shares := map[string]string{
 		"memory": fmt.Sprintf("max by (pod, container) (container_memory_working_set_bytes{%s})", containers),
-		"cpu":    fmt.Sprintf("max by (pod, container) (rate(container_cpu_usage_seconds_total{%s}[%s]))", containers, promDuration(RateWindow)),
+		"cpu":    cpuSlope(containers, max(step, slopeWindow)),
 	}
 	queries := make([]string, 0, len(shares))
 	for _, part := range []string{"memory", "cpu"} {
