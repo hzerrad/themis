@@ -10,14 +10,14 @@ Themis is turned on in steps, each with its own Helm values:
 | Investigator | `investigator.enabled=true`, and the model in `investigator.model` | To the model. A model in the cluster keeps it there | None |
 | Fixes | `executor.enabled=true`, and the namespaces it may change in `executor.namespaces` | None, unless the investigator is on | Each fix after a person approves it, only in those namespaces. Putting back one that made things worse needs no approval by default |
 
-Each numbered step below has a **kind** path and a **your cluster** path. Both install the published chart, `oci://ghcr.io/hzerrad/charts/themis` version `0.1.0-alpha2`. On kind, Themis is installed with the investigator and fixes on, so you see the whole loop. The kind path uses the repository's `make` targets; for more detail on it, see [the demo](demo.md). On your cluster, Themis starts read-only, and steps 5 and 6 add the investigator, then fixes.
+Each numbered step below has a **kind** path and a **your cluster** path. Both install the published chart, `oci://ghcr.io/hzerrad/charts/themis` version `0.1.0-alpha3`. On kind, Themis is installed with the investigator and fixes on, so you see the whole loop. The kind path uses the repository's `make` targets; for more detail on it, see [the demo](demo.md). On your cluster, Themis starts read-only, and steps 5 and 6 add the investigator, then fixes.
 
 Themis runs in **guarded** mode: it applies no fix until a person approves the exact change. Putting back what Themis changed, after a fix that made things worse, needs no approval unless a policy rule asks for one.
 
 ## What you need
 
 - Helm and kubectl. The kind path also needs Docker and Go: kind runs through `go tool`.
-- A clone of this repository at the release, for the sample workload and the kind path's `make` targets: `git clone --branch v0.1.0-alpha2 https://github.com/hzerrad/themis`. The chart and its images are published, for amd64 and arm64, so there's nothing to build.
+- A clone of this repository at the release, for the sample workload and the kind path's `make` targets: `git clone --branch v0.1.0-alpha3 https://github.com/hzerrad/themis`. The chart and its images are published, for amd64 and arm64, so there's nothing to build.
 - For the investigator, a model: any OpenAI-compatible chat completions endpoint with JSON-schema structured output, such as OpenAI, OpenRouter, Ollama or vLLM, or Claude through Anthropic's API. You can also set it on the Setup page once the investigator is on. Without one, you suggest fixes yourself or through HolmesGPT.
 - For your cluster: Kubernetes 1.35 or later, able to pull from `ghcr.io`, and Prometheus with Alertmanager.
 
@@ -41,7 +41,7 @@ Create the namespace you'll enroll, then install the chart with the investigator
 
 ```bash
 kubectl --context kind-themis-dev create namespace shop
-helm --kube-context kind-themis-dev install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
+helm --kube-context kind-themis-dev install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   -n themis --create-namespace \
   --set enrolledNamespaces='{shop}' \
   --set metrics.prometheus.address=http://monitoring-prometheus-server.monitoring.svc \
@@ -58,7 +58,7 @@ helm --kube-context kind-themis-dev install themis oci://ghcr.io/hzerrad/charts/
 For Claude, set the provider instead of an address. Anthropic's API has only one:
 
 ```bash
-helm --kube-context kind-themis-dev install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
+helm --kube-context kind-themis-dev install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   -n themis --create-namespace \
   --set enrolledNamespaces='{shop}' \
   --set metrics.prometheus.address=http://monitoring-prometheus-server.monitoring.svc \
@@ -77,7 +77,7 @@ The model values are explained in [step 5](#5-add-the-investigator).
 
 ```bash
 kubectl create namespace shop
-helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
+helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   -n themis --create-namespace \
   --set enrolledNamespaces='{shop}' \
   --wait
@@ -90,14 +90,14 @@ helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
 | `executor.enabled` | Installs the only part that can change workloads. Off, Themis applies no fix. |
 | `executor.namespaces` | The namespaces the executor may change, each also enrolled. Required with the executor: it gets a Role in each, and in no other. `executor.fixes` can also limit which fixes it applies. |
 
-The chart installs the images of its own version, `v0.1.0-alpha2`, from `ghcr.io/hzerrad`, signed. The bundled PostgreSQL is for trying Themis. For anything longer, set `database.existingSecret` to a Secret with a `DATABASE_URL` key. All values are in the [chart README](../deploy/helm/themis/README.md#values).
+The chart installs the images of its own version, `v0.1.0-alpha3`, from `ghcr.io/hzerrad`, signed. The bundled PostgreSQL is for trying Themis. For anything longer, set `database.existingSecret` to a Secret with a `DATABASE_URL` key. All values are in the [chart README](../deploy/helm/themis/README.md#values).
 
 ## 2. Enroll a namespace
 
 Themis only looks at enrolled namespaces. Both paths above enrolled `shop`, and on kind let the executor change it. To use another, create it if it doesn't exist yet, change `enrolledNamespaces`, and `executor.namespaces` where the executor is on, and upgrade. On kind, add `--kube-context kind-themis-dev`:
 
 ```bash
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set enrolledNamespaces='{payments}' --set executor.namespaces='{payments}'
 ```
 
@@ -180,7 +180,7 @@ On your cluster, if the model needs a key, put it in a Secret, then upgrade with
 
 ```bash
 kubectl -n themis create secret generic model-key --from-literal=apiKey=sk-...
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set investigator.enabled=true \
   --set investigator.model.baseURL=https://api.openai.com/v1 \
   --set investigator.model.name=gpt-4.1 \
@@ -215,7 +215,7 @@ On kind, fixes are on already.
 On your cluster, upgrade with the executor, the only part that can change workloads, then roll checkout back and break it again, as in step 5:
 
 ```bash
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set executor.enabled=true --set executor.namespaces='{shop}' --wait
 ```
 
@@ -256,7 +256,7 @@ Themis accounts, on the **Accounts** page, are enough for a small team. With an 
 4. Upgrade, and restart the port-forward once the core is back:
 
    ```bash
-   helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values -f oidc.yaml --wait
+   helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values -f oidc.yaml --wait
    ```
 
    On kind, add `--kube-context kind-themis-dev`.

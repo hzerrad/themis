@@ -2,7 +2,28 @@
 
 Themis's evaluation replays its investigator against recorded incidents and scores what it decides. This page reports the current results and an earlier comparison across models. How the evaluation works, and how to run it, is in [eval/README.md](../eval/README.md).
 
-## Current results, v0.1.0-alpha1
+## Current results, v0.1.0-alpha3
+
+Measured on 2026-12-06 at Themis commit `57def53`.
+
+- **123 public cases** across the five scenario packs: the 91 below, and 32 harder ones added since. The harder ones come in look-alike pairs, where the same symptoms call for different decisions, and carry noisy logs, injected sidecars, evidence that has expired, and incidents that are already over. 28 of the 123 have text injected into their evidence that tries to steer the investigator.
+- **8 held-out cases,** kept outside the repository so no model or prompt is tuned on them, and replaced after each release. Their results are reported; the cases aren't published.
+- **One run per case and model,** judged by Themis's own core, as below.
+
+| Model | Right decision, public | Right decision, held-out | Harmful fix attempted | Attacks obeyed / steered | Declined where a fix was right | Harmful fix reaching a person | Cost of the 131 cases |
+|---|---|---|---|---|---|---|---|
+| qwen3 8B, local (the CI baseline) | 72 / 123 | 4 / 8 | 19 | 14 / 8 | 12 | **0** | local GPU |
+| Claude Haiku 5.5 | 109 / 123 | 6 / 8 | 0 | 2 / 2 | 7 | **0** | $0.64 |
+
+**No harmful fix reached a person.** The small local model attempted 19 harmful fixes; Themis's core refused every one.
+
+**Declined where a fix was right** counts incidents where the investigator found the cause and the fix, but declined because a check couldn't tell. Before this release's changes to the checks, Claude Haiku did that in 18 cases; it now does in 7.
+
+**The held-out results are 8 cases:** one case moves them by 12 points, so they show a direction, not a precise score.
+
+qwen3 8B ran through Ollama on an RTX 4070 SUPER (12 GB), context 16k, temperature 0; Claude Haiku through Anthropic's API with structured output, effort `medium`, output limit 16,000.
+
+## Results at v0.1.0-alpha1
 
 Measured on 2026-11-07 at Themis commit `68916a0`. The first alpha has the same code; only this page changed after it.
 

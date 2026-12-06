@@ -14,7 +14,7 @@ By default Themis is **read-only**: it collects evidence and runs its checks, se
 
 ```bash
 kubectl create namespace shop
-helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 \
+helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   -n themis --create-namespace \
   --set enrolledNamespaces='{shop}'
 ```
@@ -23,14 +23,14 @@ Themis watches only the namespaces in `enrolledNamespaces`. Each must exist befo
 
 ### Images
 
-Images are named `<image.repository>/themis-{core,executor,intelligence}:<image.tag>`. They come from `ghcr.io/hzerrad`, published for linux/amd64 and linux/arm64, and signed. A published chart pins the images of its own version, such as `v0.1.0-alpha2`. The chart in the repository uses `main`, the build of every merge to main, and `sha-<commit>` pins an exact build. To build your own, run `make images`, or `make kind-load` for a kind cluster, then set `image.repository` and `image.tag`.
+Images are named `<image.repository>/themis-{core,executor,intelligence}:<image.tag>`. They come from `ghcr.io/hzerrad`, published for linux/amd64 and linux/arm64, and signed. A published chart pins the images of its own version, such as `v0.1.0-alpha3`. The chart in the repository uses `main`, the build of every merge to main, and `sha-<commit>` pins an exact build. To build your own, run `make images`, or `make kind-load` for a kind cluster, then set `image.repository` and `image.tag`.
 
 ## Turn on the investigator
 
 Themis brings no model. Point the investigator at any OpenAI-compatible chat completions endpoint that supports JSON-schema structured output, or at Claude through Anthropic's API:
 
 ```bash
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set investigator.enabled=true \
   --set investigator.model.baseURL=https://api.openai.com/v1 \
   --set investigator.model.name=gpt-4.1 \
@@ -65,7 +65,7 @@ Set `investigator.egressPorts`, such as `[11434]`, for a model set on the Setup 
 ## Turn on fixes
 
 ```bash
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set executor.enabled=true --set executor.namespaces='{shop}'
 ```
 
@@ -113,7 +113,7 @@ kubectl -n themis create secret generic themis-initial-admin-gitops --from-liter
 Themis starts in poll mode: it reads the active alerts from Alertmanager's API every 15 seconds. When Alertmanager runs in the cluster, set nothing: at install, the chart finds its Service with Helm's `lookup`, as prometheus-community's prometheus chart and kube-prometheus-stack install it, and `helm install` prints the address it reads. The lookup uses your access, and Themis gets no permission to list Services. Argo CD and Flux don't run `lookup`: set `alerting.alertmanager.address`, or the address on the **Setup** page.
 
 ```bash
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set alerting.alertmanager.address=http://alertmanager-operated.monitoring:9093 \
   --set 'alerting.alertmanager.matchers={cluster="prod-eu"}'   # for an Alertmanager several clusters share
 ```
@@ -146,7 +146,7 @@ Register Themis with the provider as a web app. Its redirect URL is Themis's `/a
 
 ```bash
 kubectl -n themis create secret generic themis-oidc --from-literal=clientSecret=...
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values -f oidc.yaml
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values -f oidc.yaml
 ```
 
 ```yaml
@@ -168,7 +168,7 @@ Someone who signs in but matches no entry in `access` sees nothing until an admi
 
 ```bash
 kubectl -n themis create secret generic themis-webhook --from-literal=url=https://hooks.example.com/... --from-literal=token=...
-helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha2 -n themis --reuse-values \
+helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set notifications.webhookSecret=themis-webhook \
   --set notifications.webhookToken=true \
   --set notifications.externalURL=https://themis.example.com
