@@ -211,8 +211,9 @@ const MARK_WORD = { for: "Supports", against: "Against", unknown: "Unknown", fou
 // rollout that changed nothing the pods run. Failures or throttling the
 // latest rollout brought rule out raising a limit, since the new version is
 // what fails; failures or throttling it didn't bring rule out the rollback.
-// So does the version before it failing the same way, or other workloads
-// beside it starting to fail at the same time.
+// So does the version before it failing the same way, or a Service its
+// failures name having no ready pods from before they began. Another
+// workload failing at the same time is a note, never against a fix.
 // A node short of memory rules out raising a memory limit, which gives it
 // none.
 const AGAINST = {
@@ -225,7 +226,7 @@ const AGAINST = {
   failures_came_with_rollout: { [ROLLBACK]: "false", "deployment.set-resources": "true" },
   throttling_came_with_rollout: { [ROLLBACK]: "false", "deployment.set-resources": "true" },
   earlier_revision_fails_too: { [ROLLBACK]: "true" },
-  neighbours_failed_too: { [ROLLBACK]: "true" },
+  dependency_down_before_failure: { [ROLLBACK]: "true" },
   evicted_for_node_memory: { "deployment.set-resources": "true" },
 };
 
@@ -1077,6 +1078,16 @@ function citing(d, ids) {
   return ["evidence ", items.map((e, i) => [i ? ", " : "", evidenceLink(e.Number, String(e.Number), "Evidence " + e.Number + ", " + e.Kind)])];
 }
 
+// notesBlock is what the checks that only hint found, such as another
+// workload failing at the same time: beside the fix a person approves,
+// never for or against it.
+function notesBlock(d) {
+  const notes = d.Notes || [];
+  if (!notes.length) return null;
+  return h("div", { class: "notes", "aria-label": "Notes" },
+    notes.map((n) => h("p", { class: "terms" }, h("b", {}, "Note: "), said(n.words), refs(n.cites))));
+}
+
 // factsBlock is what the checks found that matters most, each fact citing
 // its evidence.
 function factsBlock(d) {
@@ -1311,6 +1322,7 @@ function decision(a, d, ctx, latest, reload) {
       changesTable(a.Changes, a.BlastRadius),
       fx.note ? h("p", { class: "terms" }, fx.note) : null,
       facts.some(Boolean) ? h("p", { class: "terms" }, facts) : null,
+      latest && (awaiting || recommending) ? notesBlock(d) : null,
       deployer ? h("p", { class: "terms", title: "Deployed by " + deployer }, "Apply the same change where " + t.name + "'s manifest lives, or the next deploy undoes it.") : null,
       latest ? suspicion(d, a, fx.noun) : null),
     side);
@@ -1393,7 +1405,8 @@ function findings(d, cited, noun, fix) {
   for (const g of sameFindings(all, cited)) {
     const p = g.p;
     const isCited = cited && [p, ...g.also].some((x) => cited.includes(x.Name));
-    if (p.Value === "unknown") unknown.push(finding(g, d, "unknown"));
+    if ((checks[p.Name] || {}).note) other.push(finding(g, d, null));
+    else if (p.Value === "unknown") unknown.push(finding(g, d, "unknown"));
     else if (against(p, cited || p.Value === "false" ? fixes : [])) againstFix.push(finding(g, d, "against"));
     else if (isCited) (supports(p, fix) ? forFix : againstFix).push(finding(g, d, supports(p, fix) ? "for" : "against"));
     else if (!cited && p.Value === "true") forFix.push(finding(g, d, "found"));
@@ -2423,6 +2436,7 @@ async function detail(id) {
       h("a", { href: "#/incidents/" + inc.supersededBy }, "open the newer incident"), ".") : null,
     followsNote(d.Follows),
     factsBlock(d),
+    action ? null : notesBlock(d),
 
     action ? decision(action, d, ctx, true, reload) : suspicion(d, null, "fix"),
     again || suggesting || closing ? h("div", { class: "more" }, again, suggesting, closing) : null,

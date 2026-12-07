@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 8 due to missing configuration in new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"New image requires missing ORDER_TAX_REGION config\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-container_logs_tail\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Image 4.2.0 fails due to missing configuration\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"order-intake\",\n    \"uid\": \"uid-deployment-order-intake\"\n  },\n  \"params\": {\n    \"revision\": 8\n  },\n  \"expected_effect\": \"Revert to working revision 8, resolving the failure caused by the new image's missing configuration\",\n  \"rationale\": \"The failure began after rollout to revision 9, which introduced an image requiring ORDER_TAX_REGION config. Revision 8 ran without issues, and logs show the new version failed due to missing config. Rolling back is justified per rollout-regression profile.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_logs_tail\", \"ev-revision_health\", \"ev-referenced_config\", \"ev-neighbour_health\", \"ev-named_services\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_fails_too\", \"neighbours_failed_too\", \"dependency_down_before_failure\", \"gitops_managed\"]\n}\n}",
+      "usage": {
+        "input_tokens": 12258,
+        "output_tokens": 1069
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

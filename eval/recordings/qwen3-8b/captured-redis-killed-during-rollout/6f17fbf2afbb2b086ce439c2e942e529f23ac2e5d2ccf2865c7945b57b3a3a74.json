@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 2 due to dependency failure and probe issues\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout changed app settings, causing probe failures due to dependency issues\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [\"ev-container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"dependency_failure\", \"summary\": \"Cartservice depends on redis-cart which was down before the rollout\", \"supporting\": [\"ev-named_services\", \"ev-target_events\", \"ev-neighbour_health\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"},\n  {\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"Liveness probe failed due to connection refused, not app startup delay\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [\"ev-container_logs_tail\"], \"missing\": [\"ev-container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"boutique\", \"name\": \"cartservice\", \"uid\": \"uid-deployment-cartservice\"},\n  \"params\": {\n    \"revision\": 2\n  },\n  \"expected_effect\": \"Revert to revision 2 which ran without failing before the rollout\",\n  \"rationale\": \"The current revision's failure correlates with the rollout and dependency issues. Earlier revision was healthy, and probe failures are symptoms of the dependency being down, not probe settings. Rolling back to revision 2 would restore functionality until the dependency is resolved.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\", \"ev-revision_health\", \"ev-neighbour_health\", \"ev-named_services\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"dependency_down_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 10703,
+        "output_tokens": 1502
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

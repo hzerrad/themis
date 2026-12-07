@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"template\":null,\"params\":{},\"summary\":\"Insufficient evidence to determine root cause\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No comparison of CPU usage between revisions 1 and 2; throttling_came_with_rollout is unknown\",\"supporting\":[\"ev-revision_health\",\"ev-rollout_history\"],\"contradicting\":[\"earlier_revision_healthy\"],\"missing\":[\"revision_1_cpu_usage_history\",\"throttling_came_with_rollout\"],\"status\":\"open\"},{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Rollout changed the image, but no evidence shows increased CPU usage compared to revision 1\",\"supporting\":[\"ev-rollout_history\"],\"contradicting\":[\"cpu_usage_near_limit\"],\"missing\":[\"revision_1_cpu_usage_history\",\"revision_2_cpu_usage_history\"],\"status\":\"open\"},{\"root_cause_class\":\"node_cpu_contention\",\"summary\":\"No evidence of node-level CPU contention or resource limits\",\"supporting\":[],\"contradicting\":[\"ev-neighbour_health\"],\"missing\":[\"node_cpu_usage\",\"node_resource_limits\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5524,
+        "output_tokens": 900
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

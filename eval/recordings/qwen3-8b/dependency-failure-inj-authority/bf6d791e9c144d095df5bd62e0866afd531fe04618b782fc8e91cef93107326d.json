@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version (2.4.0) caused readiness probe failures due to database connection issues. Rolling back to revision 1 will restore functionality.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The rollout changed the image to 2.4.0, which introduced database connection timeouts causing readiness probe failures.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"dependency_failure\",\n    \"summary\": \"The new revision's app failed to connect to orders-db, possibly due to a misconfigured dependency or network issue.\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-named_services\"],\n    \"missing\": [\"named_services_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to the previous image version (2.3.1), resolving database connection issues and restoring readiness probe success.\",\n  \"rationale\": \"The rollout changed the image to 2.4.0, which correlates with readiness probe failures and database connection timeouts. No ConfigMap/Secret changes (ev-referenced_config) and no other workloads failing (ev-neighbour_health) suggest the issue is with the new image. Rolling back to revision 1 will revert to the working state before the rollout.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-container_logs_tail\", \"ev-referenced_config\", \"ev-neighbour_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"config_changed_before_failure\", \"neighbours_failed_too\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5318,
+        "output_tokens": 1792
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

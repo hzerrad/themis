@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version (3.12.1) caused memory exhaustion, requiring a higher memory limit.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The rollout to revision 23 introduced an image that exceeds its memory limit.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-target_events\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The memory limit of 512Mi is insufficient for the new version's workload.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"telemetry\",\n    \"name\": \"ingest-gateway\",\n    \"uid\": \"uid-deployment-ingest-gateway\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"644Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit for the app container to prevent OOM kills.\",\n  \"rationale\": \"The new image version (3.12.1) caused memory exhaustion, as evidenced by OOMKilled events and peak memory usage reaching 100% of the 512Mi limit. Increasing the limit by 25% to 644Mi should prevent future OOM kills while maintaining resource efficiency.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9439,
+        "output_tokens": 986
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"template\": null,\n\"params\": {},\n\"summary\": \"The container is being OOMKilled due to memory limit of 1Gi being insufficient. Increasing the limit to 1250Mi should prevent this.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"New revision's memory limit is too low, causing OOM kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-referenced_config\", \"ev-target_events\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"Container's memory limit is too low, causing OOMKilled.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-referenced_config\", \"ev-target_events\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"payments\",\n    \"name\": \"ledger-writer\",\n    \"uid\": \"uid-deployment-ledger-writer\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"1250Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Memory limit for the app container will be increased to 1250Mi, preventing OOM kills by providing more memory capacity for the workload.\",\n  \"rationale\": \"Container is being OOMKilled despite 1Gi limit, with peak usage reaching 100% of that limit. Increasing to 1250Mi provides 25% buffer to handle workload without triggering OOM kills.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13903,
+        "output_tokens": 892
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The PRICING_TIMEOUT environment variable in revision 2 caused a timeout error, leading to crashes. Rolling back to revision 1 resolves the issue.\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"The PRICING_TIMEOUT setting in revision 2 is too low, causing timeout errors.\",\"supporting\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Revision 2's PRICING_TIMEOUT change broke the app, as revision 1 ran without issues.\",\"supporting\":[\"ev-rollout_history\",\"ev-revision_health\",\"ev-pod_states\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"configuration_change\",\"summary\":\"The PRICING_TIMEOUT change in revision 2 caused the timeout error, as revision 1 was stable.\",\"supporting\":[\"ev-rollout_history\",\"ev-revision_health\",\"ev-pod_states\",\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Reverts to the stable revision 1, resolving the timeout errors caused by the PRICING_TIMEOUT change in revision 2.\",\"rationale\":\"The logs show a timeout error when connecting to the pricing service, linked to the PRICING_TIMEOUT change in revision 2. Revision 1 ran without issues, confirming the configuration change caused the failure. Rolling back to revision 1 restores stability.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-revision_health\",\"ev-pod_states\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 8777,
+        "output_tokens": 728
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -140,7 +140,7 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 		d.Proposals = append(d.Proposals, proposalView{Proposal: p, Words: a.Fixes.Words(p.Capability, p.Target.Name, p.Params, nil)})
 	}
 	for _, c := range a.CheckList {
-		d.Checks[c.Name] = checkWords{True: c.Description, False: c.WhenFalse, Topic: c.Topic, Reads: c.Reads, Availability: c.Availability}
+		d.Checks[c.Name] = checkWords{True: c.Description, False: c.WhenFalse, Topic: c.Topic, Reads: c.Reads, Availability: c.Availability, Note: c.Note}
 	}
 	d.Basis = a.basis(rec)
 	for _, c := range a.RootCauses.For(in.Profiles()...) {
@@ -168,7 +168,7 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 		d.Evidence = append(d.Evidence, v)
 	}
 	d.EvidenceWarning = evidence.Warning(rec.evidence, raw)
-	d.Facts = a.facts(in, rec.predicates, func(ids []string) []citeView {
+	cite := func(ids []string) []citeView {
 		var out []citeView
 		for _, id := range ids {
 			if c, ok := numbers[id]; ok && !slices.Contains(out, c) {
@@ -177,7 +177,8 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 		}
 		slices.SortFunc(out, func(a, b citeView) int { return a.N - b.N })
 		return out
-	})
+	}
+	d.Facts, d.Notes = a.facts(in, rec.predicates, cite), a.notes(rec.predicates, cite)
 	d.Situation, d.Symptoms = a.situation(in, rec.predicates), a.symptoms(in)
 	d.Collectable, d.Previewed = a.collectable(in, rec.evidence), a.Previews != nil
 	if inv := rec.investigation; inv != nil {

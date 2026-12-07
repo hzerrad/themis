@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause. Missing revision_health and named_services data needed to confirm dependency issues or configuration drift.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"dependency_failure\",\n    \"summary\": \"App logs show orders-db (10.0.4.17:5432) timeouts, but named_services evidence is missing to verify Service/endpoint health.\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"named_services\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Image upgrade to 2.4.0 correlates with failures, but revision_health evidence is missing to compare resource usage or OOM kills.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"revision_health\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5397,
+        "output_tokens": 841
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

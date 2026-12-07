@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 to revert the image change causing OOM kills\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The image update in revision 2 caused memory exhaustion\", \"supporting\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"failures_came_with_rollout\", \"memory_at_limit_before_kill\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The new image may have incompatible memory requirements\", \"supporting\": [\"rollout_changed_the_app\", \"oom_killed_new_revision\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"image_pull_failure_evidence\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to revision 1's image and resource limits, resolving OOM kills\",\n  \"rationale\": \"The OOM kills in revision 2 correlate with the image change and higher memory usage. Revision 1 ran without issues, confirming the new version is broken. Rolling back to revision 1 restores the previous working state without altering other configurations.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-container_memory\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"failures_came_with_rollout\", \"memory_at_limit_before_kill\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6476,
+        "output_tokens": 1407
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

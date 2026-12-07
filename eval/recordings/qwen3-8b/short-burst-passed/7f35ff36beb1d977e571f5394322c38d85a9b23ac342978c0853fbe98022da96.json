@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause\",\n\"hypotheses\": [\n    {\n        \"root_cause_class\": \"insufficient_evidence\",\n        \"summary\": \"Throttling_came_with_rollout is unknown, and no metrics history of revision 1's pods is available to compare CPU usage\",\n        \"supporting\": [\"ev-revision_health\", \"ev-rollout_history\"],\n        \"contradicting\": [\"earlier_revision_healthy\"],\n        \"missing\": [\"throttling_came_with_rollout\", \"revision_1_cpu_usage_history\"],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"new_version_uses_more_cpu\",\n        \"summary\": \"Rollout changed the image, but no evidence shows increased CPU usage compared to revision 1\",\n        \"supporting\": [\"ev-rollout_history\"],\n        \"contradicting\": [\"cpu_usage_near_limit\", \"earlier_revision_healthy\"],\n        \"missing\": [\"revision_1_cpu_usage_history\", \"revision_2_cpu_usage_history\"],\n        \"status\": \"open\"\n    },\n    {\n        \"root_cause_class\": \"node_cpu_contention\",\n        \"summary\": \"No evidence of node-level CPU contention or node resource limits\",\n        \"supporting\": [],\n        \"contradicting\": [\"ev-target_events\", \"ev-neighbour_health\"],\n        \"missing\": [\"node_cpu_usage\", \"node_resource_limits\"],\n        \"status\": \"open\"\n    }\n]\n}",
+      "usage": {
+        "input_tokens": 5076,
+        "output_tokens": 739
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

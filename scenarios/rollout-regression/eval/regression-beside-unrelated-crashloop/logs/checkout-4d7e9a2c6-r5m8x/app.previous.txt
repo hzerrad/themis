@@ -1,0 +1,11 @@
+{"level":"info","ts":"2026-12-02T09:18:20Z","msg":"checkout 3.2.0 starting","port":8080}
+{"level":"info","ts":"2026-12-02T09:18:20Z","msg":"loading catalog client","target":"catalog:8080"}
+{"level":"info","ts":"2026-12-02T09:18:21Z","msg":"session store connected"}
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x18 pc=0x8f2c41]
+
+goroutine 1 [running]:
+example.com/checkout/pricing.(*Rules).Apply(0x0, {0xc0001a2000, 0x3, 0x4})
+	/src/pricing/rules.go:88 +0x41
+main.main()
+	/src/main.go:112 +0x5d2

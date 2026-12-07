@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The container logs are empty, providing no evidence of the root cause. While CPU usage near the limit and throttling are observed, without logs confirming the issue, the hypothesis remains unproven.\", \"hypotheses\": [{\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"CPU usage near limit (0.495/0.5) and throttling (60%) suggest the limit is too low.\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}, {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Revision 2 uses more CPU than revision 1, despite same limit.\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [\"throttling_came_with_rollout\"], \"missing\": [], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 6355,
+        "output_tokens": 938
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

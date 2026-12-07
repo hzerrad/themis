@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the latest rollout introduced readiness probe failures without CPU throttling at the limit.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The readiness probe failures in revision 2 suggest the new version may use more CPU than before, despite usage not being near the limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-revision_health\", \"ev-target_events\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\", \"cpu_throttled_at_limit\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"node_cpu_contention\",\n    \"summary\": \"The node may lack CPU resources, but the evidence shows usage is below the limit.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [\"ev-revision_health\", \"ev-target_events\"],\n    \"missing\": [\"node_cpu_contention_data\", \"node_cpu_usage\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The evidence does not conclusively show CPU throttling at the limit, but readiness probe failures suggest a rollout regression.\",\n    \"supporting\": [\"ev-target_events\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-revision_health\", \"ev-container_cpu\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\", \"cpu_throttled_at_limit\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Revert to the previous revision that ran without readiness probe failures, resolving the rollout regression.\",\n  \"rationale\": \"The readiness probe failures in revision 2 suggest a regression, and the previous revision (1) was healthy. Rolling back to revision 1 would restore the working state without CPU throttling at the limit, as evidenced by the earlier_revision_healthy predicate being true.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5560,
+        "output_tokens": 1905
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

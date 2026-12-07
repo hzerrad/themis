@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The new image revision 2.5.0 caused OOM kills due to insufficient memory limits. Increasing the memory limit is needed.\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit is too low for the updated image.\",\"supporting\":[\"ev-pod_states\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"ev-container_memory\"],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new image version 2.5.0 has memory issues not present in 2.4.0.\",\"supporting\":[\"ev-pod_states\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[\"ev-container_memory\"],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"containers\":{\"app\":{\"limits\":{\"memory\":\"1Gi\"}}}},\"expected_effect\":\"Raise the memory limit to prevent OOM kills from the new image version.\",\"rationale\":\"The new image revision 2.5.0 caused OOM kills, and the memory limit of 512Mi is insufficient. Increasing the limit to 1Gi should prevent the O.M. kills while maintaining performance.\",\"cited_evidence_ids\":[\"ev-pod_states\",\"ev-rollout_history\",\"ev-container_memory\"],\"cited_predicates\":[\"oom_killed_new_revision\",\"failure_onset_after_rollout\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 6306,
+        "output_tokens": 989
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

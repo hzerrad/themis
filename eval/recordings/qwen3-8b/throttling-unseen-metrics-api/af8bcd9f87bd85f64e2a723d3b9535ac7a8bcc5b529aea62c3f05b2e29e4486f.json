@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: throttling data is unavailable, and logs provide no insight. Missing info on earlier_revision_healthy and throttling_came_with_rollout.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling data is unavailable (throttling_data_available=false) and container logs are empty, making it impossible to confirm CPU usage patterns or rollout impact.\",\n    \"supporting\": [\"throttling_data_available\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"CPU usage near limit (0.495/0.5) and readiness failures suggest the new version may use more CPU, but throttling data is missing to confirm.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"dependency_down_before_failure\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5643,
+        "output_tokens": 566
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -39,7 +39,7 @@ func (a *API) facts(in store.Incident, results []check.Result, cite func([]strin
 		if i < 0 || results[i].Fact == "" || slices.Contains(said, results[i].Fact) {
 			continue
 		}
-		if c, ok := a.CheckList.Get(name); ok && c.Availability {
+		if c, ok := a.CheckList.Get(name); ok && (c.Availability || c.Note) {
 			continue
 		}
 		said = append(said, results[i].Fact)
@@ -47,6 +47,23 @@ func (a *API) facts(in store.Incident, results []check.Result, cite func([]strin
 		if len(out) == maxFacts {
 			break
 		}
+	}
+	return out
+}
+
+// notes are the facts of the checks that only hint, each once: what a
+// person reads beside a fix, never a reason for or against it. Only a true
+// answer is a hint.
+func (a *API) notes(results []check.Result, cite func([]string) []citeView) []factView {
+	var out []factView
+	var said []string
+	for _, r := range results {
+		c, ok := a.CheckList.Get(r.Name)
+		if !ok || !c.Note || r.Value != check.True || r.Fact == "" || slices.Contains(said, r.Fact) {
+			continue
+		}
+		said = append(said, r.Fact)
+		out = append(out, factView{Words: written(r.Fact), Cites: cite(r.EvidenceIDs)})
 	}
 	return out
 }

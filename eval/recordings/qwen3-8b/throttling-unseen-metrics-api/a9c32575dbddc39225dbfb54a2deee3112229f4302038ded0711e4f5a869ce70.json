@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version (revision 2) likely uses more CPU than the previous version, causing throttling and readiness probe failures. Roll back to revision 1 to resolve.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"CPU usage near limit (0.495/0.5) and readiness failures suggest the new version uses more CPU.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"earlier_revision_fails_too\", \"dependency_down_before_failure\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling data is unavailable, making it hard to confirm if the new version caused CPU contention.\",\n    \"supporting\": [\"throttling_data_available\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"earlier_revision_fails_too\", \"dependency_down_before_failure\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to the previous version (revision 1) which may have had lower CPU usage and resolved the throttling issue.\",\n  \"rationale\": \"The new version (revision 2) changed the container image, leading to CPU usage near the limit and readiness probe failures. Rolling back to revision 1, which had the previous image, may resolve the issue if the new version indeed uses more CPU than before. This is supported by the CPU usage data and the rollout history showing the image change.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"cpu_usage_near_limit\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5066,
+        "output_tokens": 1068
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

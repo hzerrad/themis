@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback to revision 1 due to new image causing failures\",\"hypotheses\":[{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Revision 2 fails while revision 1 works, and the rollout changed the image.\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"open\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Restore working revision 1, resolving the CrashLoopBackOff issue in revision 2.\",\"rationale\":\"The new image in revision 2 causes failures, while revision 1 works. Rolling back to revision 1 is justified as the failure started with the rollout and the previous version is healthy.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\"],\"cited_predicates\":[\"rollout_changed_the_app\",\"failures_came_with_rollout\",\"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 4333,
+        "output_tokens": 568
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

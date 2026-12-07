@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Dependency failure due to unreachable database service\",\"hypotheses\":[{\"root_cause_class\":\"dependency_failure\",\"summary\":\"The pod failed to connect to database at 10.0.4.17:5432\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[\"dependency_down_before_failure\"],\"missing\":[\"named_services\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Missing evidence about the database service status\",\"supporting\":[\"ev-named_services\"],\"contradicting\":[],\"missing\":[\"named_services\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5236,
+        "output_tokens": 681
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

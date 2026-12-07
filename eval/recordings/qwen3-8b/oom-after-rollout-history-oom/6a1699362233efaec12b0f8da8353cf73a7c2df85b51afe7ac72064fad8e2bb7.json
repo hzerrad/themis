@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"summary\":\"The new revision's memory limit is insufficient, causing OOMKilled. Increase the memory limit to prevent crashes.\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit is too low, leading to OOMKilled.\",\"supporting\":[\"ev-pod_states\",\"ev-container_memory\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new version's memory usage exceeds its limit, causing OOMKilled.\",\"supporting\":[\"ev-pod_states\",\"ev-container_memory\",\"ev-rollout_history\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.set-resources\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"containers\":{\"app\":{\"requests\":{\"memory\":\"512Mi\",\"cpu\":\"250m\"},\"limits\":{\"memory\":\"1Gi\",\"cpu\":\"500m\"}}}},\"expected_effect\":\"The memory limit for the app container will be increased from 512Mi to 1Gi, preventing OOMKilled errors.\",\"rationale\":\"The current revision's containers are being OOMKilled due to memory limits being too low. The memory usage peaks at 100% of the current limit, indicating that increasing the limit will prevent future OOMKilled events. The rollout changed the image, which may have introduced higher memory requirements, making the current limit insufficient.\",\"cited_evidence_ids\":[\"ev-pod_states\",\"ev-container_memory\",\"ev-rollout_history\"],\"cited_predicates\":[\"oom_killed_current_revision\",\"memory_at_limit_before_kill\",\"oom_killed_new_revision\",\"failures_came_with_rollout\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 6945,
+        "output_tokens": 1398
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

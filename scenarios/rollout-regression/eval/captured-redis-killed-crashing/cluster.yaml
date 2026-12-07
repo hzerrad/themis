@@ -14019,3 +14019,83 @@ reportingInstance: ""
 source:
   component: deployment-controller
 type: Normal
+---
+# Added by hand: the capture predates `scenario capture` writing Services and
+# EndpointSlices. redis-cart's Service is the one the target's own probe
+# event names, by its cluster IP, 10.96.172.101:6379. Its EndpointSlice lists
+# no endpoint since redis-cart's only pod was deleted, at 10:21:39 by its
+# events.
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "redis-cart",
+    "creationTimestamp": "2026-12-06T10:13:44Z",
+    "labels": {
+      "app": "redis-cart"
+    }
+  },
+  "spec": {
+    "type": "ClusterIP",
+    "clusterIP": "10.96.172.101",
+    "clusterIPs": [
+      "10.96.172.101"
+    ],
+    "selector": {
+      "app": "redis-cart"
+    },
+    "ports": [
+      {
+        "name": "tcp",
+        "port": 6379,
+        "targetPort": 6379,
+        "protocol": "TCP"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "discovery.k8s.io/v1",
+  "kind": "EndpointSlice",
+  "metadata": {
+    "name": "redis-cart-7x2kq",
+    "creationTimestamp": "2026-12-06T10:13:44Z",
+    "labels": {
+      "kubernetes.io/service-name": "redis-cart",
+      "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "name": "redis-cart",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ],
+    "managedFields": [
+      {
+        "apiVersion": "discovery.k8s.io/v1",
+        "fieldsType": "FieldsV1",
+        "fieldsV1": {
+          "f:addressType": {},
+          "f:endpoints": {},
+          "f:ports": {}
+        },
+        "manager": "kube-controller-manager",
+        "operation": "Update",
+        "time": "2026-12-06T10:21:39Z"
+      }
+    ]
+  },
+  "addressType": "IPv4",
+  "endpoints": [],
+  "ports": [
+    {
+      "name": "tcp",
+      "port": 6379,
+      "protocol": "TCP"
+    }
+  ]
+}

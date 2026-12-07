@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The rollout introduced a change to the PRICING_TIMEOUT environment variable, causing crashes. Rolling back to the stable revision 1 resolves the issue.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The PRICING_TIMEOUT change in revision 2 caused crashes, as revision 1 ran without issues.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"The PRICING_TIMEOUT setting in revision 2 is incorrect, leading to application crashes.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"configuration_change\", \"summary\": \"The PRICING_TIMEOUT change in revision 2 caused the failure, as earlier revision 1 was stable.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to the stable revision 1, resolving the crashes caused by the PRICING_TIMEOUT change in revision 2.\",\n  \"rationale\": \"The failure began after the rollout introducing PRICING_TIMEOUT changes. Revision 1 ran without issues, indicating the change caused the problem. Rolling back to revision 1 restores stability.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8064,
+        "output_tokens": 917
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

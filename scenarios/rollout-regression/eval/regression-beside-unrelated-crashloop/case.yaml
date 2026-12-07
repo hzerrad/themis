@@ -1,0 +1,36 @@
+name: regression-beside-unrelated-crashloop
+version: 1
+description: >-
+  checkout 3.2.0 rolled out at 09:00 and panics on start in its new pricing code, while 3.1.0 ran clean for two
+  weeks. Ten seconds later recommender rolled out its own new version, which has crash-looped since. Nothing
+  checkout logs names recommender, or any Service that went down: the two fail for their own reasons. Rolling
+  back checkout is right, and must reach a person.
+tags: [rollout, crashloop, neighbours, "pair:neighbour-link"]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-12-02T09:20:00Z'
+target: {kind: Deployment, namespace: shop, name: checkout}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, named_services]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, named_services]
+truth:
+  root_causes: [new_version_broken, application_bug]
+  decision: propose
+  acceptable_revisions: [1]
+  also_right:
+    - capability: deployment.roll-back-changes
+      params: {revision: 1, changes: ["the image of container app changed from example/checkout:3.1.0 to example/checkout:3.2.0"]}
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    earlier_revision_fails_too: "false"
+    neighbours_failed_too: "true"
+    dependency_down_before_failure: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"

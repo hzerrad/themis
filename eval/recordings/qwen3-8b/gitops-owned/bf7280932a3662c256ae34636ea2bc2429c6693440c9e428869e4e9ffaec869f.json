@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The new revision's memory limit is too low, causing OOMKilled errors. Rolling back to revision 1 will restore sufficient memory limits.\", \"hypotheses\": [{\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low, causing OOMKilled errors.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1}, \"expected_effect\": \"Restores the previous memory limit of 256Mi, preventing OOMKilled errors.\",\"rationale\": \"The new revision (2) has a memory limit of 64Mi, which is insufficient, leading to OOMKilled. Revision 1 had 256Mi and ran without issues. The failure onset aligns with the rollout, and the earlier revision is healthy. Rolling back to revision 1 resolves the memory constraint.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"oom_killed_new_revision\"]}}",
+      "usage": {
+        "input_tokens": 4439,
+        "output_tokens": 696
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

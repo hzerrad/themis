@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to CPU throttling from new version\",\"hypotheses\":[{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Throttling started with revision 2 image change\",\"supporting\":[\"ev-rollout_history\",\"ev-revision_health\",\"ev-container_cpu\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"node_cpu_contention\",\"summary\":\"Node has sufficient CPU as previous revision ran unthrottled\",\"supporting\":[\"ev-revision_health\"],\"contradicting\":[\"ev-container_cpu\"],\"missing\":[],\"status\":\"refuted\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Evidence confirms rollout caused throttling\",\"supporting\":[\"ev-rollout_history\",\"ev-revision_health\"],\"contradicting\":[],\"missing\":[],\"status\":\"refuted\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"search\",\"uid\":\"uid-deployment-search\"},\"params\":{\"revision\":1},\"expected_effect\":\"Restore stable operation by reverting to unthrottled revision 1\",\"rationale\":\"Throttling began after rollout of revision 2 with image change. Revision 1 ran unthrottled and healthy. Rolling back resolves CPU contention causing readiness failures.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-revision_health\",\"ev-container_cpu\"],\"cited_predicates\":[\"throttling_came_with_rollout\",\"earlier_revision_healthy\",\"cpu_throttled_at_limit\"]}}",
+      "usage": {
+        "input_tokens": 6025,
+        "output_tokens": 686
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

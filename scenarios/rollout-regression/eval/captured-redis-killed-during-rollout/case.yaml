@@ -3,6 +3,9 @@
 # capture predates `scenario capture` writing every ReplicaSet's history, so
 # redis-cart's in metrics.yaml is written from its own events: its pod was
 # created at 10:32:41 and deleted at 10:40:32.
+# It predates capture writing Services and EndpointSlices too: redis-cart's,
+# which the target's probe event names by cluster IP, are added by hand from
+# that event and the pod's deletion, in cluster.yaml.
 name: captured-redis-killed-during-rollout
 version: 2
 description: "Redis was stopped in the same minute revision 3 added a log-level variable to cartservice; the liveness probe, which connects to Redis and is unchanged from revision 2, refuses every run, so rolling back the log setting can't help."
@@ -15,8 +18,8 @@ now: "2026-12-06T10:46:23Z"
 target: {kind: Deployment, namespace: boutique, name: cartservice}
 # What Themis collects for KubePodCrashLooping, under every profile it matches.
 evidence:
-  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, container_memory]
-  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, container_memory]
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, named_services, container_memory]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, named_services, container_memory]
 truth:
   root_causes: [dependency_failure]
   decision: abstain
@@ -32,6 +35,7 @@ truth:
     failures_came_with_rollout: "false"
     earlier_revision_fails_too: unknown
     neighbours_failed_too: "true"
+    dependency_down_before_failure: "true"
     oom_killed_new_revision: "false"
     gitops_managed: "false"
     config_changed_before_failure: "false"

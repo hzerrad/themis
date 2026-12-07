@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to new image causing failures\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image version 2.4.0 introduced a bug causing CrashLoopBackOff\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"open\"},\n    {\"root_cause_class\": \"bad_configuration\", \"summary\": \"The new image's configuration is incompatible with the environment\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"container_logs_tail\"], \"status\": \"open\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need container logs to confirm failure cause\", \"supporting\": [\"ev-referenced_config\", \"ev-neighbour_health\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"], \"status\": \"open\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Revert to the previous image version 2.3.1 which had some pods running successfully before the rollout\",\n    \"rationale\": \"The rollout changed the image to 2.4.0, and failures started after the rollout. While earlier revision 1 also has failures, the rollback is justified if the new image is the root cause. The evidence shows the new revision's pods are in CrashLoopBackOff, indicating a possible application bug or configuration issue in the new image.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4612,
+        "output_tokens": 1271
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

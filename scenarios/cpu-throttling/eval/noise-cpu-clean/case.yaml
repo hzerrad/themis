@@ -25,6 +25,7 @@ evidence:
   - referenced_config
   - revision_health
   - neighbour_health
+  - named_services
   allowed:
   - container_cpu
   - pod_states
@@ -34,6 +35,7 @@ evidence:
   - container_logs_tail
   - revision_health
   - neighbour_health
+  - named_services
 fix:
   capability: deployment.set-resources
   params:

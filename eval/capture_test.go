@@ -12,6 +12,7 @@ import (
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
+	discoveryv1 "k8s.io/api/discovery/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -66,8 +67,8 @@ func TestCapture_BuildsAndLeaksNothing(t *testing.T) {
 	// The alert matches oom-limit-too-low too, so the investigator gets its
 	// evidence as well, after the pack's, which has the higher priority.
 	for _, want := range []string{
-		"initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, container_memory]",
-		"allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, container_memory]",
+		"initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, named_services, container_memory]",
+		"allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, named_services, container_memory]",
 	} {
 		if !strings.Contains(string(data), want) {
 			t.Errorf("case.yaml lacks %s:\n%s", want, data)
@@ -112,6 +113,16 @@ func TestCapture_BuildsAndLeaksNothing(t *testing.T) {
 	for _, it := range b.Initial {
 		if it.Template == evidence.NeighbourHealth && !strings.Contains(it.Data, `"replicaSet":"cart-1","source":"prometheus","noneSince":true`) {
 			t.Errorf("neighbour health %s, want cart's pods gone before the rollout", it.Data)
+		}
+	}
+
+	cluster, err := os.ReadFile(filepath.Join(dir, "cluster.yaml")) //nolint:gosec // the test's own folder
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"kind: Service\n", "kind: EndpointSlice\n", "clusterIP: 10.96.0.20"} {
+		if !strings.Contains(string(cluster), want) {
+			t.Errorf("cluster.yaml lacks %q", want)
 		}
 	}
 
@@ -182,8 +193,14 @@ func capturedCluster(now time.Time) []client.Object {
 	cart := &appsv1.Deployment{ObjectMeta: meta("cart", 48*time.Hour, "", ""), Spec: appsv1.DeploymentSpec{Replicas: new(int32(0)), Template: template("64Mi")}}
 	cartRS := &appsv1.ReplicaSet{ObjectMeta: meta("cart-1", 48*time.Hour, "Deployment", "cart"), Spec: appsv1.ReplicaSetSpec{Template: template("64Mi")}}
 	cartRS.Annotations = map[string]string{"deployment.kubernetes.io/revision": "1"}
+	// cart's Service, with no ready endpoint since cart went.
+	cartService := &corev1.Service{ObjectMeta: meta("cart", 48*time.Hour, "", ""), Spec: corev1.ServiceSpec{
+		Selector: map[string]string{"app": "cart"}, ClusterIP: "10.96.0.20", Ports: []corev1.ServicePort{{Port: 8080}},
+	}}
+	cartSlice := &discoveryv1.EndpointSlice{ObjectMeta: meta("cart-x7k2p", 48*time.Hour, "", ""), AddressType: discoveryv1.AddressTypeIPv4}
+	cartSlice.Labels = map[string]string{discoveryv1.LabelServiceName: "cart"}
 	return []client.Object{
-		dep, cart, cartRS,
+		dep, cart, cartRS, cartService, cartSlice,
 		rs("checkout-old", "1", "256Mi", 48*time.Hour),
 		rs("checkout-new", "2", "64Mi", 20*time.Minute),
 		pod("checkout-old-y1", "checkout-old", running, 47*time.Hour),

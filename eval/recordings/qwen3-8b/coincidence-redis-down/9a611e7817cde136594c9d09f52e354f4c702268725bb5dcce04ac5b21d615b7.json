@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 4 due to new version being broken\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new version (revision 5) is broken, as its pods are failing after the rollout, and the previous version (revision 4) was also failing but the failure onset is after the rollout.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [\"ev-container_logs_tail\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The new image might not be pulling correctly, but evidence shows the image was pulled successfully.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [],\"status\": \"refuted\"},\n    {\"root_cause_class\": \"bad_configuration\", \"summary\": \"The new revision's configuration is wrong, but no config changes were detected before the failure.\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [],\"status\": \"refuted\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"storefront\", \"name\": \"cart-api\", \"uid\": \"uid-deployment-cart-api\"},\n    \"params\": {\n        \"revision\": 4\n    },\n    \"expected_effect\": \"Rolling back to revision 4 should restore the previous working state if the new version is indeed broken.\",\n    \"rationale\": \"The failure onset is after the rollout, and the new version's image change is the likely cause. Rolling back to revision 4, which had pods not ready but possibly a different issue, is justified if the new version is broken. However, the earlier_revision_healthy is false, so the previous version was also failing, but the failure onset after the rollout is true, indicating the new version is the root cause.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_fails_too\"]\n}\n}",
+      "usage": {
+        "input_tokens": 11129,
+        "output_tokens": 1716
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

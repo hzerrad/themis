@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"Roll back to revision 21 as the new version caused failures\", \"hypotheses\": [{\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout changed app image and env var, previous revision works\", \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"web\", \"name\": \"catalog-api\", \"uid\": \"uid-deployment-catalog-api\"}, \"params\": {\"revision\": 21}, \"expected_effect\": \"Pods should transition to revision 21's working state\", \"rationale\": \"Rollout changed app image and environment variable, previous revision works without failures.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 12880,
+        "output_tokens": 717
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

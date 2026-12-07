@@ -553,21 +553,28 @@
 
 # Another workload in the namespace started failing at the same time as the
 # target: between a minute before its rollout and its first failure, and
-# still failed then. Then something else broke too, such as a dependency, and
-# the rollout can't be blamed. A neighbour's pods show it from their status: one isn't ready, or a
-# container died, since a time inside that window. One that has no pod left
-# shows it from the metrics history: its pods were last seen inside it,
-# within the history's minute. A neighbour already failing before it, one
-# that recovered before the target failed, or one that began failing only
-# after the target did, which the target may have caused, doesn't count. Unknown when a failing neighbour's status can't say
-# when its failure began, as for a container that died many times in a pod
-# older than the window, or the history can't say when its pods went.
+# still failed then. That alone shows no link between them: an unrelated
+# workload can fail in the same minute for its own reasons. So it is a note
+# for the person who approves a fix, never a reason to refuse one;
+# dependency_down_before_failure says when the cluster shows the target
+# fails on it. A neighbour's pods show it from their status: one isn't
+# ready, or a container died, since a time inside that window. One that has
+# no pod left shows it from the metrics history: its pods were last seen
+# inside it, within the history's minute. A neighbour already failing before
+# it, one that recovered before the target failed, or one that began failing
+# only after the target did, which the target may have caused, doesn't
+# count. Unknown when a failing neighbour's status can't say when its
+# failure began, as for a container that died many times in a pod older
+# than the window, or the history can't say when its pods went. A pod
+# started inside the window that was never ready since began failing in it,
+# however often its containers died since.
 - name: neighbours_failed_too
-  version: "1"
+  version: "2"
   description: Another workload in its namespace started failing at the same time
   topic: Whether other workloads failed at the same time
   whenFalse: No other workload in its namespace started failing at the same time
-  reads: [rollout_history, pod_states, target_events, neighbour_health]
+  note: true
+  reads: [rollout_history, pod_states, target_events, neighbour_health, named_services]
   let:
     start: rollout_at - duration("1m")
     end: first_failure.at
@@ -575,9 +582,9 @@
     # pods went.
     step: duration("1m")
     # Each neighbour, with what began failing in the window and still failed
-    # at the target's first failure (hit), and what failed at a time that
-    # can't be placed in it or out of it (unsure). A failure that ended
-    # before the target's first is out of it.
+    # at the target's first failure (hit), when each of those began by (at),
+    # and what failed at a time that can't be placed in it or out of it
+    # (unsure). A failure that ended before the target's first is out of it.
     marked: >-
       neighbour_health.workloads.map(n, {
         "name": n.kind + " " + n.name,
@@ -586,17 +593,34 @@
             .map(f, "pod " + f.pod + " " + f.what + ", from " + string(f.beganBy)) +
           (n.history != null && n.history.lastSeen != null && n.history.lastSeen >= start && n.history.lastSeen - step <= end
             ? ["its pods were last seen at " + string(n.history.lastSeen) + ", and it has none now"] : []),
+        "at": (n.failures.filter(f, f.beganAfter != null && f.beganBy != null && f.beganAfter >= start && f.beganBy <= end &&
+              (f.recovered == null || f.recovered >= end)).map(f, f.beganBy) +
+          (n.history != null && n.history.lastSeen != null && n.history.lastSeen >= start && n.history.lastSeen - step <= end
+            ? [n.history.lastSeen] : [])).sort(),
         "unsure": n.failures.filter(f, (f.recovered == null || f.recovered >= end) && (f.beganAfter == null || f.beganBy == null ||
               !((f.beganAfter >= start && f.beganBy <= end) || f.beganBy < start || f.beganAfter > end)))
             .map(f, "pod " + f.pod + " " + f.what) +
           (n.history != null && n.history.lastSeen == null && !n.history.noneSince
             ? ["it has no pod left, and the history can't say since when: " + n.history.unavailable] : []) +
           (n.history == null && size(n.failures) == 0 && n.ready < n.replicas
-            ? ["it has " + string(n.ready) + " of " + string(n.replicas) + " pods ready, and nothing shows since when"] : [])
+            ? ["it has " + string(n.ready) + " of " + string(n.replicas) + " pods ready, and nothing shows since when"] : []),
+        "early": size(n.failures.filter(f, (f.recovered == null || f.recovered >= end) && (f.beganAfter == null || f.beganAfter < start))) +
+          (n.history != null && n.history.lastSeen == null && !n.history.noneSince ? 1 : 0) +
+          (n.history == null && size(n.failures) == 0 && n.ready < n.replicas ? 1 : 0)
       })
-    hits: marked.filter(m, size(m.hit) > 0 && size(m.unsure) == 0)
+    # A neighbour that began failing in the window counts unless it was, or
+    # may have been, failing already before it: what began no earlier than
+    # the window, though maybe after the target's first failure, changes
+    # nothing.
+    hits: marked.filter(m, size(m.hit) > 0 && m.early == 0)
     unsure: marked.filter(m, size(m.unsure) > 0)
     hidden: neighbour_health.totalWorkloads - size(neighbour_health.workloads)
+    # Whether a Service the target's failures name, on a port it serves,
+    # selects the first neighbour hit: then dependency_down_before_failure
+    # says whether the target fails on it, and the note doesn't say that
+    # nothing links them.
+    named: >-
+      "named_services" in ids && named_services.services.exists(s, s.portServed != false && s.selects.exists(n, n == hits[0].name))
   answers:
     - when: prior == null
       answer: unknown
@@ -619,8 +643,8 @@
         failure at ${end}: ${hits[0].hit[0]}
       cite: [ids.neighbour_health, ids.rollout_history, first_failure.id]
       fact: >-
-        ${hits[0].name} started failing at the same time as ${workload}, so something else broke too and the
-        rollout may not be the cause.
+        ${hits[0].name} started failing by ${hits[0].at[0]}, and ${workload} first failed at
+        ${end}.${named ? "" : " Nothing shows " + workload + " depends on it."}
     - when: size(unsure) > 0
       answer: unknown
       reason: "${unsure[0].name} fails, and its status can't say whether that began at the same time: ${unsure[0].unsure[0]}"
@@ -634,6 +658,82 @@
         none of the ${neighbour_health.totalWorkloads} other workloads in the namespace began failing between a
         minute before the rollout at ${rollout_at} and ${workload}'s first failure at ${end}
       cite: [ids.neighbour_health, ids.rollout_history]
+
+# The target fails on a Service that went down first, so rolling back won't
+# help. Its own failures, its error log lines or the warning events about
+# its pods, name a Service in its namespace by address: its name with a port
+# or a scheme, its name with its namespace or .svc after it, or its cluster
+# IP; and the port, when the address gives one, is one the Service serves.
+# The Service selects another workload's pods, not the target's own, and has
+# had no ready endpoint from before the target's first failure up to now:
+# its EndpointSlices list none and haven't changed since, or the metrics
+# history last saw the selected pods more than its minute step before. All
+# of it is what Kubernetes and the target wrote; none of it is a guess from
+# timing. False when the failures name no such Service, or each one they
+# name had a ready endpoint when they began; unknown when one may have had
+# none then, but nothing shows since when.
+- name: dependency_down_before_failure
+  version: "1"
+  description: A Service its failures name had no ready pods from before they began
+  topic: Whether a Service it calls went down first
+  whenFalse: No Service its failures name had lost its ready pods when they began
+  reads: [named_services, pod_states, target_events]
+  let:
+    end: first_failure.at
+    # Services the failures name on a port they serve, or with none given,
+    # that select another workload's pods.
+    linked: >-
+      named_services.services.filter(s, s.portServed != false && size(s.selects) > 0 && !s.selectsTarget)
+    down: linked.filter(s, s.noneReadySince != null && s.noneReadySince <= end)
+    up: linked.filter(s, s.readySince != null && s.readySince <= end)
+    unsure: linked.filter(s, !(s.readySince != null && s.readySince <= end))
+    why: >-
+      unsure[0].noneReadySince != null
+        ? "it has had no ready endpoint since " + string(unsure[0].noneReadySince) + ", after that, and nothing shows how it stood before" :
+      unsure[0].readySince != null
+        ? "it has had a ready endpoint only since " + string(unsure[0].readySince) + ", after that, and nothing shows how it stood before" :
+      unsure[0].unknown
+    first: named_services.services[0]
+    first_why: >-
+      first.portServed == false ? "doesn't serve port " + string(first.port) :
+      first.selectsTarget ? "selects " + workload + "'s own pods" : "selects no other Deployment or StatefulSet"
+  answers:
+    - when: first_failure == null
+      answer: unknown
+      reason: no failure of ${workload} with a known time
+    - when: size(down) > 0
+      answer: true
+      reason: >-
+        ${workload}'s failures name ${down[0].address}, in ${down[0].where}; Service ${down[0].name} selects
+        ${down[0].selects[0]}, and has had no ready endpoint since ${down[0].noneReadySince}, from ${down[0].from},
+        before ${workload}'s first failure at ${end}
+      cite: [ids.named_services, first_failure.id]
+      fact: >-
+        ${workload} was failing to reach `${down[0].name}`, which had no ready pods from ${down[0].noneReadySince},
+        before its failures began at ${end}.
+    - when: size(named_services.services) == 0 && size(named_services.read) == 0
+      answer: unknown
+      reason: Themis could read none of ${workload}'s failures
+      cite: [ids.named_services]
+    - when: size(named_services.services) == 0
+      answer: false
+      reason: "the failures of ${workload} Themis read name no Service in its namespace: ${named_services.read.join(', ')}"
+      cite: [ids.named_services]
+    - when: size(linked) == 0
+      answer: false
+      reason: ${workload}'s failures name Service ${first.name}, as ${first.address}, but it ${first_why}
+      cite: [ids.named_services]
+    - when: size(unsure) == 0
+      answer: false
+      reason: >-
+        Service ${up[0].name}, which ${workload}'s failures name as ${up[0].address}, has had a ready endpoint since
+        ${up[0].readySince}, before its first failure at ${end}
+      cite: [ids.named_services, first_failure.id]
+    - answer: unknown
+      reason: >-
+        ${workload}'s failures name Service ${unsure[0].name}, as ${unsure[0].address}, but nothing shows whether it
+        had a ready endpoint when they began at ${end}: ${why}
+      cite: [ids.named_services]
 
 # The failure is still happening: a pod of the current revision fails now,
 # or failed after the latest change to the workload or to a ConfigMap it

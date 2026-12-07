@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The worker container's CPU limit is too low, causing throttling. Increase the CPU limit to address the throttling.\", \"hypotheses\": [{\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The worker container is throttled at its CPU limit of 1, with 58% throttling ratio and 0.994 CPU usage.\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [],\"missing\": [\"throttling_came_with_rollout\"],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.set-resources\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"thumbnailer\", \"uid\": \"uid-deployment-thumbnailer\"}, \"params\": {\"containers\": {\"worker\": {\"limits\": {\"cpu\": \"1.7\"}}}},\"expected_effect\": \"Raise the CPU limit for the worker container to reduce throttling.\",\"rationale\": \"The worker container is consistently throttled at its current CPU limit of 1, with 58% of CPU periods experiencing throttling. Increasing the CPU limit to 1.7 should alleviate the throttling and improve performance.\",\"cited_evidence_ids\": [\"ev-container_cpu\"],\"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"]}}",
+      "usage": {
+        "input_tokens": 5732,
+        "output_tokens": 896
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

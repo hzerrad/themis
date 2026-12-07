@@ -99,6 +99,7 @@ func Build(logs evidence.LogReader, usage metrics.Source, packs fs.FS, disabled 
 		evidence.NewContainerCPU(usage),
 		evidence.NewRevisionHealth(usage),
 		evidence.NewNeighbourHealth(usage),
+		evidence.NewNamedServices(logs, usage),
 	)
 	found, err := readPacks(packs)
 	if err != nil {
@@ -201,6 +202,9 @@ func (c Catalog) CheckProfile(p config.Profile) error {
 			if err := c.runs(p, name); err != nil {
 				errs = append(errs, fmt.Errorf("justifiedBy %s names the check %q, %w", fix, name, err))
 			}
+			if c.note(name) {
+				errs = append(errs, fmt.Errorf("justifiedBy %s names the check %q, a note: a hint never justifies a fix", fix, name))
+			}
 		}
 	}
 	// A symptom that doesn't run is never true, so it would never keep an
@@ -227,8 +231,18 @@ func (c Catalog) CheckProfile(p config.Profile) error {
 		if err := c.runs(p, r.Check); err != nil {
 			errs = append(errs, fmt.Errorf("rule %s reads the check %q, %w", r.Rule, r.Check, err))
 		}
+		if c.note(r.Check) {
+			errs = append(errs, fmt.Errorf("rule %s reads the check %q, a note: a hint never decides a fix", r.Rule, r.Check))
+		}
 	}
 	return errors.Join(errs...)
+}
+
+// note says whether the check named is a note: a hint for the person who
+// approves a fix, never a reason for or against it.
+func (c Catalog) note(name string) bool {
+	ch, ok := c.Checks.Get(name)
+	return ok && ch.Note
 }
 
 // runs says why p doesn't run the check named, or can't answer it from the

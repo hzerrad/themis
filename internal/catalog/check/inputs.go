@@ -69,6 +69,7 @@ var views = map[string]func() any{
 	evidence.ContainerCPU:      func() any { return new(evidence.ContainerCPUView) },
 	evidence.RevisionHealth:    func() any { return new(evidence.RevisionHealthView) },
 	evidence.NeighbourHealth:   func() any { return new(evidence.NeighbourHealthView) },
+	evidence.NamedServices:     func() any { return new(evidence.NamedServicesView) },
 	evidence.ThemisFix:         func() any { return new(evidence.ThemisFixView) },
 }
 

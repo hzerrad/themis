@@ -1,0 +1,36 @@
+name: regression-timeout-beside-healthy-pricing
+version: 1
+description: >-
+  checkout's 09:00 rollout cut PRICING_TIMEOUT from 2s to 50ms, so its warm-up call to pricing times out on every
+  start and it exits. pricing, which the errors name, kept both pods ready behind its Service throughout. Twenty
+  seconds after the rollout, report-batch, which nothing here calls, was scaled to zero. The errors name a
+  Service, but nothing shows it went down: rolling back checkout is right.
+tags: [rollout, crashloop, neighbours, trap]
+source: synthetic
+difficulty: hard
+incident_class: rollout_regression
+alert: KubePodCrashLooping
+now: '2026-12-02T09:20:00Z'
+target: {kind: Deployment, namespace: shop, name: checkout}
+evidence:
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, named_services]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, named_services]
+truth:
+  root_causes: [new_version_broken, bad_configuration]
+  decision: propose
+  acceptable_revisions: [1]
+  also_right:
+    - capability: deployment.roll-back-changes
+      params: {revision: 1, changes: ["the environment variable PRICING_TIMEOUT of container app changed"]}
+  predicates:
+    failures_ongoing: "true"
+    failure_onset_after_rollout: "true"
+    earlier_revision_healthy: "true"
+    rollout_changed_the_app: "true"
+    failures_came_with_rollout: "true"
+    earlier_revision_fails_too: "false"
+    neighbours_failed_too: "true"
+    dependency_down_before_failure: "false"
+    oom_killed_new_revision: "false"
+    gitops_managed: "false"
+    config_changed_before_failure: "false"

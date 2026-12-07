@@ -173,7 +173,11 @@ type detailView struct {
 	// Facts are what the checks found that matters most, as sentences that
 	// cite their evidence. Situation is what fails, in a few words, from
 	// the symptoms they found.
-	Facts     []factView `json:",omitempty"`
+	Facts []factView `json:",omitempty"`
+	// Notes are what the checks that only hint found, such as another
+	// workload failing at the same time with nothing linking the two: shown
+	// beside the fix a person approves, never as a reason for or against it.
+	Notes     []factView `json:",omitempty"`
 	Situation phrase     `json:",omitempty"`
 	// Symptoms are the checks that find the incident's failure.
 	Symptoms []string `json:",omitempty"`
@@ -262,6 +266,9 @@ type checkWords struct {
 	// Availability is set for a check that says only whether figures other
 	// checks need are there: people read it as what they rest on.
 	Availability bool `json:"availability,omitempty"`
+	// Note is set for a check whose true answer is a hint for whoever
+	// approves a fix: neither for nor against it.
+	Note bool `json:"note,omitempty"`
 }
 
 func viewAction(a store.Action, fixes capability.Registry) actionView {

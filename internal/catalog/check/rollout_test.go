@@ -547,8 +547,8 @@ func TestRollout_EveryResultCitesEvidence(t *testing.T) {
 			t.Errorf("%s = %s cites no evidence", r.Name, r.Value)
 		}
 	}
-	if len(results) != 10 {
-		t.Errorf("Evaluate returned %d results, want 10", len(results))
+	if len(results) != 11 {
+		t.Errorf("Evaluate returned %d results, want 11", len(results))
 	}
 }
 

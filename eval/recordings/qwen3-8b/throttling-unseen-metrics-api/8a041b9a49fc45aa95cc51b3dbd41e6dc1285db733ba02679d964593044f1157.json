@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing revision_health data and throttling metrics prevent determining if the new version caused CPU issues. Need to know earlier_revision_healthy and throttling_came_with_rollout to decide.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No revision_health data or throttling metrics to confirm if the new version caused CPU contention. Missing earlier_revision_healthy and throttling_came_with_rollout.\",\n    \"supporting\": [\"throttling_data_available\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"revision_health\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"CPU usage near limit (0.495/0.5) and readiness failures suggest the new version may use more CPU, but missing throttling data and earlier_revision_healthy prevent confirmation.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"dependency_down_before_failure\"],\n    \"status\": \"supported\"\n  }\n] }",
+      "usage": {
+        "input_tokens": 5975,
+        "output_tokens": 859
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}
