@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing container_memory and revision_health data prevent assessing memory usage or OOM causes. Empty logs and conflicting predicates (oom_killed_new_revision=false vs pod_states showing OOM kills) make rollback justification uncertain.\",\n\"hypotheses\": [\n    {\n      \"root_cause_class\": \"new_version_broken\",\n      \"summary\": \"Image upgrade to 2.9.3 likely caused OOM kills and probe timeouts.\",\n      \"supporting\": [\"ev-pod_states\", \"ev-target_events\", \"ev-rollout_history\"],\n      \"contradicting\": [\"oom_killed_new_revision\"],\n      \"missing\": [\"container_memory\", \"revision_health\", \"memory_data_available\"],\n      \"status\": \"supported\"\n    },\n    {\n      \"root_cause_class\": \"memory_limit_regression\",\n      \"summary\": \"New image may exceed 768Mi memory limit despite oom_killed_new_revision=false.\",\n      \"supporting\": [\"ev-pod_states\", \"ev-target_events\"],\n      \"contradicting\": [\"oom_killed_new_revision\"],\n      \"missing\": [\"container_memory\", \"memory_data_available\"],\n      \"status\": \"supported\"\n    },\n    {\n      \"root_cause_class\": \"probe_too_strict_for_startup\",\n      \"summary\": \"Liveness probe timeouts may reflect slower startup in new version, but empty logs limit confirmation.\",\n      \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n      \"contradicting\": [\"probe_kills\"],\n      \"missing\": [\"container_logs_tail\", \"probe_timeouts\"],\n      \"status\": \"supported\"\n    }\n  ]}",
+      "usage": {
+        "input_tokens": 7745,
+        "output_tokens": 784
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

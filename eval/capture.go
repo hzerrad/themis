@@ -18,6 +18,7 @@ import (
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
+	discoveryv1 "k8s.io/api/discovery/v1"
 	"k8s.io/apimachinery/pkg/api/meta"
 	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -87,11 +88,13 @@ type Captured struct {
 }
 
 // capturedKinds are the kinds a case holds, in the order cluster.yaml lists
-// them. Secrets are never read.
+// them. Secrets are never read. Services and EndpointSlices say which
+// Services the target's failures name, and since when each had ready pods.
 func capturedKinds() []client.ObjectList {
 	return []client.ObjectList{
 		&appsv1.DeploymentList{}, &appsv1.StatefulSetList{}, &appsv1.ReplicaSetList{}, &corev1.PodList{},
-		&corev1.ConfigMapList{}, &corev1.PersistentVolumeClaimList{}, &corev1.EventList{},
+		&corev1.ConfigMapList{}, &corev1.PersistentVolumeClaimList{}, &corev1.ServiceList{}, &discoveryv1.EndpointSliceList{},
+		&corev1.EventList{},
 	}
 }
 
@@ -551,7 +554,8 @@ func clusterYAML(c Capturing, objects []*unstructured.Unstructured, skipped []st
 	var b strings.Builder
 	fmt.Fprintf(&b, "# Namespace %s as `scenario capture` read it at %s: its Deployments,\n", c.Target.Namespace, c.Now.Format(time.RFC3339))
 	b.WriteString("# ReplicaSets, pods, ConfigMaps (names and history, no data),\n")
-	b.WriteString("# PersistentVolumeClaims and events, redacted as Themis redacts evidence.\n")
+	b.WriteString("# PersistentVolumeClaims, Services, EndpointSlices and events, redacted as\n")
+	b.WriteString("# Themis redacts evidence.\n")
 	for _, s := range skipped {
 		fmt.Fprintf(&b, "# Left out: %s.\n", s)
 	}

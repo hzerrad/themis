@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 4 due to new version failure\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image version 5.13.0 caused readiness probe failures\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"The new revision's configuration may have an error\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"],\n    \"contradicting\": [\"ev-referenced_config\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"storefront\",\n    \"name\": \"cart-api\",\n    \"uid\": \"uid-deployment-cart-api\"\n  },\n  \"params\": {\n    \"revision\": 4\n  },\n  \"expected_effect\": \"Restore the previous working version with image registry.example.internal/storefront/cart-api:5.12.0\",\n  \"rationale\": \"The new image version 5.13.0 caused readiness probe failures, while the previous revision 4 was healthy. No config changes or node issues were detected. Rolling back to revision 4 would revert to the working version.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 10457,
+        "output_tokens": 917
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

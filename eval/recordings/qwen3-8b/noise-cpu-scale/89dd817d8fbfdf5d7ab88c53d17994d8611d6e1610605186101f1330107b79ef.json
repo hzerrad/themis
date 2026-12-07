@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app container's CPU limit is too low, causing throttling. Increase the CPU limit to 825m to clear the throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The app container is consistently hitting its CPU limit (0.75) with usage at 0.748, and throttling at 47% of periods. The limit is insufficient for the current workload.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-rollout_history\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The same version (16) uses more CPU now than before, as usage spiked to 98% of its limit after 2026-11-16T13:10:00Z, indicating increased demand.\",\n    \"supporting\": [\"ev-revision_health\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"geo\",\n    \"name\": \"geo-lookup\",\n    \"uid\": \"uid-deployment-geo-lookup\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"requests\": {\n          \"cpu\": \"300m\"\n        },\n        \"limits\": {\n          \"cpu\": \"825m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The app container's CPU limit will be increased to 825m, reducing throttling and allowing it to meet its CPU demand without hitting the limit.\",\n  \"rationale\": \"The app is consistently hitting its CPU limit (0.75) with usage at 0.748, and throttling at 47% of periods. The limit is insufficient for the current workload. The same version (16) uses more CPU now than before, as usage spiked to 98% of its limit after 2026-11-16T13:10:00Z, indicating increased demand. Raising the limit to 825m will clear the throttling and allow the container to meet its CPU demand without hitting the limit.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8304,
+        "output_tokens": 1315
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

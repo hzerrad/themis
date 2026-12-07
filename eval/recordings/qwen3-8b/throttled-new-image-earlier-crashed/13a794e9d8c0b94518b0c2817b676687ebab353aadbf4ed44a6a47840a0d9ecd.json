@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new version uses more CPU, causing throttling.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling_came_with_rollout is true, and revision 2 uses 88% of its CPU limit vs 45% in revision 1.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Earlier_revision_healthy is false but may not directly relate to current throttling.\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"ev-revision_health\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Roll back to revision 1 which had lower CPU usage and no throttling, resolving the issue.\",\n    \"rationale\": \"Throttling_came_with_rollout is true, and revision 2 uses 88% of its CPU limit vs 45% in revision 1. Rolling back to revision 1 will resolve the CPU throttling issue without increasing limits, which is the recommended fix when a rollout introduces new CPU usage patterns.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\", \"cpu_throttled_at_limit\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5807,
+        "output_tokens": 1007
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1183,3 +1183,95 @@
     ]
   }
 }
+---
+# session-cache's Service serves 6379, not the 6380 checkout now dials, and
+# its only pod has been ready behind it all along.
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "session-cache",
+    "creationTimestamp": "2026-11-20T07:50:00Z",
+    "labels": {
+      "app": "session-cache"
+    }
+  },
+  "spec": {
+    "type": "ClusterIP",
+    "clusterIP": "10.96.41.7",
+    "clusterIPs": [
+      "10.96.41.7"
+    ],
+    "selector": {
+      "app": "session-cache"
+    },
+    "ports": [
+      {
+        "name": "tcp",
+        "port": 6379,
+        "targetPort": 6379,
+        "protocol": "TCP"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "discovery.k8s.io/v1",
+  "kind": "EndpointSlice",
+  "metadata": {
+    "name": "session-cache-7x2kq",
+    "creationTimestamp": "2026-11-20T07:50:00Z",
+    "labels": {
+      "kubernetes.io/service-name": "session-cache",
+      "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "name": "session-cache",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ],
+    "managedFields": [
+      {
+        "apiVersion": "discovery.k8s.io/v1",
+        "fieldsType": "FieldsV1",
+        "fieldsV1": {
+          "f:addressType": {},
+          "f:endpoints": {},
+          "f:ports": {}
+        },
+        "manager": "kube-controller-manager",
+        "operation": "Update",
+        "time": "2026-11-20T07:50:12Z"
+      }
+    ]
+  },
+  "addressType": "IPv4",
+  "endpoints": [
+    {
+      "addresses": [
+        "10.244.1.17"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "targetRef": {
+        "kind": "Pod",
+        "name": "session-cache-6d9c7b8f5-q2x7m"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "tcp",
+      "port": 6379,
+      "protocol": "TCP"
+    }
+  ]
+}

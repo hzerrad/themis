@@ -1,0 +1,6 @@
+{"level":"info","ts":"2026-12-02T09:17:05Z","msg":"checkout 3.2.0 starting","port":8080}
+{"level":"info","ts":"2026-12-02T09:17:05Z","msg":"loading catalog client","target":"catalog:8080"}
+{"level":"info","ts":"2026-12-02T09:17:06Z","msg":"listening","port":8080}
+{"level":"warn","ts":"2026-12-02T09:17:16Z","msg":"GET /healthz/deep 503","check":"payments","error":"Get \"http://payments.shop.svc.cluster.local:8443/v1/health\": dial tcp 10.96.88.12:8443: connect: connection refused"}
+{"level":"error","ts":"2026-12-02T09:17:19Z","msg":"POST /cart/checkout 502","error":"charge: Post \"http://payments.shop.svc.cluster.local:8443/v1/charges\": dial tcp 10.96.88.12:8443: connect: connection refused"}
+{"level":"info","ts":"2026-12-02T09:17:36Z","msg":"shutting down on SIGTERM"}

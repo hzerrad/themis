@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to match application startup duration\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Liveness probe fails due to strict timeout before app starts\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"New image version may have slower startup\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-container_logs_tail\"],\n    \"missing\": [],\n    \"status\": \"refuted\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"inventory\",\n    \"name\": \"stock-service\",\n    \"uid\": \"uid-deployment-stock-service\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 30\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 30\n    }\n  },\n  \"expected_effect\": \"Longer probe timeout allows app to start before failing\",\n  \"rationale\": \"Pods fail liveness probes immediately after starting, suggesting the application takes longer to initialize than the probe's timeout allows. The logs show the app is still loading 2.6M SKUs into memory when the probe fails. Increasing timeoutSeconds to 30 seconds would allow the application to complete its initialization before being terminated by the probe. The evidence shows the application is not responding to probe requests, which aligns with a probe timeout issue during startup.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"probe_timeouts\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13089,
+        "output_tokens": 915
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

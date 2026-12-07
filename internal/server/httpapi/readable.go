@@ -28,6 +28,7 @@ var kinds = map[string]string{
 	evidence.ContainerCPU:      "Container CPU",
 	evidence.RevisionHealth:    "Revision health",
 	evidence.NeighbourHealth:   "Neighbour health",
+	evidence.NamedServices:     "Named Services",
 	evidence.ThemisFix:         "Themis's earlier fix",
 }
 

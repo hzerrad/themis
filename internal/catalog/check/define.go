@@ -38,6 +38,12 @@ type Definition struct {
 	// read it as what the other checks rest on, never as for or against a
 	// fix.
 	Availability bool `json:"availability,omitempty"`
+	// Note marks a check whose true answer is a hint for the person who
+	// approves a fix, such as another workload failing at the same time:
+	// people read its fact as a note beside the fix, never as for or
+	// against it. No policy rule or justifiedBy may read it, so a hint
+	// never refuses or justifies a fix.
+	Note bool `json:"note,omitempty"`
 	// Reads are the evidence templates the check reads. When one an answer
 	// needs is missing, the check is unknown, without the author saying so.
 	Reads []string `json:"reads"`
@@ -115,7 +121,10 @@ type Check struct {
 	// Availability is the definition's: the check says only whether
 	// figures other checks need are there.
 	Availability bool
-	Reads        []string
+	// Note is the definition's: the check's true answer is a hint shown
+	// beside a fix, never a reason for or against it.
+	Note  bool
+	Reads []string
 
 	lets    map[string]*expr
 	answers []answer
@@ -225,7 +234,7 @@ func compile(env *cel.Env, d Definition, templates []string) (*Check, error) {
 		return nil, errors.Join(errs...)
 	}
 
-	c := &Check{Name: d.Name, Version: d.Version, Description: d.Description, WhenFalse: d.WhenFalse, Topic: d.Topic, Availability: d.Availability, Reads: d.Reads, lets: map[string]*expr{}}
+	c := &Check{Name: d.Name, Version: d.Version, Description: d.Description, WhenFalse: d.WhenFalse, Topic: d.Topic, Availability: d.Availability, Note: d.Note, Reads: d.Reads, lets: map[string]*expr{}}
 	letNames := slices.Sorted(maps.Keys(d.Let))
 	declared := []cel.EnvOption{}
 	for _, n := range letNames {

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"app\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"rates-api\",\n    \"uid\": \"12345678-1234-1234-1234-123456789012\"\n  },\n  \"params\": {\n    \"revision\": 17\n  },\n  \"expected_effect\": \"revert to previous version with lower CPU usage, resolving throttling issues\",\n  \"rationale\": \"the new version (revision 18) is causing excessive CPU usage (99.6% of 1 core) with 63% throttling, leading to readiness probe failures. the logs show high request handling times (up to 886ms) and increased goroutines (up to 782), indicating CPU bottleneck. reverting to revision 17, which had lower CPU usage (22% of 1 core) and no throttling, will resolve the issue without changing container configuration.\",\n  \"cited_evidence_ids\": [\n    \"ev-12345678-1234-1234-1234-123456789012\",\n    \"ev-12345678-1234-1234-1234-123456789013\",\n    \"ev-12345678-1234-1234-1234-123456789014\"\n  ],\n  \"cited_predicates\": [\n    \"throttling_data_available\",\n    \"cpu_throttled_at_limit\",\n    \"cpu_usage_near_limit\",\n    \"rollout_changed_the_app\"\n  ]\n} }",
+      "usage": {
+        "input_tokens": 15993,
+        "output_tokens": 935
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

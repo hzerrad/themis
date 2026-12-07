@@ -75,7 +75,8 @@ func TestFacts(t *testing.T) {
 
 // Facts follow what matters most, whatever order the checks ran in: a
 // symptom found leads, a check that only says whether figures are there is
-// left out, and a sentence two checks write shows once.
+// left out, a hint is a note instead, and a sentence two checks write
+// shows once.
 func TestFactsOrder(t *testing.T) {
 	cat, err := catalog.Themis(nil)
 	if err != nil {
@@ -92,6 +93,7 @@ func TestFactsOrder(t *testing.T) {
 		r("earlier_revision_healthy", check.False, "No earlier version."),
 		r("failures_came_with_rollout", check.False, "No earlier version."),
 		r("oom_killed_current_revision", check.True, "app was OOMKilled."),
+		r("neighbours_failed_too", check.True, "cache started failing too."),
 	}
 	got := api.facts(in, results, func([]string) []citeView { return nil })
 	var texts []string
@@ -100,6 +102,11 @@ func TestFactsOrder(t *testing.T) {
 	}
 	if want := []string{"app was OOMKilled.", "No earlier version.", "No pod was evicted."}; !slices.Equal(texts, want) {
 		t.Errorf("facts = %q, want %q", texts, want)
+	}
+	// A hint is a note beside the fix, never a fact for or against it.
+	notes := api.notes(results, func([]string) []citeView { return nil })
+	if len(notes) != 1 || notes[0].Words.String() != "cache started failing too." {
+		t.Errorf("notes = %v, want the neighbour's", notes)
 	}
 }
 

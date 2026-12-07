@@ -44,6 +44,7 @@ var names = map[string]string{
 	evidence.ContainerCPU:      "Container CPU",
 	evidence.RevisionHealth:    "Revision health",
 	evidence.NeighbourHealth:   "Neighbour health",
+	evidence.NamedServices:     "Named Services",
 }
 
 func nameOf(template string) string {

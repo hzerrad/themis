@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"summary\":\"Fix invalid CACHE_TTL configuration in new revision\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"New revision's CACHE_TTL value is invalid\",\"supporting\":[\"crashed_on_its_own\",\"ev-container_logs_tail\",\"rollout_changed_the_app\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.roll-back-changes\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"web\",\"name\":\"catalog-api\",\"uid\":\"uid-deployment-catalog-api\"},\"params\":{\"revision\":21,\"changes\":[\"the environment variable CACHE_TTL of container app changed\"]},\"expected_effect\":\"Invalid CACHE_TTL configuration will be reverted\",\"rationale\":\"New revision's CACHE_TTL value \\\"5m\\\" is invalid as it expects a whole number of seconds. Previous revision used valid numeric value.\",\"cited_evidence_ids\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\"],\"cited_predicates\":[\"crashed_on_its_own\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 13515,
+        "output_tokens": 695
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

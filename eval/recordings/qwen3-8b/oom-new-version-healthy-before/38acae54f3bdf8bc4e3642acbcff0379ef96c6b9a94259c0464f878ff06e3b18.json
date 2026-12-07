@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to OOMKilled failure caused by the new image\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image version 2.5.0 caused OOMKilled failures\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The new image may have issues causing memory exhaustion\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The memory limit may be insufficient for the new version\", \"supporting\": [\"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\n        \"group\": \"apps\",\n        \"kind\": \"Deployment\",\n        \"namespace\": \"shop\",\n        \"name\": \"checkout\",\n        \"uid\": \"uid-deployment-checkout\"\n    },\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Rollback to revision 1 which has healthy pods without OOMKilled failures\",\n    \"rationale\": \"The new image version 2.5.0 caused OOMKilled failures as evidenced by pod states and memory metrics. Earlier revision 1 is healthy and running without issues. Rolling back to revision 1 will restore functionality without memory issues.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5966,
+        "output_tokens": 1977
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

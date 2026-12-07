@@ -369,6 +369,8 @@ var needs = []struct {
 	{authorizationv1.ResourceAttributes{Verb: "list", Group: "apps", Resource: "replicasets"}, "list replica sets", false},
 	{authorizationv1.ResourceAttributes{Verb: "list", Resource: "events"}, "list events", true},
 	{authorizationv1.ResourceAttributes{Verb: "get", Resource: "pods", Subresource: "log"}, "read container logs", true},
+	{authorizationv1.ResourceAttributes{Verb: "list", Resource: "services"}, "list services", true},
+	{authorizationv1.ResourceAttributes{Verb: "list", Group: "discovery.k8s.io", Resource: "endpointslices"}, "list endpoint slices", true},
 }
 
 func (c *Checker) namespaces(ctx context.Context) Check {

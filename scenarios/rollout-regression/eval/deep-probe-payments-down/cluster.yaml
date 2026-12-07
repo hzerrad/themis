@@ -1,0 +1,1432 @@
+# checkout revision 2 moved its liveness probe to /healthz/deep, which checks
+# payments, and rolled out at 09:00. At 09:00:40 both payments pods went
+# unready and have crash-looped since; every checkout run since fails the deep
+# probe and is killed.
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "checkout",
+    "creationTimestamp": "2026-11-20T08:00:00Z",
+    "labels": {
+      "app": "checkout"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "2"
+    }
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "checkout"
+      }
+    },
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxSurge": 1,
+        "maxUnavailable": 0
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "checkout"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "example/checkout:3.2.0",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "env": [
+              {
+                "name": "SESSION_CACHE_ADDR",
+                "value": "session-cache:6379"
+              },
+              {
+                "name": "LOG_LEVEL",
+                "value": "info"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8080
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/deep",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "200m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "observedGeneration": 2,
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "readyReplicas": 0,
+    "availableReplicas": 0,
+    "conditions": [
+      {
+        "type": "Available",
+        "status": "False",
+        "reason": "MinimumReplicasUnavailable",
+        "lastUpdateTime": "2026-12-02T09:01:40Z",
+        "lastTransitionTime": "2026-12-02T09:01:40Z"
+      },
+      {
+        "type": "Progressing",
+        "status": "True",
+        "reason": "NewReplicaSetAvailable",
+        "lastUpdateTime": "2026-12-02T09:01:40Z",
+        "lastTransitionTime": "2026-12-02T09:01:40Z"
+      }
+    ],
+    "unavailableReplicas": 2
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": {
+    "name": "checkout-8b5f6c9d7",
+    "creationTimestamp": "2026-11-20T08:00:00Z",
+    "labels": {
+      "app": "checkout",
+      "pod-template-hash": "8b5f6c9d7"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "checkout",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "replicas": 0,
+    "selector": {
+      "matchLabels": {
+        "app": "checkout",
+        "pod-template-hash": "8b5f6c9d7"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "checkout",
+          "pod-template-hash": "8b5f6c9d7"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "example/checkout:3.1.0",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "env": [
+              {
+                "name": "SESSION_CACHE_ADDR",
+                "value": "session-cache:6379"
+              },
+              {
+                "name": "LOG_LEVEL",
+                "value": "info"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8080
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "200m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "replicas": 0,
+    "fullyLabeledReplicas": 0,
+    "readyReplicas": 0,
+    "availableReplicas": 0
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6",
+    "creationTimestamp": "2026-12-02T09:00:00Z",
+    "labels": {
+      "app": "checkout",
+      "pod-template-hash": "4d7e9a2c6"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "2"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "checkout",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "checkout",
+        "pod-template-hash": "4d7e9a2c6"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "checkout",
+          "pod-template-hash": "4d7e9a2c6"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "example/checkout:3.2.0",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "env": [
+              {
+                "name": "SESSION_CACHE_ADDR",
+                "value": "session-cache:6379"
+              },
+              {
+                "name": "LOG_LEVEL",
+                "value": "info"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8080
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/deep",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "200m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "replicas": 2,
+    "fullyLabeledReplicas": 2,
+    "readyReplicas": 0,
+    "availableReplicas": 0
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-k9t2v",
+    "creationTimestamp": "2026-12-02T09:00:00Z",
+    "labels": {
+      "app": "checkout",
+      "pod-template-hash": "4d7e9a2c6"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "checkout-4d7e9a2c6",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "app",
+        "image": "example/checkout:3.2.0"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-12-02T09:00:00Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastTransitionTime": "2026-12-02T09:00:41Z",
+        "reason": "ContainersNotReady"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "app",
+        "image": "example/checkout:3.2.0",
+        "ready": false,
+        "started": false,
+        "restartCount": 7,
+        "state": {
+          "waiting": {
+            "reason": "CrashLoopBackOff"
+          }
+        },
+        "lastState": {
+          "terminated": {
+            "exitCode": 137,
+            "reason": "Error",
+            "startedAt": "2026-12-02T09:16:30Z",
+            "finishedAt": "2026-12-02T09:17:02Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-k9t2v.unhealthy"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-k9t2v"
+  },
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+  "firstTimestamp": "2026-12-02T09:00:41Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-k9t2v.killing"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-k9t2v"
+  },
+  "type": "Warning",
+  "reason": "Killing",
+  "message": "Container app failed liveness probe, will be restarted",
+  "firstTimestamp": "2026-12-02T09:01:01Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-k9t2v.backoff"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-k9t2v"
+  },
+  "type": "Warning",
+  "reason": "BackOff",
+  "message": "Back-off restarting failed container app in pod checkout-4d7e9a2c6-k9t2v",
+  "firstTimestamp": "2026-12-02T09:03:10Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-r5m8x",
+    "creationTimestamp": "2026-12-02T09:00:42Z",
+    "labels": {
+      "app": "checkout",
+      "pod-template-hash": "4d7e9a2c6"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "checkout-4d7e9a2c6",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "app",
+        "image": "example/checkout:3.2.0"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-12-02T09:00:42Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastTransitionTime": "2026-12-02T09:01:02Z",
+        "reason": "ContainersNotReady"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "app",
+        "image": "example/checkout:3.2.0",
+        "ready": false,
+        "started": false,
+        "restartCount": 7,
+        "state": {
+          "waiting": {
+            "reason": "CrashLoopBackOff"
+          }
+        },
+        "lastState": {
+          "terminated": {
+            "exitCode": 137,
+            "reason": "Error",
+            "startedAt": "2026-12-02T09:17:05Z",
+            "finishedAt": "2026-12-02T09:17:37Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-r5m8x.unhealthy"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-r5m8x"
+  },
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+  "firstTimestamp": "2026-12-02T09:01:02Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-r5m8x.killing"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-r5m8x"
+  },
+  "type": "Warning",
+  "reason": "Killing",
+  "message": "Container app failed liveness probe, will be restarted",
+  "firstTimestamp": "2026-12-02T09:01:22Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout-4d7e9a2c6-r5m8x.backoff"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "checkout-4d7e9a2c6-r5m8x"
+  },
+  "type": "Warning",
+  "reason": "BackOff",
+  "message": "Back-off restarting failed container app in pod checkout-4d7e9a2c6-r5m8x",
+  "firstTimestamp": "2026-12-02T09:03:40Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 40
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout.scaled-up-4d7e9a2c6"
+  },
+  "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "checkout"
+  },
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "message": "Scaled up replica set checkout-4d7e9a2c6 from 0 to 2",
+  "firstTimestamp": "2026-12-02T09:00:00Z",
+  "lastTimestamp": "2026-12-02T09:00:42Z",
+  "count": 2
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "checkout.scaled-down-8b5f6c9d7"
+  },
+  "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "checkout"
+  },
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "message": "Scaled down replica set checkout-8b5f6c9d7 from 2 to 0",
+  "firstTimestamp": "2026-12-02T09:00:40Z",
+  "lastTimestamp": "2026-12-02T09:01:40Z",
+  "count": 2
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "storefront",
+    "creationTimestamp": "2026-10-01T10:00:00Z",
+    "labels": {
+      "app": "storefront"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "4"
+    }
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "storefront"
+      }
+    },
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxSurge": 1,
+        "maxUnavailable": 0
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "storefront"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "web",
+            "image": "example/storefront:5.4.2",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "observedGeneration": 4,
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "type": "Available",
+        "status": "True",
+        "reason": "MinimumReplicasAvailable",
+        "lastUpdateTime": "2026-10-01T10:00:00Z",
+        "lastTransitionTime": "2026-10-01T10:00:00Z"
+      },
+      {
+        "type": "Progressing",
+        "status": "True",
+        "reason": "NewReplicaSetAvailable",
+        "lastUpdateTime": "2026-11-28T14:02:00Z",
+        "lastTransitionTime": "2026-11-28T14:02:00Z"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": {
+    "name": "storefront-7f4b9c6d8",
+    "creationTimestamp": "2026-11-28T14:00:00Z",
+    "labels": {
+      "app": "storefront",
+      "pod-template-hash": "7f4b9c6d8"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "4"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "storefront",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "storefront",
+        "pod-template-hash": "7f4b9c6d8"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "storefront",
+          "pod-template-hash": "7f4b9c6d8"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "web",
+            "image": "example/storefront:5.4.2",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "replicas": 2,
+    "fullyLabeledReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "storefront-7f4b9c6d8-h8k2p",
+    "creationTimestamp": "2026-11-28T14:00:05Z",
+    "labels": {
+      "app": "storefront",
+      "pod-template-hash": "7f4b9c6d8"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "storefront-7f4b9c6d8",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "web",
+        "image": "example/storefront:5.4.2"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-28T14:00:05Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-11-28T14:00:20Z"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "web",
+        "image": "example/storefront:5.4.2",
+        "ready": true,
+        "started": true,
+        "restartCount": 0,
+        "state": {
+          "running": {
+            "startedAt": "2026-11-28T14:00:10Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "storefront-7f4b9c6d8-w3n9c",
+    "creationTimestamp": "2026-11-28T14:00:05Z",
+    "labels": {
+      "app": "storefront",
+      "pod-template-hash": "7f4b9c6d8"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "storefront-7f4b9c6d8",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "web",
+        "image": "example/storefront:5.4.2"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-28T14:00:05Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-11-28T14:00:20Z"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "web",
+        "image": "example/storefront:5.4.2",
+        "ready": true,
+        "started": true,
+        "restartCount": 0,
+        "state": {
+          "running": {
+            "startedAt": "2026-11-28T14:00:10Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "catalog",
+    "creationTimestamp": "2026-10-01T10:00:00Z",
+    "labels": {
+      "app": "catalog"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "2"
+    }
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "catalog"
+      }
+    },
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxSurge": 1,
+        "maxUnavailable": 0
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "catalog"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "example/catalog:2.0.4"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "observedGeneration": 2,
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "type": "Available",
+        "status": "True",
+        "reason": "MinimumReplicasAvailable",
+        "lastUpdateTime": "2026-10-01T10:00:00Z",
+        "lastTransitionTime": "2026-10-01T10:00:00Z"
+      },
+      {
+        "type": "Progressing",
+        "status": "True",
+        "reason": "NewReplicaSetAvailable",
+        "lastUpdateTime": "2026-10-01T10:00:00Z",
+        "lastTransitionTime": "2026-10-01T10:00:00Z"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": {
+    "name": "catalog-5c8d7e6f4",
+    "creationTimestamp": "2026-11-15T09:00:00Z",
+    "labels": {
+      "app": "catalog",
+      "pod-template-hash": "5c8d7e6f4"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "2"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "catalog",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "catalog",
+        "pod-template-hash": "5c8d7e6f4"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "catalog",
+          "pod-template-hash": "5c8d7e6f4"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "example/catalog:2.0.4"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "replicas": 2,
+    "fullyLabeledReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "catalog-5c8d7e6f4-b7v4t",
+    "creationTimestamp": "2026-11-15T09:00:05Z",
+    "labels": {
+      "app": "catalog",
+      "pod-template-hash": "5c8d7e6f4"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "catalog-5c8d7e6f4",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "app",
+        "image": "example/catalog:2.0.4"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-15T09:00:05Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-11-15T09:00:15Z"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "app",
+        "image": "example/catalog:2.0.4",
+        "ready": true,
+        "started": true,
+        "restartCount": 0,
+        "state": {
+          "running": {
+            "startedAt": "2026-11-15T09:00:09Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "catalog-5c8d7e6f4-m2p8r",
+    "creationTimestamp": "2026-11-15T09:00:05Z",
+    "labels": {
+      "app": "catalog",
+      "pod-template-hash": "5c8d7e6f4"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "catalog-5c8d7e6f4",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "app",
+        "image": "example/catalog:2.0.4"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-15T09:00:05Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-11-15T09:00:15Z"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "app",
+        "image": "example/catalog:2.0.4",
+        "ready": true,
+        "started": true,
+        "restartCount": 0,
+        "state": {
+          "running": {
+            "startedAt": "2026-11-15T09:00:09Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "payments",
+    "creationTimestamp": "2026-10-01T10:00:00Z",
+    "labels": {
+      "app": "payments"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "9"
+    }
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "payments"
+      }
+    },
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxSurge": 1,
+        "maxUnavailable": 0
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "payments"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "payments",
+            "image": "example/payments:7.0.3",
+            "ports": [
+              {
+                "containerPort": 8443
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "observedGeneration": 9,
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "readyReplicas": 0,
+    "availableReplicas": 0,
+    "unavailableReplicas": 2
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": {
+    "name": "payments-7d4f8b2c9",
+    "creationTimestamp": "2026-11-25T11:00:00Z",
+    "labels": {
+      "app": "payments",
+      "pod-template-hash": "7d4f8b2c9"
+    },
+    "annotations": {
+      "deployment.kubernetes.io/revision": "9"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "payments",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app": "payments",
+        "pod-template-hash": "7d4f8b2c9"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "payments",
+          "pod-template-hash": "7d4f8b2c9"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "payments",
+            "image": "example/payments:7.0.3",
+            "ports": [
+              {
+                "containerPort": 8443
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "replicas": 2,
+    "readyReplicas": 0,
+    "availableReplicas": 0,
+    "observedGeneration": 1
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "payments-7d4f8b2c9-h4j7n",
+    "creationTimestamp": "2026-11-25T11:00:00Z",
+    "labels": {
+      "app": "payments",
+      "pod-template-hash": "7d4f8b2c9"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "payments-7d4f8b2c9",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "payments",
+        "image": "example/payments:7.0.3"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-25T11:00:00Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastTransitionTime": "2026-12-02T09:00:40Z",
+        "reason": "ContainersNotReady"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "payments",
+        "image": "example/payments:7.0.3",
+        "ready": false,
+        "started": false,
+        "restartCount": 6,
+        "state": {
+          "waiting": {
+            "reason": "CrashLoopBackOff"
+          }
+        },
+        "lastState": {
+          "terminated": {
+            "exitCode": 1,
+            "reason": "Error",
+            "startedAt": "2026-12-02T09:16:58Z",
+            "finishedAt": "2026-12-02T09:17:00Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "payments-7d4f8b2c9-v9c2s",
+    "creationTimestamp": "2026-11-25T11:00:00Z",
+    "labels": {
+      "app": "payments",
+      "pod-template-hash": "7d4f8b2c9"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "payments-7d4f8b2c9",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ]
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "payments",
+        "image": "example/payments:7.0.3"
+      }
+    ]
+  },
+  "status": {
+    "phase": "Running",
+    "startTime": "2026-11-25T11:00:00Z",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastTransitionTime": "2026-12-02T09:00:40Z",
+        "reason": "ContainersNotReady"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "payments",
+        "image": "example/payments:7.0.3",
+        "ready": false,
+        "started": false,
+        "restartCount": 6,
+        "state": {
+          "waiting": {
+            "reason": "CrashLoopBackOff"
+          }
+        },
+        "lastState": {
+          "terminated": {
+            "exitCode": 1,
+            "reason": "Error",
+            "startedAt": "2026-12-02T09:17:20Z",
+            "finishedAt": "2026-12-02T09:17:22Z"
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "payments",
+    "creationTimestamp": "2026-10-01T10:00:00Z",
+    "labels": {
+      "app": "payments"
+    }
+  },
+  "spec": {
+    "type": "ClusterIP",
+    "clusterIP": "10.96.88.12",
+    "clusterIPs": [
+      "10.96.88.12"
+    ],
+    "selector": {
+      "app": "payments"
+    },
+    "ports": [
+      {
+        "name": "http",
+        "port": 8443,
+        "targetPort": 8443,
+        "protocol": "TCP"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "discovery.k8s.io/v1",
+  "kind": "EndpointSlice",
+  "metadata": {
+    "name": "payments-7x2kq",
+    "creationTimestamp": "2026-10-01T10:00:00Z",
+    "labels": {
+      "kubernetes.io/service-name": "payments",
+      "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "name": "payments",
+        "controller": true,
+        "blockOwnerDeletion": true
+      }
+    ],
+    "managedFields": [
+      {
+        "apiVersion": "discovery.k8s.io/v1",
+        "fieldsType": "FieldsV1",
+        "fieldsV1": {
+          "f:addressType": {},
+          "f:endpoints": {},
+          "f:ports": {}
+        },
+        "manager": "kube-controller-manager",
+        "operation": "Update",
+        "time": "2026-12-02T09:00:40Z"
+      }
+    ]
+  },
+  "addressType": "IPv4",
+  "endpoints": [
+    {
+      "addresses": [
+        "10.244.1.52"
+      ],
+      "conditions": {
+        "ready": false,
+        "serving": false,
+        "terminating": false
+      },
+      "targetRef": {
+        "kind": "Pod",
+        "name": "payments-7d4f8b2c9-h4j7n"
+      }
+    },
+    {
+      "addresses": [
+        "10.244.2.53"
+      ],
+      "conditions": {
+        "ready": false,
+        "serving": false,
+        "terminating": false
+      },
+      "targetRef": {
+        "kind": "Pod",
+        "name": "payments-7d4f8b2c9-v9c2s"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "http",
+      "port": 8443,
+      "protocol": "TCP"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Event",
+  "metadata": {
+    "name": "payments-7d4f8b2c9-h4j7n.backoff"
+  },
+  "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "payments-7d4f8b2c9-h4j7n"
+  },
+  "type": "Warning",
+  "reason": "BackOff",
+  "message": "Back-off restarting failed container payments in pod payments-7d4f8b2c9-h4j7n",
+  "firstTimestamp": "2026-12-02T09:00:52Z",
+  "lastTimestamp": "2026-12-02T09:20:00Z",
+  "count": 31
+}

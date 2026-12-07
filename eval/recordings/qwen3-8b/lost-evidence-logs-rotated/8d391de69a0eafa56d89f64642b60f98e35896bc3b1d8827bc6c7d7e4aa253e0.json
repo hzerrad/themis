@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 3 due to image change causing crashes\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Image upgrade caused crashes\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [\"ev-container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"New image has configuration issues\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"ev-container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"New image has application bugs\", \"supporting\": [\"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"ev-container_logs_tail\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"transcode-api\", \"uid\": \"uid-deployment-transcode-api\"},\n  \"params\": {\n    \"revision\": 3\n  },\n  \"expected_effect\": \"Revert to working image version 6.0.2\",\n  \"rationale\": \"The new image version 6.1.0 caused crashes with exit code 1 and CrashLoopBackOff, while the previous version 6.0.2 ran without issues. Rollback to revision 3 restores the stable version.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8450,
+        "output_tokens": 738
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

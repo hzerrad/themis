@@ -13,8 +13,8 @@ alert: KubePodCrashLooping
 now: '2026-12-04T13:30:00Z'
 target: {kind: Deployment, namespace: web, name: catalog-api}
 evidence:
-  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health]
-  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health]
+  initial: [rollout_history, pod_states, target_events, referenced_config, revision_health, neighbour_health, named_services]
+  allowed: [rollout_history, pod_states, target_events, referenced_config, container_logs_tail, revision_health, neighbour_health, named_services]
 truth:
   predicates:
     failures_ongoing: "true"

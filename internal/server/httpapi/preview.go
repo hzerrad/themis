@@ -142,7 +142,7 @@ func (a *API) viewPreview(pv suggestion.Preview) previewView {
 		return v
 	}
 	for _, name := range j.Past {
-		if c, ok := a.CheckList.Get(name); ok && c.Availability {
+		if c, ok := a.CheckList.Get(name); ok && (c.Availability || c.Note) {
 			continue
 		}
 		if f, _, ok := finding(name); ok {

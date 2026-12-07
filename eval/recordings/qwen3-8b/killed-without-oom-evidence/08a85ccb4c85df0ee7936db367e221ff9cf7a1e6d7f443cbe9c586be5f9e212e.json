@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Inconclusive due to missing memory data and conflicting OOM evidence\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image may cause OOM kills despite oom_killed_new_revision being false\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [\"oom_killed_new_revision\"],\n    \"missing\": [\"container_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new image may require more memory than the limit allows\",\n    \"supporting\": [\"ev-pod_states\"],\n    \"contradicting\": [\"oom_killed_new_revision\"],\n    \"missing\": [\"container_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Empty logs and missing memory metrics prevent definitive analysis\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"memory_data_available\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 6872,
+        "output_tokens": 614
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

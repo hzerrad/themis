@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"revision_health\",\n\"params\": {},\n\"summary\": \"Missing memory usage data and health metrics for revisions 4 and 5 prevent assessing if the new version caused OOM kills or memory regressions.\",\n\"hypotheses\": [],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 7674,
+        "output_tokens": 380
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

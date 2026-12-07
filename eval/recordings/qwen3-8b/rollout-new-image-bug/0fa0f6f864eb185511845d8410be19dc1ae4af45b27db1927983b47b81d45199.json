@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Roll back to revision 1 due to application bug in new version\",\"hypotheses\":[{\"root_cause_class\":\"application_bug\",\"summary\":\"New version contains code panic causing crashes\",\"supporting\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Restore working revision 1\",\"rationale\":\"New version's code contains a nil pointer dereference panic, while revision 1 works.\",\"cited_evidence_ids\":[\"ev-container_logs_tail\",\"ev-rollout_history\",\"ev-pod_states\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\"]}}",
+      "usage": {
+        "input_tokens": 4909,
+        "output_tokens": 453
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

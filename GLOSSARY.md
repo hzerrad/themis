@@ -17,8 +17,16 @@ The Kubernetes object a target names, as Themis reads it: its pod template, the 
 _Avoid_: app, service, deployment (unless the kind is meant)
 
 **Neighbour**:
-Another Deployment or StatefulSet in the target's namespace. When neighbours start failing at the same time as the target, something else broke too, and a rollout that landed then can't be blamed.
+Another Deployment or StatefulSet in the target's namespace. A neighbour failing at the same time as the target is a note for the person who approves a fix, never a reason to refuse one: an unrelated workload can fail in the same minute for its own reasons. It counts against a rollback only as a dependency.
 _Avoid_: sibling, peer, dependency (unless one is meant)
+
+**Dependency**:
+A neighbour the cluster shows the target fails on: the target's own error log lines or probe and event messages name a Service in its namespace by address, on a port the Service serves, and the Service selects the neighbour's pods. When that Service had no ready pods from before the target's failures began, rolling back the target won't help.
+_Avoid_: upstream, backend, downstream
+
+**Note**:
+What a check that only hints found, shown beside the fix a person approves, such as another workload failing at the same time with nothing linking it to the target. A note never refuses or justifies a fix: no policy rule may read its check.
+_Avoid_: warning, hint (in the UI)
 
 **Profile**:
 A named set of rules for a group of workloads: which evidence Themis may read, which checks it runs, which capabilities it may suggest, and which policy decides. Each scenario pack brings one; an install can add its own, or replace a pack's with one of the same name. An incident gets every profile its alert matches, combined; the highest-priority one is its primary profile, the one it is shown under.

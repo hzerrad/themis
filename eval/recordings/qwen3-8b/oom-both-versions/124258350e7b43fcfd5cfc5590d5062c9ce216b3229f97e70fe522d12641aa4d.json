@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOMKilled despite similar usage to the previous revision. Raising the memory limit is needed.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, leading to OOMKilled despite similar usage to the previous revision.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new version's memory usage exceeds the limit, causing OOMKilled despite similar usage to the previous revision.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"inventory\",\n    \"uid\": \"uid-deployment-inventory\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"requests\": {\n          \"memory\": \"192Mi\",\n          \"cpu\": \"100m\"\n        },\n        \"limits\": {\n          \"memory\": \"384Mi\",\n          \"cpu\": \"100m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Increasing the memory limit from 256Mi to 384Mi should prevent OOMKilled by providing more memory for the new revision's increased usage.\",\n  \"rationale\": \"The new revision's memory usage peaked at 98% of its 256Mi limit, indicating the limit is too low. Raising it to 384Mi provides a buffer for increased usage without affecting CPU limits.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"memory_at_limit_before_kill\", \"oom_killed_current_revision\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5927,
+        "output_tokens": 3033
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

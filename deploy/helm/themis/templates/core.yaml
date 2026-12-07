@@ -189,6 +189,14 @@ rules:
   - apiGroups: [batch]
     resources: [jobs]
     verbs: [get, list]
+  # The Services a workload's failures name, and whether they have ready
+  # pods.
+  - apiGroups: [""]
+    resources: [services]
+    verbs: [list]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [list]
   # The quotas and limits a resource change must fit.
   - apiGroups: [""]
     resources: [resourcequotas, limitranges]

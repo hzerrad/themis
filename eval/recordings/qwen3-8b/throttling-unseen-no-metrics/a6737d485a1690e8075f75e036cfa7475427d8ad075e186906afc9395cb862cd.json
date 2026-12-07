@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"ev-rollout_history shows image change, ev-target_events shows readiness failures\",\n    \"supporting\": [\"rollout_changed_the_app\"],\n    \"contradicting\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"container_cpu\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No container_cpu metrics or revision_health data available\",\n    \"supporting\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_cpu\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5232,
+        "output_tokens": 685
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

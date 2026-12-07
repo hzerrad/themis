@@ -1,0 +1,4 @@
+{"level":"info","ts":"2026-12-02T09:18:20Z","msg":"checkout 3.1.0 starting","port":8080}
+{"level":"info","ts":"2026-12-02T09:18:20Z","msg":"loading catalog client","target":"catalog:8080"}
+{"level":"error","ts":"2026-12-02T09:18:22Z","msg":"warm-up failed","error":"GET http://pricing:8080/v1/rules: context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+{"level":"fatal","ts":"2026-12-02T09:18:22Z","msg":"exiting: pricing rules are required"}

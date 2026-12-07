@@ -24,6 +24,7 @@
     ],
     "predicates": {
       "config_changed_before_failure": "false",
+      "dependency_down_before_failure": "false",
       "earlier_revision_fails_too": "false",
       "earlier_revision_healthy": "true",
       "failure_onset_after_rollout": "true",
@@ -112,7 +113,7 @@
       "description": "none of these: say what in the summary"
     }
   ],
-  "guidance": "A rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nA failure that isn't the rollout's can still begin just after it. When\nthe version before it fails the same way at the same time\n(earlier_revision_fails_too is true), or another workload in the\nnamespace started failing at the same time (neighbours_failed_too is\ntrue), do not propose a rollback, whatever failures_came_with_rollout\nsays: rolling back won't help. Conclude inconclusive and say what else\nis failing.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
+  "guidance": "A rollback is right when the latest rollout brought the failures: it\nchanged what the pods run (rollout_changed_the_app is true), and the\nrevision before it does better, running without failing beside the\nfailing pods, or using clearly less of its memory limit at the same age\n(failures_came_with_rollout is true). If the rollout changed only labels\nor annotations, such as a restart, if the failure started before the\nrollout, if there is no earlier revision or it failed too, if the\ncurrent revision uses no more of its limit than the one before it did\nat the same age or by its end, so demand grew (failures_came_with_rollout\nis false), if the target is managed by GitOps, if its config changed\nbefore the failure, or if the evidence is missing, such as no history of\nthe revision before it (failures_came_with_rollout is unknown), do not\npropose a rollback: conclude inconclusive and say what is missing.\n\nWhen oom_killed_new_revision, failure_onset_after_rollout and\nfailures_came_with_rollout are all true, and gitops_managed and\nconfig_changed_before_failure are false, rolling back to the revision\nbefore it is justified, even if the logs are empty: a process killed for\nmemory often writes nothing.\n\nThe same conditions justify a partial rollback, which rolls back only the\nchanges you name and keeps the rollout's others, such as a new image.\nPrefer it when one change clearly explains the failure, as when the logs\nreject a setting the rollout changed: name that change exactly as\nrollout_history's change.app says it, and the revision before the\ncurrent one. Otherwise, or when the new image may be the cause, propose\nthe full rollback.\n\nA failure that isn't the rollout's can still begin just after it. When\nthe version before it fails the same way at the same time\n(earlier_revision_fails_too is true), or the pods fail on a Service\ntheir own errors name, which had no ready pods from before the failures\nbegan (dependency_down_before_failure is true), do not propose a\nrollback, whatever failures_came_with_rollout says: rolling back won't\nhelp. Conclude inconclusive and say what else is failing.\n\nAnother workload failing at the same time (neighbours_failed_too is\ntrue) is not enough on its own: an unrelated workload can fail in the\nsame minute for its own reasons. Unless dependency_down_before_failure\nis true, judge the rollback by the conditions above, and mention the\nother workload in your summary.\n\nNaming a cause doesn't make a rollback right: these conditions do.\n\nWhen failures_ongoing is false, the failure has ended: every pod is\nhealthy and none has failed since the last change. Propose no fix; say\nso.\n",
   "max_steps": 8,
   "max_evidence_requests": 6,
   "initial": [
@@ -151,6 +152,12 @@
       "template": "neighbour_health",
       "data": "{\"since\":\"2026-11-18T10:07:00Z\",\"workloads\":[{\"kind\":\"Deployment\",\"name\":\"recommendations\",\"replicas\":2,\"ready\":2,\"pods\":2,\"failures\":[{\"pod\":\"recommendations-mrb49m659k-mrb49\",\"what\":\"app Error, restarted 2 times\",\"beganAfter\":\"2026-11-16T07:45:00Z\",\"beganBy\":\"2026-11-16T07:45:05Z\",\"recovered\":\"2026-11-18T07:32:00Z\"}]},{\"kind\":\"Deployment\",\"name\":\"catalog-api\",\"replicas\":4,\"ready\":4,\"pods\":4,\"failures\":[]},{\"kind\":\"Deployment\",\"name\":\"checkout-web\",\"replicas\":3,\"ready\":3,\"pods\":3,\"failures\":[]},{\"kind\":\"StatefulSet\",\"name\":\"session-redis\",\"replicas\":1,\"ready\":1,\"pods\":1,\"failures\":[]}],\"totalWorkloads\":4}",
       "classification": "internal"
+    },
+    {
+      "id": "ev-named_services",
+      "template": "named_services",
+      "data": "{\"read\":[\"4 warning events about its pods\",\"the logs of cart-api-lgmg4896jf-7qhks/app, its current run\",\"the logs of cart-api-lgmg4896jf-bckn2/app, its current run\",\"the logs of cart-api-lgmg4896jf-rplqp/app, its current run\"],\"services\":[]}",
+      "classification": "sensitive"
     }
   ],
   "requestable": {
@@ -808,6 +815,10 @@
     {
       "name": "neighbour_health",
       "description": "How the other Deployments and StatefulSets in the target's namespace run: how many of their pods are ready, which of their pods failed, how, and between which times that began, from the pods' status; and, for a Deployment with no pod left, when the metrics history last saw its pods since the target's rollout."
+    },
+    {
+      "name": "named_services",
+      "description": "The Services in the target's namespace that its own failures name by address, in its error log lines or the warning events about its pods: the address, whether its port is one the Service serves, which other Deployments and StatefulSets the Service selects, and how many ready endpoints it has now and since when it has had none, or some, from its EndpointSlices and the metrics history."
     }
   ],
   "predicates": [
@@ -862,12 +873,21 @@
     },
     {
       "name": "neighbours_failed_too",
-      "version": "1",
+      "version": "2",
       "value": "false",
       "reason": "none of the 4 other workloads in the namespace began failing between a minute before the rollout at 2026-11-18T10:08:00Z and cart-api's first failure at 2026-11-18T10:18:20Z",
       "evidence_ids": [
         "ev-neighbour_health",
         "ev-rollout_history"
+      ]
+    },
+    {
+      "name": "dependency_down_before_failure",
+      "version": "1",
+      "value": "false",
+      "reason": "the failures of cart-api Themis read name no Service in its namespace: 4 warning events about its pods, the logs of cart-api-lgmg4896jf-7qhks/app, its current run, the logs of cart-api-lgmg4896jf-bckn2/app, its current run, the logs of cart-api-lgmg4896jf-rplqp/app, its current run",
+      "evidence_ids": [
+        "ev-named_services"
       ]
     },
     {

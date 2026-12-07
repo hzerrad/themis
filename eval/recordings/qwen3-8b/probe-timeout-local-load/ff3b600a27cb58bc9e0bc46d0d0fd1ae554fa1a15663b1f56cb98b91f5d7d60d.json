@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Probe timeouts are too short for the application's response time\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"The application's response time exceeds the probe's timeout\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"The application takes longer to start than the probe's timeout allows\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [\"killed_during_startup\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new version's probe settings are too strict\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"], \"contradicting\": [\"failures_came_with_rollout\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-probes\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"accounts\", \"name\": \"profile-api\", \"uid\": \"uid-deployment-profile-api\"},\n    \"params\": {\n        \"container\": \"app\",\n        \"liveness\": {\n            \"timeoutSeconds\": 5\n        },\n        \"readiness\": {\n            \"timeoutSeconds\": 5\n        }\n    },\n    \"expected_effect\": \"Longer probe timeouts to match the application's response time, reducing false failures\",\n    \"rationale\": \"The application's response time exceeds the current probe timeout of 1 second, leading to frequent timeouts and restarts. Increasing the timeout to 5 seconds aligns with the application's actual response time, allowing it to respond before the probe times out.\",\n    \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9193,
+        "output_tokens": 1315
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}
