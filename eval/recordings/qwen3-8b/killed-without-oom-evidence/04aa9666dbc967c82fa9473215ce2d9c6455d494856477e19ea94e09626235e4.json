@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The empty logs and missing memory data prevent confirming if the new version caused OOM, and the conflicting oom_killed_new_revision predicate undermines the rollback justification.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The rollout to image example/ledger:2.9.3 introduced failures with exit code 137 (OOM), and failures began after the rollout.\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"],\n    \"contradicting\": [\"oom_killed_new_revision\"],\n    \"missing\": [\"container_memory\", \"revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing memory metrics and conflicting OOM predicates prevent confirming if the new version caused the issue.\",\n    \"supporting\": [\"memory_data_available\", \"oom_killed_new_revision\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 7025,
+        "output_tokens": 930
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

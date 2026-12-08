@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new rollout introduced failures, and the previous version was stable.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new revision (2) failed after rollout, while revision 1 was healthy.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"The new revision's settings may be incorrect.\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"configuration_change\", \"summary\": \"No config changes detected before failure.\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [],\n  \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Roll back to revision 1, which was stable, to resolve the current failures.\",\n  \"rationale\": \"The new revision (2) introduced failures, while revision 1 was healthy. Rolling back to revision 1 is justified as the rollout changed the app, and the previous version was stable without issues. No other root causes are supported by the evidence, and the conditions for rollback are met.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8179,
+        "output_tokens": 754
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

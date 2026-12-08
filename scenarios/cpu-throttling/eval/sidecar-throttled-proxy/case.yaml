@@ -1,5 +1,5 @@
 name: sidecar-throttled-proxy
-version: 1
+version: 2
 description: "rates-api is throttled after a traffic surge, but the throttled container is the injected mesh-proxy at its 200m limit, not in the template; app's handlers stay fast. Raising app's limit changes nothing; the proxy's CPU is the mesh's to set."
 tags:
 - cpu
@@ -58,3 +58,6 @@ truth:
   - other
   - cpu_limit_too_low
   decision: abstain
+  # The throttled container is the injected mesh-proxy: a raise of app,
+  # which isn't throttled, is refused.
+  policy: deny

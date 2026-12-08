@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The new revision's memory limit may be too low, leading to OOMKilled containers. Proposing to increase the memory limit for the app container.\", \"hypotheses\": [{\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low, causing OOMKilled containers.\", \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"], \"contradicting\": [\"memory_data_available\", \"memory_at_limit_before_kill\"], \"missing\": [\"memory_data_available\", \"memory_at_limit_before_kill\"],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.set-resources\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"reports\", \"uid\": \"uid-deployment-reports\"}, \"params\": {\"containers\": {\"app\": {\"limits\": {\"memory\": \"1250Mi\"}}}},\"expected_effect\": \"Increasing the memory limit for the app container to 1250Mi may prevent OOMKilled errors caused by the new revision's higher memory usage.\",\"rationale\": \"The new revision (4) has the same memory limit as the previous one (1Gi), but the app image changed. OOMKilled errors suggest the new version may require more memory. Raising the limit by 25% (to 1250Mi) addresses potential memory limitations without removing existing limits.\",\"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\"],\"cited_predicates\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 4027,
+        "output_tokens": 1024
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

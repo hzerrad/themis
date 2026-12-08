@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Insufficient evidence to determine root cause: missing revision_health and throttling metrics. Need to confirm if new version caused increased CPU usage or node contention.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Missing revision_health and throttling metrics to compare CPU usage patterns between revisions.\",\"supporting\":[\"throttling_data_available\",\"cpu_usage_near_limit\",\"rollout_changed_the_app\"],\"contradicting\":[],\"missing\":[\"revision_health\",\"throttling_came_with_rollout\",\"node_cpu_contention_data\"],\"status\":\"open\"},{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Rollout_changed_the_app is true, but missing evidence to confirm if new version caused increased CPU usage.\",\"supporting\":[\"rollout_changed_the_app\"],\"contradicting\":[\"throttling_data_available\"],\"missing\":[\"throttling_came_with_rollout\",\"revision_health\"],\"status\":\"open\"},{\"root_cause_class\":\"node_cpu_contention\",\"summary\":\"Pods failing readiness probes may indicate node CPU contention, but missing metrics to confirm.\",\"supporting\":[\"failures_ongoing\",\"cpu_usage_near_limit\"],\"contradicting\":[\"throttling_data_available\"],\"missing\":[\"node_cpu_contention_data\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5748,
+        "output_tokens": 653
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

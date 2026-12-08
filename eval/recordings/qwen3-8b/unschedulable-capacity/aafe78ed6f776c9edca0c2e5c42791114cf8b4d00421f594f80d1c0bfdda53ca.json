@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient cluster CPU capacity to schedule new pods after rollout, but no evidence confirms rollback would resolve it.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_capacity\", \"summary\": \"Pods can't schedule due to CPU insufficiency\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [], \"missing\": [\"cluster_capacity_metrics\"],\"status\": \"supported\"}, {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Image change may have increased CPU usage\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-pod_states\"], \"missing\": [\"container_cpu_usage_metrics\"], \"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need more data on CPU usage and cluster capacity\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [], \"missing\": [\"cluster_capacity_metrics\", \"container_cpu_usage_metrics\"], \"status\": \"supported\"}] }",
+      "usage": {
+        "input_tokens": 4506,
+        "output_tokens": 1442
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

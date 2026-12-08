@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version uses more CPU than before, leading to throttling. Raise the CPU limit for the renderer container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The rollout changed the renderer image, increasing CPU usage beyond the limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The renderer container is consistently throttled at its current CPU limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"reports\",\n    \"uid\": \"uid-deployment-reports\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"renderer\": {\n        \"limits\": {\n          \"cpu\": \"1500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit for the renderer container to 1.5 CPUs, preventing throttling and improving performance.\",\n  \"rationale\": \"The renderer container is consistently throttled at its current limit of 1 CPU, with usage near 0.93. The new version (revision 4) uses more CPU than the previous version (revision 3), which had similar throttling but lower usage. Increasing the limit to 1.5 CPUs should clear the throttling and allow the container to operate without performance degradation.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7251,
+        "output_tokens": 1022
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

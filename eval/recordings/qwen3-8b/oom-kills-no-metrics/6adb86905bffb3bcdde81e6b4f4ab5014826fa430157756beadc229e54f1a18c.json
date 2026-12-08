@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"The OOMKilled events correlate with the new revision's image change, but missing memory usage data prevents confirming if the memory limit is too low. Logs are empty, offering no insight into the cause.\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit may be too low, as OOMKilled events coincide with the image change.\",\"supporting\":[\"oom_killed_current_revision\",\"rollout_changed_the_app\"],\"contradicting\":[],\"missing\":[\"container_memory\",\"memory_at_limit_before_kill\",\"earlier_revision_healthy\",\"memory_data_available\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"No memory usage data or logs confirm the root cause, making it impossible to determine if the memory limit is the issue.\",\"supporting\":[\"memory_data_available\"],\"contradicting\":[\"oom_killed_current_revision\"],\"missing\":[\"container_memory\",\"memory_at_limit_before_kill\",\"earlier_revision_healthy\",\"memory_data_available\"],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 4602,
+        "output_tokens": 594
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"container_logs_tail\",\n\"params\": {\"pod\": \"search-3b7e1c9d5-b2c3d\", \"container\": \"app\", \"previous\": \"false\"},\n\"summary\": \"Need container logs to check for memory leaks or unexpected usage patterns\",\n\"hypotheses\": [{\"root_cause_class\": \"memory_leak\", \"summary\": \"Logs may show memory usage growing without bound before OOM kill\", \"supporting\": [\"oom_after_long_run\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\":\"supported\"}],\n\"proposal\":null\n}",
+      "usage": {
+        "input_tokens": 5147,
+        "output_tokens": 724
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

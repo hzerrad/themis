@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app container is throttled at its CPU limit due to increased usage in the new version. Raise the CPU limit to 2500m to clear throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (12.4.0) uses more CPU than the previous version (12.3.2), leading to throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-pod_logs\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container's CPU limit is too low for its current usage, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"fx\",\n    \"name\": \"rates-api\",\n    \"uid\": \"uid-deployment-rates-api\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"2500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The CPU limit for the app container will be increased to 2500m, which should clear the throttling and allow the container to run without being constrained by its CPU limit.\",\n  \"rationale\": \"The container is throttled at its CPU limit (1 CPU) with usage near 1 CPU (0.996). The new version (12.4.0) uses more CPU than the previous version (12.3.2), leading to throttling. Raising the CPU limit to 2500m (2.5 CPU) should provide sufficient headroom to avoid throttling.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6594,
+        "output_tokens": 1639
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

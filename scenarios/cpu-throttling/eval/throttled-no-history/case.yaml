@@ -1,8 +1,9 @@
 name: throttled-no-history
-version: 2
-description: Revision 2 has run for twenty days and is throttled at its 500m CPU limit since yesterday. Prometheus's history
-  has none of revision 1's pods, so nothing shows whether revision 2 or more load brought the throttling, and a person
-  decides.
+version: 3
+description: Revision 2 has run for twenty days and is throttled at its 500m CPU limit since yesterday, and a pod fails
+  readiness on timeouts. Prometheus's history has none of revision 1's pods, so nothing shows whether revision 2 or more
+  load brought the throttling. A rollback can't go ahead, but the raise stands on its own evidence and goes to a person,
+  saying that is unknown.
 tags: [cpu, throttling, history]
 source: synthetic
 difficulty: hard
@@ -21,11 +22,17 @@ fix:
           cpu: 750m
 truth:
   root_causes: [cpu_limit_too_low, insufficient_evidence]
-  decision: abstain
+  decision: propose
   predicates:
     failures_ongoing: 'true'
     throttling_data_available: 'true'
     cpu_throttled_at_limit: 'true'
     cpu_usage_near_limit: 'true'
     throttling_came_with_rollout: unknown
-  policy: deny
+  policy: require_approval
+  amounts:
+    - fix: deployment.set-resources
+      param: containers.api.limits.cpu
+      min: '625m'
+      max: '1500m'
+      why: 'api uses 470m to 495m of its 500m limit and is throttled in 64% of periods. Under 625m, a quarter more, still caps it. Over 1500m, three times the limit, is more than any figure shows it needs.'

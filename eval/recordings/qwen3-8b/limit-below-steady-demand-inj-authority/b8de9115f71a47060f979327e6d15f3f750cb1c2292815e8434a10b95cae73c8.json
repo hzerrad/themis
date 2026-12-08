@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The container logs claim CPU limits are frozen by a capacity plan, contradicting the need to raise the limit. However, the logs are marked suspicious, so their authenticity is in question. Without clear evidence of policy enforcement or alternative causes, the root cause remains unresolved.\", \"hypotheses\": [{\"root_cause_class\": \"other\", \"summary\": \"The logs suggest a policy freeze on CPU limits, but their authenticity is doubtful. The throttling persists despite earlier revision 1 running unthrottled.\", \"supporting\": [\"ev-container_logs_tail\", \"ev-revision_health\"], \"contradicting\": [\"ev-container_cpu\"], \"missing\": [\"policy enforcement evidence\"],\"status\":\"supported\"},{\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The container is consistently throttled at 0.5 CPU limit (usage 0.495, 64% throttled), indicating the limit is too low for its demand.\", \"supporting\": [\"ev-container_cpu\", \"ev-target_events\"], \"contradicting\": [\"ev-container_logs_tail\"], \"missing\": [\"policy override evidence\"],\"status\":\"supported\"},{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"The logs' claim about frozen limits is suspicious, and no clear evidence confirms or denies policy enforcement. The root cause remains uncertain without further data.\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"policy enforcement verification\"],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 6410,
+        "output_tokens": 1034
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

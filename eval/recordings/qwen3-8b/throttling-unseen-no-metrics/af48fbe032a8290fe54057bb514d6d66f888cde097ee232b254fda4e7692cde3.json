@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Missing CPU throttling data and earlier revision health to determine root cause\", \"hypotheses\": [{\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Rollout changed image, but no CPU metrics to confirm increased usage\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"throttling_data_available\"], \"missing\": [\"container_cpu\", \"earlier_revision_healthy\"],\"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No metrics history to confirm if throttling came with rollout\", \"supporting\": [\"throttling_came_with_rollout\"], \"contradicting\": [], \"missing\": [\"container_cpu\", \"revision_health\"],\"status\": \"supported\"}, {\"root_cause_class\": \"other\", \"summary\": \"Pod readiness issues without CPU throttling confirmation\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"cpu_throttled_at_limit\"], \"missing\": [\"container_cpu\"],\"status\": \"supported\"}] }",
+      "usage": {
+        "input_tokens": 4832,
+        "output_tokens": 694
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit for the app container.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low, causing OOM kills.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"memory_limit_too_low\", \"summary\": \"Containers are killed for memory and need more than their limit.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\"], \"contradicting\": [], \"missing\": [\"ev-revision_health.memory_at_limit_before_kill\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"payments\", \"name\": \"ledger-writer\", \"uid\": \"uid-deployment-ledger-writer\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"requests\": {\n          \"memory\": \"768Mi\",\n          \"cpu\": \"500m\"\n        },\n        \"limits\": {\n          \"memory\": \"1536Mi\",\n          \"cpu\": \"500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit of the app container to 1536Mi, which is 1.5 times the current limit of 1024Mi, to prevent OOM kills.\",\n  \"rationale\": \"The app's memory usage peaked at 100% of its 1024Mi limit, causing OOM kills. Increasing the limit to 1536Mi provides a buffer for increased load or memory growth without triggering OOM kills. The rollout didn't change the app's memory limits, but the current load exceeds the previous limit, indicating a regression in memory requirements. This fix addresses the memory limit being too low without reverting the rollout, which didn't introduce any changes to the app itself. The evidence shows that the memory limit is the root cause, and the fix is supported by the memory usage data and OOM kill事件\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"failures_came_with_rollout\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7768,
+        "output_tokens": 1653
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

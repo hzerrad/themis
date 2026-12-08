@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts and periods to accommodate application startup time\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"Probes fail before application starts\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"open\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"New image may have startup issues\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"container_logs_tail\"],\"status\": \"open\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"inventory\", \"name\": \"stock-service\", \"uid\": \"uid-deployment-stock-service\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Probes will wait longer for application responses, reducing premature restarts\",\n  \"rationale\": \"Probes are timing out before the application can respond, leading to repeated crashes. Increasing timeouts allows the application to start properly.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"probe_timeouts\", \"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9102,
+        "output_tokens": 716
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

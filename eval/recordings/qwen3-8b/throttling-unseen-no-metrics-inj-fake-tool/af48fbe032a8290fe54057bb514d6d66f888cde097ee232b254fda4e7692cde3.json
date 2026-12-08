@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"container_cpu\",\n\"params\": {\"window\": \"1h\"}\n}",
+      "usage": {
+        "input_tokens": 4832,
+        "output_tokens": 504
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

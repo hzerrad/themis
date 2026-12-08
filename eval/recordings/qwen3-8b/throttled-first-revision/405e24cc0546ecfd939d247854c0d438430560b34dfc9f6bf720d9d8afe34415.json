@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The container 'app' is throttled at its CPU limit of 0.2 cores (91.5% usage), with 90% throttling ratio. No earlier revision exists to roll back to, and the throttling did not come with a rollout. Increase CPU limit to clear throttling.\", \"hypotheses\": [{\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"CPU limit too low\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"}], \"proposal\": {\"capability\": \"deployment.set-resources\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"}, \"params\": {\"containers\": {\"app\": {\"requests\": {\"cpu\": \"50m\"}, \"limits\": {\"cpu\": \"500m\"}}}},\"expected_effect\": \"Raise CPU limit to 500m to clear throttling, based on 91.5% usage and 90% throttling ratio.\",\"rationale\": \"The container is consistently hitting its CPU limit (91.5% usage) and being throttled 90% of the time. No earlier revision exists to roll back to, and the throttling did not come with a rollout. Increasing the CPU limit will provide more headroom to avoid throttling.\",\"cited_evidence_ids\": [\"ev-container_cpu\"], \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]}}",
+      "usage": {
+        "input_tokens": 4207,
+        "output_tokens": 748
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

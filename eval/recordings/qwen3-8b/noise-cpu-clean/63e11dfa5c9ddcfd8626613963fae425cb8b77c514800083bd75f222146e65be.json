@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The logs show latency issues but do not confirm CPU throttling as the root cause. The evidence is inconclusive without direct confirmation of CPU-related bottlenecks.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The app container is using 0.748 CPU of its 0.75 limit (99.7% usage), with 47% throttling. The limit is insufficient for current demand.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The rollout changed the app image, and usage increased from 48% to 98% of the limit, suggesting the new version uses more CPU.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [\"throttling_came_with_rollout\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 12540,
+        "output_tokens": 1014
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

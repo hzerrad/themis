@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"OOM kills in revision 2 due to memory limit being reached. Increase memory limit to 640Mi.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low for the workload.\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"], \"contradicting\": [], \"missing\": [],\n    \"status\": \"supported\"},\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The rollout introduced a broken version with memory issues.\", \"supporting\": [\"ev-pod_states\", \"ev-revision_health\"], \"contradicting\": [\"rollout_changed_the_app\"], \"missing\": [],\n    \"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_too_low\", \"summary\": \"Containers need more memory than their limit, causing OOM kills.\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"], \"contradicting\": [], \"missing\": [],\n    \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-resources\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"containers\": {\n            \"app\": {\n                \"limits\": {\n                    \"memory\": \"640Mi\"\n                }\n            }\n        }\n    },\n    \"expected_effect\": \"Raise memory limit to 640Mi to prevent OOM kills.\",\n    \"rationale\": \"Containers in revision 2 reached 100% of their 512Mi memory limit, causing OOM kills. Increasing the limit by 25% to 640Mi should prevent this without rolling back the rollout, which didn't change the application code or configuration.\",\n    \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-pod_states\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6423,
+        "output_tokens": 882
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

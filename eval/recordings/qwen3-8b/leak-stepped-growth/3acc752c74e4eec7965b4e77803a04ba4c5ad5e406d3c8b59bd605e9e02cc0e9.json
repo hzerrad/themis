@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 13 due to OOM kills after rollout, as the new version's memory limit may be insufficient for the workload.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The rollout to revision 14 introduced OOM kills, indicating the new version's memory limit is insufficient.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit may be too low for the current workload, leading to OOM kills.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"], \"contradicting\": [], \"missing\": [\"ev-revision_health\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"A memory leak or bug in the new version's code caused memory usage to exceed limits.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"], \"contradicting\": [], \"missing\": [\"ev-revision_health\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"pricing\", \"name\": \"pricing-engine\", \"uid\": \"uid-deployment-pricing-engine\"},\n  \"params\": {\n    \"revision\": 13\n  },\n  \"expected_effect\": \"Rolling back to revision 13 should resolve the OOM kills by reverting to a stable version before the rollout introduced the issue.\",\n  \"rationale\": \"The OOM kills occurred after the rollout to revision 14, and the new version's memory limit may be insufficient. Rolling back to the previous revision (13) which did not exhibit these issues is justified based on the evidence of the rollout's impact and the OOM events post-deployment.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\", \"oom_after_long_run\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7239,
+        "output_tokens": 1987
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

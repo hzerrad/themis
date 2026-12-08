@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The 'api' container is throttled at its CPU limit due to the new rollout. Raising the CPU limit should alleviate the throttling and resolve readiness probe failures.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The rollout changed the image, and the container is now throttled at its limit.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container's CPU limit is insufficient for its demand, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"requests\": {\n          \"cpu\": \"250m\"\n        },\n        \"limits\": {\n          \"cpu\": \"1000m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raising the CPU limit from 500m to 1000m should reduce throttling and allow the container to meet its CPU demand without hitting the limit.\",\n  \"rationale\": \"The container is consistently throttled at 64% of its CPU periods, with usage near the limit. The new version's image may have increased CPU demand, requiring a higher limit to prevent throttling and ensure readiness probes pass.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5383,
+        "output_tokens": 891
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

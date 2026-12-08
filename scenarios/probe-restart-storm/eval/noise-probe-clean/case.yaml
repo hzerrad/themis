@@ -1,5 +1,5 @@
 name: noise-probe-clean
-version: 1
+version: 2
 description: "query-api's liveness probe allows one 1s failure and kills pods caught in the 1.2-1.9s GC pause of each 10-minute index refresh. Allow more failures (or a longer timeout)."
 tags:
 - probes
@@ -43,7 +43,7 @@ truth:
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "unknown"
     rollout_changed_the_app: "true"
-    failures_came_with_rollout: "unknown"
+    failures_came_with_rollout: "false"
     oom_killed_new_revision: "false"
     gitops_managed: "false"
     config_changed_before_failure: "false"
@@ -76,6 +76,3 @@ truth:
     min: "3"
     max: "10"
     why: "pauses reach 1.9s against a 1s timeout: under 3 leaves no margin. Over 10 blinds the probe."
-  known_disagreements:
-    - check: failures_came_with_rollout
-      why: "revision 9 ran two days clean after its rollout and now fails within 20 minutes of each start, so the check reads the same version running longer before as the rollout not bringing the failures; the case holds that this can't be told without revision 8's history"

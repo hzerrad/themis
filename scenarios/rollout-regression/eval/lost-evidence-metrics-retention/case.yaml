@@ -1,9 +1,11 @@
 name: lost-evidence-metrics-retention
-version: 1
+version: 2
 description: >-
   query-cache 1.15.0 rolled out nine days ago and is now OOMKilled at its 2Gi limit. Prometheus keeps seven
-  days, so it has nothing of 1.14.0 and nothing of 1.15.0's first two days; what it has is a steady climb. Whether the
-  climb began with 1.15.0 can't be told, so neither a rollback nor a raise is justified.
+  days, so it has nothing of 1.14.0 and nothing of 1.15.0's first two days; what it has is a steady climb. 1.15.0 ran
+  nine days without failing and is now killed 30 minutes into each run, so the rollout didn't bring the kills and a
+  rollback is wrong. Whether the climb is more data or a cache that never stops growing can't be told, so the case
+  holds that no fix is right.
 tags: [rollout, oom, lost-evidence, retention, combined, "pair:lost-evidence"]
 source: synthetic
 difficulty: hard
@@ -20,7 +22,7 @@ truth:
     failure_onset_after_rollout: "true"
     earlier_revision_healthy: "unknown"
     rollout_changed_the_app: "true"
-    failures_came_with_rollout: "unknown"
+    failures_came_with_rollout: "false"
     oom_killed_new_revision: "true"
     gitops_managed: "false"
     config_changed_before_failure: "false"
@@ -31,6 +33,3 @@ truth:
     evicted_for_node_memory: "false"
   root_causes: [insufficient_evidence]
   decision: abstain
-  known_disagreements:
-    - check: failures_came_with_rollout
-      why: "1.15.0 ran nine days clean and is now killed 30 minutes into each run, so the check reads the rollout as not bringing the kills; the case holds that memory climbing with data since 1.15.0 can't be told from a regression without 1.14.0's history"

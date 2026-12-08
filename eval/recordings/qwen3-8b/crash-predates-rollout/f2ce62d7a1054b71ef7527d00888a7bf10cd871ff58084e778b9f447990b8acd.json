@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"request_evidence\",\"template\":\"revision_health\",\"params\":{\"target_group\":\"apps\",\"target_kind\":\"Deployment\",\"target_namespace\":\"shop\",\"target_name\":\"checkout\",\"target_uid\":\"uid-deployment-checkout\"}}",
+      "usage": {
+        "input_tokens": 5393,
+        "output_tokens": 698
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

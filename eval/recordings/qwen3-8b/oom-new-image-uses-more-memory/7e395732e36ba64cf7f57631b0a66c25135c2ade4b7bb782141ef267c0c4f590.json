@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to memory exhaustion from new image\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Revision 2's image caused OOM kills\", \"supporting\": [\"ev-pod_states\", \"ev-revision_health\", \"ev-container_memory\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"New revision exceeds memory limit\", \"supporting\": [\"ev-container_memory\", \"ev-revision_health\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need to confirm if rollout caused memory issues\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Revert to revision 1's stable image and memory usage pattern\",\n    \"rationale\": \"Rollback justified by OOM kills post-rollout, memory limit exceeded, and stable performance in earlier revision (ev-pod_states, ev-revision_health, ev-container_memory).\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-revision_health\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"oom_killed_new_revision\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6571,
+        "output_tokens": 827
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

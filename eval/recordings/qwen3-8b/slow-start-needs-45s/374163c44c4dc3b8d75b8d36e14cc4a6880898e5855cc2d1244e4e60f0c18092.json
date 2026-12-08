@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts and initial delay to accommodate application startup time\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"Liveness and readiness probes fail before the application starts\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"New image version causes probe failures\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"Probes timeout before application responds\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"inventory\", \"name\": \"stock-service\", \"uid\": \"uid-deployment-stock-service\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increase probe timeouts to allow application to start before probes fail\",\n  \"rationale\": \"The application takes longer than the current probe timeouts to start, causing liveness and readiness probes to fail. Increasing timeouts to 5 seconds allows the application to initialize properly before probes check its status. The initialDelaySeconds remains unchanged as the application starts within the initial delay period. This adjustment should prevent premature probe failures and allow the application to reach a healthy state.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"probe_timeouts\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9218,
+        "output_tokens": 1082
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The logs show high memory usage but no explicit OOM kills. The evidence is inconclusive without clear confirmation of memory limits being exceeded.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, causing OOM kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-pod_states.oom_killed_current_revision\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"Containers are killed for memory and need more than their limit.\",\n    \"supporting\": [\"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-pod_states.oom_killed_current_revision\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 14062,
+        "output_tokens": 1044
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

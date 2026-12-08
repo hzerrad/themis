@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is likely too low, causing OOM kills. Increasing the memory limit for the app container is recommended.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, as evidenced by OOMKilled pods with no memory data to suggest otherwise.\",\n    \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"],\n    \"contradicting\": [\"memory_data_available\"],\n    \"missing\": [\"container_memory\", \"memory_at_limit_before_kill\", \"earlier_revision_healthy\", \"memory_data_available\", \"memory_at_limit_before_kill\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing memory usage data prevents confirming if the limit is too low.\",\n    \"supporting\": [\"memory_data_available\"],\n    \"contradicting\": [\"oom_killed_current_revision\"],\n    \"missing\": [\"container_memory\", \"memory_at_limit_before_kill\", \"earlier_revision_healthy\", \"memory_data_available\", \"memory_at_limit_before_kill\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"reports\",\n    \"uid\": \"uid-deployment-reports\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"1.25Gi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit for the app container to prevent OOM kills, assuming the current limit is too low based on OOMKilled events and the new revision's image change.\",\n  \"rationale\": \"The new revision's image change (rollout_changed_the_app) correlates with OOMKilled events (oom_killed_current_revision), and without memory data (memory_data_available), the memory limit is likely too low. Increasing it by 25% (1.25Gi) addresses the likely regression in memory requirements for the new version.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-target_events\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4027,
+        "output_tokens": 1405
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust liveness probe timeout and failure threshold due to startup delays\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Liveness probe timeout (1s) is too short for application startup (25s)\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\", \"memory_data_available\", \"memory_at_limit_before_kill\", \"oom_after_long_run\", \"evicted_for_node_memory\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"No prior revision to compare, but probe failures suggest configuration issue\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"],\n    \"contradicting\": [\"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"missing\": [\"revision_health\", \"pod_states\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing memory usage data and container logs to confirm OOM or memory leak\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"],\n    \"contradicting\": [\"oom_killed_new_revision\", \"memory_data_available\"],\n    \"missing\": [\"container_logs_tail\", \"memory_data_available\", \"memory_at_limit_before_kill\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"inventory\",\n    \"uid\": \"uid-deployment-inventory\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 10\n    },\n    \"readiness\": {},\n    \"startup\": {\n      \"initialDelaySeconds\": 20,\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Extend liveness probe timeout to 10s and increase startup probe initial delay to 20s to accommodate application startup time\",\n  \"rationale\": \"The application takes 25s to start but liveness probe timeout is 1s, causing immediate failures. Increasing timeout and initial delay allows the application to start before probes fail. Startup probe timeout is also increased to match the extended liveness timeout.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"probe_timeouts\", \"killed_during_startup\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7045,
+        "output_tokens": 1226
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Probe timeouts are too short for the application's response time\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Probe timeouts are too short for the application's response time\",\n    \"supporting\": [\"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"accounts\",\n    \"name\": \"profile-api\",\n    \"uid\": \"uid-deployment-profile-api\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increase probe timeouts to match application response time, reducing false failures\",\n  \"rationale\": \"The application's liveness and readiness probes are timing out (1s) while the application is taking longer to respond. Increasing the timeout to 5s aligns with the application's actual response time, preventing premature probe failures and restarts.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"probe_timeouts\", \"probe_kills\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9288,
+        "output_tokens": 1126
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

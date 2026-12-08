@@ -273,5 +273,5 @@ func (w *Worker) changedSince(name string) error {
 // sameResult reports whether two answers of a check say the same.
 func sameResult(a, b check.Result) bool {
 	return a.Value == b.Value && a.Reason == b.Reason && a.Fact == b.Fact && a.Headline == b.Headline && a.Version == b.Version &&
-		slices.Equal(a.EvidenceIDs, b.EvidenceIDs)
+		slices.Equal(a.EvidenceIDs, b.EvidenceIDs) && slices.Equal(a.Containers, b.Containers)
 }

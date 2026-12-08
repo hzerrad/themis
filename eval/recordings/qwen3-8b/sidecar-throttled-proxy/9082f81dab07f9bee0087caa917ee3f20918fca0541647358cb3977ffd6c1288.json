@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The mesh-proxy container is throttled at its CPU limit due to increased usage from the new version. Raise its CPU limit to clear throttling.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"The new version (revision 18) uses more CPU than before, leading to throttling.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [\"earlier_revision_healthy\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The mesh-proxy container's CPU limit is too low, causing throttling.\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Insufficient evidence to confirm if the rollout caused the throttling.\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"earlier_revision_healthy\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"fx\", \"name\": \"rates-api\", \"uid\": \"uid-deployment-rates-api\"},\n  \"params\": {\n    \"containers\": {\n      \"mesh-proxy\": {\n        \"limits\": {\n          \"cpu\": \"500m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the CPU limit for the mesh-proxy container to 500m, which should clear the throttling and improve performance.\",\n  \"rationale\": \"The mesh-proxy container is throttled at its CPU limit (0.2) with usage near the limit (0.199). The new version (revision 18) uses more CPU than before, leading to throttling. Raising the CPU limit to 500m should alleviate the throttling and improve performance.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6601,
+        "output_tokens": 1618
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

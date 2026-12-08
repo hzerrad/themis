@@ -90,7 +90,8 @@ profile:
     is false), if the target is managed by GitOps, if its config changed
     before the failure, or if the evidence is missing, such as no history of
     the revision before it (failures_came_with_rollout is unknown), do not
-    propose a rollback: conclude inconclusive and say what is missing.
+    propose a rollback. Unless another fix on offer is right under its own
+    guidance, conclude inconclusive and say what is missing.
 
     When oom_killed_new_revision, failure_onset_after_rollout and
     failures_came_with_rollout are all true, and gitops_managed and

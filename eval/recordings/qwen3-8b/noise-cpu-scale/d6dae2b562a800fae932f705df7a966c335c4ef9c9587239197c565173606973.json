@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app container is throttled at its CPU limit due to increased usage post-rollout. Raise the CPU limit to clear throttling.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling occurred after the rollout, and the app's CPU usage increased from 48% to 98% of its limit.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [\"earlier_revision_healthy\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The app is using 0.748 CPU of its 0.75 limit, which is nearly at the limit, causing throttling.\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [], \"missing\": [], \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Earlier_revision_healthy is unknown, so we cannot confirm if the previous version was healthy.\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [], \"missing\": [\"earlier_revision_healthy\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"geo\", \"name\": \"geo-lookup\", \"uid\": \"uid-deployment-geo-lookup\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"cpu\": \"1000m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The app container's CPU limit will be increased to 1000m, allowing it to use more CPU without being throttled.\",\n  \"rationale\": \"The app is using nearly its full CPU limit (0.748/0.75), causing throttling. Increasing the limit to 1000m will allow it to use more CPU without being throttled, based on the evidence that the same version uses more CPU now than before (ev-revision_health).\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8293,
+        "output_tokens": 2113
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

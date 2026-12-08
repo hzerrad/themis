@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 5 as revision 6's image caused failures after rollout\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Failures began after rollout of revision 6 with image 2.5.0\", \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"], \"contradicting\": [],\"missing\": [\"earlier_revision_fails_too\", \"dependency_down_before_failure\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"Exit code 2 suggests application crash in new image\", \"supporting\": [\"crashed_on_its_own\"], \"contradicting\": [],\"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"configuration_change\", \"summary\": \"No ConfigMaps/Secrets changed before failure\", \"supporting\": [\"config_changed_before_failure\"], \"contradicting\": [],\"missing\": [\"referenced_config\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"thumbnailer\", \"uid\": \"uid-deployment-thumbnailer\"},\n  \"params\": {\n    \"revision\": 5\n  },\n  \"expected_effect\": \"Revert to revision 5's image 2.4.1 which ran without failures for 329h49m30s\",\n  \"rationale\": \"Failures began after rollout of revision 6 with image 2.5.0, and earlier revision 5 ran without issues. The new image likely caused the application crash (exit code 2) without configuration changes or node issues.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\", \"ev-neighbour_health\", \"ev-named_services\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\", \"crashed_on_its_own\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8600,
+        "output_tokens": 805
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

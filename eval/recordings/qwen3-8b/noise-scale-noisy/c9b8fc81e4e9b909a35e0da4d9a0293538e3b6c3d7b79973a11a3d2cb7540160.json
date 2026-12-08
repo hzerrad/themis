@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 21 to revert the app image and environment variable change that likely caused the crashes.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The rollout to revision 22 introduced a broken version, as earlier revision 21 ran without issues.\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"neighbour_health\", \"named_services\", \"pod_states\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"The environment variable change in revision 22 might have caused the app to fail.\",\n    \"supporting\": [\"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [\"config_changed_before_failure\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"neighbour_health\", \"named_services\", \"pod_states\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"The new image in revision 22 might have a bug causing the app to crash.\",\n    \"supporting\": [\"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"neighbour_health\", \"named_services\", \"pod_states\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"web\",\n    \"name\": \"catalog-api\",\n    \"uid\": \"uid-deployment-catalog-api\"\n  },\n  \"params\": {\n    \"revision\": 21\n  },\n  \"expected_effect\": \"Reverts the app to revision 21, which ran without issues, resolving the crashes caused by the new version.\",\n  \"rationale\": \"The rollout to revision 22 introduced changes that caused the app to crash, as evidenced by the failure onset after the rollout and the healthy state of revision 21. Rolling back to revision 21 will restore the previous working state.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 14236,
+        "output_tokens": 1054
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

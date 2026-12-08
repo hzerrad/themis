@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"The failure is due to a dependency issue, but no allowed fix is available to address it\", \"hypotheses\": [{\"root_cause_class\": \"dependency_failure\", \"summary\": \"The app cannot connect to the database\", \"supporting\": [\"ev-container_logs_tail\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"ev-named_services\"], \"status\": \"supported\"}, {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"The evidence does not confirm the root cause\", \"supporting\": [\"ev-neighbour_health\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-named_services\"], \"status\": \"supported\"}]}",
+      "usage": {
+        "input_tokens": 5217,
+        "output_tokens": 1202
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

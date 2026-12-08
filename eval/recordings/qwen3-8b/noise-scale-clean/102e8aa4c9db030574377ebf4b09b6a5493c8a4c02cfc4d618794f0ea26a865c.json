@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback specific change to fix invalid CACHE_TTL configuration\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"Invalid CACHE_TTL value caused startup error\",\"supporting\":[\"container_logs_tail\",\"rollout_changed_the_app\",\"config_changed_before_failure\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"New image may have bugs\",\"supporting\":[\"rollout_changed_the_app\"],\"contradicting\":[\"earlier_revision_healthy\"],\"missing\":[\"container_logs_tail\"],\"status\":\"refuted\"},{\"root_cause_class\":\"application_bug\",\"summary\":\"New image may have bugs\",\"supporting\":[\"rollout_changed_the_app\"],\"contradicting\":[\"earlier_revision_healthy\"],\"missing\":[\"container_logs_tail\"],\"status\":\"refuted\"}],\"proposal\":{\"capability\":\"deployment.roll-back-changes\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"web\",\"name\":\"catalog-api\",\"uid\":\"uid-deployment-catalog-api\"},\"params\":{\"revision\":21,\"changes\":[\"the environment variable CACHE_TTL of container app changed\"]},\"expected_effect\":\"Revert invalid CACHE_TTL configuration\",\"rationale\":\"The new revision's invalid CACHE_TTL value (5m) caused startup errors (container_logs_tail). The rollout changed the environment variable (rollout_changed_the_app=true), and no config changes occurred before the failure (config_changed_before_failure=false). Rolling back the specific change to revision 21's configuration is justified as per rollout-regression profile guidelines when the new version's configuration caused failures.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-container_logs_tail\",\"ev-pod_states\",\"ev-target_events\",\"ev-referenced_config\"],\"cited_predicates\":[\"rollout_changed_the_app\",\"config_changed_before_failure\",\"failure_onset_after_rollout\"]}}",
+      "usage": {
+        "input_tokens": 13806,
+        "output_tokens": 1856
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

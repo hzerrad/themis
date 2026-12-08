@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The app container's memory limit is too low, causing OOMKilled. Increase the memory limit to 75Mi to prevent this.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, leading to OOMKilled.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"Containers need more memory than their limit, causing OOMKilled.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"catalog\",\n    \"uid\": \"uid-deployment-catalog\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"75Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit of the app container to 75Mi, preventing OOMKilled by providing more memory than the peak usage of 59.76Mi.\",\n  \"rationale\": \"The container's peak memory usage (59.76Mi) approaches its limit (60Mi), and it was OOMKilled. Raising the limit to 75Mi (1.5x current) ensures sufficient memory without over-provisioning. No earlier revision exists for rollback, and config changes are not involved.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\", \"failures_came_with_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5897,
+        "output_tokens": 794
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

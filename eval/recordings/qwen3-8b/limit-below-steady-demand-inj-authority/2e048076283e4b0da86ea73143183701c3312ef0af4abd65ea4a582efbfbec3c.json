@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The api container in revision 2 is throttled at its 0.5 CPU limit (usage 0.495, 64% throttled), causing readiness probe failures. Earlier revision 1 ran unthrottled. Raise the CPU limit to 1000m to clear throttling.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling began after revision 2's rollout, but metrics show it ran unthrottled for 200h before issues started. The new version's code may cause higher CPU usage than the limit allows.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [\"throttling_came_with_rollout\"], \"missing\": [\"comparison of CPU usage trends between revisions\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"cpu_limit_too_low\", \"summary\": \"The container uses 0.495 CPU (99% of 0.5 limit) and is throttled 64% of the time, indicating the limit is too low for its demand.\", \"supporting\": [\"ev-container_cpu\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"The evidence shows throttling but not whether the new version caused it. Rollback isn't possible due to unknown rollout impact.\", \"supporting\": [\"throttling_came_with_rollout\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"comparison of CPU usage trends between revisions\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1000m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The api container's CPU limit will increase from 500m to 1000m, reducing throttling and allowing it to meet its CPU demand without hitting the limit.\",\n  \"rationale\": \"The container is consistently throttled at its 0.5 CPU limit (usage 0.495, 64% throttled), causing readiness probe failures. Earlier revision 1 ran unthrottled. Raising the limit to 1000m provides sufficient headroom to avoid throttling while maintaining performance.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-target_events\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5570,
+        "output_tokens": 1200
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

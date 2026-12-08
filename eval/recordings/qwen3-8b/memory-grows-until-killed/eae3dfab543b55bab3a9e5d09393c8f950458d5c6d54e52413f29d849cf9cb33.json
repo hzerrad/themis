@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The current revision's app container is OOMKilled due to hitting its memory limit. The memory limit needs to be increased to accommodate peak usage.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"The app container's memory limit is insufficient, as it consistently reaches 100% of its 1Gi limit, leading to OOM kills.\",\n    \"supporting\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory.peakBytes\", \"container_memory.limitBytes\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low compared to the previous version, which ran without OOM kills.\",\n    \"supporting\": [\"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory.peakBytes\", \"container_memory.limitBytes\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"sessions\",\n    \"uid\": \"uid-deployment-sessions\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"1250Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Increasing the memory limit to 1250Mi should prevent OOM kills by providing a buffer beyond the peak usage of 1Gi.\",\n  \"rationale\": \"The app container's memory usage peaks at 1Gi, which is exactly its current limit. Increasing the limit by 25% (to 1250Mi) ensures it can handle peak loads without being OOMKilled. This addresses the memory_limit_too_low and memory_limit_regression hypotheses, as the previous revision ran without issues under similar conditions.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\", \"rollout_changed_the_app\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4731,
+        "output_tokens": 1323
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

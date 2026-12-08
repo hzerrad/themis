@@ -74,6 +74,11 @@ type AnswerDefinition struct {
 	// failure in a few words: the incident's title while nobody has
 	// proposed a fix. It is written as Fact is.
 	Headline string `json:"headline,omitempty"`
+	// Containers is, for a true answer only, a CEL expression for the names
+	// of the containers it is true of, such as those throttled at their CPU
+	// limit. A check that justifies a fix then justifies a change to those
+	// containers only. An expression that fails makes the check unknown.
+	Containers string `json:"containers,omitempty"`
 }
 
 // answerText is true, false or unknown, written bare or quoted.
@@ -135,6 +140,9 @@ type answer struct {
 	value  Truth
 	reason []part
 	cite   []*expr
+	// containers names the containers a true answer is true of; nil when
+	// the answer doesn't say.
+	containers *expr
 	// fact and headline are for people: what they read never makes the
 	// answer need more evidence.
 	fact, headline []part
@@ -337,6 +345,17 @@ func (c *Check) compileAnswer(env *cel.Env, a AnswerDefinition, last bool, templ
 			return ans, fmt.Errorf("cite %s: %w", src, err)
 		}
 		ans.cite = append(ans.cite, e)
+		all = append(all, e)
+	}
+	if a.Containers != "" {
+		if ans.value != True {
+			return ans, errors.New("containers is only for a true answer")
+		}
+		e, err := compileExpr(env, a.Containers, nil)
+		if err != nil {
+			return ans, fmt.Errorf("containers: %w", err)
+		}
+		ans.containers = e
 		all = append(all, e)
 	}
 	var needs []string

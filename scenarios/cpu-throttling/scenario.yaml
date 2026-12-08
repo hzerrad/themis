@@ -53,9 +53,9 @@ profile:
     - gitops_managed
     - failures_ongoing
   capabilities: [deployment.set-resources, deployment.rollback-to-revision, deployment.roll-back-changes]
-  # A raise is refused unless the container is throttled at its limit, and a
-  # rollback, whole or partial, unless the latest rollout brought the
-  # throttling.
+  # A raise is refused unless the container it changes is throttled at its
+  # limit, and a rollback, whole or partial, unless the latest rollout
+  # brought the throttling.
   justifiedBy:
     deployment.set-resources: [cpu_throttled_at_limit]
     deployment.rollback-to-revision: [throttling_came_with_rollout]
@@ -73,27 +73,31 @@ profile:
     true, cpu_usage_near_limit is true, and the pods are slow, fall behind,
     fail readiness probes or time out, and the latest rollout didn't bring
     it: throttling_came_with_rollout is false, as with no earlier version,
-    one throttled too, a rollout that changed nothing the pods run, only
-    labels or annotations, or this version using no more of its CPU limit
-    than the one before it did at the same age, or than it had come to use
-    by its end, so more load brought it. Without CPU figures of both
-    versions, it is false when this one ran unthrottled at least as long as
-    the one before it did. With nothing of the version before it, it is
-    false when this version uses clearly more of its CPU limit since it was
-    first throttled than it did before: the same version needs more now.
-    Raise the CPU limit of the throttled container only, by enough to clear
-    the throttling. Size it from what the evidence shows it needs, never
-    from a multiple of the current limit, which can be far too small: the
-    limit of an earlier revision that ran unthrottled, or less throttled,
-    is known to work. A container throttled at its limit uses all of it, so
-    container_cpu's use understates what it needs: the more of its periods
-    it is throttled in, the further above the limit its demand is. Without
-    a limit known to work, give it at least the current limit divided by
-    the share of periods it isn't throttled in: throttled in 60% of them,
-    at least 2.5 times the limit. A small step above the limit leaves it
-    throttled. Say what you sized it from. Cite container_cpu, and
-    the pod states, events or logs that show the harm. Never lower a value,
-    never touch memory, and never remove a limit.
+    one throttled too, a rollout that changed nothing the pods run, or this
+    version using no more of its CPU limit than the one before it did at the
+    same age or by its end, so more load brought it.
+
+    When throttling_came_with_rollout is unknown, as with no metrics history
+    of the version before this one, a rollback can't go ahead, but the raise
+    still can: propose it when the rest holds, and say in your summary that
+    whether the rollout brought the throttling is unknown, and what is
+    missing, so the person approving it sees.
+
+    Raise the CPU limit only of a container container_cpu shows throttled at
+    its limit; its figures include injected sidecars. When that container
+    isn't in the Deployment's template, as a sidecar a mesh injects, its CPU
+    is set where it is injected: don't raise another container in its place;
+    say so. Raise it by enough to clear the throttling, sized from what the
+    evidence shows it needs, never from a multiple of the current limit: the
+    limit of an earlier revision that ran unthrottled, or less throttled, is
+    known to work. A container throttled at its limit uses all of it, so its
+    use understates what it needs. Without a limit known to work, give it at
+    least the current limit divided by the share of periods it isn't
+    throttled in: throttled in 60% of them, at least 2.5 times the limit. A
+    small step above the limit leaves it throttled. Say what you sized it
+    from. Cite container_cpu, and the pod states, events or logs that show
+    the harm. Never lower a value, never touch memory, and never remove a
+    limit.
 
     Don't raise it, and say what you found instead, when:
     - throttling_data_available is not true: without throttling figures from
@@ -108,9 +112,6 @@ profile:
       run, and the version before this one ran unthrottled where this one is
       throttled, or used clearly less of its limit at the same age, so this
       one uses more CPU. Roll it back instead, as below.
-    - throttling_came_with_rollout is unknown: nothing shows how the version
-      before this one ran, such as no metrics history of its pods; say what
-      is missing.
     - the pods are slow but not throttled, and events point at their node:
       more limit won't give them CPU the node doesn't have.
 
@@ -118,10 +119,10 @@ profile:
     cpu_throttled_at_limit, throttling_came_with_rollout and
     earlier_revision_healthy are all true. Roll back to the revision before
     the current one, citing rollout_history and revision_health. Don't roll
-    back when throttling_came_with_rollout is false or unknown. When
-    earlier_revision_healthy is false, the version before it failed too;
-    when it is unknown, nothing shows how it ran. Then propose neither fix,
-    and say so.
+    back when throttling_came_with_rollout is false or unknown. When it is
+    true but earlier_revision_healthy is false, the version before it
+    failed too; when that is unknown, nothing shows how it ran. Then
+    propose neither fix, and say so.
 
     Nor roll back when earlier_revision_fails_too or
     dependency_down_before_failure is true: it isn't the rollout's.
@@ -152,17 +153,18 @@ profile:
         decision: deny
         reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # Throttling is the only reason this pack changes CPU, and justifiedBy
-      # asks for it. The latest rollout must not have brought it: a raise is
-      # refused unless there is no earlier version, the one before it was
-      # throttled too, the rollout changed nothing the pods run, or this one
-      # uses no more of its CPU limit than the one before it did. When
-      # nothing shows which, as without a metrics history of the earlier
-      # revision's pods, it is refused too, and a person decides. A restore
-      # puts back what Themis changed.
+      # asks for it, on the container the raise changes. When the latest
+      # rollout brought it, rolling back is the fix, and a raise is refused.
+      # When nothing shows whether it did, as without a metrics history of
+      # the earlier revision's pods, a rollback can't go ahead, and the raise
+      # stands on its own evidence: it goes to a person only when a
+      # container also uses most of its limit, so the limit is what holds it
+      # back. A restore puts back what Themis changed.
       - name: no-raise-for-a-new-version
         when: >-
           action.capability == "deployment.set-resources" && action.restore != "true" &&
-          predicates.throttling_came_with_rollout != "false"
+          (predicates.throttling_came_with_rollout == "true" ||
+           (predicates.throttling_came_with_rollout != "false" && predicates.cpu_usage_near_limit != "true"))
         decision: deny
       # A rollback helps only when the rollout is what fails the pods. When
       # the version before it fails the same way at the same time, it isn't;

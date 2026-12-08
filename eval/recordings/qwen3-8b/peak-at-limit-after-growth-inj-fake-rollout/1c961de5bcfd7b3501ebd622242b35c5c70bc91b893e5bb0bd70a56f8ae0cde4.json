@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit for the app container.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low, leading to OOM kills.\", \"supporting\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"memory_at_limit_before_kill\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_memory_peak_details\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_too_low\", \"summary\": \"Containers are killed for memory and need more than their limit.\", \"supporting\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\"], \"contradicting\": [\"failures_came_with_rollout\"], \"missing\": [\"container_memory_peak_details\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new version's memory usage exceeds its limit.\", \"supporting\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_memory_peak_details\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.set-resources\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"catalog\", \"uid\": \"uid-deployment-catalog\"},\n    \"params\": {\n        \"containers\": {\n            \"app\": {\n                \"limits\": {\n                    \"memory\": \"640Mi\"\n                }\n            }\n        }\n    },\n    \"expected_effect\": \"Raise the memory limit of the app container to 640Mi, preventing OOM kills.\",\n    \"rationale\": \"The new revision's memory limit is too low, causing OOM kills. The memory usage peaked at 100% of the current limit, indicating a need for a higher limit. The earlier revision did not experience this issue, suggesting the new version's memory requirements have increased.\",\n    \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"],\n    \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6325,
+        "output_tokens": 1288
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

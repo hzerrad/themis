@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 21 due to rollout regression\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"Rollout to revision 22 introduced failures, while revision 21 worked\", \"supporting\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"bad_configuration\", \"summary\": \"Environment variable change may cause issues\", \"supporting\": [\"rollout_changed_the_app\"], \"contradicting\": [\"config_changed_before_failure\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"application_bug\", \"summary\": \"New image may have bugs\", \"supporting\": [\"rollout_changed_the_app\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"web\", \"name\": \"catalog-api\", \"uid\": \"uid-deployment-catalog-api\"},\n  \"params\": {\"revision\": 21},\n  \"expected_effect\": \"Restore working revision 21, resolving crashes from revision 22\",\n  \"rationale\": \"Rollout to revision 22 caused failures (failure_onset_after_rollout=true), while revision 21 worked (earlier_revision_healthy=true). The rollout changed what the pods run (rollout_changed_the_app=true), and the new version's pods crashed (crashloopbackoff). Rolling back to revision 21 is justified as per rollout-regression profile guidelines when earlier_revision_healthy=true and failures_came_with_rollout=true, with no config changes (config_changed_before_failure=false).\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\", \"ev-referenced_config\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\", \"config_changed_before_failure\"]\n}\n}",
+      "usage": {
+        "input_tokens": 12975,
+        "output_tokens": 937
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

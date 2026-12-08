@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to memory issues from the new image\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image in revision 2 caused OOM kills, while revision 1 ran without issues.\", \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-container_memory\"], \"contradicting\": [], \"missing\": [],\n    \"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory usage exceeded its limit, causing OOM kills.\", \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [],\n    \"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need to confirm if the memory limit was sufficient for the new version's workload.\", \"supporting\": [\"ev-container_memory\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Rolling back to revision 1 should restore the previous working state and prevent OOM kills.\",\n    \"rationale\": \"The new revision (2) caused OOM kills due to memory issues, while the previous revision (1) ran without failures. Rolling back to revision 1 is justified as the rollout changed the app's image, and the failures began after the rollout.\",\n    \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-container_memory\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"oom_killed_new_revision\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6061,
+        "output_tokens": 1397
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

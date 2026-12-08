@@ -180,7 +180,8 @@ func (a *Asked) decideAgain(in store.Incident, results []check.Result, items []e
 	for _, r := range a.Catalog.Checks.For(names).Evaluate(evidence.Bundle{Target: in.Target, Items: items}, a.now()) {
 		i := slices.IndexFunc(results, func(o check.Result) bool { return o.Name == r.Name })
 		if i >= 0 && (r.Value != results[i].Value || r.Reason != results[i].Reason || r.Fact != results[i].Fact ||
-			r.Headline != results[i].Headline || !slices.Equal(r.EvidenceIDs, results[i].EvidenceIDs)) {
+			r.Headline != results[i].Headline || !slices.Equal(r.EvidenceIDs, results[i].EvidenceIDs) ||
+			!slices.Equal(r.Containers, results[i].Containers)) {
 			changed = append(changed, r)
 		}
 	}

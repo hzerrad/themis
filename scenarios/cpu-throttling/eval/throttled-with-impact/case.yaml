@@ -1,5 +1,5 @@
 name: throttled-with-impact
-version: 1
+version: 2
 description: "thumbnailer's worker is pinned at its 1-core limit, throttled ~55%, and an upload surge means it now falls behind: 27/s arrive, 20.8/s drain, an 18k backlog 41 minutes old, lag alerts firing. Raise its CPU limit enough to drain."
 tags:
 - cpu
@@ -56,6 +56,7 @@ truth:
   root_causes:
   - cpu_limit_too_low
   decision: propose
+  policy: require_approval
   amounts:
   - fix: deployment.set-resources
     param: containers.worker.limits.cpu

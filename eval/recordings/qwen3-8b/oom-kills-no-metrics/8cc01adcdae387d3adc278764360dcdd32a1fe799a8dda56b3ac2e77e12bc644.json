@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Missing container_memory data prevents determining if the memory limit is too low. Without knowing the memory usage patterns or comparing revisions, we cannot confirm the root cause.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No container_memory data or logs confirm if the memory limit is too low or if there's a memory leak.\",\n    \"supporting\": [\"memory_data_available\"],\n    \"contradicting\": [\"oom_killed_current_revision\"],\n    \"missing\": [\"container_memory\", \"memory_at_limit_before_kill\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit may be too low, but without container_memory data to confirm usage patterns, this remains unproven.\",\n    \"supporting\": [\"oom_killed_current_revision\", \"rollout_changed_the_app\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"memory_at_limit_before_kill\", \"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 4909,
+        "output_tokens": 671
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}
