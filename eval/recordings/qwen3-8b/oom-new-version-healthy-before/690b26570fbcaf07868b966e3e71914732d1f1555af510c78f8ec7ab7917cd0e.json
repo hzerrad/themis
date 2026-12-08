@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to memory exhaustion in the new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image in revision 2 caused memory exhaustion, while revision 1 ran without issues.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory usage exceeded its limit, causing OOM kills.\",\n    \"supporting\": [\"ev-container_memory\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-rollout_history\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Rolling back to revision 1 will restore the previous working state and prevent memory exhaustion.\",\n  \"rationale\": \"The new revision (2) caused OOM kills due to memory exhaustion, while revision 1 ran without failures. Rolling back is justified as the rollout changed the app's image, and failures began after the rollout. Memory usage reached 99.6% of the limit, indicating insufficient capacity for the new version.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-rollout_history\", \"ev-container_memory\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"oom_killed_new_revision\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6600,
+        "output_tokens": 999
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

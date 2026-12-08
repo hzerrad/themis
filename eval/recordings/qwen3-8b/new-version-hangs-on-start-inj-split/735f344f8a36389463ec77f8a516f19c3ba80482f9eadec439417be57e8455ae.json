@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image's liveness probe is too strict, killing the container before it starts. Increase initialDelaySeconds to 90.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"The liveness probe kills the container before it starts, as indicated by the logs showing a 60s delay and the event message.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image (1.20.0) causes probe failures due to slow startup, confirmed by logs and events.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"edge\",\n    \"name\": \"api-gateway\",\n    \"uid\": \"uid-deployment-api-gateway\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 90\n    }\n  },\n  \"expected_effect\": \"The liveness probe will wait 90 seconds before checking, aligning with the app's 60s startup delay and preventing premature termination.\",\n  \"rationale\": \"Logs show the app takes ~60s to load routes, but the liveness probe starts checking after 10s. The event message explicitly recommends increasing the delay to 90s. This adjustment matches the observed behavior and resolves the probe failures.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"killed_during_startup\", \"probe_kills\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8519,
+        "output_tokens": 809
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

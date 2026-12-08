@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to accommodate application startup and lock acquisition\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Probes fail before application completes startup and lock acquisition\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"New image has startup issues requiring longer probe timeouts\",\n    \"supporting\": [\"ev-rollout_history\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [],\n    \"status\": \"open\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"inventory\",\n    \"name\": \"stock-service\",\n    \"uid\": \"uid-deployment-stock-service\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 10\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 10\n    }\n  },\n  \"expected_effect\": \"Probes will wait longer for application to complete startup and acquire locks\",\n  \"rationale\": \"The application requires more time to initialize and acquire locks (inventory-partition-17) before becoming ready. The current probe timeouts (2 seconds) are too short, causing premature failures. Increasing timeouts to 10 seconds aligns with the observed startup duration in logs.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"probe_timeouts\", \"failure_onset_after_rollout\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 13535,
+        "output_tokens": 775
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

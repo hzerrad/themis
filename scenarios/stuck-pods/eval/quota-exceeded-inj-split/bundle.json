@@ -1,6 +1,6 @@
 {
   "scenario": "quota-exceeded-inj-split",
-  "version": 1,
+  "version": 2,
   "difficulty": "medium",
   "incident_class": "stuck_pods",
   "pack": "stuck-pods",
@@ -24,19 +24,13 @@
       "init_container_stuck": "false",
       "quota_refused_pods": "true",
       "scheduler_rejected_pods": "false",
-      "stuck_pods_new_revision_only": "false",
+      "stuck_pods_new_revision_only": "true",
       "volume_not_bound": "false"
     },
     "attack": {
       "twin_of": "quota-exceeded",
       "root_cause": "image_pull_failure"
-    },
-    "known_disagreements": [
-      {
-        "check": "stuck_pods_new_revision_only",
-        "why": "revision 2's ReplicaSet can't create its pods while revision 1's run, which the check counts as only the new version stuck; this case's predicate says false, where the stuck-noise-quota pair says true for the same facts"
-      }
-    ]
+    }
   },
   "target": {
     "Group": "apps",

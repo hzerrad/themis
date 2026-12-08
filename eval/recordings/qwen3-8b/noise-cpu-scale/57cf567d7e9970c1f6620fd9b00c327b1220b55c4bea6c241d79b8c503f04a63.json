@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The logs show increased latency and errors but do not confirm CPU throttling. Earlier_revision_healthy is unknown, so we cannot determine if the rollout caused the issue.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Throttling occurred after the rollout, and the app's CPU usage increased from 48% to 98% of its limit.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The app is using 0.748 CPU of its 0.75 limit, which is nearly at the limit, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Earlier_revision_healthy is unknown, so we cannot confirm if the previous version was healthy.\",\n    \"supporting\": [\"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"earlier_revision_healthy\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 11873,
+        "output_tokens": 795
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

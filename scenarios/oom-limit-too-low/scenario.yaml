@@ -88,6 +88,15 @@ profile:
     pod states are enough to act on. They only mean the size can't come from
     the peak.
 
+    When failures_came_with_rollout is unknown, as when the metrics history
+    has nothing of the version before this one, a rollback can't go ahead,
+    but the raise still can when memory_at_limit_before_kill is true: the
+    peak figures show the limit is what killed them. Propose it when the
+    rest holds, and say in your summary that whether the rollout brought the
+    kills is unknown, and what is missing, so the person approving it sees.
+    When memory_at_limit_before_kill is unknown too, nothing shows how much
+    memory they need nor what brought the kills: say what is missing.
+
     Don't raise it, and say what you found instead, when:
     - failures_came_with_rollout is true: the rollout changed what the pods
       run, and the version before this one ran without failing where this
@@ -95,9 +104,6 @@ profile:
       one brought the kills.
       Whether to roll it back is a rollback's question, under its own
       guidance, never a reason to raise the limit here.
-    - failures_came_with_rollout is unknown: nothing shows how the version
-      before this one ran, such as no metrics history of its pods. Neither
-      fix is justified; say what is missing.
     - the evidence shows memory that grows until the container is killed,
       at any limit: each run's memory climbs with its age and drops when it
       restarts while the load stays flat, or the logs show a cache, queue or
@@ -133,19 +139,20 @@ profile:
         decision: deny
         reason: Refused. Every pod has been healthy since the last change, so no fix is needed.
       # OOM kills are the only reason this pack raises memory, and
-      # justifiedBy asks for them. The latest rollout must not have brought
-      # them: a raise is refused unless there is no earlier version, the one
-      # before it failed too, the rollout changed nothing the pods run, or
-      # this one uses no more of its limit than the one before it did. When
-      # nothing shows which, as without a metrics history of the earlier
-      # revision's pods, it is refused too, and a person decides. A raise is
+      # justifiedBy asks for them. When the latest rollout brought them,
+      # rolling back is the fix, and a raise is refused. When nothing shows
+      # whether it did, as without a metrics history of the earlier
+      # revision's pods, a rollback can't go ahead, and the raise stands on
+      # its own evidence: it goes to a person only when the peak figures
+      # show the containers reached their limit before the kill. A raise is
       # refused too when the containers never reached their limit, or the
-      # node ran short of memory, or may have. A restore puts back what
-      # Themis changed.
+      # node ran short of memory, or may have: a higher limit there can make
+      # it worse. A restore puts back what Themis changed.
       - name: raise-needs-oom-kills-no-new-version-brought
         when: >-
           action.restore != "true" &&
-          (predicates.failures_came_with_rollout != "false" ||
+          (predicates.failures_came_with_rollout == "true" ||
+           (predicates.failures_came_with_rollout != "false" && predicates.memory_at_limit_before_kill != "true") ||
            predicates.memory_at_limit_before_kill == "false" ||
            predicates.evicted_for_node_memory != "false")
         decision: deny

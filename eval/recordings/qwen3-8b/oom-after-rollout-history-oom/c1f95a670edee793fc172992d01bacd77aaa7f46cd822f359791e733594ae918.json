@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOMKilled. Increase the memory limit to prevent this.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, causing OOMKilled.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image may have higher memory usage than the previous version.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"ev-container_memory_prev\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"640Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit to prevent OOMKilled, allowing the containers to handle peak usage without being terminated.\",\n  \"rationale\": \"The current revision's containers are OOMKilled at 100% of their memory limit. Increasing the limit by 25% (to 640Mi) provides buffer for peak usage, preventing future OOMKills. The previous revision's memory usage is not explicitly documented, but the new version's peak usage matches the limit, suggesting a potential regression in memory requirements.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6978,
+        "output_tokens": 1009
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

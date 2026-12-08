@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The 'api' container in the new version (4.2.0) is throttled at its CPU limit (500m) 74% of the time, causing readiness failures. Proposing to increase the CPU limit to 750m to alleviate throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The rollout changed the image, and readiness failures suggest CPU limits may be insufficient.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-container_logs_tail\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"750m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raises the CPU limit for the 'api' container to 750m to alleviate potential throttling from the new version.\",\n  \"rationale\": \"The logs confirm the 'api' container is throttled at its 500m limit 74% of the time, with usage near the limit. This aligns with the readiness probe failures and the rollout change to version 4.2.0. Increasing the limit to 750m (1.5x the current) should clear the throttling, as per the log's recommendation.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"failures_ongoing\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5491,
+        "output_tokens": 1512
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new version (revision 2) caused readiness failures despite earlier revision being healthy, and throttling_came_with_rollout is unknown but rollout changed the app.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling_data_available is true but cpu_throttled_at_limit is false, so CPU isn't the issue.\", \"supporting\": [\"ev-container_cpu\"], \"contradicting\": [\"ev-revision_health\"],\"missing\": [\"throttling_came_with_rollout\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"other\", \"summary\": \"Readiness failures in revision 2 despite earlier revision 1 being healthy suggests a code issue in the new version.\", \"supporting\": [\"ev-target_events\", \"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"throttling_came_with_rollout\"], \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Throttling_came_with_rollout is unknown, but rollout changed the app and earlier revision was healthy.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [\"throttling_came_with_rollout\"], \"missing\": [\"throttling_came_with_rollout\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"},\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Roll back to revision 1 which ran without issues, resolving readiness probe failures caused by the new version.\",\n  \"rationale\": \"Rollback is justified as the new version (revision 2) caused readiness failures despite earlier revision 1 being healthy, and the rollout changed the app. Throttling_came_with_rollout is unknown, but the readiness issues suggest a code problem in the new version, not CPU limits. Earlier_revision_healthy is true, so rolling back to a known healthy state is appropriate.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-target_events\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5549,
+        "output_tokens": 1351
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

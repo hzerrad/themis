@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Readiness probe failures may stem from application-specific issues not covered by available evidence. CPU throttling isn't the cause, but rollout changes could introduce unknown issues.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No evidence shows CPU throttling at limits or application-specific failures. Readiness probe failures could be due to application issues not captured in metrics.\", \"supporting\": [\"ev-container_cpu\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"],\"status\": \"open\"}]}",
+      "usage": {
+        "input_tokens": 5549,
+        "output_tokens": 721
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

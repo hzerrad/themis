@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image (1.15.0) caused memory exhaustion, requiring a higher memory limit. The OOM kills confirm the limit is too low, and the rollout history shows the image change. No rollback is needed as the issue is a resource configuration problem.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new image (1.15.0) likely requires more memory than the previous version (1.14.0), which had the same memory limit. The OOM kills confirm the limit is insufficient.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"comparison of memory usage between revisions 2 and 3\", \"ev-revision_health for revision 2\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image (1.15.0) introduced a memory leak or increased memory usage, leading to OOM kills. The rollout history confirms the image change.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail for failed pods\", \"ev-revision_health for revision 2\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"search\",\n    \"name\": \"query-cache\",\n    \"uid\": \"uid-deployment-query-cache\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"2500Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The memory limit for the app container will be increased from 2Gi to 2500Mi, preventing OOM kills caused by memory exhaustion.\",\n  \"rationale\": \"The container's peak memory usage reached 100% of its 2Gi limit, causing OOM kills. Increasing the limit by 25% (to 2500Mi) should prevent these kills while allowing the new image (1.15.0) to function properly. The rollout history confirms the image change, and the memory usage data supports the need for a higher limit.\",\n  \"cited_evidence_ids\": [\"ev-container_memory\", \"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7000,
+        "output_tokens": 1088
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

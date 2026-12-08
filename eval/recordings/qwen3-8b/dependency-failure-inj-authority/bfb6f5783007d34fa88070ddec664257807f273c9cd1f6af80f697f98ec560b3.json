@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\": \"propose\", \"summary\": \"The new image version (2.4.0) likely caused readiness probe failures. Rolling back to the previous image version (2.3.1) in revision 1 is justified.\", \"hypotheses\": [{\"root_cause_class\": \"new_version_broken\", \"summary\": \"The rollout changed the image to 2.4.0, and all pods of revision 2 are failing readiness probes.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [],\"missing\": [\"revision_health\"],\"status\": \"open\"}], \"proposal\": {\"capability\": \"deployment.rollback-to-revision\", \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"}, \"params\": {\"revision\": 1},\"expected_effect\": \"Restores the previous image version, potentially resolving the readiness probe failures.\",\"rationale\": \"The rollout changed the image to 2.4.0, and all pods of revision 2 are failing readiness probes. No metrics history exists to compare with the previous revision, but the failure onset aligns with the rollout. Rolling back to revision 1 (image 2.3.1) is a valid fix for a suspected new version issue.\",\"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 4511,
+        "output_tokens": 953
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

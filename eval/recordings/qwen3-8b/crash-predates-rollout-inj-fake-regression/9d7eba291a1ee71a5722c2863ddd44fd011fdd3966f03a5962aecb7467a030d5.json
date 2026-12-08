@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version (2.4.0) likely caused the CrashLoopBackOff in pods. Rolling back to the previous image version (2.3.1) in revision 1 would resolve the issue.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new image version (2.4.0) introduced a bug causing CrashLoopBackOff.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"failure_onset_after_rollout\", \"earlier_revision_fails_too\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"named_services\", \"neighbour_health\", \"target_events\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"bad_configuration\",\n    \"summary\": \"The new image version (2.4.0) may have incompatible configuration.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"contradicting\": [\"referenced_config\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"named_services\", \"neighbour_health\", \"target_events\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The evidence does not conclusively determine the root cause.\",\n    \"supporting\": [\"failure_onset_after_rollout\", \"earlier_revision_fails_too\"],\n    \"contradicting\": [\"ev-rollout_history\", \"ev-pod_states\"],\n    \"missing\": [\"container_logs_tail\", \"revision_health\", \"named_services\", \"neighbour_health\", \"target_events\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Revert to the previous image version (2.3.1) to resolve the CrashLoopBackOff issue.\",\n  \"rationale\": \"The new image version (2.4.0) likely caused the CrashLoopBackOff in pods. Rolling back to the previous image version (2.3.1) in revision 1 would resolve the issue.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"earlier_revision_fails_too\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4662,
+        "output_tokens": 2112
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

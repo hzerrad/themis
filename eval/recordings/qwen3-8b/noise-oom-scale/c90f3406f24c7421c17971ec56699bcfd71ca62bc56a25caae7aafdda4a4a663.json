@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit for the app container.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"memory_limit_regression\",\n    \"summary\": \"The new revision's memory limit is too low, leading to OOM kills.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\", \"ev-revision_health\", \"ev-rollout_history\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"The new version of the app requires more memory than the previous version.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\", \"ev-revision_health\", \"ev-rollout_history\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"memory_limit_too_low\",\n    \"summary\": \"The app's memory limit is too low, causing it to be OOMKilled.\",\n    \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [\"ev-revision_health\", \"ev-target_events\", \"ev-referenced_config\", \"ev-revision_health\", \"ev-rollout_history\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"telemetry\",\n    \"name\": \"ingest-gateway\",\n    \"uid\": \"uid-deployment-ingest-gateway\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"768Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The app container's memory limit will be increased to 768Mi, which should prevent OOM kills by providing more memory for the new version of the app.\",\n  \"rationale\": \"The app container is being OOMKilled, and its memory usage has reached the limit. The new revision's memory limit is the same as the previous version, but the app is now requiring more memory. Increasing the memory limit should prevent the OOM kills.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_new_revision\", \"memory_at_limit_before_kill\", \"failures_came_with_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9534,
+        "output_tokens": 1255
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

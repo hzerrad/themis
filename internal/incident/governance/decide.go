@@ -236,7 +236,7 @@ func (d *Decider) decide(fix Fix, in policy.Input) (policy.Decision, string, err
 		return policy.Decision{Outcome: policy.Deny, Reason: "Refused. None of the incident's profiles offers this fix."}, "", nil
 	}
 	if fix.Restores == "" {
-		if reason, ok := justified(offering, fix.Capability, fix.Checks, fix.Words); !ok {
+		if reason, ok := justified(offering, fix.Capability, fix.Checks, fix.Words, changedContainers(in.Change)); !ok {
 			return policy.Decision{Outcome: policy.Deny, Reason: reason, PolicyID: UnjustifiedRule}, "", nil
 		}
 	}

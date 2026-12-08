@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new version uses more CPU than before, causing throttling and pod failures. Earlier revision was healthier despite restarts.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling came with rollout, and new version uses more CPU than previous.\", \"supporting\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Earlier revision's health is unknown, but it had restarts.\", \"supporting\": [\"earlier_revision_healthy\", \"ev-revision_health\"], \"contradicting\": [\"earlier_revision_fails_too\"], \"missing\": [\"earlier_revision_fails_too\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Reverts to the previous revision which had lower CPU usage and fewer throttling issues, resolving readiness probe failures.\",\n  \"rationale\": \"The new version (revision 2) uses more CPU than the previous one (revision 1), leading to throttling and pod failures. Rolling back to revision 1, which had lower CPU usage and fewer restarts, should resolve the issue. Earlier_revision_healthy is false, but the current revision's throttling and failures indicate the rollback is needed.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-container_cpu\", \"ev-target_events\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\", \"earlier_revision_healthy\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5796,
+        "output_tokens": 1343
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

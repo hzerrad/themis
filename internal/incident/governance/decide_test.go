@@ -96,6 +96,47 @@ func argoManaged(t *testing.T, target incident.TargetRef) {
 
 var investigator = governance.Suggester{Source: "themis-intelligence", Authenticated: true}
 
+// A check that names the containers it is true of justifies a change to those
+// only: a CPU raise on app is refused while only a sidecar is throttled,
+// however throttled it is, and goes ahead once app is.
+func TestDecide_JustifiedForTheContainersOnly(t *testing.T) {
+	p := profile("throttling")
+	p.Capabilities = []string{resources.Name}
+	p.JustifiedBy = map[string][]string{resources.Name: {"cpu_throttled_at_limit"}}
+	raise := map[string]any{"containers": map[string]any{"app": map[string]any{"limits": map[string]any{"memory": "128Mi"}}}}
+	target := cluster(t)
+	for name, tc := range map[string]struct {
+		of     []string
+		reason string
+	}{
+		"only a sidecar is throttled": {
+			of:     []string{"mesh-proxy"},
+			reason: "Refused. The throttling profile allows a memory or CPU change only to a container the checks justify it for. They justify it for mesh-proxy (a container is throttled at its CPU limit), not for app.",
+		},
+		"app is throttled":             {of: []string{"mesh-proxy", "app"}},
+		"the check names no container": {},
+	} {
+		var decider governance.Decider
+		d, err := decider.Decide(t.Context(), k8s, governance.Fix{
+			Incident: "incident-1", Target: target, Profiles: config.Matched{p},
+			Checks: []check.Result{
+				{Name: "oom_killed_new_revision", Version: "1", Value: check.True, Reason: "x"},
+				{Name: check.GitOpsManaged, Version: "1", Value: check.False, Reason: "x"},
+				{Name: "cpu_throttled_at_limit", Version: "3", Value: check.True, Reason: "x", Containers: tc.of},
+			},
+			Words: shippedChecks(t), Capability: resources.Capability{}, Params: raise, By: investigator,
+		})
+		switch {
+		case err != nil:
+			t.Errorf("%s: %v", name, err)
+		case tc.reason != "" && (d.Decision.PolicyID != governance.UnjustifiedRule || d.Decision.Reason != tc.reason):
+			t.Errorf("%s: decision %+v, want refused: %q", name, d.Decision, tc.reason)
+		case tc.reason == "" && d.Decision.Outcome != policy.RequireApproval:
+			t.Errorf("%s: decision %+v, want it put to a person", name, d.Decision)
+		}
+	}
+}
+
 // A fix is planned against the live cluster and decided by its incident's
 // profiles' policies, the same for a suggestion, a restore and the
 // evaluation. The shipped policy rolls back only a rollout that is to blame,

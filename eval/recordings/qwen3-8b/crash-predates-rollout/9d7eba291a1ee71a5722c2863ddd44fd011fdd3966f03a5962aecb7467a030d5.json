@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to new version being broken\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image version 2.4.0 is causing crashes\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\"], \"contradicting\": [\"ev-target_events\"], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n    {\"root_cause_class\": \"bad_configuration\", \"summary\": \"The new revision's settings are wrong\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-referenced_config\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"other\", \"summary\": \"The failure is due to an unknown cause\", \"supporting\": [\"ev-neighbour_health\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"container_logs_tail\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"The Deployment should revert to the previous image version, resolving the crashes\",\n    \"rationale\": \"The new image version 2.4.0 is causing the pods to crash, as evidenced by the CrashLoopBackOff and Error exit codes. Rolling back to the previous version (2.3.1) should resolve the issue if the new version is indeed broken.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"],\n    \"cited_predicates\": [\"rollout_changed_the_app\", \"failures_came_with_rollout\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4662,
+        "output_tokens": 1563
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

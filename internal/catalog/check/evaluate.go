@@ -1,6 +1,7 @@
 package check
 
 import (
+	"errors"
 	"fmt"
 	"reflect"
 	"slices"
@@ -66,6 +67,22 @@ func (c *Check) evaluate(in inputs) Result {
 			}
 		}
 		r := c.result(a.value, reason.String(), ids)
+		if a.containers != nil {
+			v, err := act.eval(a.containers)
+			if err != nil {
+				return c.failed(err)
+			}
+			names, err := strs(v)
+			if err != nil {
+				return c.failed(fmt.Errorf("containers must be a name or a list of names, not %s", v.Type().TypeName()))
+			}
+			// A true answer true of no container would justify a change
+			// to any.
+			if len(names) == 0 {
+				return c.failed(errors.New("containers names none"))
+			}
+			r.Containers = names
+		}
 		r.Fact, r.Headline = act.words(a.fact), act.words(a.headline)
 		return r
 	}

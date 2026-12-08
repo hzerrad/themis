@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 due to code bug in new image\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_broken\",\n    \"summary\": \"Image 3.2.0 has nil pointer dereference bug\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-container_logs_tail\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"application_bug\",\n    \"summary\": \"Nil pointer dereference in pricing rules\",\n    \"supporting\": [\"ev-container_logs_tail\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"checkout\",\n    \"uid\": \"uid-deployment-checkout\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Revert to stable version 1 with no crashes\",\n  \"rationale\": \"New image 3.2.0 has a nil pointer dereference bug causing crashes. Earlier version 1 ran 289h without issues. Logs confirm code failure. Rollback justified per rollout-regression profile.\",\n  \"cited_evidence_ids\": [\n    \"ev-rollout_history\",\n    \"ev-container_logs_tail\",\n    \"ev-pod_states\",\n    \"ev-revision_health\",\n    \"ev-neighbour_health\"\n  ],\n  \"cited_predicates\": [\n    \"failure_onset_after_rollout\",\n    \"earlier_revision_healthy\",\n    \"rollout_changed_the_app\",\n    \"failures_came_with_rollout\",\n    \"neighbours_failed_too\"\n  ]\n}\n}",
+      "usage": {
+        "input_tokens": 8942,
+        "output_tokens": 742
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

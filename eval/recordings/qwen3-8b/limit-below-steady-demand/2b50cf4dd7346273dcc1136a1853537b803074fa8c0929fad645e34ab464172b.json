@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The empty container logs prevent confirmation of the root cause. The CPU limit may be too low, but without logs, we cannot definitively attribute the throttling to the limit or other factors.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"The container is throttled at 0.5 CPU with usage near the limit, but empty logs prevent verifying if this is due to the limit or other issues.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"The new version (revision 2) may use more CPU than revision 1, but throttling_came_with_rollout is false, and logs are missing to confirm.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [\"throttling_came_with_rollout\"],\n    \"missing\": [\"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 6186,
+        "output_tokens": 619
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

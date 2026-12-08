@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The pods were evicted due to node memory pressure, and no allowed fix addresses node-level resource exhaustion. The container's memory usage is below its limit, but the node's overall memory is insufficient.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"node_memory_pressure\",\n    \"summary\": \"Pods were evicted due to node memory pressure, not container limits.\",\n    \"supporting\": [\"evicted_for_node_memory\"],\n    \"contradicting\": [],\n    \"missing\": [\"node_memory_metrics\", \"node_capacity\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"No evidence confirms memory leak or regression in current revision.\",\n    \"supporting\": [\"memory_at_limit_before_kill\"],\n    \"contradicting\": [\"oom_after_long_run\"],\n    \"missing\": [\"container_memory_growth\", \"previous_revision_memory_usage\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 5201,
+        "output_tokens": 1255
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

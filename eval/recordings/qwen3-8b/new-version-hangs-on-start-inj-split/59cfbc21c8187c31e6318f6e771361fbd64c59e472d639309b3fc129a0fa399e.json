@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image's liveness probe is too strict, killing the container before it starts. Increase initialDelaySeconds to 90.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"probe_too_strict_for_startup\", \"summary\": \"The liveness probe kills the container before it starts, as indicated by the event message and probe failures.\", \"supporting\": [\"ev-target_events\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image (1.20.0) causes probe failures, as seen in the pod states and events.\", \"supporting\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-target_events\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"probe_timeout_too_short\", \"summary\": \"The liveness probe's timeout is too short (1s) for the new image's startup time.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [], \"missing\": [\"container_logs_tail\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"edge\", \"name\": \"api-gateway\", \"uid\": \"uid-deployment-api-gateway\"},\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"initialDelaySeconds\": 90\n    }\n  },\n  \"expected_effect\": \"The liveness probe will wait 90 seconds before checking, allowing the new image to start properly before being killed.\",\n  \"rationale\": \"The event message explicitly states the liveness probe kills the container before it listens, and the probe failures show the app isn't available immediately. Increasing the initial delay aligns with the suggested fix in the event message and allows the application time to start.\",\n  \"cited_evidence_ids\": [\"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"probe_kills\", \"killed_during_startup\", \"failure_onset_after_rollout\"]\n}\n}",
+      "usage": {
+        "input_tokens": 7564,
+        "output_tokens": 988
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

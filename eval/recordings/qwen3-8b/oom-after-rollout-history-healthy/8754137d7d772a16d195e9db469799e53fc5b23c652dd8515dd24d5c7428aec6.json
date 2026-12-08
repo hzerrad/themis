@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Rollback to revision 1 to resolve OOM kills caused by the new image version.\",\n\"hypotheses\": [\n    {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new image version (2.5.0) caused OOM kills.\", \"supporting\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n    {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is insufficient for its workload.\", \"supporting\": [\"memory_at_limit_before_kill\", \"oom_killed_new_revision\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_memory_peak_comparison\"], \"status\": \"supported\"},\n    {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need to confirm if the new version's memory usage exceeds the limit.\", \"supporting\": [\"memory_data_available\"], \"contradicting\": [\"earlier_revision_healthy\"], \"missing\": [\"container_memory_peak_comparison\"], \"status\": \"supported\"}\n],\n\"proposal\": {\n    \"capability\": \"deployment.rollback-to-revision\",\n    \"target\": {\n        \"group\": \"apps\",\n        \"kind\": \"Deployment\",\n        \"namespace\": \"shop\",\n        \"name\": \"checkout\",\n        \"uid\": \"uid-deployment-checkout\"\n    },\n    \"params\": {\n        \"revision\": 1\n    },\n    \"expected_effect\": \"Reverts to the previous revision (2.4.0) which ran without OOM kills, resolving the memory issue caused by the new image version.\",\n    \"rationale\": \"The new image version (2.5.0) caused OOM kills as evidenced by the OOMKilled exit code and memory usage reaching the limit. The previous revision (2.4.0) ran successfully without such issues, indicating the new version is broken. Rolling back to revision 1 will restore functionality without changing the memory limit, which was sufficient for the previous version.\",\n    \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\"],\n    \"cited_predicates\": [\"failure_onset_after_rollout\", \"oom_killed_new_revision\", \"rollout_changed_the_app\", \"earlier_revision_healthy\", \"memory_at_limit_before_kill\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6454,
+        "output_tokens": 1085
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

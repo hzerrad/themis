@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"default\",\n    \"name\": \"rates-api-deployment\",\n    \"uid\": \"abc123\"\n  },\n  \"params\": {\n    \"revision\": 17,\n    \"changes\": [\n      \"increase mesh-proxy container CPU limit from 0.2 to 0.5 cores\"\n    ]\n  },\n  \"expected_effect\": \"reduces CPU throttling in mesh-proxy container by providing more CPU resources, allowing it to handle network traffic without being throttled, which should improve overall application performance and prevent readiness probe failures\",\n  \"rationale\": \"the mesh-proxy container is experiencing severe CPU throttling (63% throttling ratio) despite using only 0.199 cores (99.5% of its 0.2 core limit). this indicates that the container is being starved of CPU resources, likely due to increased workload from the updated app container in revision 18. increasing the CPU limit will provide the necessary resources to prevent throttling and ensure proper functionality. the logs show no errors in the app container itself, suggesting the issue is isolated to the mesh-proxy's resource constraints.\",\n  \"cited_evidence_ids\": [\n    \"container_cpu\",\n    \"rollout_history\",\n    \"revision_health\"\n  ],\n  \"cited_predicates\": [\n    \"cpu_throttled_at_limit\",\n    \"cpu_usage_near_limit\",\n    \"cpu_throttled_at_limit\"\n  ]\n} }",
+      "usage": {
+        "input_tokens": 15899,
+        "output_tokens": 1715
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

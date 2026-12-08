@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"Rollback to revision 1 due to invalid ConfigMap value\",\"hypotheses\":[{\"root_cause_class\":\"bad_configuration\",\"summary\":\"Invalid \\\"fifty\\\" value in ConfigMap caused crash\",\"supporting\":[\"ev-container_logs_tail\",\"ev-referenced_config\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"configuration_change\",\"summary\":\"ConfigMap change introduced invalid value\",\"supporting\":[\"ev-referenced_config\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Logs confirm config issue\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Restores working revision 1 with valid ConfigMap\",\"rationale\":\"Rollback justified as failures began with rollout, earlier revision is healthy, and new ConfigMap change introduced invalid value. Logs confirm config error, and no OOM kills observed. Rolling back to revision 1 reverts to the working configuration.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-target_events\",\"ev-referenced_config\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"earlier_revision_healthy\",\"rollout_changed_the_app\",\"failures_came_with_rollout\",\"config_changed_before_failure\"]}}",
+      "usage": {
+        "input_tokens": 5026,
+        "output_tokens": 1344
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

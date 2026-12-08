@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new version (4.2.0) may be using more CPU than the limit (500m), causing readiness failures. Proposing to increase the CPU limit for the 'api' container.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"The rollout changed the image, and readiness failures suggest CPU limits may be insufficient.\", \"supporting\": [\"ev-rollout_history\", \"ev-target_events\"], \"contradicting\": [\"throttling_data_available\"], \"missing\": [\"container_cpu\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"search\", \"uid\": \"uid-deployment-search\"},\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1000m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raises the CPU limit for the 'api' container to 1000m to alleviate potential throttling from the new version.\",\n  \"rationale\": \"The new version (4.2.0) may be using more CPU than the limit (500m), causing readiness failures. Increasing the limit could resolve the throttling issue, as evidenced by the readiness probe failures and the rollout change. However, without container_cpu data, this is an inferred fix based on the observed symptoms and rollout history.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-target_events\", \"ev-pod_states\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 4877,
+        "output_tokens": 1507
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

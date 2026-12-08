@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's app container is OOMKilled due to insufficient memory limits. Raising the memory limit addresses the issue.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"memory_limit_regression\", \"summary\": \"The new revision's memory limit is too low for its workload.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new version of the app requires more memory than the previous one.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [\"ev-revision_health\"],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"telemetry\", \"name\": \"ingest-gateway\", \"uid\": \"uid-deployment-ingest-gateway\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"640Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"The app container's memory limit is increased to 640Mi, preventing OOMKilled errors by providing sufficient memory for its workload.\",\n  \"rationale\": \"The app container in revision 23 is consistently hitting its memory limit of 512Mi, leading to OOMKilled errors. The memory usage peaks at 100% of the limit, indicating the container requires more memory than allocated. Raising the limit to 640Mi (25% higher than the peak) should prevent future OOMKilled events without rolling back the revision, as the issue stems from the new version's memory requirements exceeding the previous limit.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 9534,
+        "output_tokens": 1126
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

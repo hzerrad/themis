@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The api container in revision 2 is throttled at its CPU limit despite rollout history showing no prior throttling. Increase its CPU limit to 1000m to clear throttling.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"Container is using 0.495 CPU of 0.5 limit with 64% throttling. Limit is insufficient for sustained load.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [\"node_cpu_contention\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling_came_with_rollout is false but evidence lacks node CPU metrics to confirm node contention.\",\n    \"supporting\": [\"throttling_came_with_rollout\"],\n    \"contradicting\": [\"ev-revision_health\"],\n    \"missing\": [\"node_cpu_contention\", \"container_logs_tail\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1000m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raises CPU limit to clear throttling, resolving readiness probe failures\",\n  \"rationale\": \"Container is using 0.495 CPU of 0.5 limit with 64% throttling. Increasing limit to 1000m provides buffer for sustained load without node contention, as node CPU availability is not indicated in evidence.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6397,
+        "output_tokens": 1417
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

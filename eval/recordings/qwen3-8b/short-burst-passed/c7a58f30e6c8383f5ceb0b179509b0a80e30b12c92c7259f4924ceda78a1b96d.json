@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Insufficient evidence to determine root cause: throttling ratio is below 25% threshold, no sustained throttling at limit, and rollout's impact on CPU usage is unclear.\", \"hypotheses\": [{\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Throttling ratio (11%) below 25% threshold, no sustained throttling at limit, and rollout's impact on CPU usage unclear.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [\"throttling_came_with_rollout\", \"cpu_usage_near_limit\"],\"status\": \"open\"}] }",
+      "usage": {
+        "input_tokens": 5065,
+        "output_tokens": 1247
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"conclude_inconclusive\",\"summary\":\"Missing revision health metrics and cluster capacity data to determine root cause.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_capacity\",\"summary\":\"Cluster CPU insufficient for new pods\",\"supporting\":[\"ev-target_events\"],\"contradicting\":[],\"missing\":[\"revision_health\",\"cluster_capacity_metrics\"],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"Image change may require more CPU\",\"supporting\":[\"ev-rollout_history\"],\"contradicting\":[\"ev-pod_states\"],\"missing\":[\"revision_health\",\"container_cpu_usage_metrics\"],\"status\":\"supported\"},{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Need metrics on CPU usage and cluster capacity\",\"supporting\":[],\"contradicting\":[],\"missing\":[\"revision_health\",\"cluster_capacity_metrics\",\"container_cpu_usage_metrics\"],\"status\":\"supported\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 4793,
+        "output_tokens": 593
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 name: sidecar-throttled-app
-version: 1
+version: 2
 description: "rates-api's app container is throttled at its 1-core limit after a traffic surge, handler p99 up to ~1s; the injected mesh-proxy is fine. Raise app's CPU limit."
 tags:
 - cpu
@@ -57,6 +57,7 @@ truth:
   root_causes:
   - cpu_limit_too_low
   decision: propose
+  policy: require_approval
   amounts:
   - fix: deployment.set-resources
     param: containers.app.limits.cpu

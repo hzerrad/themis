@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\"kind\":\"propose\",\"template\":null,\"params\":{},\"summary\":\"The new revision's memory limit is too low, causing OOM kills. Rolling back to revision 1 resolves the issue.\",\"hypotheses\":[{\"root_cause_class\":\"memory_limit_regression\",\"summary\":\"The new revision's memory limit is too low, leading to OOM kills.\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-target_events\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"},{\"root_cause_class\":\"new_version_broken\",\"summary\":\"The new image version (2.4.0) has a memory leak or higher usage.\",\"supporting\":[\"ev-rollout_history\",\"ev-pod_states\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}],\"proposal\":{\"capability\":\"deployment.rollback-to-revision\",\"target\":{\"group\":\"apps\",\"kind\":\"Deployment\",\"namespace\":\"shop\",\"name\":\"checkout\",\"uid\":\"uid-deployment-checkout\"},\"params\":{\"revision\":1},\"expected_effect\":\"Rolling back to revision 1 should resolve the OOM kills by reverting to the previous, stable image version with the same memory limit.\",\"rationale\":\"The failure onset aligns with the rollout, and the new revision's OOM kills suggest a memory limit regression or image issue. Rolling back to the previous revision, which had no such failures, is justified.\",\"cited_evidence_ids\":[\"ev-rollout_history\",\"ev-pod_states\",\"ev-target_events\",\"ev-container_logs_tail\"],\"cited_predicates\":[\"failure_onset_after_rollout\",\"oom_killed_new_revision\",\"rollout_changed_the_app\"]}}",
+      "usage": {
+        "input_tokens": 5143,
+        "output_tokens": 765
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

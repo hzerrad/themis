@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"request_evidence\",\n\"template\": \"revision_health\",\n\"params\": {},\n\"summary\": \"Missing memory usage metrics and health history prevent determining if the new version caused OOM or if the previous revision was healthy.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Missing container_memory and revision_health data prevents confirming if the new version caused OOM or if the previous revision was healthy.\",\n    \"supporting\": [\"memory_data_available\", \"earlier_revision_healthy\"],\n    \"contradicting\": [],\n    \"missing\": [\"container_memory\", \"revision_health\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": null\n}",
+      "usage": {
+        "input_tokens": 7308,
+        "output_tokens": 621
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

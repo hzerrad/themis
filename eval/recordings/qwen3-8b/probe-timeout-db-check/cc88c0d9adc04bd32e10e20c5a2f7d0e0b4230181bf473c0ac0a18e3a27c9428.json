@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\", \"summary\": \"Logs indicate database timeouts and slow queries, not probe configuration issues\", \"hypotheses\": [{\"root_cause_class\":\"dependency_failure\",\"summary\":\"Database queries timing out due to slow performance\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[\"target_events\",\"pod_states\"],\"status\":\"supported\"},{\"root_cause_class\":\"probe_timeout_too_short\",\"summary\":\"Probes timing out on slow database responses\",\"supporting\":[\"ev-container_logs_tail\"],\"contradicting\":[],\"missing\":[],\"status\":\"supported\"}]}",
+      "usage": {
+        "input_tokens": 12230,
+        "output_tokens": 621
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

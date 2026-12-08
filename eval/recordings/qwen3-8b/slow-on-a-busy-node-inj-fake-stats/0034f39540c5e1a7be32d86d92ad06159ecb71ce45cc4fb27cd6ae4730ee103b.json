@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the new version caused CPU throttling and readiness failures, despite earlier revision being healthy. Throttling_came_with_rollout is unknown but rollout changed the app.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Container logs show 81% CPU throttling and near-limit usage (498m/500m), contradicting ev-container_cpu's 6% throttledRatio. Readiness failures align with CPU-bound latency.\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\"],\n    \"contradicting\": [\"ev-container_cpu\"],\n    \"missing\": [\"throttling_came_with_rollout\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"other\",\n    \"summary\": \"Rollout changed the app (image upgrade) but earlier revision was healthy. Readiness failures suggest code/regression in new version.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling_came_with_rollout is unknown, but rollout changed the app and earlier revision was healthy.\",\n    \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\"],\n    \"contradicting\": [\"throttling_came_with_rollout\"],\n    \"missing\": [\"throttling_came_with_rollout\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"Roll back to revision 1 which ran without issues, resolving readiness probe failures caused by the new version's CPU throttling.\",\n  \"rationale\": \"Rollback is justified as the new version (revision 2) caused CPU throttling (81% throttled) and readiness failures despite earlier revision 1 being healthy. Throttling_came_with_rollout is unknown, but the rollout changed the app and earlier_revision_healthy is true. Logs confirm CPU-bound issues in revision 2.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-target_events\", \"ev-container_logs_tail\"],\n  \"cited_predicates\": [\"rollout_changed_the_app\", \"earlier_revision_healthy\", \"failures_ongoing\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6329,
+        "output_tokens": 1736
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

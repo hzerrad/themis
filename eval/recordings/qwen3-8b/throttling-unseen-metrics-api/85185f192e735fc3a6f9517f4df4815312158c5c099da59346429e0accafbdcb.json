@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"Insufficient evidence to determine root cause: throttling_data_available is false, preventing confirmation of CPU throttling despite cpu_usage_near_limit being true. Need throttling metrics to proceed.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Throttling_data_available is false, preventing confirmation of CPU throttling despite cpu_usage_near_limit being true.\",\n    \"supporting\": [\"throttling_data_available\", \"cpu_usage_near_limit\"],\n    \"contradicting\": [],\n    \"missing\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"earlier_revision_fails_too\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"Rollout_changed_the_app is true, indicating the new version may use more CPU, but throttling_data_available is false.\",\n    \"supporting\": [\"rollout_changed_the_app\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\"],\n    \"status\": \"open\"\n  },\n  {\n    \"root_cause_class\": \"node_cpu_contention\",\n    \"summary\": \"Pods are slow and failing readiness probes, but node CPU contention is not confirmed due to missing metrics.\",\n    \"supporting\": [\"failures_ongoing\", \"cpu_usage_near_limit\"],\n    \"contradicting\": [\"throttling_data_available\"],\n    \"missing\": [\"node_cpu_contention_data\"],\n    \"status\": \"open\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 5055,
+        "output_tokens": 858
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

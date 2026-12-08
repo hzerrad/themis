@@ -59,6 +59,11 @@ type Result struct {
 	Reason      string
 	EvidenceIDs []string
 
+	// Containers are, for a true answer whose check names them, the
+	// containers it is true of: a fix it justifies may change those only.
+	// Empty when the check doesn't say, which limits nothing.
+	Containers []string `json:",omitempty"`
+
 	// Fact and Headline are the answer in sentences for people, when its
 	// check writes them. Investigators never see them.
 	Fact     string `json:",omitempty"`

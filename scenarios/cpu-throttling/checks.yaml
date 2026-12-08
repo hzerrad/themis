@@ -25,7 +25,7 @@
 # periods over the window, the share at which kube-prometheus-stack's
 # CPUThrottlingHigh fires. Only a CPU limit throttles a container.
 - name: cpu_throttled_at_limit
-  version: "2"
+  version: "3"
   description: A container is throttled at its CPU limit
   topic: Throttling at the CPU limit
   whenFalse: No container is throttled at its CPU limit
@@ -55,10 +55,12 @@
       answer: unknown
       reason: "no throttling figures: ${container_cpu.throttling.unavailable}"
       cite: [ids.container_cpu]
+    # A raise it justifies may change only the containers throttled.
     - when: size(throttled) > 0
       answer: true
       reason: ${throttled[0]}
       cite: [ids.container_cpu]
+      containers: hot.map(c, c.name)
       fact: >-
         The `${hot[0].name}` container was throttled in ${string(int(hot[0].throttledRatio * 100.0 + 0.5))}% of
         its CPU periods over ${container_cpu.window}, at its limit of `${string(int(hot[0].limitCores * 1000.0 + 0.5))}m`.

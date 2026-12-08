@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Raise CPU limit for api container to 1250m to clear throttling, as usage nears limit and throttling is high. Throttling did not come with rollout, but current revision's CPU usage exceeds previous's.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"cpu_limit_too_low\",\n    \"summary\": \"Current CPU limit of 0.5 cores is insufficient for api container's demand, causing throttling.\",\n    \"supporting\": [\"ev-container_cpu\", \"ev-revision_health\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"new_version_uses_more_cpu\",\n    \"summary\": \"New version's api container uses more CPU than previous, despite rollout not introducing throttling.\",\n    \"supporting\": [\"ev-revision_health\", \"ev-rollout_history\"],\n    \"contradicting\": [\"ev-throttling_came_with_rollout\"],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"Need to confirm if throttling is due to CPU limit or node contention.\",\n    \"supporting\": [],\n    \"contradicting\": [\"ev-neighbour_health\"],\n    \"missing\": [\"ev-node_cpu_contention\"],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"containers\": {\n      \"api\": {\n        \"limits\": {\n          \"cpu\": \"1250m\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise CPU limit for api container to 1250m, preventing throttling and allowing it to use more CPU without hitting the limit.\",\n  \"rationale\": \"Current CPU limit of 0.5 cores is insufficient for api container's demand, causing throttling. The new version's api container uses more CPU than previous, despite rollout not introducing throttling. Increasing the limit to 1250m should clear the throttling and allow the container to function properly without hitting the limit.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-revision_health\", \"ev-rollout_history\", \"ev-throttling_came_with_rollout\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6384,
+        "output_tokens": 1457
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

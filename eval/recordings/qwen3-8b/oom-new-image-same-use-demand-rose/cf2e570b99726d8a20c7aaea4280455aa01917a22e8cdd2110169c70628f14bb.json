@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new revision's memory limit is too low, causing OOM kills. Increase the memory limit to 640Mi for the app container.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"memory_limit_too_low\", \"summary\": \"Containers are killed for memory and need more than their limit.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\"], \"contradicting\": [], \"missing\": [],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The new version's memory usage exceeds its limit.\", \"supporting\": [\"ev-pod_states\", \"ev-container_memory\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [\"ev-revision_health\"],\n  \"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Need to confirm if the rollout brought the memory issues.\", \"supporting\": [\"ev-rollout_history\"], \"contradicting\": [\"ev-revision_health\"], \"missing\": [\"ev-container_memory\"],\n  \"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-resources\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"shop\", \"name\": \"checkout\", \"uid\": \"uid-deployment-checkout\"},\n  \"params\": {\n    \"containers\": {\n      \"app\": {\n        \"limits\": {\n          \"memory\": \"640Mi\"\n        }\n      }\n    }\n  },\n  \"expected_effect\": \"Raise the memory limit of the app container to 640Mi, preventing OOM kills.\",\n  \"rationale\": \"The app container in revision 2 is being OOMKilled, with peak memory usage reaching 100% of its 512Mi limit. Increasing the limit to 640Mi (25% higher) addresses the memory constraint without reverting the rollout, as the memory usage increase is due to higher demand, not a regression in the new version.\",\n  \"cited_evidence_ids\": [\"ev-pod_states\", \"ev-container_memory\", \"ev-revision_health\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"oom_killed_current_revision\", \"memory_at_limit_before_kill\", \"failures_came_with_rollout\", \"memory_data_available\"]\n}\n}",
+      "usage": {
+        "input_tokens": 6536,
+        "output_tokens": 1194
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

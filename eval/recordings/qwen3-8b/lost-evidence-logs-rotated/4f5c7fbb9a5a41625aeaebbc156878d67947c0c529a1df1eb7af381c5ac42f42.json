@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"The new image version 6.1.0 caused crashes with exit code 1, rolling back to revision 3 resolves the issue.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_broken\", \"summary\": \"The rollout of revision 4 (image 6.1.0) introduced failures with exit code 1, while revision 3 (image 6.0.2) ran 309h47m without issues.\", \"supporting\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\"], \"contradicting\": [], \"missing\": [],\n  \"status\": \"supported\"\n},\n{\"root_cause_class\": \"bad_configuration\", \"summary\": \"The new image's configuration might be incorrect, but no ConfigMaps/Secrets changed before the failure.\", \"supporting\": [\"ev-referenced_config\"], \"contradicting\": [\"ev-rollout_history\"], \"missing\": [], \"status\": \"refuted\"\n},\n{\"root_cause_class\": \"image_pull_failure\", \"summary\": \"The image pull failed, but all pods show 'Pulled' status.\", \"supporting\": [\"ev-target_events\"], \"contradicting\": [\"ev-pod_states\"], \"missing\": [], \"status\": \"refuted\"\n}],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\"group\": \"apps\", \"kind\": \"Deployment\", \"namespace\": \"media\", \"name\": \"transcode-api\", \"uid\": \"uid-deployment-transcode-api\"},\n  \"params\": {\"revision\": 3},\n  \"expected_effect\": \"Rolls back to revision 3 (image 6.0.2) which ran 309h47m without failures, resolving the crash loop.\",\n  \"rationale\": \"The new image (6.1.0) caused exit code 1 crashes, while revision 3 (6.0.2) was stable. No config changes or node issues detected. Rollback is justified as the rollout changed the app and failures came with it.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-pod_states\", \"ev-target_events\"],\n  \"cited_predicates\": [\"failure_onset_after_rollout\", \"rollout_changed_the_app\", \"failures_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 8545,
+        "output_tokens": 927
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

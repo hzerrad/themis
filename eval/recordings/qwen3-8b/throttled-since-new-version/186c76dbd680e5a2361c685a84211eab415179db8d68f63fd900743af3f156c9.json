@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 2 as throttling started with the rollout and earlier revision was healthy\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"Throttling began with revision 3's rollout, which changed the image\", \"supporting\": [\"throttling_came_with_rollout\", \"rollout_changed_the_app\", \"earlier_revision_healthy\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"node_cpu_contention\", \"summary\": \"Node CPU shortage could explain throttling but evidence shows node has enough\", \"supporting\": [\"throttling_data_available\"], \"contradicting\": [\"neighbours_failed_too\", \"dependency_down_before_failure\"], \"missing\": [\"node_cpu_usage\"], \"status\": \"refuted\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"No evidence of node issues or other causes\", \"supporting\": [\"neighbours_failed_too\", \"dependency_down_before_failure\"], \"contradicting\": [\"throttling_came_with_rollout\"], \"missing\": [\"node_cpu_usage\"], \"status\": \"refuted\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 2\n  },\n  \"expected_effect\": \"Roll back to revision 2 which ran unthrottled, resolving the CPU throttling issue\",\n  \"rationale\": \"Throttling began with revision 3's rollout (throttling_came_with_rollout) and earlier revision 2 was healthy (earlier_revision_healthy). The new version uses more CPU than before, causing throttling. Rolling back to revision 2 will restore the previous working state.\",\n  \"cited_evidence_ids\": [\"ev-rollout_history\", \"ev-revision_health\", \"ev-container_cpu\"],\n  \"cited_predicates\": [\"throttling_came_with_rollout\", \"earlier_revision_healthy\", \"rollout_changed_the_app\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5940,
+        "output_tokens": 904
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

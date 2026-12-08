@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"conclude_inconclusive\",\n\"summary\": \"The OOM kills are due to node memory pressure, but the allowed fixes cannot address node-level resource constraints. The container's memory limit isn't the issue here.\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"node_memory_pressure\",\n    \"summary\": \"The node ran out of memory, evicting pods despite the container's memory usage being below its limit.\",\n    \"supporting\": [\"evicted_for_node_memory\", \"ev-target_events\"],\n    \"contradicting\": [],\n    \"missing\": [\"node_memory_capacity\", \"node_memory_usage\"],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"insufficient_evidence\",\n    \"summary\": \"The evidence does not clarify whether the node's memory pressure or the container's memory usage caused the eviction.\",\n    \"supporting\": [\"evicted_for_node_memory\", \"memory_at_limit_before_kill\"],\n    \"contradicting\": [],\n    \"missing\": [\"node_memory_capacity\", \"container_memory_usage\"],\n    \"status\": \"supported\"\n  }\n]\n}",
+      "usage": {
+        "input_tokens": 4834,
+        "output_tokens": 1358
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

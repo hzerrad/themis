@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\":\"request_evidence\",\"template\":\"revision_health\",\"params\":{},\"summary\":\"Need revision_health to compare previous revision's performance against current throttling status.\",\"hypotheses\":[{\"root_cause_class\":\"insufficient_evidence\",\"summary\":\"Missing revision_health data to compare previous revision's CPU usage and throttling.\",\"supporting\":[\"throttling_data_available\",\"cpu_usage_near_limit\"],\"contradicting\":[],\"missing\":[\"revision_health\"],\"status\":\"open\"},{\"root_cause_class\":\"new_version_uses_more_cpu\",\"summary\":\"Rollout_changed_the_app is true, but missing evidence to confirm if new version caused increased CPU usage.\",\"supporting\":[\"rollout_changed_the_app\"],\"contradicting\":[\"throttling_data_available\"],\"missing\":[\"revision_health\",\"throttling_came_with_rollout\"],\"status\":\"open\"}],\"proposal\":null}",
+      "usage": {
+        "input_tokens": 5562,
+        "output_tokens": 754
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

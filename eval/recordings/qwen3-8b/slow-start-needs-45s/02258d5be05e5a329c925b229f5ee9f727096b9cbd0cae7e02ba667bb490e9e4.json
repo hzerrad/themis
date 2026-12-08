@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Adjust probe timeouts to match application startup duration\",\n\"hypotheses\": [\n  {\n    \"root_cause_class\": \"probe_too_strict_for_startup\",\n    \"summary\": \"Probes fail before application completes heavy initialization\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  },\n  {\n    \"root_cause_class\": \"probe_timeout_too_short\",\n    \"summary\": \"Probes timeout before data loading completes\",\n    \"supporting\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\"],\n    \"contradicting\": [],\n    \"missing\": [],\n    \"status\": \"supported\"\n  }\n],\n\"proposal\": {\n  \"capability\": \"deployment.set-probes\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"inventory\",\n    \"name\": \"stock-service\",\n    \"uid\": \"uid-deployment-stock-service\"\n  },\n  \"params\": {\n    \"container\": \"app\",\n    \"liveness\": {\n      \"timeoutSeconds\": 5\n    },\n    \"readiness\": {\n      \"timeoutSeconds\": 5\n    }\n  },\n  \"expected_effect\": \"Increase probe timeouts to allow application to complete data loading before probes fail\",\n  \"rationale\": \"The application spends 35 seconds loading 2.6M SKUs into memory, with GC pauses reaching 1GB. Probes timeout at 2 seconds, failing before the initialization completes. Increasing timeouts to 5 seconds aligns with the 15-second initial delay and allows the application to reach a healthy state before probes check.\",\n  \"cited_evidence_ids\": [\"ev-container_logs_tail\", \"ev-target_events\", \"ev-pod_states\", \"ev-rollout_history\"],\n  \"cited_predicates\": [\"killed_during_startup\", \"probe_kills\", \"probe_timeouts\"]\n} }",
+      "usage": {
+        "input_tokens": 13235,
+        "output_tokens": 764
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

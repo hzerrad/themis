@@ -17,7 +17,12 @@ import (
 // says what each check finds in its own words, never its name: "Refused.
 // The rollout-regression profile allows a rollback only when the failures
 // started after the rollout, and the checks found otherwise (…)."
-func justified(offering config.Matched, fix capability.Capability, results []check.Result, words check.List) (reason string, ok bool) {
+//
+// changed are the containers the fix changes, when it says. A check that
+// names the containers it is true of justifies a change to those only: a
+// CPU raise on a container that isn't throttled is refused, however
+// throttled another is.
+func justified(offering config.Matched, fix capability.Capability, results []check.Result, words check.List, changed []string) (reason string, ok bool) {
 	byName := make(map[string]check.Result, len(results))
 	for _, r := range results {
 		byName[r.Name] = r
@@ -27,7 +32,10 @@ func justified(offering config.Matched, fix capability.Capability, results []che
 		if len(names) == 0 {
 			return fmt.Sprintf("Refused. The %s profile names no check that justifies %s.", p.Name, fix.Noun()), false
 		}
-		if len(supporting(names, results)) > 0 {
+		if found := supporting(names, results); len(found) > 0 {
+			if why := elsewhere(found, byName, changed, words); why != "" {
+				return fmt.Sprintf("Refused. The %s profile allows %s only to a container the checks justify it for. %s", p.Name, fix.Noun(), why), false
+			}
 			continue
 		}
 		allows := fmt.Sprintf("Refused. The %s profile allows %s only when ", p.Name, fix.Noun())
@@ -53,6 +61,39 @@ func justified(offering config.Matched, fix capability.Capability, results []che
 		return requirement + found + ".", false
 	}
 	return "", true
+}
+
+// elsewhere says, when none of the true checks found justifies a change to
+// every container changed, which containers they justify it for instead:
+// "They justify it for mesh-proxy (a container is throttled at its CPU
+// limit), not for app." It is empty when one of them does, or names no
+// containers, or the fix says none.
+func elsewhere(found []string, byName map[string]check.Result, changed []string, words check.List) string {
+	if len(changed) == 0 {
+		return ""
+	}
+	var why string
+	for _, name := range found {
+		of := byName[name].Containers
+		missing := slices.DeleteFunc(slices.Clone(changed), func(c string) bool { return slices.Contains(of, c) })
+		if len(of) == 0 || len(missing) == 0 {
+			return ""
+		}
+		if why == "" {
+			why = fmt.Sprintf("They justify it for %s (%s), not for %s.", strings.Join(of, ", "), words.Says(name, check.True), strings.Join(missing, ", "))
+		}
+	}
+	return why
+}
+
+// changedContainers are the containers a fix's change names, from its
+// change.containers, as a memory or CPU change lists them: none when it
+// doesn't say.
+func changedContainers(change map[string]string) []string {
+	if change["containers"] == "" {
+		return nil
+	}
+	return strings.Split(change["containers"], ",")
 }
 
 // supporting are the checks of names that are true.
@@ -111,7 +152,7 @@ func (d *Decider) Unproposed(profiles config.Matched, fixes capability.Registry,
 			continue
 		}
 		offering := profiles.Offering(name)
-		if _, ok := justified(offering, fix, checks, words); !ok {
+		if _, ok := justified(offering, fix, checks, words, nil); !ok {
 			continue
 		}
 		forbidden := false

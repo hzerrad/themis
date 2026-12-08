@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "content": "{\n\n\"kind\": \"propose\",\n\"summary\": \"Roll back to revision 1 as the previous version ran without CPU throttling issues.\",\n\"hypotheses\": [\n  {\"root_cause_class\": \"new_version_uses_more_cpu\", \"summary\": \"The current revision's CPU limit (300m) causes throttling, while the previous revision (200m) ran unthrottled.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"], \"contradicting\": [],\"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"node_cpu_contention\", \"summary\": \"The node has sufficient CPU as the previous revision ran unthrottled.\", \"supporting\": [\"ev-revision_health\"], \"contradicting\": [\"ev-container_cpu\"], \"missing\": [],\"status\": \"supported\"},\n  {\"root_cause_class\": \"insufficient_evidence\", \"summary\": \"Evidence shows the throttling is due to the new version's CPU limit.\", \"supporting\": [\"ev-container_cpu\", \"ev-rollout_history\"], \"contradicting\": [], \"missing\": [],\"status\": \"supported\"}\n],\n\"proposal\": {\n  \"capability\": \"deployment.rollback-to-revision\",\n  \"target\": {\n    \"group\": \"apps\",\n    \"kind\": \"Deployment\",\n    \"namespace\": \"shop\",\n    \"name\": \"search\",\n    \"uid\": \"uid-deployment-search\"\n  },\n  \"params\": {\n    \"revision\": 1\n  },\n  \"expected_effect\": \"The Deployment will revert to revision 1, which ran without CPU throttling issues, resolving the readiness probe failures.\",\n  \"rationale\": \"The current revision's CPU limit (300m) causes throttling (55% ratio), while the previous revision (200m) ran unthrottled. Rolling back to revision 1 will restore the healthy state without requiring changes to the node's CPU allocation.\",\n  \"cited_evidence_ids\": [\"ev-container_cpu\", \"ev-rollout_history\", \"ev-revision_health\"],\n  \"cited_predicates\": [\"throttling_data_available\", \"cpu_throttled_at_limit\", \"cpu_usage_near_limit\", \"rollout_changed_the_app\", \"throttling_came_with_rollout\", \"earlier_revision_healthy\"]\n}\n}",
+      "usage": {
+        "input_tokens": 5581,
+        "output_tokens": 826
+      },
+      "model": "qwen3:8b-16k",
+      "truncated": false,
+      "refused": false
+    }
+  ]
+}

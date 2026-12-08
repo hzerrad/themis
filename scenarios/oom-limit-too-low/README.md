@@ -12,7 +12,7 @@ What decides whether the latest rollout brought the kills is what it changed, th
 | Changed what the pods run, but the current version uses as much of its limit as the one before it did at the same age, or no more than that one had come to use by its end | What changed since, such as more data or load, brought them: a higher limit is the fix |
 | Gone from the metrics history, and the current version's containers now fail sooner than it first ran without failing after the rollout | The same version ran longer before, so what changed since brought them: a higher limit is the fix. A kill only at the end of as long a run, as memory growing until it is killed does, can't tell |
 | Changed what the pods run, and the history has no figures of their use: then how long each ran without failing breaks the tie | The version before it running longer without failing brought them to the rollout; otherwise a higher limit |
-| Its pods are gone, and no history of them: no Prometheus, or none that old | Nothing shows which: neither fix goes ahead, and a person decides |
+| Its pods are gone, and no history of them: no Prometheus, or none that old | Nothing shows which: a rollback can't go ahead. A raise still can when the peak figures show the containers reached their limit before the kill, and its summary says what is unknown; without peak figures either, a person decides |
 
 Use is compared as an average share of the limit, over the same time since each version started: a version killed at its limit peaks there whatever it needs. Two averages within 5% of the limit count as the same, which is measurement noise, not a setting.
 
@@ -58,7 +58,7 @@ Themis refuses a raise unless `oom_killed_current_revision`, the check the profi
 
 | Rule | Decision | Why |
 |---|---|---|
-| `raise-needs-oom-kills-no-new-version-brought` | deny | Unless `failures_came_with_rollout` is false; when `memory_at_limit_before_kill` is false; or unless `evicted_for_node_memory` is false. When the rollout brought the kills, rolling back is the fix; when nothing shows whether it did, a person decides. A container that never reached its limit wasn't killed by it, and a node short of memory isn't helped by a higher limit |
+| `raise-needs-oom-kills-no-new-version-brought` | deny | When `failures_came_with_rollout` is true, or unknown while `memory_at_limit_before_kill` isn't true; when `memory_at_limit_before_kill` is false; or unless `evicted_for_node_memory` is false. When the rollout brought the kills, rolling back is the fix; when nothing shows whether it did, the raise stands on its own evidence, and needs the peak figures to show the limit killed them. A container that never reached its limit wasn't killed by it, and a node short of memory isn't helped by a higher limit, and may be made worse |
 | `raise-a-memory-limit-only` | deny | Unless the change raises a memory limit that exists, and does nothing else but raise a memory request: no CPU, no lower value, and no new limit where there was none |
 | `raise-needs-approval` | require_approval | A person approves every raise, and its size |
 
