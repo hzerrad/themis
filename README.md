@@ -40,7 +40,7 @@ You need Kubernetes 1.35, 1.36 or 1.37, Helm, and Alertmanager in the cluster.
 ```sh
 helm install themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 \
   --namespace themis --create-namespace \
-  --set enrolledNamespaces='{payments,orders}'
+  --set enrolledNamespaces='{payments,orders}' --wait
 ```
 
 The chart finds Alertmanager in the cluster and prints the address Themis reads. Add `--set metrics.prometheus.address=<your Prometheus>` to read CPU throttling, memory peaks and history.

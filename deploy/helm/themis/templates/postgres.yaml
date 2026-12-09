@@ -1,18 +1,7 @@
-{{- if and .Values.postgres.enabled (not .Values.database.existingSecret) }}
-{{- $name := printf "%s-database" .Release.Name -}}
-{{- $existing := lookup "v1" "Secret" .Release.Namespace $name -}}
-{{- $password := randAlphaNum 32 -}}
-{{- if $existing }}{{ $password = index $existing.data "password" | b64dec }}{{ end -}}
-apiVersion: v1
-kind: Secret
-metadata:
-  name: {{ $name }}
-  labels: {{- include "themis.labels" . | nindent 4 }}
-type: Opaque
-stringData:
-  password: {{ $password | quote }}
-  DATABASE_URL: "postgres://themis:{{ $password }}@{{ .Release.Name }}-postgres:5432/themis?sslmode=disable"
----
+{{- if include "themis.ownDatabase" . }}
+{{- /* The password is in the Secret the core makes at its first start (see
+themis.ownSecrets); until it exists, the kubelet waits to start PostgreSQL. */}}
+{{- $name := include "themis.databaseSecret" . }}
 apiVersion: v1
 kind: Service
 metadata:

@@ -10,21 +10,11 @@ route, and reads the token from a Secret there.
 {{- if and (not $webhook.tokenSecret) (.Values.tokens | default dict).existingSecret }}
 {{- fail "alerting.webhook.tokenSecret is required with tokens.existingSecret. Create a Secret with a token key holding the intake token in each enrolled namespace, and name it there." }}
 {{- end }}
-{{- $secret := $webhook.tokenSecret | default (printf "%s-intake-token" .Release.Name) }}
+{{- $secret := $webhook.tokenSecret | default (include "themis.ownIntakeToken" .) }}
 {{- $names := include "themis.alertNames" . }}
+{{- /* Without tokenSecret, the core makes $secret in each, with the intake
+token: see themis.ownSecrets. */}}
 {{- range $ns := .Values.enrolledNamespaces }}
-{{- if not $webhook.tokenSecret }}
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: {{ $secret }}
-  namespace: {{ $ns }}
-  labels: {{- include "themis.labels" $ | nindent 4 }}
-type: Opaque
-data:
-  token: {{ (include "themis.tokenData" $ | fromJson).intake }}
-{{- end }}
 ---
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: AlertmanagerConfig

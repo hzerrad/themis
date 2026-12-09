@@ -191,6 +191,10 @@ BROWSER=$ART/browser.cookies
 FIRST=$ART/initial-admin.cookies
 rm -f "$BROWSER" "$FIRST"
 OWN=e2e-own-password-$RUN
+# Argo CD and Flux render the chart again and again: a random value in it
+# would change at each render. Themis makes its own Secrets instead.
+render() { helm template themis deploy/helm/themis -n themis -f test/e2e/values.yaml; }
+check "the chart renders the same each time" [ "$(render | shasum)" = "$(render | shasum)" ]
 check "before an admin account, the token is refused" [ "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $ADMIN" "$API/v1/incidents")" = 409 ]
 check "before an admin account, alerts are refused" [ "$(code -H "Authorization: Bearer $INTAKE" -d '{}')" = 503 ]
 check "before an admin account, Alertmanager isn't read" bash -c "! curl -sf http://127.0.0.1:18182/metrics | grep -q '^themis_intake_reads_total{'"

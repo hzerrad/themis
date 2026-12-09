@@ -38,8 +38,13 @@ seccompProfile:
 {{- end }}
 {{- end }}
 
-{{/* Annotations of the pre-upgrade hook that updates the CRDs. */}}
+{{/*
+Annotations of the pre-upgrade hook that updates the CRDs. Argo CD skips it:
+it would run it before the CRDs exist, on the first sync too, and Argo CD
+applies the chart's CRDs itself on every sync.
+*/}}
 {{- define "themis.crdHook" -}}
+argocd.argoproj.io/hook: Skip
 helm.sh/hook: pre-upgrade
 helm.sh/hook-weight: "{{ . }}"
 helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
@@ -287,22 +292,65 @@ without an address.
 {{- end }}
 
 {{/*
-The tokens and settings key the chart generates, base64-encoded, as JSON:
-generated once, and kept by an upgrade with Helm's lookup. They are worked
-out once per render, so every template that needs one gets the same.
+The Secrets Themis makes for itself at first start, as `themis-core secrets`
+flags, each when the install doesn't provide it: the tokens, the initial
+admin password, the bundled database's and, for the AlertmanagerConfigs, the
+intake token in each enrolled namespace. The chart renders no random values:
+Argo CD and Flux would make new ones at every render.
 */}}
-{{- define "themis.tokenData" -}}
-{{- if not (hasKey .Values "themisTokenData") -}}
-{{- $existing := lookup "v1" "Secret" .Release.Namespace (printf "%s-tokens" .Release.Name) -}}
-{{- $data := dict -}}
-{{- if $existing }}{{ $data = $existing.data | default dict }}{{ end -}}
-{{- $out := dict -}}
-{{- range $key := list "intake" "investigator" "admin" "executor" "settings" -}}
-{{- $_ := set $out $key (get $data $key | default (randAlphaNum 48 | b64enc)) -}}
+{{- define "themis.ownSecrets" -}}
+{{- if not (.Values.tokens | default dict).existingSecret }}
+- --tokens={{ include "themis.tokensSecret" . }}
+{{- with include "themis.ownIntakeToken" . }}
+- --intake-token={{ . }}
+- --intake-token-namespaces={{ join "," $.Values.enrolledNamespaces }}
+{{- end }}
+{{- end }}
+{{- if include "themis.ownInitialAdmin" . }}
+- --initial-admin={{ include "themis.initialAdminSecret" . }}
+{{- end }}
+{{- if include "themis.ownDatabase" . }}
+- --database={{ include "themis.databaseSecret" . }}
+- --database-host={{ .Release.Name }}-postgres
+{{- end }}
+{{- end }}
+
+{{- define "themis.ownInitialAdmin" -}}
+{{- if and (not (include "themis.adminAccount" .)) (not (.Values.initialAdmin | default dict).existingSecret) }}true{{ end -}}
+{{- end }}
+
+{{- define "themis.ownDatabase" -}}
+{{- if and .Values.postgres.enabled (not .Values.database.existingSecret) }}true{{ end -}}
+{{- end }}
+
+{{/* The intake token Secret Themis makes in each enrolled namespace, if any. */}}
+{{- define "themis.ownIntakeToken" -}}
+{{- if and (include "themis.alertmanagerConfigs" .) (not (((.Values.alerting | default dict).webhook | default dict).tokenSecret)) -}}
+{{ .Release.Name }}-intake-token
 {{- end -}}
-{{- $_ := set .Values "themisTokenData" $out -}}
-{{- end -}}
-{{- toJson .Values.themisTokenData -}}
+{{- end }}
+
+{{/*
+A Secret an earlier chart made with Helm, rendered as it is, so helm upgrade
+keeps it instead of deleting it, and keeps it on uninstall too, as the
+database's volume is kept. Nothing under Argo CD or Flux, where lookup finds
+nothing, nor for a Secret Themis made: Helm doesn't own those.
+*/}}
+{{- define "themis.keptSecret" -}}
+{{- $s := lookup "v1" "Secret" .namespace .name -}}
+{{- if and $s (eq (dig "metadata" "annotations" "meta.helm.sh/release-name" "" $s) .root.Release.Name) }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .name }}
+  namespace: {{ .namespace }}
+  labels: {{- include "themis.labels" .root | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+type: Opaque
+data: {{- toYaml $s.data | nindent 2 }}
+{{- end }}
 {{- end }}
 
 {{/*
@@ -333,8 +381,8 @@ serves them.
 {{- end }}
 
 {{/*
-The Secret holding Themis's tokens and settings key: the one the chart
-generates, or one the install provides, as GitOps tools need.
+The Secret holding Themis's tokens and settings key: the one Themis
+makes, or one the install provides.
 */}}
 {{- define "themis.tokensSecret" -}}
 {{- (.Values.tokens | default dict).existingSecret | default (printf "%s-tokens" .Release.Name) -}}
@@ -359,8 +407,8 @@ password in values is refused: Git and Helm's release history keep values.
 {{- end }}
 
 {{/*
-The Secret holding the initial admin password: the one the chart generates,
-or one the install provides, as GitOps tools need.
+The Secret holding the initial admin password: the one Themis makes,
+or one the install provides.
 */}}
 {{- define "themis.initialAdminSecret" -}}
 {{- (.Values.initialAdmin | default dict).existingSecret | default (printf "%s-initial-admin" .Release.Name) -}}

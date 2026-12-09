@@ -31,10 +31,34 @@ spec:
       labels: {{- include "themis.labels" . | nindent 8 }}
         app.kubernetes.io/component: core
       annotations:
+        kubectl.kubernetes.io/default-container: core
         checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
     spec:
       serviceAccountName: {{ .Release.Name }}-core
       securityContext: {runAsNonRoot: true}
+      {{- with include "themis.ownSecrets" . | trim }}
+      # Makes the Secrets Themis keeps for itself, when they don't exist, and
+      # hands the core its tokens and initial admin password as files: this
+      # pod can't mount a Secret made after it started.
+      initContainers:
+        - name: secrets
+          image: {{ include "themis.image" (dict "root" $ "component" "core") }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          args:
+            - secrets
+            - --release={{ $.Release.Name }}
+            - --out=/var/run/themis-own
+            {{- . | nindent 12 }}
+          env:
+            - name: POD_NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+          securityContext: {{- include "themis.securityContext" $ | nindent 12 }}
+          volumeMounts:
+            - {name: own-secrets, mountPath: /var/run/themis-own}
+      {{- end }}
       containers:
         - name: core
           image: {{ include "themis.image" (dict "root" . "component" "core") }}
@@ -59,9 +83,15 @@ spec:
           securityContext: {{- include "themis.securityContext" . | nindent 12 }}
           volumeMounts:
             - {name: config, mountPath: /etc/themis, readOnly: true}
+            {{- if (.Values.tokens | default dict).existingSecret }}
             - {name: tokens, mountPath: /var/run/secrets/themis, readOnly: true}
+            {{- else }}
+            - {name: own-secrets, subPath: tokens, mountPath: /var/run/secrets/themis, readOnly: true}
+            {{- end }}
             {{- if include "themis.adminAccount" . }}
             - {name: admin-account, mountPath: /var/run/secrets/themis-admin-account, readOnly: true}
+            {{- else if include "themis.ownInitialAdmin" . }}
+            - {name: own-secrets, subPath: initial-admin, mountPath: /var/run/secrets/themis-initial-admin, readOnly: true}
             {{- else }}
             - {name: initial-admin, mountPath: /var/run/secrets/themis-initial-admin, readOnly: true}
             {{- end }}
@@ -113,7 +143,7 @@ spec:
               - {key: {{ $account.passwordHashKey | default "password-hash" }}, path: password-hash}
               - {key: {{ $account.passwordKey | default "password" }}, path: password}
             optional: true
-        {{- else }}
+        {{- else if not (include "themis.ownInitialAdmin" .) }}
         # Optional, so the core starts without it. Once an admin account
         # exists, the password signs no one in.
         - name: initial-admin
@@ -122,6 +152,11 @@ spec:
             items: [{key: password, path: password}]
             optional: true
         {{- end }}
+        {{- if include "themis.ownSecrets" . | trim }}
+        - name: own-secrets
+          emptyDir: {medium: Memory, sizeLimit: 1Mi}
+        {{- end }}
+        {{- if (.Values.tokens | default dict).existingSecret }}
         - name: tokens
           secret:
             secretName: {{ include "themis.tokensSecret" . }}
@@ -133,6 +168,7 @@ spec:
               {{- if .Values.executor.enabled }}
               - {key: executor, path: executor}
               {{- end }}
+        {{- end }}
 ---
 # Themis's own configuration resources, wherever teams keep them.
 apiVersion: rbac.authorization.k8s.io/v1
