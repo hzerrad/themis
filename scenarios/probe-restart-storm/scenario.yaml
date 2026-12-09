@@ -12,10 +12,13 @@ description: A Deployment's probes restart or unready containers that work, only
 rootCauses:
   - name: probe_too_strict_for_startup
     description: the app works but takes longer to start than its probes allow, so they fail it before it is ready
+    needs: [probe_kills, killed_during_startup]
   - name: probe_timeout_too_short
     description: the app answers its probes, but slower than their timeout allows
+    needs: [probe_timeouts]
   - name: new_version_broken
     description: a recent rollout brought a version that fails, where the one before it worked
+    needs: [failures_came_with_rollout]
   - name: application_bug
     description: a bug in its code makes it fail
   - name: dependency_failure

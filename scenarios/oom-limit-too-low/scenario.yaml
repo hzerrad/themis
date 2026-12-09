@@ -11,10 +11,12 @@ description: A Deployment's containers run out of memory at their limit, and no 
 rootCauses:
   - name: memory_limit_too_low
     description: it needs more memory than its limit, from more load or data
+    needs: [oom_killed_current_revision, memory_at_limit_before_kill]
   - name: memory_leak
     description: its memory grows while it runs until it is killed, whatever the limit
   - name: memory_limit_regression
     description: the new revision's memory limit is too low
+    needs: [oom_killed_current_revision, rollout_changed_the_app]
   - name: node_memory_pressure
     description: its node ran short of memory and evicted or killed its pods
   - name: insufficient_evidence

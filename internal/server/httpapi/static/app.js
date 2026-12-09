@@ -624,13 +624,23 @@ function alertmanagerSetup() {
 // alertsSaid is what the alerts step just changed, so Setup says so once.
 let alertsSaid = null;
 
-// SWITCH names, for each mode, the other mode and the button that switches to it.
-const SWITCH = { poll: ["push", "Switch to push mode"], push: ["poll", "Switch to poll mode"] };
+// SWITCH names, for each way alerts arrive, the other way, the button that
+// switches to it, and what the page says once it has. In poll mode Themis
+// reads Alertmanager; in push mode Alertmanager sends alerts to Themis.
+const SWITCH = {
+  poll: ["push", "Have Alertmanager send alerts instead", "Alertmanager now sends alerts to Themis."],
+  push: ["poll", "Have Themis read alerts from Alertmanager instead", "Themis now reads alerts from Alertmanager."],
+};
+// HOW says, for each way alerts arrive, what it means in a few plain words.
+const HOW = {
+  poll: "Themis asks Alertmanager for its active alerts every 15 seconds. Nothing to set up in Alertmanager.",
+  push: "Alertmanager sends each alert to Themis's webhook. Set it up as below.",
+};
 
 // ADDRESS_FROM says where the Alertmanager address in use comes from.
 const ADDRESS_FROM = {
   install: "Set in Helm. Read-only here.",
-  found: "Found in the cluster at install.",
+  found: "Found in the cluster at install",
   setup: "Set on this page.",
 };
 
@@ -688,27 +698,29 @@ function alertRules() {
 function alertsStep(v, check) {
   const said = alertsSaid;
   alertsSaid = null;
-  const [other, label] = SWITCH[v.mode] || SWITCH.poll;
+  const [other, label, switched] = SWITCH[v.mode] || SWITCH.poll;
   const switchError = h("div", { class: "error", role: "alert" });
-  const switchMode = v.modeByInstall ? h("p", { class: "quiet sub" }, "Mode set in Helm.") : h("div", { class: "sub" },
+  const switchMode = v.modeByInstall ? h("p", { class: "quiet sub" }, "How alerts arrive is set in Helm.") : h("div", { class: "sub" },
     h("button", { class: "btn", type: "button", onclick: async () => {
       switchError.textContent = "";
       try {
         await api("/v1/settings/alertmanager", { method: "PUT", body: JSON.stringify({ mode: other }) });
-        alertsSaid = "Switched to " + other + " mode.";
+        alertsSaid = switched;
         route();
       } catch (err) {
         switchError.textContent = err.message;
       }
     } }, label),
     switchError);
-  const head = [said ? h("p", { class: "flash", role: "status" }, said) : null, h("p", {}, partFinding(check))];
+  const head = [said ? h("p", { class: "flash", role: "status" }, said) : null, h("p", {}, partFinding(check)),
+    h("p", { class: "quiet" }, HOW[v.mode] || HOW.poll)];
   if (v.mode === "push") return [head, alertmanagerSetup(), switchMode, alertRules()];
 
   const locked = v.from === "install";
   const address = h("input", { type: "text", value: v.address, placeholder: "http://alertmanager-operated.monitoring:9093", autocapitalize: "none", disabled: locked });
   const from = v.from === "setup" && v.found ? ADDRESS_FROM.setup + " Empty it to go back to " + v.found + "."
-    : ADDRESS_FROM[v.from] || "Not found in the cluster at install.";
+    : v.from === "found" ? ADDRESS_FROM.found + (v.found || v.address ? ": " + (v.found || v.address) + "." : ".")
+      : ADDRESS_FROM[v.from] || "Not found in the cluster at install.";
   const error = h("div", { class: "error", role: "alert" });
   const result = h("p", { role: "status" });
   const save = async (e) => {
@@ -1014,11 +1026,6 @@ async function list() {
 
 // The incident ------------------------------------------------------------
 
-// leadCause is the first cause the investigator didn't rule out.
-function leadCause(inv) {
-  return ((inv && inv.Hypotheses) || []).find((x) => !String(x.status).endsWith("_REFUTED")) || null;
-}
-
 const evidenceName = (d, id) => {
   const e = (d.Evidence || []).find((x) => x.ID === id);
   return e ? e.Kind : "evidence " + String(id).slice(-8);
@@ -1117,15 +1124,16 @@ function digestOf(d) {
 
 // changesTable lists what a change does to the pod template. An image shows
 // the digest its pods run too, from radius.images, so nobody takes back new
-// code without seeing which.
-function changesTable(changes, radius) {
+// code without seeing which. A change still to make reads Now and After;
+// one made, or no longer to make, Before and After.
+function changesTable(changes, radius, pending) {
   if (!changes || changes.length === 0) return h("p", { class: "quiet" }, "No field of the pod template changes.");
   const note = withheld(changes);
   const images = (radius && radius.images) || {};
   const value = (c, side) => (c.field === "image" ? [c[side], digestOf((images[c.container] || {})[side])] : c[side]);
   return [
     h("table", { class: "diff" },
-      h("thead", {}, h("tr", {}, h("th", {}, "Container"), h("th", {}, "Field"), h("th", {}, "Now"), h("th", {}, "After"))),
+      h("thead", {}, h("tr", {}, h("th", {}, "Container"), h("th", {}, "Field"), h("th", {}, pending ? "Now" : "Before"), h("th", {}, "After"))),
       h("tbody", {}, changes.map((c) => h("tr", {},
         h("td", {}, h("code", {}, c.container)), h("td", {}, h("code", {}, c.field)),
         h("td", { class: "val from" }, value(c, "before")), h("td", { class: "val to" }, value(c, "after")))))),
@@ -1298,7 +1306,10 @@ function decision(a, d, ctx, latest, reload) {
       && (suggested.Provenance || {}).source === "person:" + me.username;
     side = h("div", { class: "act" },
       own ? h("p", { class: "quiet" }, "Another approver must approve this fix.") : approve,
-      field("Reason for denying (optional)", reason), deny, close, error);
+      field("Reason for denying (optional)", reason),
+      h("div", { class: "deny-choice" }, deny, h("p", { class: "fine" }, "The incident stays open, waiting for another fix from the investigator or a person.")),
+      h("div", { class: "deny-choice" }, close, h("p", { class: "fine" }, "Closes the incident with no change.")),
+      error);
   } else if (awaiting) {
     side = h("div", { class: "act" }, h("p", { class: "quiet" }, "Approving or denying requires the approver role."));
   } else if (recommending && latest && d.Incident.state === "recommended") {
@@ -1319,7 +1330,7 @@ function decision(a, d, ctx, latest, reload) {
   return h("section", { class: "decide", "aria-label": latest ? "The change" : "An earlier change" },
     h("div", {},
       h("h3", {}, latest ? (recommending ? "The recommended change" : "The exact change") : cap(fx.short)),
-      changesTable(a.Changes, a.BlastRadius),
+      changesTable(a.Changes, a.BlastRadius, awaiting || (recommending && d.Incident.state === "recommended")),
       fx.note ? h("p", { class: "terms" }, fx.note) : null,
       facts.some(Boolean) ? h("p", { class: "terms" }, facts) : null,
       latest && (awaiting || recommending) ? notesBlock(d) : null,
@@ -1329,14 +1340,36 @@ function decision(a, d, ctx, latest, reload) {
 }
 
 // statement is what a check found, as a fact: what it says when true, its
-// negation when false, its topic when unknown. A pack that gives no negation
-// reads as its statement followed by ": no", never a bare "No".
+// negation when false, its topic when unknown. A false check whose pack
+// gives no negation says what is true instead, from its reason: "A
+// container of revision 2 was OOMKilled after running 3s", never a riddle
+// such as "Its containers ran an hour or more: no".
 function statement(d, p) {
   const w = (d.Checks || {})[p.Name] || {};
   const said = w.true || humanize(p.Name);
   if (p.Value === "true") return said;
-  if (p.Value === "false") return w.false || said + ": no";
+  if (p.Value === "false") return w.false || (p.Reason ? cap(p.Reason) : "Not so: " + lowerFirst(said));
   return (w.topic || said) + ": unknown";
+}
+
+// reasonSaid says whether statement already says p's reason.
+const reasonSaid = (d, p) => p.Value === "false" && !((d.Checks || {})[p.Name] || {}).false && Boolean(p.Reason);
+
+// MOMENT finds the times checks write into their texts, in RFC 3339.
+const MOMENT = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})/g;
+
+// stamped is a text a check wrote, each time in it shown as the page shows
+// every moment: in the reader's time zone, the full time on hover.
+function stamped(text) {
+  const s = String(text || "");
+  const out = [];
+  let at = 0;
+  for (const m of s.matchAll(MOMENT)) {
+    out.push(s.slice(at, m.index), h("time", { datetime: m[0], title: when(m[0]) }, clock(m[0])));
+    at = m.index + m[0].length;
+  }
+  out.push(s.slice(at));
+  return out;
 }
 
 // sameFindings joins checks, often of different packs, that found the same
@@ -1369,11 +1402,12 @@ function sameFindings(all, cited) {
 function finding(g, d, side) {
   const p = g.p;
   const unknown = p.Value === "unknown";
+  const said = reasonSaid(d, p);
   return h("li", {},
     h("span", { class: "k " + (side || "none"), "aria-hidden": "true" }, side ? MARK[side] : "·"),
     h("span", {}, side ? h("span", { class: "vh" }, MARK_WORD[side] + ": ") : null,
-      statement(d, p) + (unknown && p.Reason ? " — " + p.Reason : ""),
-      h("span", { class: "src" }, unknown ? null : p.Reason, !unknown && p.Reason && citing(d, p.EvidenceIDs) ? " · " : null,
+      stamped(statement(d, p)), unknown && p.Reason ? [" — ", stamped(p.Reason)] : null,
+      h("span", { class: "src" }, unknown || said ? null : stamped(p.Reason), !unknown && !said && p.Reason && citing(d, p.EvidenceIDs) ? " · " : null,
         citing(d, p.EvidenceIDs))));
 }
 
@@ -1423,7 +1457,9 @@ function findings(d, cited, noun, fix) {
   const weigh = [cited ? plural(forFix.length, "check supports", "checks support") + " the " + noun + "."
     : failing ? plural(failing, "check found", "checks found") + " the failure." : "No check found the failure.", ...rest].filter(Boolean).join(" ");
   const mark = againstFix.length ? "against" : (cited ? forFix.length : failing) ? "for" : "unknown";
-  return [h("details", { class: "checks", "data-key": "checks" },
+  // While a fix waits for approval, the reasons for and against it show
+  // open: the approver decides on them, not on a count.
+  return [h("details", { class: "checks", "data-key": "checks", open: d.Incident.state === "awaiting_approval" },
     h("summary", {}, h("span", { class: "k " + mark, "aria-hidden": "true" }, MARK[mark]), " ", weigh),
     h("section", { class: "findings", "aria-label": "Findings" },
       h("div", { class: "pans" },
@@ -1477,6 +1513,19 @@ function sourceRows(p) {
   return rows;
 }
 
+// prose is text a model or person wrote, as the page shows it: each check
+// it names by its internal name, such as failure_onset_after_rollout, in the
+// check's own words, and each time in the reader's time zone. What they
+// wrote is kept as written; only its display changes.
+function prose(d, text) {
+  const words = d.Checks || {};
+  const names = Object.keys(words).filter((n) => n.includes("_") && words[n].true).sort((a, b) => b.length - a.length);
+  const s = String(text || "");
+  if (!names.length) return stamped(s);
+  const known = new RegExp("\\b(" + names.join("|") + ")\\b", "g");
+  return stamped(s.replace(known, (n) => "“" + lowerFirst(words[n].true) + "”"));
+}
+
 // suggestionText is what a suggester wrote: Themis decides nothing on it.
 function suggestionText(p, d) {
   const cited = (p.CitedPredicates || []).map((c) => {
@@ -1484,10 +1533,10 @@ function suggestionText(p, d) {
     return found ? statement(d, found) : statement(d, { Name: c, Value: "true" }) + ": not checked";
   });
   return [
-    p.Rationale ? [h("h3", { class: "sub" }, "Rationale"), h("p", {}, p.Rationale)] : null,
-    p.ExpectedEffect ? [h("h3", {}, "Expected effect"), h("p", {}, p.ExpectedEffect)] : null,
-    p.Message ? [h("h3", {}, "Message"), h("p", {}, p.Message)] : null,
-    cited.length ? [h("h3", {}, "Checks it cites"), h("ul", {}, cited.map((c) => h("li", {}, c)))] : null,
+    p.Rationale ? [h("h3", { class: "sub" }, "Rationale"), h("p", {}, prose(d, p.Rationale))] : null,
+    p.ExpectedEffect ? [h("h3", {}, "Expected effect"), h("p", {}, prose(d, p.ExpectedEffect))] : null,
+    p.Message ? [h("h3", {}, "Message"), h("p", {}, prose(d, p.Message))] : null,
+    cited.length ? [h("h3", {}, "Checks it cites"), h("ul", {}, cited.map((c) => h("li", {}, stamped(c))))] : null,
     p.Notes ? h("details", { class: "minor", "data-key": "notes-" + p.ID }, h("summary", {}, "What it says it looked at"), h("pre", {}, p.Notes)) : null,
   ];
 }
@@ -1498,12 +1547,13 @@ function investigatorNote(inv, p, d) {
   return h("details", { class: "fold", "data-key": "note" },
     h("summary", {}, "The investigator's note", h("span", { class: "claim" }, "Written by the investigator's model")),
     inv.Failure ? h("p", { class: "fix" }, "Investigation failed. " + inv.Failure) : null,
-    inv.Summary ? h("p", {}, inv.Summary) : null,
+    inv.Summary ? h("p", {}, prose(d, inv.Summary)) : null,
     p ? suggestionText(p, d) : null,
     causes.length ? [h("h3", { class: "sub" }, "Causes it considered"), causes.map((x) => h("div", { class: "cause" },
       h("b", {}, causeText(x.rootCauseClass, (d.Causes || {})[x.rootCauseClass]) || "Another cause."), " ",
-      h("span", { class: "quiet small" }, label(CAUSE_STATUS, x.status)),
-      x.summary ? h("p", {}, x.summary) : null,
+      h("span", { class: "quiet small" }, label(CAUSE_STATUS, x.status)
+        + ((d.RuledOut || []).includes(x.rootCauseClass) ? ". Themis's checks rule it out" : "")),
+      x.summary ? h("p", {}, prose(d, x.summary)) : null,
       h("p", { class: "quiet small" },
         "Evidence for it: " + (sources(d, x.supportingEvidenceIds) || "none") + ". Against it: " + (sources(d, x.contradictingEvidenceIds) || "none") + ".",
         (x.missing || []).length ? " Still missing: " + x.missing.join("; ") + "." : "")))] : null);
@@ -2254,7 +2304,7 @@ function headline(d, ctx) {
     const approved = ts.filter((t) => t.To === "authorized").pop();
     return [fx.doing, approved ? approved.Reason : reason];
   }
-  if (s === "verifying" && fx) return ["Verifying the " + fx.noun + ".", reason];
+  if (s === "verifying" && fx) return ["Verifying the " + fx.noun + ".", checkingFor(action) || reason];
   if (s === "restoring" && ctx.undone) {
     const fixed = (d.Actions || []).filter((a) => !(a.Params || {}).restores && a.Verification).pop();
     return ["The " + ctx.undone.noun + " didn't help. Restoring the previous state.", observed(fixed) || ""];
@@ -2278,6 +2328,20 @@ function headline(d, ctx) {
   // outside Themis, by …".
   if (s === "self_resolved") return opening(reason, "Recovered before Themis acted.");
   return [reason || stateOf(s)[0] + ".", ""];
+}
+
+// checkingFor says how long checking a change lasts: how long the workload
+// must stay healthy, since when it has been, and until about when Themis
+// waits for it to recover. Null when the change records none of it.
+function checkingFor(a) {
+  const v = a && a.Verification;
+  if (!v || !v.Until) return null;
+  const healthy = v.HealthySince ? ["Healthy since ", h("time", { datetime: v.HealthySince, title: when(v.HealthySince) }, clock(v.HealthySince)), ". "] : null;
+  return [
+    v.Stable ? "Fixed once the pods stay healthy for " + span(v.Stable) + ". " : null,
+    healthy,
+    "Themis waits for it to recover until about ", h("time", { datetime: v.Until, title: when(v.Until) }, clock(v.Until)), ".",
+  ];
 }
 
 // waitingFor says why an incident waits for a suggested fix: Themis referred
@@ -2404,11 +2468,11 @@ async function detail(id) {
   const fx = fixed ? fixWords(fixed) : null;
   // The fix a restore undoes, for saying what didn't help.
   const undone = actions.filter((a) => !(a.Params || {}).restores).pop();
-  const lead = leadCause(inv);
+  // The server leads with a cause the checks don't rule out, never one they do.
   const ctx = {
     fx, action,
     undone: undone ? fixWords(undone) : fx,
-    cause: lead ? causeText(lead.rootCauseClass, (d.Causes || {})[lead.rootCauseClass]) : null,
+    cause: d.Cause ? causeText(d.Cause.name, d.Cause.description) : null,
     restored: actions.some((a) => (a.Params || {}).restores && a.Execution && a.Execution.Status === "succeeded"),
   };
   const [word, tone] = stateOf(inc.state, ctx);

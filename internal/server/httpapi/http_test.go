@@ -62,8 +62,11 @@ func newEnvWith(t *testing.T, with func(a *httpapi.API)) *env {
 	mux := http.NewServeMux()
 	api := &httpapi.API{
 		Store: s, TokenFile: file, Fixes: catalog.Fixes(), Now: func() time.Time { return e.clock },
-		RootCauses: catalog.RootCauses{"rollout-regression": {{Name: "new_version_broken", Description: "a recent rollout brought a version that fails"}}},
-		Logger:     telemetry.NewLogger(&e.logs, "core", slog.LevelDebug),
+		RootCauses: catalog.RootCauses{"rollout-regression": {
+			{Name: "configuration_change", Description: "a ConfigMap or Secret changed outside the rollout", Needs: []string{"config_changed_before_failure"}},
+			{Name: "new_version_broken", Description: "a recent rollout brought a version that fails"},
+		}},
+		Logger: telemetry.NewLogger(&e.logs, "core", slog.LevelDebug),
 	}
 	if with != nil {
 		with(api)
@@ -247,12 +250,16 @@ func TestIncidentDetail_SeparatesProposalAndDerivedAction(t *testing.T) {
 
 // The list says of each incident, in brief, what happened and what Themis
 // proposes: the cause the investigation leads with, in its pack's words,
-// the fix, and why it last changed state.
+// skipping one refuted or one its checks rule out, the fix, and why it last
+// changed state.
 func TestListIncidents(t *testing.T) {
 	e := newEnv(t)
 	a := e.awaiting(t)
 	if _, err := e.pool.Exec(t.Context(), `UPDATE investigations SET hypotheses = $2 WHERE incident_id = $1`, a.IncidentID,
-		`[{"rootCauseClass":"memory_limit_regression","status":"HYPOTHESIS_STATUS_REFUTED"},{"rootCauseClass":"new_version_broken","status":"HYPOTHESIS_STATUS_SUPPORTED"}]`); err != nil {
+		`[{"rootCauseClass":"memory_limit_regression","status":"HYPOTHESIS_STATUS_REFUTED"},{"rootCauseClass":"configuration_change","status":"HYPOTHESIS_STATUS_SUPPORTED"},{"rootCauseClass":"new_version_broken","status":"HYPOTHESIS_STATUS_SUPPORTED"}]`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.pool.Exec(t.Context(), `INSERT INTO predicate_results (incident_id, name, version, value, reason, evidence_ids) VALUES ($1, 'config_changed_before_failure', '1', 'false', 'no ConfigMap', '{}')`, a.IncidentID); err != nil {
 		t.Fatal(err)
 	}
 	rec := e.do(t, http.MethodGet, "/v1/incidents", token, nil)

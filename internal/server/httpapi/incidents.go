@@ -7,8 +7,10 @@ import (
 	"errors"
 	"net/http"
 	"slices"
+	"strings"
 	"time"
 
+	"github.com/hzerrad/themis/internal/catalog"
 	"github.com/hzerrad/themis/internal/catalog/capability"
 	"github.com/hzerrad/themis/internal/catalog/check"
 	"github.com/hzerrad/themis/internal/catalog/evidence"
@@ -183,6 +185,7 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 	d.Collectable, d.Previewed = a.collectable(in, rec.evidence), a.Previews != nil
 	if inv := rec.investigation; inv != nil {
 		d.Investigation = inv
+		d.Cause, d.RuledOut = a.causes(in, rec)
 		// Once someone's suggestion moves it on, what's next matters more,
 		// and an incident closed for another reason says that reason.
 		if inv.Conclusion == "inconclusive" && (in.State == incident.Inconclusive || in.State == incident.ClosedNoAction && closedBy(rec.transitions, investigation.Investigator)) {
@@ -196,6 +199,11 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 		v.Execution = ar.execution
 		if ver := ar.verification; ver != nil {
 			v.Verification = &verificationView{Verification: *ver, Observation: ver.Observation}
+			if a.Config != nil {
+				w := a.Config.Current().Matched(in.Profiles()).Offering(ar.action.Capability).Verification()
+				v.Verification.Until = ver.WindowStart.Add(w.Window.Duration)
+				v.Verification.Stable = int64(w.Stability.Seconds())
+			}
 		}
 		d.Actions = append(d.Actions, v)
 	}
@@ -207,6 +215,34 @@ func (a *API) viewDetail(rec incidentRecord, raw bool) detailView {
 		d.Actions[len(d.Actions)-1].Renewable = a.Renewals.Renewable(in, actions)
 	}
 	return d
+}
+
+// causes are the cause the page leads with, and the causes the investigation
+// named that the checks rule out.
+func (a *API) causes(in store.Incident, rec incidentRecord) (*causeView, []string) {
+	var hypotheses []struct {
+		RootCauseClass string `json:"rootCauseClass"`
+		Status         string `json:"status"`
+	}
+	if json.Unmarshal(rec.investigation.Hypotheses, &hypotheses) != nil {
+		return nil, nil
+	}
+	answers := map[string]check.Truth{}
+	for _, p := range rec.predicates {
+		answers[p.Name] = p.Value
+	}
+	causes := a.RootCauses.For(in.Profiles()...)
+	var named, out []string
+	for _, h := range hypotheses {
+		if h.RootCauseClass == "" || strings.HasSuffix(h.Status, "_REFUTED") {
+			continue
+		}
+		named = append(named, h.RootCauseClass)
+		if i := slices.IndexFunc(causes, func(c catalog.RootCause) bool { return c.Name == h.RootCauseClass }); i >= 0 && causes[i].RuledOut(answers) {
+			out = append(out, h.RootCauseClass)
+		}
+	}
+	return leadCause(named, causes, answers), out
 }
 
 // laterBy is how long after the first evidence an item counts as collected

@@ -13,6 +13,7 @@ import (
 	"github.com/riverqueue/river"
 	"go.opentelemetry.io/otel/trace"
 
+	"github.com/hzerrad/themis/internal/catalog/check"
 	"github.com/hzerrad/themis/internal/incident"
 	"github.com/hzerrad/themis/internal/platform/telemetry"
 )
@@ -246,8 +247,11 @@ func (s *Store) ListIncidents(ctx context.Context, limit int) ([]Incident, error
 // whole record: the cause its investigation leads with, the latest fix for
 // it, and its latest change of state.
 type IncidentSummary struct {
-	// Cause names the first root cause the investigation didn't rule out.
-	Cause string
+	// Causes name the root causes the investigation didn't refute, most
+	// likely first, and Answers each check's latest answer, by name: what
+	// rules a cause out.
+	Causes  []string
+	Answers map[string]check.Truth
 	// Capability and Params are the latest action's fix, or else the
 	// latest accepted suggestion's.
 	Capability string
@@ -267,9 +271,10 @@ type IncidentSummary struct {
 func (s *Store) IncidentSummaries(ctx context.Context, ids []string) (map[string]IncidentSummary, error) {
 	rows, err := s.pool.Query(ctx, `
 	SELECT i.id::text,
-		coalesce((SELECT h->>'rootCauseClass'
+		coalesce((SELECT jsonb_agg(h->>'rootCauseClass' ORDER BY n)
 			FROM jsonb_array_elements(CASE WHEN jsonb_typeof(inv.hypotheses) = 'array' THEN inv.hypotheses ELSE '[]' END) WITH ORDINALITY AS x(h, n)
-			WHERE coalesce(h->>'status', '') NOT LIKE '%REFUTED' ORDER BY n LIMIT 1), ''),
+			WHERE coalesce(h->>'status', '') NOT LIKE '%REFUTED' AND coalesce(h->>'rootCauseClass', '') <> ''), '[]'),
+		coalesce((SELECT jsonb_object_agg(name, value::text ORDER BY id) FROM predicate_results WHERE incident_id = i.id), '{}'),
 		coalesce(a.capability, p.capability, ''), coalesce(a.params, p.params, '{}'), a.record, coalesce(a.policy_id, ''),
 		coalesce(t.reason, ''), coalesce(t.from_state::text, '')
 	FROM incidents i
@@ -286,16 +291,25 @@ func (s *Store) IncidentSummaries(ctx context.Context, ids []string) (map[string
 	out := make(map[string]IncidentSummary, len(ids))
 	for rows.Next() {
 		var (
-			id             string
-			sum            IncidentSummary
-			params, record []byte
+			id              string
+			sum             IncidentSummary
+			params, record  []byte
+			causes, answers []byte
 		)
-		if err := rows.Scan(&id, &sum.Cause, &sum.Capability, &params, &record, &sum.Rule, &sum.Reason, &sum.From); err != nil {
+		if err := rows.Scan(&id, &causes, &answers, &sum.Capability, &params, &record, &sum.Rule, &sum.Reason, &sum.From); err != nil {
 			return nil, fmt.Errorf("summarise incidents: %w", err)
 		}
 		sum.Record = record
 		if err := json.Unmarshal(params, &sum.Params); err != nil {
 			return nil, fmt.Errorf("summarise incident %s: %w", id, err)
+		}
+		var said map[string]string
+		if err := errors.Join(json.Unmarshal(causes, &sum.Causes), json.Unmarshal(answers, &said)); err != nil {
+			return nil, fmt.Errorf("summarise incident %s: %w", id, err)
+		}
+		sum.Answers = make(map[string]check.Truth, len(said))
+		for name, v := range said {
+			sum.Answers[name] = check.ParseTruth(v)
 		}
 		out[id] = sum
 	}

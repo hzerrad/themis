@@ -10,16 +10,22 @@ description: Pods of a Deployment never become ready; Themis finds out why and h
 rootCauses:
   - name: cannot_be_scheduled
     description: no node can take its pods, for lack of CPU or memory, a taint, or an affinity or node selector no node matches
+    needs: [scheduler_rejected_pods]
   - name: image_pull_failure
     description: its image can't be pulled, for a wrong name or tag, or missing registry credentials
+    needs: [image_pull_failing]
   - name: volume_unavailable
     description: a volume it needs can't be bound or mounted
+    needs: [volume_not_bound]
   - name: init_container_failure
     description: an init container fails or never finishes
+    needs: [init_container_stuck]
   - name: startup_config_error
     description: a ConfigMap, Secret or key its containers need is missing, so they can't start
+    needs: [config_error_on_start]
   - name: quota_exceeded
     description: a namespace quota refuses new pods
+    needs: [quota_refused_pods]
   - name: still_starting
     description: its pods are starting slowly and nothing has failed
   - name: insufficient_evidence

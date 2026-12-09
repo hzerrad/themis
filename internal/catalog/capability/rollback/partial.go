@@ -369,7 +369,8 @@ func (Partial) Record(params map[string]any, before, after json.RawMessage) (jso
 // Words name a partial rollback by the changes it rolls back and the
 // revision they go back to: "Roll back checkout's environment variable MODE
 // to revision 1". Worked out against the cluster, they also say what it
-// keeps: "Keeps the rollout's new image."
+// keeps: "Keeps the rollout's new image.", or, keeping nothing, that it is a
+// full rollback, named as one.
 func (Partial) Words(target string, params map[string]any, raw json.RawMessage) capability.Words {
 	to := "an earlier revision"
 	if revision, ok := RevisionParam(params); ok {
@@ -380,7 +381,7 @@ func (Partial) Words(target string, params map[string]any, raw json.RawMessage) 
 	if len(named) == 1 {
 		what = "one of " + possessive(target) + " changes"
 	}
-	note := ""
+	note, noun := "", "partial rollback"
 	if rec, err := readPartial(raw); err == nil {
 		var chosen, kept []rolledOut
 		for _, u := range rec.Rollout {
@@ -393,10 +394,18 @@ func (Partial) Words(target string, params map[string]any, raw json.RawMessage) 
 		if len(chosen) > 0 {
 			what = phrase(target, chosen, rec.Only)
 			note = keeps(kept, to)
+			// Rolling back every change of the rollout is no partial
+			// rollback: it is named as the rollback it is.
+			if len(kept) == 0 {
+				noun = "rollback"
+				if len(chosen) > 3 {
+					what = fmt.Sprintf("all %d of %s changes", len(chosen), possessive(target))
+				}
+			}
 		}
 	}
 	roll := capability.Verb{Base: "Roll", Doing: "Rolling", Done: "Rolled"}
-	w := capability.Say("partial rollback", roll, "back "+what+" to "+to, capability.PodsStayReady)
+	w := capability.Say(noun, roll, "back "+what+" to "+to, capability.PodsStayReady)
 	w.Note = note
 	return w
 }
@@ -432,7 +441,7 @@ func phrase(target string, chosen []rolledOut, only bool) string {
 }
 
 // keeps says what a partial rollback keeps of the rollout, or that it keeps
-// nothing, which a rollback to the revision named to does too.
+// nothing, so it is a full rollback to the revision named to.
 func keeps(kept []rolledOut, to string) string {
 	images := 0
 	for _, k := range kept {
@@ -442,7 +451,7 @@ func keeps(kept []rolledOut, to string) string {
 	}
 	switch {
 	case len(kept) == 0:
-		return "Rolls back every change of the rollout to what the pods run, the same as a rollback to " + to + "."
+		return "That is every change the rollout made, so this is a full rollback to " + to + "."
 	case len(kept) == 1 && images == 1:
 		return "Keeps the rollout's new image."
 	case len(kept) == 1:
