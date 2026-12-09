@@ -51,7 +51,7 @@ helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -
 | Anthropic, with `investigator.model.provider=anthropic` | none | a Secret with an `apiKey` key |
 
 ```bash
-kubectl -n themis create secret generic model-key --from-literal=apiKey=sk-...
+kubectl -n themis create secret generic model-key --from-file=apiKey=$HOME/model-key   # a file holding only the key; a newline at its end is fine
 ```
 
 Container logs are classified `sensitive`, and with the default `investigator.model.ceiling: sensitive` they reach the model after redaction. To keep them from the endpoint, set `investigator.model.ceiling: internal`; investigations that need logs then fail rather than send them.
@@ -108,7 +108,7 @@ spec:
     syncOptions: [CreateNamespace=true]
 ```
 
-Argo CD and Flux don't let the chart look for Alertmanager at install: set `alerting.alertmanager.address`, or the address on the **Setup** page. Flux runs the CRD Job as `helm upgrade` does.
+Argo CD and Flux don't let the chart look for Alertmanager and Prometheus at install: set `alerting.alertmanager.address`, or the address on the **Setup** page, and `metrics.prometheus.address`. Flux runs the CRD Job as `helm upgrade` does.
 
 Upgrading from the alpha3 chart or earlier under Argo CD, stop it from pruning the Secrets the old chart rendered before you sync the new version. Otherwise Themis makes new ones, and the bundled database refuses the new password:
 
@@ -156,7 +156,7 @@ helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -
 
 An Alertmanager that needs a token, basic auth or its own CA gets them with its address, in `alerting.alertmanager`.
 
-The Setup page and the Status page say which of the alerts Themis answers have a rule in Prometheus: the one at `metrics.prometheus.address`, or the one the chart finds at install. kube-prometheus-stack lacks `KubePodOOMKilled`. With the Prometheus Operator, `--set alerting.rules.install=true` installs a PrometheusRule with the rules the usual stacks lack, labelled as the first `Prometheus` resource found selects rules, or with `alerting.rules.labels`. `alerting.rules.standard=true` adds the rest, for a Prometheus without kube-prometheus-stack's rules.
+The Setup page and the Status page say which of the alerts Themis answers have a rule in Prometheus: the one at `metrics.prometheus.address`, or the one the chart finds at install. kube-prometheus-stack lacks `KubePodOOMKilled`. When the cluster serves PrometheusRule, as with the Prometheus Operator, the chart installs one with the rules the usual stacks lack, labelled as the first `Prometheus` resource found selects rules, or with `alerting.rules.labels`. Their alerts reach your Alertmanager's receivers too. `alerting.rules.install=false` leaves it out, and `true` asks for it, for a cluster where Helm can't see what it serves. Argo CD and Flux don't run the lookup that finds the labels: set `alerting.rules.labels`. `alerting.rules.standard=true` adds the rest, for a Prometheus without kube-prometheus-stack's rules.
 
 In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis reads nothing. An admin switches modes on the **Setup** page, which then shows the steps for your install. `alerting.mode=push` or `alerting.mode=poll` sets the mode in Helm instead, and the Setup page can't switch it. With the Prometheus Operator, `alerting.webhook.alertmanagerConfig.enabled=true` makes an AlertmanagerConfig in each enrolled namespace, which the operator limits to that namespace's alerts, with a Secret there holding the intake token, which the chart copies from the `themis-tokens` Secret Themis makes. It can read that Secret only on a `helm upgrade`, once Themis has started. On a first install, under Argo CD, or with `tokens.existingSecret`, make that Secret yourself and name it in `alerting.webhook.tokenSecret`. Alertmanager sends to `http://themis-core.<namespace>.svc:8080/v1/intake/alertmanager` with the intake token, the `intake` key of the `themis-tokens` Secret (or of `tokens.existingSecret`). See [Connecting your Alertmanager](../../../docs/configuration.md#connecting-your-alertmanager).
 
@@ -172,7 +172,7 @@ Then open <http://localhost:8090>. Themis starts once an admin account exists, a
 kubectl -n themis get secret themis-initial-admin -o jsonpath='{.data.password}' | base64 -d
 ```
 
-Then create the admin account with a password of your own. Creating it signs you in, and the initial admin password stops working. Opening Themis grants nothing by itself. To have Themis create the admin account at startup instead, see [Create the admin account at startup](#create-the-admin-account-at-startup).
+Then create the admin account with a username and a password of your own. The username `admin` is kept for Themis's own use. Creating it signs you in, and the initial admin password stops working. Opening Themis grants nothing by itself. To have Themis create the admin account at startup instead, see [Create the admin account at startup](#create-the-admin-account-at-startup).
 
 ## Sign people in
 
@@ -238,7 +238,7 @@ Every escalation is POSTed as JSON; the format is in [Escalation notices](../../
 | `alerting.alertmanager.tls.insecureSkipVerify` | `false` | Accept any certificate. Only for trying Themis |
 | `alerting.alertmanager.matchers` | `[]` | Matchers that narrow the alerts read, such as `cluster="prod-eu"` |
 | `alerting.alertmanager.interval` | `15s` | How often Alertmanager is read |
-| `alerting.rules.install` | `false` | Install a PrometheusRule with the alerting rules the usual stacks lack, such as `KubePodOOMKilled`, when the cluster serves PrometheusRule |
+| `alerting.rules.install` | `auto` | Install a PrometheusRule with the alerting rules the usual stacks lack, such as `KubePodOOMKilled`. `auto`: when the cluster serves PrometheusRule. `true` or `false` decides |
 | `alerting.rules.standard` | `false` | Also the rules kube-prometheus-stack has, for a Prometheus without them |
 | `alerting.webhook.alertmanagerConfig.enabled` | `false` | With the Prometheus Operator, an AlertmanagerConfig in each enrolled namespace that sends its alerts to Themis's webhook, and a Secret there with the intake token. Anyone who can read Secrets there can then send alerts to Themis |
 | `alerting.webhook.alertmanagerConfig.labels` | `{}` | Labels your Alertmanager selects AlertmanagerConfigs by, if any |
@@ -289,7 +289,7 @@ Every escalation is POSTed as JSON; the format is in [Escalation notices](../../
 | `holmesgpt.fixes` | `[]` | The fixes it may suggest, such as `deployment.rollback-to-revision`. Themis refuses any other from it. Empty: every fix the incident's profiles offer |
 | `networkPolicy.enabled` | `true` | Limit the investigator to the core, DNS and the model's port, and the executor to the core |
 | `metrics.kubernetes.enabled` | `true` | Read containers' current memory and CPU use from the Kubernetes metrics API (metrics-server), and let the core read it in each enrolled namespace |
-| `metrics.prometheus.address` | `""` | A server answering Prometheus queries, for peak memory and CPU throttling too; see [Metrics](../../../docs/configuration.md#metrics). Empty: not used |
+| `metrics.prometheus.address` | `""` | A server answering Prometheus queries, for peak memory and CPU throttling too; see [Metrics](../../../docs/configuration.md#metrics). Empty: the Prometheus the chart finds in the cluster at install, as for Alertmanager, without the token and TLS settings below; `helm install` prints it |
 | `metrics.prometheus.tokenSecret` | `""` | A Secret with a `token` key, sent as a bearer token |
 | `metrics.prometheus.tls.caSecret` | `""` | A Secret with a `ca.crt` key: the CA that signs the server's certificate |
 | `metrics.prometheus.tls.clientCertSecret` | `""` | A `kubernetes.io/tls` Secret, for a server that asks for a client certificate |

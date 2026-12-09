@@ -48,15 +48,32 @@ Webhook:      No AlertmanagerConfig made: this cluster serves none. The Setup
               page shows how to send alerts to Themis.
 {{- end }}
 {{- end }}
-{{- $rules := include "themis.rulesValues" . | fromJson }}
-{{- if $rules.install }}
-{{- if .Capabilities.APIVersions.Has "monitoring.coreos.com/v1/PrometheusRule" }}
+{{- if include "themis.rulesInstalled" . }}
 Rules:        Installed as PrometheusRule {{ .Release.Name }}-alert-rules
               {{- with include "themis.ruleLabels" . | fromJson }}, labelled
               {{- range $k, $v := . }} {{ $k }}={{ $v }}{{ end }}{{ end }}.
-{{- else }}
+              The alerting rules the usual stacks lack, such as
+              KubePodOOMKilled. Their alerts reach your Alertmanager's
+              receivers too. To leave them out, set alerting.rules.install=false.
+{{- else if eq (include "themis.rulesInstall" .) "true" }}
 Rules:        Not installed: this cluster serves no PrometheusRule. The Setup
               page shows the rules to add to Prometheus.
+{{- end }}
+{{- $prom := ((.Values.metrics | default dict).prometheus | default dict).address }}
+{{- if $prom }}
+Metrics:      Read from {{ $prom }}.
+{{- else }}
+{{- with include "themis.prometheusFound" . }}
+Metrics:      Read from {{ . }}.
+              Found in the cluster at install.
+{{- else }}
+{{- if include "themis.metricsAPIEnabled" . }}
+Metrics:      From the Kubernetes metrics API, when metrics-server runs. No
+              Prometheus found in the cluster: set metrics.prometheus.address
+              for peak memory and CPU throttling.
+{{- else }}
+Metrics:      None. Set metrics.prometheus.address.
+{{- end }}
 {{- end }}
 {{- end }}
 {{- if (include "themis.investigatorEnabled" .) }}
