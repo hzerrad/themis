@@ -1,0 +1,9 @@
+# The investigator, with an OpenAI model. The key is in the model-key Secret,
+# under apiKey.
+investigator:
+  enabled: true
+  model:
+    baseURL: https://api.openai.com/v1
+    name: gpt-4.1
+    apiKeySecret: model-key
+    schemaDialect: openai-strict

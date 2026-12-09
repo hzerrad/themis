@@ -239,6 +239,13 @@ kind-up: ## Create the local kind cluster
 kind-down: ## Delete the local kind cluster
 	$(GO_TOOL) kind delete cluster --name $(KIND_CLUSTER)
 
+# The quickstart's kind path in one step; scripts/dev/quickstart.sh says what
+# it does. The key file's contents are never shown.
+.PHONY: quickstart
+quickstart: ## Try Themis on a single-node kind cluster: make quickstart MODEL_PROVIDER=anthropic MODEL_KEY_FILE=~/key [MODEL=...] [CHART=local]
+	@KIND_CLUSTER=$(KIND_CLUSTER) MODEL_PROVIDER=$(MODEL_PROVIDER) MODEL=$(MODEL) MODEL_KEY_FILE='$(MODEL_KEY_FILE)' \
+		CHART=$(CHART) CHART_VERSION=$(CHART_VERSION) scripts/dev/quickstart.sh
+
 # Themis and monitoring on the kind cluster. Bring your own model:
 # make themis-up MODEL_URL=https://... MODEL_NAME=... [MODEL_KEY_SECRET=...]
 # make themis-up MODEL_PROVIDER=anthropic MODEL_NAME=claude-... MODEL_KEY_SECRET=...

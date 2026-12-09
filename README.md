@@ -52,13 +52,13 @@ kubectl -n themis get secret themis-initial-admin -o jsonpath='{.data.password}'
 kubectl -n themis port-forward deploy/themis-core 8080:8080
 ```
 
-Open http://localhost:8080 and sign in with that password. Creating the admin account signs you in with it.
+Open http://localhost:8080 and sign in with that password, then create your admin account. Any username but `admin`, which Themis keeps for its own use. Creating it signs you in with it.
 
 **3. Optional: choose what suggests fixes.** Without it, an engineer suggests each fix on the incident page. The built-in investigator is for teams without an AI SRE agent. It suggests only fixes from Themis's own catalog, and sends the evidence to the model you choose:
 
 ```sh
 # Claude, through Anthropic's API
-kubectl -n themis create secret generic model-key --from-literal=apiKey=<your Anthropic API key>
+kubectl -n themis create secret generic model-key --from-file=apiKey=$HOME/anthropic-key   # a file holding only the key
 helm upgrade themis oci://ghcr.io/hzerrad/charts/themis --version 0.1.0-alpha3 -n themis --reuse-values \
   --set investigator.enabled=true --set investigator.model.provider=anthropic \
   --set investigator.model.name=claude-haiku-5-5 --set investigator.model.apiKeySecret=model-key

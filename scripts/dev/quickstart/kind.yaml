@@ -1,0 +1,11 @@
+# Themis on the quickstart's kind cluster: watching shop, with fixes on there,
+# reading the containers' memory and CPU from the Prometheus make
+# monitoring-up installs. Add kind-anthropic.yaml or kind-openai.yaml for the
+# investigator.
+enrolledNamespaces: [shop]
+executor:
+  enabled: true
+  namespaces: [shop]
+metrics:
+  prometheus:
+    address: http://monitoring-prometheus-server.monitoring.svc
