@@ -82,9 +82,12 @@ const (
 	writeTimeout      = 30 * time.Second
 	idleTimeout       = 120 * time.Second
 	shutdownTimeout   = 15 * time.Second
-	connectTimeout    = 10 * time.Second
+	// A database not ready yet usually doesn't answer at all, as a Service
+	// with no ready pod: each try waits its whole timeout, so short tries
+	// close to each other notice it ready sooner.
+	connectTimeout    = 5 * time.Second
 	databaseWait      = 2 * time.Minute
-	maxConnectBackoff = 5 * time.Second
+	maxConnectBackoff = 2 * time.Second
 )
 
 // Run runs themis-core until ctx is done.
@@ -292,7 +295,7 @@ func Run(ctx context.Context, o Options) error {
 	api.Collect = &investigation.Asked{Store: s, Config: current, Catalog: cat, Reader: mgr.GetAPIReader(), Remedy: hint.Writer{Config: current}}
 	checker := &statuspage.Checker{
 		Config: current, Store: s, Access: statuspage.KubeAccess{Clientset: clientset}, OIDC: cfg.API.OIDC != nil, InitialAdmin: cfg.API.InitialAdmin != nil,
-		NoInvestigator: cfg.Investigators.Disabled, Metrics: usage,
+		NoInvestigator: cfg.Investigators.Disabled, Metrics: usage, Started: time.Now(),
 		Alertmanager: connection, ReadEvery: reading.EffectiveInterval(),
 	}
 	if alertRules != nil {

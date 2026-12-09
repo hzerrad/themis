@@ -828,6 +828,8 @@ function modelStep(v) {
       const r = await api("/v1/settings/model/test", { method: "POST", body: JSON.stringify(change()) });
       result.className = "test-result " + (r.ok ? "good" : "bad");
       setChildren(result, r.text, ...(r.outcome === "no_investigator" ? [" ", h("a", { href: "#/status" }, "Open Status")] : []));
+      // The investigator that ran the test is connected: the check says so now.
+      if (r.ok && setupRefresh) setupRefresh();
     } catch (err) {
       result.className = "test-result bad";
       setChildren(result, err.message);
@@ -883,6 +885,8 @@ async function setup() {
   try { alertmanager = await api("/v1/settings/alertmanager"); } catch {}
   const signIn = check("Sign-in");
   const acting = checks.filter(needsAction).length;
+  const checkDigest = h("div", {}, digest(checks));
+  const checkBadge = h("span", {});
   const steps = [
     { title: "Sign-in", status: done("Sign-in") ? "Done" : "Not done", body: done("Sign-in") ? [h("p", {}, "Signed in as ", h("b", {}, me.username), ".")] : [
       h("p", {}, partFinding(signIn)),
@@ -893,17 +897,47 @@ async function setup() {
     check("Investigator").state !== "off" && model
       ? { title: "The model", status: model.complete ? "Done" : "Not done", body: modelStep(model) } : null,
     { title: "Alerts", status: done("Alerts") ? "Done" : "Not done", body: alertsStep(alertmanager, check("Alerts")) },
-    { title: "Check", status: acting ? "Action required" : "Done", body: [digest(checks), h("p", { class: "sub" }, h("a", { href: "#/status" }, "Full status"))] },
+    { title: "Check", status: acting ? "Action required" : "Done", body: [checkDigest, h("p", { class: "sub" }, h("a", { href: "#/status" }, "Full status"))], badge: checkBadge },
   ].filter(Boolean);
-  const tone = { Done: "good", "Action required": "wait" };
   render(
     h("h1", {}, "Setup"),
     h("p", { class: "lede" }, "Values set in Helm are read-only here."),
     steps.map((s, i) => h("section", { class: "plate" },
       h("div", { class: "step-head" },
         h("h2", {}, h("span", { class: "num" }, String(i + 1)), s.title),
-        s.status ? h("span", { class: "state " + (tone[s.status] || "done") }, s.status) : null),
+        s.badge ? stepBadge(s.badge, s.status) : s.status ? stepBadge(h("span", {}), s.status) : null),
       s.body)));
+  // The check refreshes itself, and only it: a form being filled in above
+  // stays as it is. Sooner while a part is starting or needs action.
+  const here = location.hash;
+  const refresh = async () => {
+    clearTimeout(timer);
+    if (location.hash !== here) return;
+    try {
+      const fresh = (await api("/v1/status")).checks;
+      if (location.hash !== here) return;
+      setChildren(checkDigest, digest(fresh));
+      stepBadge(checkBadge, fresh.some(needsAction) ? "Action required" : "Done");
+      timer = setTimeout(refresh, settled(fresh) ? STATUS_POLL_MS : POLL_MS);
+    } catch {
+      timer = setTimeout(refresh, STATUS_POLL_MS);
+    }
+  };
+  setupRefresh = refresh;
+  timer = setTimeout(refresh, settled(checks) ? STATUS_POLL_MS : POLL_MS);
+}
+
+// setupRefresh checks again at once, while Setup is open.
+let setupRefresh = null;
+
+// settled says no part is starting or needs action, so checking can slow down.
+const settled = (checks) => !checks.some((c) => c.state === "waiting" || needsAction(c));
+
+// stepBadge shows a setup step's status, in its tone, in el.
+function stepBadge(el, status) {
+  el.className = "state " + ({ Done: "good", "Action required": "wait" }[status] || "done");
+  el.textContent = status;
+  return el;
 }
 
 // OIDC_DOCS is where the chart's identity provider values are described.

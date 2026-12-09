@@ -19,6 +19,15 @@ from themis_intelligence import telemetry, tracing
 
 CALL_TIMEOUT_S = 30.0
 
+# On a fresh install the core starts after the investigator, waiting for its
+# database. gRPC's own backoff between connection attempts grows to two
+# minutes, so the investigator could stay away that long after the core is
+# up; capped, it connects within seconds.
+CHANNEL_OPTIONS = (
+    ("grpc.initial_reconnect_backoff_ms", 1000),
+    ("grpc.max_reconnect_backoff_ms", 5000),
+)
+
 Metadata = tuple[tuple[str, str], ...]
 
 
@@ -148,7 +157,7 @@ class _TraceCalls(grpc.aio.UnaryUnaryClientInterceptor):  # pyright: ignore[repo
 class CoreClient:
     def __init__(self, target: str, token: str) -> None:
         self.channel = grpc.aio.insecure_channel(
-            target, interceptors=[_TraceCalls(), _CountCalls()]
+            target, options=CHANNEL_OPTIONS, interceptors=[_TraceCalls(), _CountCalls()]
         )
         self.metadata: Metadata = (("authorization", f"Bearer {token}"),)
         self.investigations = cast(
