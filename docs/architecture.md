@@ -37,11 +37,11 @@ flowchart TD
 
 | Component | Can | Cannot |
 |---|---|---|
-| `themis-core` | Read alerts, enrolled workloads, pods, logs, events and metrics; read nodes, ResourceQuotas and LimitRanges to check a change fits; decide, ask for approval, verify; serve the API and UI | Write to workloads; read Secrets in workload namespaces |
+| `themis-core` | Read alerts, enrolled workloads, pods, logs, events and metrics; read nodes, ResourceQuotas and LimitRanges to check a change fits; decide, ask for approval, verify; serve the API and UI; at first start, create its tokens, initial admin password and database password as Secrets in its own namespace, and read only those | Write to workloads; read or create Secrets in workload namespaces; read any other Secret in its own namespace |
 | `themis-intelligence` | Call the model; ask the core for evidence by template; submit suggestions | Reach the cluster or the database. It has no service account token, and its NetworkPolicy allows only the core, DNS and the model's port |
 | `themis-executor` | Get and patch Deployments and read ReplicaSets, only in `executor.namespaces`, and apply only the fixes in `executor.fixes` | Anything else. It acts only on an approved action, and checks it again itself |
 
-Each API has its own bearer token: alert intake, the investigator, the executor, and the admin API. Tokens are files read on every request, so rotating one needs no restart. People sign in with local accounts or OIDC, with a role each, so every approval records who gave it. See [People and roles](configuration.md#people-and-roles).
+Each API has its own bearer token: alert intake, the investigator, the executor, and the admin API. Tokens are files read on every request. One in a Secret you provide, with `tokens.existingSecret`, takes effect without a restart; for the Secret Themis made, restart the core. People sign in with local accounts or OIDC, with a role each, so every approval records who gave it. See [People and roles](configuration.md#people-and-roles).
 
 ## How a fix is decided
 

@@ -77,23 +77,65 @@ To limit which fixes it applies, list them in `executor.fixes`, such as `--set e
 
 `helm install` creates the `ThemisConfig` and `IncidentProfile` CRDs. Before each `helm upgrade`, a short Job runs `kubectl apply` on them, using the `registry.k8s.io/kubectl` image and a ClusterRole limited to those two CRDs. To manage the CRDs yourself, set `crds.upgrade=false`.
 
+The chart renders no secret values. At its first start, Themis makes its tokens, the key that encrypts secret settings, the initial admin password and the bundled database's password, in the `themis-tokens`, `themis-initial-admin` and `themis-database` Secrets, and never changes them after. Helm doesn't own those Secrets, so an upgrade or an uninstall leaves them, as it leaves the database's volume. To make them yourself, name yours in `tokens.existingSecret`, `initialAdmin.existingSecret` and `database.existingSecret`. To make Themis pick up a token you changed in its Secret, restart the core.
+
+The alpha3 chart and earlier made those Secrets with Helm. `helm upgrade` keeps them as they are, with their values.
+
 ## Use with Argo CD or Flux
 
-The chart generates Themis's tokens, the key that encrypts secret settings and the initial admin password once, and keeps them across upgrades with Helm's `lookup`. GitOps tools don't run `lookup`, so every sync would make new ones, and a new settings key makes saved secrets, such as a model key set on the Setup page, unreadable. Create the Secrets yourself instead, outside the synced manifests or with your secrets tool, and name them.
+Nothing to set. Argo CD applies the chart's CRDs itself, and skips the Job that updates them. Themis's Secrets are not in the rendered manifests, so a sync never changes or prunes them.
 
-Under GitOps, configure the admin account too, so Themis starts with it and needs no initial admin password. Put the password's hash in a Secret. Values are kept in Git and in Helm's release history, so the chart refuses a password there. Use a bcrypt hash, as `htpasswd` makes it, or argon2id in the PHC string format:
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: themis
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: oci://ghcr.io/hzerrad/charts/themis
+    path: .
+    targetRevision: 0.1.0-alpha3
+    helm:
+      valuesObject:
+        enrolledNamespaces: [shop]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: themis
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+```
+
+Argo CD and Flux don't let the chart look for Alertmanager at install: set `alerting.alertmanager.address`, or the address on the **Setup** page. Flux runs the CRD Job as `helm upgrade` does.
+
+Upgrading from the alpha3 chart or earlier under Argo CD, stop it from pruning the Secrets the old chart rendered before you sync the new version. Otherwise Themis makes new ones, and the bundled database refuses the new password:
 
 ```bash
-kubectl -n themis create secret generic themis-tokens-gitops \
-  $(for k in intake investigator admin settings executor; do printf -- "--from-literal=%s=%s " $k "$(openssl rand -hex 32)"; done)
+kubectl -n themis annotate secret themis-database themis-tokens themis-initial-admin \
+  argocd.argoproj.io/sync-options=Prune=false argocd.argoproj.io/compare-options=IgnoreExtraneous
+```
+
+Under Argo CD, the old chart often changed the database password in `themis-database` after PostgreSQL had started, and the core then logs `password authentication failed`. Once on the new chart, give PostgreSQL the password in the Secret, then restart the core:
+
+```bash
+kubectl -n themis get secret themis-database -o jsonpath='{.data.password}' | base64 -d |
+  kubectl -n themis exec -i themis-postgres-0 -- sh -c 'read -r p; psql -U themis -d themis -c "ALTER USER themis PASSWORD '\''$p'\''"'
+kubectl -n themis rollout restart deploy/themis-core
+```
+
+## Create the admin account at startup
+
+Themis can start with an admin account, and need no initial admin password. Put the password's hash in a Secret. Values are kept in Git and in Helm's release history, so the chart refuses a password there. Use a bcrypt hash, as `htpasswd` makes it, or argon2id in the PHC string format:
+
+```bash
 read -rs PASSWORD   # at least 12 characters
 kubectl -n themis create secret generic themis-admin \
   --from-literal=password-hash="$(htpasswd -nbBC 12 "" "$PASSWORD" | tr -d ':\n')"
 ```
 
 ```yaml
-tokens:
-  existingSecret: themis-tokens-gitops
 initialAdmin:
   account:
     username: root
@@ -101,12 +143,6 @@ initialAdmin:
 ```
 
 At startup, while no admin account exists, Themis creates `root` with that password, recorded as made by the Helm chart. It never changes the account after. Change its password in Themis, as for any account. A Secret tool that can't hash, such as External Secrets or Sealed Secrets holding the password itself, sets a `password` key instead. Themis hashes it and never logs it. `initialAdmin.account.passwordHashKey` and `.passwordKey` name other keys. The Secret is read only while the account must be created, and Themis refuses to start if it is missing or unusable then.
-
-To keep the initial admin password instead, create its Secret and set `initialAdmin.existingSecret`:
-
-```bash
-kubectl -n themis create secret generic themis-initial-admin-gitops --from-literal=password="$(openssl rand -hex 24)"
-```
 
 ## Connect Alertmanager
 
@@ -122,7 +158,7 @@ An Alertmanager that needs a token, basic auth or its own CA gets them with its 
 
 The Setup page and the Status page say which of the alerts Themis answers have a rule in Prometheus: the one at `metrics.prometheus.address`, or the one the chart finds at install. kube-prometheus-stack lacks `KubePodOOMKilled`. With the Prometheus Operator, `--set alerting.rules.install=true` installs a PrometheusRule with the rules the usual stacks lack, labelled as the first `Prometheus` resource found selects rules, or with `alerting.rules.labels`. `alerting.rules.standard=true` adds the rest, for a Prometheus without kube-prometheus-stack's rules.
 
-In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis reads nothing. An admin switches modes on the **Setup** page, which then shows the steps for your install. `alerting.mode=push` or `alerting.mode=poll` sets the mode in Helm instead, and the Setup page can't switch it. With the Prometheus Operator, `alerting.webhook.alertmanagerConfig.enabled=true` makes an AlertmanagerConfig in each enrolled namespace, which the operator limits to that namespace's alerts, with a Secret there holding the intake token. Under GitOps, manage that Secret yourself and name it in `alerting.webhook.tokenSecret`. Alertmanager sends to `http://themis-core.<namespace>.svc:8080/v1/intake/alertmanager` with the intake token, the `intake` key of the `themis-tokens` Secret the chart generates (or of `tokens.existingSecret`). See [Connecting your Alertmanager](../../../docs/configuration.md#connecting-your-alertmanager).
+In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis reads nothing. An admin switches modes on the **Setup** page, which then shows the steps for your install. `alerting.mode=push` or `alerting.mode=poll` sets the mode in Helm instead, and the Setup page can't switch it. With the Prometheus Operator, `alerting.webhook.alertmanagerConfig.enabled=true` makes an AlertmanagerConfig in each enrolled namespace, which the operator limits to that namespace's alerts, with a Secret there holding the intake token, which the chart copies from the `themis-tokens` Secret Themis makes. It can read that Secret only on a `helm upgrade`, once Themis has started. On a first install, under Argo CD, or with `tokens.existingSecret`, make that Secret yourself and name it in `alerting.webhook.tokenSecret`. Alertmanager sends to `http://themis-core.<namespace>.svc:8080/v1/intake/alertmanager` with the intake token, the `intake` key of the `themis-tokens` Secret (or of `tokens.existingSecret`). See [Connecting your Alertmanager](../../../docs/configuration.md#connecting-your-alertmanager).
 
 ## Open the UI
 
@@ -130,13 +166,13 @@ In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis 
 kubectl -n themis port-forward deploy/themis-core 8090:8080
 ```
 
-Then open <http://localhost:8090>. Themis starts once an admin account exists, and serves nothing else until then. It reads no alerts before. Sign in with the initial admin password to create the first admin account. The chart generates it once, in the `themis-initial-admin` Secret, and keeps it across upgrades:
+Then open <http://localhost:8090>. Themis starts once an admin account exists, and serves nothing else until then. It reads no alerts before. Sign in with the initial admin password to create the first admin account. Themis makes it at its first start, in the `themis-initial-admin` Secret:
 
 ```bash
 kubectl -n themis get secret themis-initial-admin -o jsonpath='{.data.password}' | base64 -d
 ```
 
-Then create the admin account with a password of your own. Creating it signs you in, and the initial admin password stops working. Opening Themis grants nothing by itself. To have Themis create the admin account at startup instead, see [Use with Argo CD or Flux](#use-with-argo-cd-or-flux).
+Then create the admin account with a password of your own. Creating it signs you in, and the initial admin password stops working. Opening Themis grants nothing by itself. To have Themis create the admin account at startup instead, see [Create the admin account at startup](#create-the-admin-account-at-startup).
 
 ## Sign people in
 
@@ -183,11 +219,11 @@ Every escalation is POSTed as JSON; the format is in [Escalation notices](../../
 | `image.repository` | `ghcr.io/hzerrad` | Registry and path of the images |
 | `image.tag` | `main`, or a published chart's own version | Image tag: `main`, or `sha-<commit>` to pin a build |
 | `image.pullPolicy` | `Always`, or `IfNotPresent` in a published chart | `main` moves, so it's pulled every time; use `IfNotPresent` with a pinned tag |
-| `initialAdmin.existingSecret` | `""` | A Secret with a `password` key, the initial admin password, for GitOps (see above). Empty, the chart generates `<release>-initial-admin` |
+| `initialAdmin.existingSecret` | `""` | A Secret with a `password` key, the initial admin password. Empty, Themis makes `<release>-initial-admin` at its first start |
 | `initialAdmin.account.username` | `""` | An admin account Themis creates at startup while it has none. Set, no initial admin password exists |
 | `initialAdmin.account.existingSecret` | `""` | Required with the username. A Secret with the password's hash or the password itself (see above) |
 | `initialAdmin.account.passwordHashKey`, `.passwordKey` | `password-hash`, `password` | The keys of that Secret. A hash, bcrypt or argon2id, wins when both exist |
-| `tokens.existingSecret` | `""` | A Secret with Themis's tokens and settings key, for GitOps; see above. Empty, the chart generates one |
+| `tokens.existingSecret` | `""` | A Secret with Themis's tokens and settings key. Empty, Themis makes `<release>-tokens` at its first start |
 | `logLevel` | `info` | Least severe level every component logs: `debug`, `info`, `warn` or `error` |
 | `telemetry.otlp.endpoint` | `""` | Where every component sends its traces over OTLP; empty, nothing is traced |
 | `telemetry.otlp.protocol` | `grpc` | `grpc` or `http/protobuf` |
@@ -206,9 +242,9 @@ Every escalation is POSTed as JSON; the format is in [Escalation notices](../../
 | `alerting.rules.standard` | `false` | Also the rules kube-prometheus-stack has, for a Prometheus without them |
 | `alerting.webhook.alertmanagerConfig.enabled` | `false` | With the Prometheus Operator, an AlertmanagerConfig in each enrolled namespace that sends its alerts to Themis's webhook, and a Secret there with the intake token. Anyone who can read Secrets there can then send alerts to Themis |
 | `alerting.webhook.alertmanagerConfig.labels` | `{}` | Labels your Alertmanager selects AlertmanagerConfigs by, if any |
-| `alerting.webhook.tokenSecret` | `""` | A Secret you manage, with a `token` key holding the intake token, in Alertmanager's namespace and each enrolled one. Required for `alertmanagerConfig` with `tokens.existingSecret` |
+| `alerting.webhook.tokenSecret` | `""` | A Secret you manage, with a `token` key holding the intake token, in Alertmanager's namespace and each enrolled one. Required for `alertmanagerConfig` with `tokens.existingSecret`, under Argo CD, and on a first install |
 | `alerting.rules.labels` | `{}` | The PrometheusRule's labels, which your Prometheus selects rules by. Empty: those of the first `Prometheus` resource found at install |
-| `database.existingSecret` | `""` | A Secret with a `DATABASE_URL` key. Empty uses the bundled PostgreSQL. |
+| `database.existingSecret` | `""` | A Secret with a `DATABASE_URL` key. Empty uses the bundled PostgreSQL, whose password Themis makes at its first start, in `<release>-database` |
 | `postgres.enabled` | `true` | A single PostgreSQL for trying Themis; not for production |
 | `postgres.image`, `postgres.storage` | `postgres:17-alpine`, pinned by digest; `1Gi` | |
 | `investigator.enabled` | `false` | Install the investigator. Off, each incident waits for a suggested fix |

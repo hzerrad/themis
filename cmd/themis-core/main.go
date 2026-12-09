@@ -4,6 +4,9 @@
 // The database URL is read from DATABASE_URL, not a flag, so it does not show
 // up in process listings. The Kubernetes connection follows the usual rules:
 // --kubeconfig, then KUBECONFIG, then the in-cluster service account.
+//
+// themis-core secrets, run before the core starts, makes the Secrets Themis
+// keeps for itself that don't exist yet; see package firststart.
 package main
 
 import (
@@ -12,14 +15,20 @@ import (
 	"log/slog"
 	"os"
 
+	"k8s.io/client-go/kubernetes"
 	ctrl "sigs.k8s.io/controller-runtime"
 	ctrlconfig "sigs.k8s.io/controller-runtime/pkg/client/config"
 
 	"github.com/hzerrad/themis/internal/core"
+	"github.com/hzerrad/themis/internal/firststart"
 	"github.com/hzerrad/themis/internal/platform/telemetry"
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "secrets" {
+		secrets(os.Args[2:])
+		return
+	}
 	o := core.Options{DatabaseURL: os.Getenv("DATABASE_URL")}
 	var kubeContext, setupAddr string
 	var level slog.Level
@@ -58,4 +67,32 @@ func main() {
 func fail(log *slog.Logger, err error) {
 	log.Error("themis-core stopped", telemetry.FieldError, err)
 	os.Exit(1)
+}
+
+// secrets makes the Secrets Themis keeps for itself that don't exist yet.
+func secrets(args []string) {
+	fs := flag.NewFlagSet("secrets", flag.ExitOnError)
+	p := firststart.Plan{Namespace: os.Getenv("POD_NAMESPACE")}
+	fs.StringVar(&p.Namespace, "namespace", p.Namespace, "namespace of the Secrets; POD_NAMESPACE by default")
+	fs.StringVar(&p.Release, "release", "themis", "Helm release the Secrets are labelled with")
+	fs.StringVar(&p.Tokens, "tokens", "", "Secret holding Themis's tokens and settings key; empty makes none")
+	fs.StringVar(&p.InitialAdmin, "initial-admin", "", "Secret holding the initial admin password; empty makes none")
+	fs.StringVar(&p.Database, "database", "", "Secret holding the bundled database's password and DATABASE_URL; empty makes none")
+	fs.StringVar(&p.DatabaseHost, "database-host", "", "host the bundled database is reached at")
+	fs.StringVar(&p.Out, "out", "", "folder to write the tokens and the initial admin password into, for the core")
+	_ = fs.Parse(args)
+
+	log := telemetry.NewLogger(os.Stdout, "core", slog.LevelInfo)
+	kube, err := ctrlconfig.GetConfig()
+	if err != nil {
+		fail(log, fmt.Errorf("kubernetes config: %w", err))
+	}
+	c, err := kubernetes.NewForConfig(kube)
+	if err != nil {
+		fail(log, err)
+	}
+	if err := firststart.Run(ctrl.SetupSignalHandler(), c.CoreV1(), p); err != nil {
+		fail(log, err)
+	}
+	log.Info("Themis's Secrets are in place")
 }

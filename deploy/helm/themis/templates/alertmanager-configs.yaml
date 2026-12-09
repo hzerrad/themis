@@ -12,8 +12,18 @@ route, and reads the token from a Secret there.
 {{- end }}
 {{- $secret := $webhook.tokenSecret | default (printf "%s-intake-token" .Release.Name) }}
 {{- $names := include "themis.alertNames" . }}
-{{- range $ns := .Values.enrolledNamespaces }}
+{{- /* Without tokenSecret, the chart copies the intake token Themis made into
+a Secret in each namespace. Themis itself gets no access to Secrets there. */}}
+{{- $intake := "" }}
 {{- if not $webhook.tokenSecret }}
+{{- $tokens := lookup "v1" "Secret" .Release.Namespace (include "themis.tokensSecret" .) }}
+{{- $intake = dig "data" "intake" "" ($tokens | default dict) }}
+{{- if not $intake }}
+{{- fail (printf "alerting.webhook.alertmanagerConfig needs the intake token, which Themis makes at its first start in the %s Secret, and the chart can't read it: on a first install, or under Argo CD. Set alerting.webhook.tokenSecret to a Secret you create in each enrolled namespace, with a token key holding the intake token. Or install without alertmanagerConfig first, then turn it on with helm upgrade." (include "themis.tokensSecret" .)) }}
+{{- end }}
+{{- end }}
+{{- range $ns := .Values.enrolledNamespaces }}
+{{- if $intake }}
 ---
 apiVersion: v1
 kind: Secret
@@ -23,7 +33,7 @@ metadata:
   labels: {{- include "themis.labels" $ | nindent 4 }}
 type: Opaque
 data:
-  token: {{ (include "themis.tokenData" $ | fromJson).intake }}
+  token: {{ $intake }}
 {{- end }}
 ---
 apiVersion: monitoring.coreos.com/v1alpha1

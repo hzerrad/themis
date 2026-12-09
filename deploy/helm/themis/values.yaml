@@ -82,19 +82,23 @@ alerting:
     # A Secret you manage, with a token key holding the intake token, in
     # Alertmanager's namespace and, for alertmanagerConfig, in each enrolled
     # namespace. The Setup page's steps then use it instead of copying the
-    # token. Needed under GitOps, with tokens.existingSecret.
+    # token. Needed for alertmanagerConfig with tokens.existingSecret, under
+    # Argo CD, and on a first install.
     tokenSecret: ""
     alertmanagerConfig:
       # With the Prometheus Operator: an AlertmanagerConfig in each enrolled
       # namespace, which the operator limits to that namespace's alerts, and a
-      # Secret there with the intake token, unless tokenSecret names one.
+      # Secret there with the intake token, copied by helm upgrade from the
+      # tokens Secret Themis makes, unless tokenSecret names one.
       # Anyone who can read Secrets there can then send alerts to Themis.
       enabled: false
       # Labels your Alertmanager selects AlertmanagerConfigs by, if any.
       labels: {}
 
 database:
-  # A Secret with a DATABASE_URL key. Empty uses the bundled PostgreSQL.
+  # A Secret with a DATABASE_URL key. Empty uses the bundled PostgreSQL, whose
+  # password Themis makes at its first start, in the <release>-database
+  # Secret, and never changes.
   existingSecret: ""
 
 # A single PostgreSQL for trying Themis; not for production.
@@ -192,22 +196,21 @@ notifications:
   # Where people reach the UI, for links in notices.
   externalURL: ""
 
-# Themis's tokens and the key that encrypts secret settings. The chart
-# generates them once and keeps them across upgrades with Helm's lookup, which
-# GitOps tools such as Argo CD don't run: there, every sync would make new
-# ones, and a new settings key makes saved secrets unreadable. Under GitOps,
-# create the Secret yourself, with keys intake, investigator, admin, settings
-# and, with the executor, executor, each a random string of at least 32
-# characters, and name it here.
+# Themis's tokens and the key that encrypts secret settings. Empty: Themis
+# makes them at its first start, in the <release>-tokens Secret, and never
+# changes them. Helm, Argo CD and Flux leave that Secret alone, and it stays
+# after an uninstall, as the database's volume does. Or create the Secret
+# yourself, with keys intake, investigator, admin, settings and executor, each
+# a random string of at least 32 characters, and name it here.
 tokens:
   existingSecret: ""
 
 # Themis serves nothing until an admin account exists. The initial admin
 # password signs in only to create the first one, and is retired once its
-# holder signs in with it. The chart generates the password once, in the
-# <release>-initial-admin Secret, and keeps it across upgrades with Helm's
-# lookup, as it does the tokens. Under GitOps, create a Secret with a password
-# key yourself, a random string of at least 32 characters, and name it here.
+# holder signs in with it. Empty: Themis makes the password at its first
+# start, in the <release>-initial-admin Secret, as it does the tokens. Or
+# create a Secret with a password key, a random string of at least 32
+# characters, and name it here.
 initialAdmin:
   existingSecret: ""
   # Or an admin account Themis creates at startup while it has none, from a
@@ -287,6 +290,7 @@ networkPolicy:
 crds:
   # Helm creates the CRDs on install but never updates them. With this on, a
   # short Job applies them before every helm upgrade. An uninstall keeps them.
+  # Argo CD skips the Job, and applies the CRDs itself.
   upgrade: true
   # Keep in step with kubectl in mise.toml.
   image: registry.k8s.io/kubectl:v1.37.2
