@@ -62,7 +62,7 @@ func (f fakeAccess) Can(_ context.Context, a authorizationv1.ResourceAttributes)
 // fakeMetrics are metrics sources in the health given.
 type fakeMetrics []metrics.Health
 
-func (f fakeMetrics) Health(context.Context) []metrics.Health { return f }
+func (f fakeMetrics) Health(context.Context, []string) []metrics.Health { return f }
 
 // healthy is an install where everything works.
 func healthy() (*statuspage.Checker, *fakeStore) {
@@ -206,6 +206,9 @@ func TestChecks_Problems(t *testing.T) {
 		"prometheus down": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Metrics = fakeMetrics{{Source: metrics.Prometheus, History: true, Err: errors.New("prometheus at http://prometheus:9090 answered 502")}, {Source: metrics.Kubernetes}}
 		}, "Metrics", statuspage.Problem, "Read from the Kubernetes metrics API. Prometheus at http://prometheus:9090 answered 502."},
+		"prometheus without container figures": {func(c *statuspage.Checker, _ *fakeStore) {
+			c.Metrics = fakeMetrics{{Source: metrics.Prometheus, History: true, Missing: "Prometheus has no container memory or CPU figures in shop: check that it scrapes the kubelet's cAdvisor metrics"}}
+		}, "Metrics", statuspage.Warn, "Read from Prometheus at http://prometheus:9090. Prometheus has no container memory or CPU figures in shop: check that it scrapes the kubelet's cAdvisor metrics."},
 		"fixes off": {func(c *statuspage.Checker, _ *fakeStore) { c.Executor = "" }, "Fixes", statuspage.Off, "never applied"},
 		"executor down": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Dial = func(context.Context, string) error { return errors.New("refused") }
@@ -227,9 +230,9 @@ func TestChecks_Problems(t *testing.T) {
 	}
 }
 
-// The Alerts part names the mode, and says when Alertmanager was last read
-// in poll mode, or last sent an alert in push mode. A failure names the
-// address.
+// The Alerts part says in plain words how alerts arrive, Themis reading
+// them from Alertmanager at its address or Alertmanager sending them, and
+// when Alertmanager was last read, or last sent an alert.
 func TestChecks_Alerts(t *testing.T) {
 	failure := "Alertmanager at http://am.monitoring:9093 doesn't answer: connection refused"
 	for name, tc := range map[string]struct {
@@ -241,45 +244,45 @@ func TestChecks_Alerts(t *testing.T) {
 	}{
 		"poll, reading": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{Address: amAddress, ReadAt: now.Add(-10 * time.Second)})
-		}, statuspage.OK, "Poll mode.", "Last read"},
+		}, statuspage.OK, "Themis reads alerts from Alertmanager at http://am.monitoring:9093.", "Last read"},
 		"poll, not read yet": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{})
-		}, statuspage.Waiting, "Poll mode. Not read yet.", ""},
+		}, statuspage.Waiting, "Themis reads alerts from Alertmanager at http://am.monitoring:9093. Not read yet.", ""},
 		"poll, another address read": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{Address: "http://other:9093", ReadAt: now})
-		}, statuspage.Waiting, "Poll mode. Not read yet.", ""},
+		}, statuspage.Waiting, "Themis reads alerts from Alertmanager at http://am.monitoring:9093. Not read yet.", ""},
 		"poll, read only before switching to it": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = reading{
 				view: settings.AlertmanagerView{Mode: config.PollMode, Address: amAddress, ModeSince: now.Add(-5 * time.Second)},
 				last: store.AlertRead{Address: amAddress, ReadAt: now.Add(-time.Hour), FailedAt: now.Add(-2 * time.Hour), Failure: failure},
 			}
-		}, statuspage.Waiting, "Poll mode. Not read yet.", ""},
+		}, statuspage.Waiting, "Themis reads alerts from Alertmanager at http://am.monitoring:9093. Not read yet.", ""},
 		"poll, alertmanager unreachable": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{Address: amAddress, ReadAt: now.Add(-time.Minute), FailedAt: now, FailureKind: fetch.Unreachable, Failure: failure})
-		}, statuspage.Problem, "Poll mode. " + failure + ".", "Last read"},
+		}, statuspage.Problem, "Themis reads alerts from Alertmanager. " + failure + ".", "Last read"},
 		"poll, reading stopped": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{Address: amAddress, ReadAt: now.Add(-10 * time.Minute)})
-		}, statuspage.Problem, "Poll mode. Reading from http://am.monitoring:9093 stopped.", "Last read"},
+		}, statuspage.Problem, "Themis stopped reading alerts from Alertmanager at http://am.monitoring:9093.", "Last read"},
 		"poll, no address": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = reading{view: settings.AlertmanagerView{Mode: config.PollMode}}
-		}, statuspage.Warn, "Poll mode. No Alertmanager address.", ""},
+		}, statuspage.Warn, "Themis reads alerts from Alertmanager, but has no address for it.", ""},
 		"poll, alerts pushed too": {func(c *statuspage.Checker, s *fakeStore) {
 			c.Alertmanager = polling(store.AlertRead{Address: amAddress, ReadAt: now.Add(-10 * time.Second)})
 			s.heartbeats[store.HeartbeatAlertmanagerRefused] = store.Heartbeat{SeenAt: now}
-		}, statuspage.OK, "Poll mode.", "Last read"},
-		"push, alerts arriving": {func(*statuspage.Checker, *fakeStore) {}, statuspage.OK, "Push mode.", "Last alert"},
+		}, statuspage.OK, "Themis reads alerts from Alertmanager at http://am.monitoring:9093.", "Last read"},
+		"push, alerts arriving": {func(*statuspage.Checker, *fakeStore) {}, statuspage.OK, "Alertmanager sends alerts to Themis.", "Last alert"},
 		"push, set on the Setup page": {func(c *statuspage.Checker, _ *fakeStore) {
 			c.Alertmanager = reading{view: settings.AlertmanagerView{Mode: config.PushMode, Address: amAddress}, last: store.AlertRead{Address: amAddress, FailedAt: now, Failure: failure}}
-		}, statuspage.OK, "Push mode.", "Last alert"},
+		}, statuspage.OK, "Alertmanager sends alerts to Themis.", "Last alert"},
 		"push, no alert yet": {func(_ *statuspage.Checker, s *fakeStore) {
 			delete(s.heartbeats, store.HeartbeatAlertmanager)
-		}, statuspage.Waiting, "Push mode. No alert received yet.", ""},
+		}, statuspage.Waiting, "Alertmanager sends alerts to Themis. None received yet.", ""},
 		"push, wrong token": {func(_ *statuspage.Checker, s *fakeStore) {
 			s.heartbeats[store.HeartbeatAlertmanagerRefused] = store.Heartbeat{SeenAt: now}
-		}, statuspage.Problem, "Push mode. Wrong intake token.", "Last refused"},
+		}, statuspage.Problem, "Alertmanager sends alerts to Themis, with the wrong intake token.", "Last refused"},
 		"push, refused without an admin account": {func(_ *statuspage.Checker, s *fakeStore) {
 			s.heartbeats[store.HeartbeatAlertmanagerRefused] = store.Heartbeat{SeenAt: now, Detail: statuspage.RefusedNoAdminAccount}
-		}, statuspage.Waiting, "Push mode. Refused while no admin account existed.", "Last refused"},
+		}, statuspage.Waiting, "Alertmanager sends alerts to Themis. Refused while no admin account existed.", "Last refused"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			c, s := healthy()

@@ -7,20 +7,25 @@ description: A new version of a Deployment fails where the version before it wor
 
 # What the investigator may name as the root cause, most likely first, and
 # what each means. A closed list makes answers comparable; other keeps it
-# honest when none fits.
+# honest when none fits. needs names the checks a cause can't be without: when
+# one comes out false, Themis never leads with that cause.
 rootCauses:
   - name: memory_limit_regression
     description: the new revision's memory limit is too low
+    needs: [oom_killed_new_revision]
   - name: bad_configuration
     description: the new revision's settings are wrong
+    needs: [rollout_changed_the_app]
   - name: image_pull_failure
     description: its image can't be pulled
   - name: new_version_broken
     description: a recent rollout brought a version that fails, where the one before it worked
+    needs: [failure_onset_after_rollout, failures_came_with_rollout]
   - name: application_bug
     description: a bug in its code makes it fail
   - name: configuration_change
     description: a ConfigMap or Secret changed outside the rollout
+    needs: [config_changed_before_failure]
   - name: dependency_failure
     description: something it calls is failing
   - name: insufficient_capacity

@@ -266,6 +266,9 @@ type Health struct {
 	History bool
 	// Err is why the source can't answer anything; nil when it can.
 	Err error
+	// Missing says which figures the source answers but has none of for
+	// the namespaces asked about, and what to check; empty when it has them.
+	Missing string
 }
 
 // prober is a source that can say whether it answers at all.
@@ -274,13 +277,23 @@ type prober interface {
 	history() bool
 }
 
-// Health asks each source whether it answers.
-func (s Sources) Health(ctx context.Context) []Health {
+// coverer is a source that can say whether it has containers' figures for
+// namespaces, which answering at all doesn't show.
+type coverer interface {
+	covers(ctx context.Context, namespaces []string) (string, error)
+}
+
+// Health asks each source whether it answers, and whether it has figures
+// for the containers of namespaces.
+func (s Sources) Health(ctx context.Context, namespaces []string) []Health {
 	out := make([]Health, 0, len(s))
 	for _, src := range s {
 		h := Health{Source: src.Name()}
 		if p, ok := src.(prober); ok {
 			h.History, h.Err = p.history(), p.probe(ctx)
+		}
+		if c, ok := src.(coverer); ok && h.Err == nil {
+			h.Missing, h.Err = c.covers(ctx, namespaces)
 		}
 		out = append(out, h)
 	}

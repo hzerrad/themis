@@ -179,6 +179,7 @@ table.diff { width: 100%; border-collapse: collapse; }
 .terms b { color: var(--ink); font-weight: 600; }
 .act { display: flex; flex-direction: column; gap: 10px; }
 .act .fine { font-size: 13px; color: var(--quiet); line-height: 1.45; margin: 0; }
+.act .deny-choice { display: flex; flex-direction: column; gap: 4px; }
 dl.result { margin: 0; }
 dl.result dt { font-size: 13px; color: var(--quiet); }
 dl.result dd { margin: 0 0 10px; }

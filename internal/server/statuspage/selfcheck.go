@@ -103,7 +103,7 @@ type Checker struct {
 	// Metrics are the sources Themis reads containers' memory and CPU use
 	// from. Nil means none is set up.
 	Metrics interface {
-		Health(ctx context.Context) []metrics.Health
+		Health(ctx context.Context, namespaces []string) []metrics.Health
 	}
 	// Dial reaches the executor; nil dials TCP.
 	Dial func(ctx context.Context, addr string) error
@@ -258,19 +258,19 @@ func (c *Checker) alerts(ctx context.Context) Check {
 		ch.At, ch.Since = &refused.SeenAt, "Last refused"
 		if refused.Detail == RefusedNoAdminAccount {
 			// Alertmanager sends them again: the next arrival settles it.
-			ch.State, ch.Summary = Waiting, "Push mode. Refused while no admin account existed."
+			ch.State, ch.Summary = Waiting, "Alertmanager sends alerts to Themis. Refused while no admin account existed."
 			return ch
 		}
-		ch.State, ch.Summary = Problem, "Push mode. Wrong intake token."
+		ch.State, ch.Summary = Problem, "Alertmanager sends alerts to Themis, with the wrong intake token."
 		ch.Fix = "Set the receiver's token to the intake key of the themis-tokens Secret."
 		return ch
 	}
 	if err != nil {
-		ch.State, ch.Summary = Waiting, "Push mode. No alert received yet."
+		ch.State, ch.Summary = Waiting, "Alertmanager sends alerts to Themis. None received yet."
 		ch.Fix = "Add an Alertmanager webhook receiver for Themis's /v1/intake/alertmanager, with the intake token from the themis-tokens Secret. Route crash-loop and out-of-memory alerts to it."
 		return ch
 	}
-	ch.State, ch.Summary, ch.At, ch.Since = OK, "Push mode.", &got.SeenAt, "Last alert"
+	ch.State, ch.Summary, ch.At, ch.Since = OK, "Alertmanager sends alerts to Themis.", &got.SeenAt, "Last alert"
 	return ch
 }
 
@@ -315,12 +315,12 @@ var readFixes = map[string]string{
 	fetch.Unexpected:  "Check that the address on the Setup page is Alertmanager's.",
 }
 
-// polling says how reading Alertmanager goes in poll mode. A read or a
-// failure from before setup last switched the mode doesn't count. Only a
-// failure names the address: that is when it helps.
+// polling says how reading Alertmanager goes in poll mode, in plain words:
+// Themis reads alerts from Alertmanager at its address. A read or a failure
+// from before setup last switched the mode doesn't count.
 func (c *Checker) polling(ctx context.Context, ch Check, v settings.AlertmanagerView) Check {
 	if v.Address == "" {
-		ch.State, ch.Summary = Warn, "Poll mode. No Alertmanager address."
+		ch.State, ch.Summary = Warn, "Themis reads alerts from Alertmanager, but has no address for it."
 		ch.Fix = "Set Alertmanager's address on the Setup page."
 		return ch
 	}
@@ -340,18 +340,18 @@ func (c *Checker) polling(ctx context.Context, ch Check, v settings.Alertmanager
 	}
 	switch {
 	case r.FailedAt.After(r.ReadAt):
-		ch.State, ch.Summary, ch.Fix = Problem, "Poll mode. "+upper(r.Failure)+".", readFixes[r.FailureKind]
+		ch.State, ch.Summary, ch.Fix = Problem, "Themis reads alerts from Alertmanager. "+upper(r.Failure)+".", readFixes[r.FailureKind]
 		if ch.Fix == "" {
 			ch.Fix = readFixes[fetch.Unexpected]
 		}
 	case r.ReadAt.IsZero() || r.Address != v.Address:
-		ch.State, ch.Summary, ch.At, ch.Since = Waiting, "Poll mode. Not read yet.", nil, ""
+		ch.State, ch.Summary, ch.At, ch.Since = Waiting, "Themis reads alerts from Alertmanager at "+v.Address+". Not read yet.", nil, ""
 	// Reads stopped: three missed, and some leeway for a slow one.
 	case c.now().Sub(r.ReadAt) > 3*every+30*time.Second:
-		ch.State, ch.Summary = Problem, fmt.Sprintf("Poll mode. Reading from %s stopped.", v.Address)
+		ch.State, ch.Summary = Problem, fmt.Sprintf("Themis stopped reading alerts from Alertmanager at %s.", v.Address)
 		ch.Fix = "Read the core's logs."
 	default:
-		ch.State, ch.Summary = OK, "Poll mode."
+		ch.State, ch.Summary = OK, "Themis reads alerts from Alertmanager at "+v.Address+"."
 	}
 	return ch
 }
@@ -427,7 +427,7 @@ func (c *Checker) metrics(ctx context.Context) Check {
 	var health []metrics.Health
 	if c.Metrics != nil {
 		mctx, cancel := context.WithTimeout(ctx, checkTimeout)
-		health = c.Metrics.Health(mctx)
+		health = c.Metrics.Health(mctx, c.Config.Current().EnrolledNamespaces)
 		cancel()
 	}
 	if len(health) == 0 {
@@ -435,7 +435,7 @@ func (c *Checker) metrics(ctx context.Context) Check {
 		ch.Fix = "Set metrics.prometheus.address, or turn the Kubernetes metrics API back on with metrics.kubernetes."
 		return ch
 	}
-	var using, broken []string
+	var using, broken, missing []string
 	history, promBroken := false, false
 	for _, h := range health {
 		switch {
@@ -447,6 +447,9 @@ func (c *Checker) metrics(ctx context.Context) Check {
 		default:
 			using = append(using, c.sourceText(h.Source))
 			history = history || h.History
+			if h.Missing != "" {
+				missing = append(missing, upper(strings.TrimSuffix(h.Missing, "."))+".")
+			}
 		}
 	}
 	var says []string
@@ -454,6 +457,7 @@ func (c *Checker) metrics(ctx context.Context) Check {
 		says = append(says, fmt.Sprintf("Read from %s.", join(using, "and")))
 	}
 	says = append(says, broken...)
+	says = append(says, missing...)
 	switch {
 	case promBroken:
 		ch.State = Problem
@@ -464,6 +468,11 @@ func (c *Checker) metrics(ctx context.Context) Check {
 	case len(using) == 0:
 		ch.State = Warn
 		ch.Fix = "Install metrics-server, or set metrics.prometheus.address."
+	// It answers, but has no figures for the namespaces watched: every
+	// incident there would read none.
+	case len(missing) > 0:
+		ch.State = Warn
+		ch.Fix = "Check that Prometheus scrapes the kubelet's cAdvisor metrics: container_memory_working_set_bytes and container_cpu_usage_seconds_total."
 	case !history:
 		ch.State = OK
 		says = append(says, "No history. Peak memory, CPU throttling and how earlier versions ran are unknown.")

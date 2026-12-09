@@ -458,3 +458,29 @@ func (s stub) History(context.Context, metrics.ReplicaSet, time.Time) (metrics.R
 func (s stub) Use(context.Context, metrics.ReplicaSet, time.Time, time.Time) (metrics.Use, error) {
 	return s.u, s.err
 }
+
+// Answering a query doesn't show Prometheus scrapes the kubelet's cAdvisor:
+// its health says which container figures it has none of in the namespaces
+// watched, and what to check.
+func TestPrometheus_HealthWithoutContainerFigures(t *testing.T) {
+	var asked []string
+	srv := httptest.NewServer(&promServer{reply: func(q string) (int, string) {
+		asked = append(asked, q)
+		if strings.Contains(q, "container_memory_working_set_bytes") {
+			return http.StatusOK, vector()
+		}
+		return http.StatusOK, vector(sample("", "1"))
+	}})
+	defer srv.Close()
+	served, err := metrics.FromConfig(config.Metrics{Prometheus: &config.Prometheus{Address: srv.URL + "/prom"}, Kubernetes: config.MetricsAPI{Disabled: true}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := served.Health(t.Context(), []string{"shop", "pay.ments"})
+	if len(h) != 1 || h[0].Err != nil || h[0].Missing != "Prometheus has no container memory figures in shop, pay.ments: check that it scrapes the kubelet's cAdvisor metrics" {
+		t.Errorf("health = %+v, want memory figures missing in the namespaces", h)
+	}
+	if q := strings.Join(asked, "\n"); !strings.Contains(q, "namespace=~`shop|pay\\.ments`") || !strings.Contains(q, "container_cpu_usage_seconds_total") {
+		t.Errorf("queries = %s, want both series asked for in the namespaces", q)
+	}
+}

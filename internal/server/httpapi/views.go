@@ -32,8 +32,8 @@ type incidentView struct {
 
 // summaryView is an incident in brief, for a list of incidents.
 type summaryView struct {
-	// Cause is the root cause the investigation leads with, by name and in
-	// its pack's words.
+	// Cause is the root cause the investigation leads with that the checks
+	// don't rule out, by name and in its pack's words.
 	Cause *causeView `json:"cause,omitempty"`
 	// Fix is the latest fix for the incident.
 	Fix *fixView `json:"fix,omitempty"`
@@ -52,6 +52,17 @@ type causeView struct {
 	Description string `json:"description,omitempty"`
 }
 
+// leadCause is the cause a page leads with: the first of named, the causes
+// the investigation didn't refute, that the checks' answers don't rule out.
+// Themis never leads with a cause its own checks rule out.
+func leadCause(named []string, causes []catalog.RootCause, answers map[string]check.Truth) *causeView {
+	c, ok := catalog.Lead(named, causes, answers)
+	if !ok {
+		return nil
+	}
+	return &causeView{Name: c.Name, Description: c.Description}
+}
+
 type fixView struct {
 	Capability string         `json:"capability"`
 	Params     map[string]any `json:"params"`
@@ -60,15 +71,7 @@ type fixView struct {
 }
 
 func viewSummary(s store.IncidentSummary, target string, causes []catalog.RootCause, fixes capability.Registry) *summaryView {
-	v := &summaryView{Reason: s.Reason, From: string(s.From), Rule: s.Rule}
-	if s.Cause != "" {
-		v.Cause = &causeView{Name: s.Cause}
-		for _, c := range causes {
-			if c.Name == s.Cause {
-				v.Cause.Description = c.Description
-			}
-		}
-	}
+	v := &summaryView{Reason: s.Reason, From: string(s.From), Rule: s.Rule, Cause: leadCause(s.Causes, causes, s.Answers)}
 	if s.Capability != "" {
 		v.Fix = &fixView{Capability: s.Capability, Params: s.Params, Words: fixes.Words(s.Capability, target, s.Params, s.Record)}
 	}
@@ -162,6 +165,11 @@ type proposalView struct {
 type verificationView struct {
 	store.Verification
 	Observation jsontext.Value
+	// Until is when the window to recover ends, and Stable how long, in
+	// seconds, the workload must stay healthy to count as fixed: what a page
+	// says of how long checking lasts. Zero without the configuration.
+	Until  time.Time `json:",omitzero"`
+	Stable int64     `json:",omitzero"`
 }
 
 // detailView puts the proposal next to the action derived from it.
@@ -188,8 +196,12 @@ type detailView struct {
 	// Checks say in plain words what each check, by name, finds.
 	Checks map[string]checkWords
 	// Causes describe each root cause the investigation may name, by name,
-	// in its pack's words.
+	// in its pack's words. Cause is the one the page leads with: the first
+	// the investigation didn't refute that the checks don't rule out. RuledOut
+	// are the causes it named that the checks rule out.
 	Causes        map[string]string
+	Cause         *causeView                 `json:",omitempty"`
+	RuledOut      []string                   `json:",omitempty"`
 	Investigation *store.InvestigationRecord `json:",omitempty"`
 	Proposals     []proposalView
 	Actions       []actionView

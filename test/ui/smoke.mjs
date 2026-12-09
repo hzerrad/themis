@@ -36,12 +36,15 @@ const SECRETS = "Values that look like secrets are hidden.";
 const SAYS = {
   34: {
     has: ["Roll back checkout's environment variable MODE to revision 1?", "Approve the partial rollback", "Deny the partial rollback",
-      "Keeps the rollout's new image.", "Apply the same change where checkout's manifest lives, or the next deploy undoes it."],
-    not: ["Image digest unknown", "Rolling back undoes"],
+      "Keeps the rollout's new image.", "Apply the same change where checkout's manifest lives, or the next deploy undoes it.",
+      "to revision 1?A recent rollout brought a version that fails, where the one before it worked.", "Themis's checks rule it out",
+      "Its config didn't change before the failures began", "A container of revision 2 was OOMKilled at ", "starts. “the failures started after the rollout” holds."],
+    not: ["Image digest unknown", "Rolling back undoes", "failure_onset_after_rollout", "T09:47:11Z", "before each OOM kill: no"],
   },
   2: {
     has: ["Roll checkout back to revision 1?", "Approve the rollback", "Deny the rollback", "Supports the rollback",
       "Restarts 3 pods, one at a time.", "Then checks that the pods become ready and stay ready.", "Void if checkout changes first.", SECRETS,
+      "The incident stays open, waiting for another fix from the investigator or a person.",
       "Changed from revision 1:", "The image of container app changed from shop/checkout:1.4.1 to shop/checkout:1.5.0.", "The liveness probe of container app changed.",
       "Rolling back undoes 3 changes, including the image.", "sha256:5f2a9c0b7e1d…", "Image digest unknown"],
     not: ["next deploy undoes it"],
@@ -729,7 +732,7 @@ for (const s of setups) {
       await act.type(page, field(page, "Alertmanager's address"), "http://alertmanager.monitoring:9093");
       await act.click(page, "button", "Save the address");
       ok("saved the address");
-      await act.click(page, "button", "Switch to push mode");
+      await act.click(page, "button", "Have Alertmanager send alerts instead");
       ok("switched mode");
     }
     if (s.alerting === "push") {

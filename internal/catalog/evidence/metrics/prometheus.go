@@ -457,3 +457,40 @@ func (p promQL) probe(ctx context.Context) error {
 }
 
 func (promQL) history() bool { return true }
+
+// covers says which of containers' memory and CPU figures, from the kubelet's
+// cAdvisor, Prometheus has none of in namespaces, every namespace with none
+// named. Answering a query doesn't show it scrapes them, and without them
+// every reading of memory or CPU comes back empty. Figures in any of the
+// namespaces show it does: a namespace with no pods yet has none.
+func (p promQL) covers(ctx context.Context, namespaces []string) (string, error) {
+	where := `container!="", container!="POD"`
+	if len(namespaces) > 0 {
+		quoted := make([]string, 0, len(namespaces))
+		for _, ns := range namespaces {
+			quoted = append(quoted, regexp.QuoteMeta(ns))
+		}
+		where = fmt.Sprintf("namespace=~`%s`, ", strings.Join(quoted, "|")) + where
+	}
+	var missing []string
+	for _, m := range []struct{ metric, what string }{
+		{"container_memory_working_set_bytes", "memory"},
+		{"container_cpu_usage_seconds_total", "CPU"},
+	} {
+		series, err := p.run(ctx, fmt.Sprintf("count(%s{%s})", m.metric, where))
+		if err != nil {
+			return "", err
+		}
+		if len(series) == 0 {
+			missing = append(missing, m.what)
+		}
+	}
+	if len(missing) == 0 {
+		return "", nil
+	}
+	in := ""
+	if len(namespaces) > 0 {
+		in = " in " + strings.Join(namespaces, ", ")
+	}
+	return "Prometheus has no container " + strings.Join(missing, " or ") + " figures" + in + notScraped, nil
+}

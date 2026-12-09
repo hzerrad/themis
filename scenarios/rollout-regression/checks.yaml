@@ -81,9 +81,13 @@
     - answer: true
       reason: all ${size(failures)} failures follow revision ${current.revision} at ${rollout_at}
       cite: [ids.rollout_history, "failures.map(f, f.id)"]
+      # The fact names the failures, up to three, so nobody wonders which.
       fact: >-
-        ${size(failures) == 1 ? "The only failure" : size(failures) == 2 ? "Both failures" : "All " +
-        string(size(failures)) + " failures"} came after revision ${current.revision} rolled out at ${rollout_at}.
+        ${size(failures) == 1 ? "The only failure, `" + failures[0].what + "`," :
+        size(failures) == 2 ? "Both failures, `" + failures[0].what + "` and `" + failures[1].what + "`," :
+        size(failures) == 3 ? "All 3 failures, `" + failures[0].what + "`, `" + failures[1].what + "` and `" + failures[2].what + "`," :
+        "All " + string(size(failures)) + " failures, such as `" + failures[0].what + "`,"} came after revision
+        ${current.revision} rolled out at ${rollout_at}.
       headline: ${workload} fails since revision ${current.revision} rolled out.
 
 # A container of the current revision was OOMKilled.

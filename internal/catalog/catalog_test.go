@@ -149,6 +149,12 @@ func TestBuild_LoadsPacks(t *testing.T) {
 			"scenario pack crashes: scenario.yaml: rootCauses[0]: application_bug needs a description",
 		},
 		{
+			"root cause needing a check the profile doesn't run", func(f fstest.MapFS) {
+				replace(f, "crashes/scenario.yaml", "description: the code fails}", "description: the code fails, needs: [gitops_managed]}")
+			},
+			"scenario pack crashes: scenario.yaml: rootCauses[0]: application_bug needs gitops_managed, a check the profile doesn't run",
+		},
+		{
 			"check that doesn't compile", func(f fstest.MapFS) {
 				replace(f, "crashes/checks.yaml", "size(pod_states.pods) > 0", "size(pod_state.pods) > 0")
 			},

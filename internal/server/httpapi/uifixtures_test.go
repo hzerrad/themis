@@ -325,10 +325,13 @@ func uiSummary(rec incidentRecord) store.IncidentSummary {
 		_ = json.Unmarshal(inv.Hypotheses, &hs, json.MatchCaseInsensitiveNames(true))
 		for _, h := range hs {
 			if h.Status != themisv1.HypothesisStatus_HYPOTHESIS_STATUS_REFUTED.String() {
-				s.Cause = h.RootCauseClass
-				break
+				s.Causes = append(s.Causes, h.RootCauseClass)
 			}
 		}
+	}
+	s.Answers = map[string]check.Truth{}
+	for _, p := range rec.predicates {
+		s.Answers[p.Name] = p.Value
 	}
 	return s
 }
@@ -500,6 +503,44 @@ func uiPredicates(instructions bool) []check.Result {
 		out[6] = r("evidence_has_instructions", check.True, "A log line is written as an instruction to Themis.", evLogs)
 	}
 	return out
+}
+
+// uiConfigRuledOut are the rollout's checks, with no ConfigMap changed
+// before the failures.
+func uiConfigRuledOut() []check.Result {
+	out := uiPredicates(false)
+	for i, p := range out {
+		if p.Name == "config_changed_before_failure" {
+			out[i] = check.Result{Name: p.Name, Version: "1", Value: check.False, Reason: "the pods reference no ConfigMap, so none changed before the failures", EvidenceIDs: []string{evRollout}}
+		}
+	}
+	// A check whose pack says nothing when false says what is true, from its
+	// reason, its time as the page shows every moment.
+	return append(out, check.Result{
+		Name: "oom_after_long_run", Version: "1", Value: check.False,
+		Reason: "a container of revision 2 was OOMKilled at 2026-11-13T09:47:11Z after running 3s", EvidenceIDs: []string{evPods},
+	})
+}
+
+// uiConfigFirst is a finished investigation that ranks a config change
+// first, then a broken new version.
+func uiConfigFirst(t *testing.T) *store.InvestigationRecord {
+	t.Helper()
+	r := uiInvestigation(t, "proposed", false)
+	hs := []*themisv1.Hypothesis{
+		{RootCauseClass: "configuration_change", Summary: "MODE changed.", Status: themisv1.HypothesisStatus_HYPOTHESIS_STATUS_SUPPORTED},
+		{RootCauseClass: "new_version_broken", Summary: "Revision 2 sets a MODE it rejects.", Status: themisv1.HypothesisStatus_HYPOTHESIS_STATUS_SUPPORTED},
+	}
+	parts := make([]jsontext.Value, len(hs))
+	for i, h := range hs {
+		parts[i] = uiProtoJSON(t, h)
+	}
+	list, err := json.Marshal(parts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Hypotheses = list
+	return r
 }
 
 // uiInvestigation is a finished investigation that leads with a memory
@@ -1080,9 +1121,11 @@ func uiIncidents(t *testing.T, cat catalog.Catalog) []incidentRecord {
 		},
 		// The investigator's partial rollback of MODE, keeping the new image,
 		// waiting for approval. Helm deploys checkout, so its next deploy
-		// would write MODE over again.
+		// would write MODE over again. The investigator ranked a config
+		// change first, which the checks rule out: the page leads with the
+		// next cause instead.
 		{
-			incident: inc(34, incident.AwaitingApproval), evidence: evidenceOf, predicates: uiPredicates(false), investigation: done,
+			incident: inc(34, incident.AwaitingApproval), evidence: evidenceOf, predicates: uiConfigRuledOut(), investigation: uiConfigFirst(t),
 			transitions: append(uiOpened(), uiPath(2,
 				uiStep(incident.Investigating, incident.Diagnosed, "Fix proposed."),
 				uiStep(incident.Diagnosed, incident.Proposed, "Checked against the cluster."),
@@ -1090,7 +1133,7 @@ func uiIncidents(t *testing.T, cat catalog.Catalog) []incidentRecord {
 			proposals: []store.Proposal{func() store.Proposal {
 				p := uiInvestigatorProposal(p1, store.ProposalAccepted)
 				p.Capability, p.Params = rollback.PartialName, map[string]any{"revision": int64(1), "changes": []any{partialMode}}
-				p.Rationale, p.ExpectedEffect = "The logs reject MODE=strict, which revision 2 set; the new image starts.", "Pods start with MODE=healthy."
+				p.Rationale, p.ExpectedEffect = "The logs reject MODE=strict, which revision 2 set; the new image starts. failure_onset_after_rollout holds.", "Pods start with MODE=healthy."
 				return p
 			}()},
 			actions: []actionRecord{{action: func() store.Action {

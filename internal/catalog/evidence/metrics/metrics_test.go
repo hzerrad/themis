@@ -88,7 +88,7 @@ func TestFromConfig_Health(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := served.Health(t.Context())
+	h := served.Health(t.Context(), nil)
 	if served.Name() != "prometheus, kubernetes" || len(h) != 2 || h[0].Err != nil || !h[0].History || h[1].Err != nil || h[1].History {
 		t.Errorf("%s: health = %+v, want both answering, only Prometheus with history", served.Name(), h)
 	}
@@ -97,7 +97,7 @@ func TestFromConfig_Health(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if h := notServed.Health(t.Context()); len(h) != 1 || h[0].Err == nil || !strings.Contains(h[0].Err.Error(), "metrics-server") {
+	if h := notServed.Health(t.Context(), nil); len(h) != 1 || h[0].Err == nil || !strings.Contains(h[0].Err.Error(), "metrics-server") {
 		t.Errorf("health = %+v, want the metrics API not served", h)
 	}
 

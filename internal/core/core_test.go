@@ -310,7 +310,7 @@ api:
 	// The status page now says alerts arrive in push mode, that no model is
 	// set, and that the configured executor can't be reached.
 	if code, body := asAdmin(t, o.HTTPAddr, "/v1/status"); code != http.StatusOK ||
-		!strings.Contains(body, `"name":"Database","state":"ok"`) || !strings.Contains(body, `"name":"Alerts","state":"ok","summary":"Push mode."`) ||
+		!strings.Contains(body, `"name":"Database","state":"ok"`) || !strings.Contains(body, `"name":"Alerts","state":"ok","summary":"Alertmanager sends alerts to Themis."`) ||
 		!strings.Contains(body, `"name":"Model","state":"problem","summary":"Not set.`) ||
 		!strings.Contains(body, "Executor unreachable at "+executorAddr) {
 		t.Errorf("/v1/status = %d %s", code, body)

@@ -123,7 +123,7 @@ func TestPartial_RollsBackOnlyWhatIsNamed(t *testing.T) {
 }
 
 // Rolling back the image too shows the digest each version's pods run, and
-// rolling back every change says it is the same as a rollback.
+// rolling back every change is named as the full rollback it is.
 func TestPartial_ImageAndEveryChange(t *testing.T) {
 	target := loadPartial(t)
 	p := planPartial(t, target, 1, imageChanged)
@@ -147,8 +147,8 @@ func TestPartial_ImageAndEveryChange(t *testing.T) {
 
 	all := planPartial(t, target, 1, imageChanged, modeChanged, dbURLChanged, logLevel, mountsChange, cacheAdded)
 	w := (rollback.Partial{}).Words("checkout", all.Params, all.Record)
-	if all.Facts["all"] != "true" || w.Act != "Roll back 6 of checkout's changes to revision 1" ||
-		w.Note != "Rolls back every change of the rollout to what the pods run, the same as a rollback to revision 1." {
+	if all.Facts["all"] != "true" || w.Act != "Roll back all 6 of checkout's changes to revision 1" || w.Noun != "rollback" ||
+		w.Note != "That is every change the rollout made, so this is a full rollback to revision 1." {
 		t.Errorf("every change: Facts = %v, Words = %+v", all.Facts, w)
 	}
 }

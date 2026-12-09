@@ -11,8 +11,10 @@ description: A Deployment's container is throttled at its CPU limit; Themis may 
 rootCauses:
   - name: cpu_limit_too_low
     description: its steady CPU demand is above its CPU limit, which holds it back
+    needs: [cpu_throttled_at_limit]
   - name: new_version_uses_more_cpu
     description: a recent rollout made it use more CPU than before
+    needs: [throttling_came_with_rollout]
   - name: transient_cpu_burst
     description: a short burst of CPU use that has passed or rarely hits the limit
   - name: node_cpu_contention

@@ -30,7 +30,7 @@ type packFile struct {
 	Description string `json:"description"`
 	// RootCauses are the root causes the pack can diagnose, in the order an
 	// investigator reads them.
-	RootCauses []RootCause `json:"rootCauses"`
+	RootCauses []packCause `json:"rootCauses"`
 	// Profile is the pack's profile, named after the pack.
 	Profile config.Profile `json:"profile"`
 }
@@ -43,12 +43,59 @@ type RootCause struct {
 	Name string `json:"name"`
 	// Description says what it means, in plain words.
 	Description string `json:"description"`
+	// Needs are checks of the pack's profile the cause can't be without:
+	// when one comes out false, the checks rule the cause out, and Themis
+	// never leads with it, whatever the investigator ranked first. They
+	// decide what a page shows, never what the investigator reads.
+	Needs []string `json:"-"`
+}
+
+// packCause is a root cause as scenario.yaml writes it.
+type packCause struct {
+	RootCause
+	Needs []string `json:"needs,omitempty"`
+}
+
+// rootCauses are the causes as the pack reads them.
+func rootCauses(in []packCause) []RootCause {
+	out := make([]RootCause, 0, len(in))
+	for _, c := range in {
+		c.RootCause.Needs = c.Needs
+		out = append(out, c.RootCause)
+	}
+	return out
+}
+
+// RuledOut says whether answers, each check's by name, rule the cause out:
+// a check it needs came out false.
+func (c RootCause) RuledOut(answers map[string]check.Truth) bool {
+	return slices.ContainsFunc(c.Needs, func(name string) bool {
+		a, ok := answers[name]
+		return ok && a == check.False
+	})
+}
+
+// Lead is the cause Themis leads with: the first of named, the causes the
+// investigator didn't refute in its order, that the checks don't rule out,
+// as causes describe it. None when the checks rule out every one.
+func Lead(named []string, causes []RootCause, answers map[string]check.Truth) (RootCause, bool) {
+	for _, name := range named {
+		c := RootCause{Name: name}
+		if i := slices.IndexFunc(causes, func(c RootCause) bool { return c.Name == name }); i >= 0 {
+			c = causes[i]
+		}
+		if !c.RuledOut(answers) {
+			return c, true
+		}
+	}
+	return RootCause{}, false
 }
 
 var rootCauseName = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 
-// checkRootCauses reports every problem in a pack's root causes.
-func checkRootCauses(causes []RootCause) error {
+// checkRootCauses reports every problem in a pack's root causes. A check a
+// cause needs must be one the profile runs, when it lists them.
+func checkRootCauses(causes []RootCause, checks []string) error {
 	if len(causes) == 0 {
 		return errors.New("scenario.yaml: rootCauses needs a class")
 	}
@@ -62,6 +109,11 @@ func checkRootCauses(causes []RootCause) error {
 			errs = append(errs, fmt.Errorf("scenario.yaml: rootCauses[%d]: %s is listed twice", i, c.Name))
 		case c.Description == "":
 			errs = append(errs, fmt.Errorf("scenario.yaml: rootCauses[%d]: %s needs a description", i, c.Name))
+		}
+		for _, n := range c.Needs {
+			if len(checks) > 0 && !slices.Contains(checks, n) {
+				errs = append(errs, fmt.Errorf("scenario.yaml: rootCauses[%d]: %s needs %s, a check the profile doesn't run", i, c.Name, n))
+			}
 		}
 		seen[c.Name] = true
 	}
@@ -113,14 +165,15 @@ func readPack(fsys fs.FS, dir string) (pack, error) {
 	if f.Profile.Name != "" && f.Profile.Name != dir {
 		errs = append(errs, errors.New("scenario.yaml: profile.name must be the pack's name, or left out"))
 	}
-	if err := checkRootCauses(f.RootCauses); err != nil {
+	causes := rootCauses(f.RootCauses)
+	if err := checkRootCauses(causes, f.Profile.Checks); err != nil {
 		errs = append(errs, err)
 	}
 	f.Profile.Name = dir
 	if err := f.Profile.Validate(); err != nil {
 		errs = append(errs, fmt.Errorf("scenario.yaml: profile: %w", err))
 	}
-	p := pack{name: dir, profile: f.Profile, rootCauses: f.RootCauses}
+	p := pack{name: dir, profile: f.Profile, rootCauses: causes}
 	data, err = fs.ReadFile(fsys, path.Join(dir, "checks.yaml"))
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
