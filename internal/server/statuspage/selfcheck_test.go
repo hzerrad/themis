@@ -158,6 +158,13 @@ func TestChecks_Problems(t *testing.T) {
 			func(_ *statuspage.Checker, s *fakeStore) { delete(s.heartbeats, store.HeartbeatInvestigator) },
 			"Investigator", statuspage.Problem, "Not connected",
 		},
+		"investigator not seen since the core started": {
+			func(c *statuspage.Checker, s *fakeStore) {
+				delete(s.heartbeats, store.HeartbeatInvestigator)
+				c.Started = now.Add(-30 * time.Second)
+			},
+			"Investigator", statuspage.Waiting, "Starting",
+		},
 		"investigator gone quiet": {func(_ *statuspage.Checker, s *fakeStore) {
 			s.heartbeats[store.HeartbeatInvestigator] = store.Heartbeat{SeenAt: now.Add(-5 * time.Minute)}
 		}, "Investigator", statuspage.Problem, "Disconnected"},

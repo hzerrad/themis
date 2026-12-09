@@ -6,7 +6,7 @@ It takes about 15 minutes, most of it waiting for images and the model. It runs 
 
 ## What you need
 
-- Docker, Helm, kubectl and Go. kind runs through `go tool`, so it needs no install.
+- Docker, Helm, kubectl and Go. kind runs through Go, as `go tool -modfile=tools/go.mod kind`, so it needs no install.
 - A model: any OpenAI-compatible chat completions endpoint that supports JSON-schema structured output. Two common choices are below.
 
 ## 1. Create the cluster
@@ -23,7 +23,7 @@ Themis brings no model. Pick one the cluster can reach.
 
 ```bash
 kubectl --context kind-themis-dev create namespace themis
-kubectl --context kind-themis-dev -n themis create secret generic model-key --from-literal=apiKey=sk-...
+kubectl --context kind-themis-dev -n themis create secret generic model-key --from-file=apiKey=$HOME/model-key   # a file holding only the key
 # then, in step 3: MODEL_URL=https://api.openai.com/v1 MODEL_NAME=gpt-4.1 MODEL_KEY_SECRET=model-key
 # or, for Claude: MODEL_PROVIDER=anthropic MODEL_NAME=claude-haiku-5-5 MODEL_KEY_SECRET=model-key
 ```
@@ -57,7 +57,7 @@ make demo-up                                  # the healthy checkout, catalog an
 make ui   # serves the UI on http://localhost:8090
 ```
 
-Open it and sign in with the initial admin password. `make ui` prints the command that reads it, and reconnects by itself when the core restarts, such as after a `helm upgrade`. Themis starts once an admin account exists. Create yours with a password of your own. Creating it signs you in. Themis reads no alerts before that. The list is empty for now.
+Open it and sign in with the initial admin password. `make ui` prints the command that reads it, and reconnects by itself when the core restarts, such as after a `helm upgrade`. Themis starts once an admin account exists. Create yours with a username and a password of your own; the username `admin` is kept for Themis's own use. Creating it signs you in. Themis reads no alerts before that. The list is empty for now.
 
 ## 5. Break the rollout
 
@@ -69,7 +69,7 @@ What happens next, and roughly when:
 
 | After | You see |
 |---|---|
-| ~1 min | A checkout pod crash-loops. Themis reads the alert from Alertmanager and an incident appears, **investigating**. |
+| ~2 min | A checkout pod runs out of memory and crash-loops. Themis reads the alert from Alertmanager and an incident appears, **investigating**. |
 | ~1–5 min | Themis and the model read the evidence, including the failing pod's logs, and suggest a fix. The incident **needs your approval**. |
 
 Open the incident. From the top:

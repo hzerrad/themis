@@ -58,10 +58,6 @@ data:
         {{- end }}
         interval: {{ $am.interval | default "15s" | quote }}
       {{- end }}
-      {{- with include "themis.prometheusFound" . }}
-      prometheus:
-        address: {{ . | quote }}
-      {{- end }}
     investigators:
       bearerTokenFile: /var/run/secrets/themis/investigator
       {{- if not (include "themis.investigatorEnabled" .) }}
@@ -160,18 +156,20 @@ data:
     {{- end }}
     {{- $prom := (.Values.metrics | default dict).prometheus | default dict }}
     {{- $tls := $prom.tls | default dict }}
-    {{- if or (not (include "themis.metricsAPIEnabled" .)) $prom.address }}
+    {{- $promAddress := include "themis.prometheusAddress" . }}
+    {{- if or (not (include "themis.metricsAPIEnabled" .)) $promAddress }}
     metrics:
       {{- if not (include "themis.metricsAPIEnabled" .) }}
       kubernetes: {disabled: true}
       {{- end }}
-      {{- if $prom.address }}
+      {{- if $promAddress }}
       prometheus:
-        address: {{ $prom.address | quote }}
-        {{- if $prom.tokenSecret }}
+        address: {{ $promAddress | quote }}
+        {{- /* Credentials go only to the address set with them, never to one found. */}}
+        {{- if and $prom.address $prom.tokenSecret }}
         bearerTokenFile: /var/run/secrets/themis-prometheus/token
         {{- end }}
-        {{- if or $tls.caSecret $tls.clientCertSecret $tls.insecureSkipVerify }}
+        {{- if and $prom.address (or $tls.caSecret $tls.clientCertSecret $tls.insecureSkipVerify) }}
         tls:
           {{- if $tls.caSecret }}
           caFile: /var/run/secrets/themis-prometheus/ca.crt

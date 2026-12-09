@@ -1,0 +1,8 @@
+# The investigator, with Claude through Anthropic's API. The key is in the
+# model-key Secret, under apiKey.
+investigator:
+  enabled: true
+  model:
+    provider: anthropic
+    name: claude-haiku-5-5
+    apiKeySecret: model-key

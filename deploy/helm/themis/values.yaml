@@ -65,10 +65,11 @@ alerting:
     interval: 15s
   # Prometheus alerting rules for the alerts the scenario packs answer that
   # the usual stacks lack, such as KubePodOOMKilled, installed as a
-  # PrometheusRule when the Prometheus Operator serves that resource. Off by
-  # default: the alerts reach your Alertmanager's receivers too.
+  # PrometheusRule when the Prometheus Operator serves that resource. auto
+  # installs it when the cluster serves PrometheusRule; true and false decide
+  # for it. The alerts reach your Alertmanager's receivers too.
   rules:
-    install: false
+    install: auto
     # Also the rules kube-prometheus-stack ships, such as KubePodCrashLooping,
     # for a Prometheus without them.
     standard: false
@@ -313,7 +314,10 @@ metrics:
   prometheus:
     # A server answering Prometheus queries, such as Prometheus, Thanos,
     # Mimir, VictoriaMetrics or Grafana Cloud, for example
-    # http://prometheus-operated.monitoring:9090. Empty: not used.
+    # http://prometheus-operated.monitoring:9090. Empty: the chart looks for a
+    # Prometheus Service in the cluster at install, with Helm's lookup, as it
+    # does for Alertmanager. The token and TLS settings below go only with an
+    # address set here.
     address: ""
     # A Secret in the release namespace with a token key, sent as a bearer
     # token, if the server needs one.

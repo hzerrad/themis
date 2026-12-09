@@ -35,7 +35,7 @@ func (s *Store) NewWorkerRunner(workers *river.Workers, queues map[string]int, p
 		Queues:       configs,
 		PeriodicJobs: periodic,
 		Workers:      workers,
-		Logger:       logger,
+		Logger:       slog.New(riverLog{logger.Handler()}),
 		Middleware:   riverMiddleware(),
 	})
 	if err != nil {

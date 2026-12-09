@@ -197,8 +197,8 @@ An Alertmanager in the cluster, found at install.
 {{- end }}
 
 {{/*
-The Prometheus whose alerting rules the core checks, found at install, when
-metrics.prometheus has no address.
+A Prometheus in the cluster, found at install, when metrics.prometheus has no
+address.
 */}}
 {{- define "themis.prometheusFound" -}}
 {{- if not ((.Values.metrics | default dict).prometheus | default dict).address -}}
@@ -207,11 +207,42 @@ metrics.prometheus has no address.
 {{- end }}
 
 {{/*
+The Prometheus the core reads containers' memory and CPU from, and whose
+alerting rules it checks: the one set, or the one found.
+*/}}
+{{- define "themis.prometheusAddress" -}}
+{{- ((.Values.metrics | default dict).prometheus | default dict).address | default (include "themis.prometheusFound" .) -}}
+{{- end }}
+
+{{/*
 The alerting.rules values, as JSON. Values from before they existed, kept
 with --reuse-values, have none.
 */}}
 {{- define "themis.rulesValues" -}}
 {{- (.Values.alerting | default dict).rules | default dict | toJson -}}
+{{- end }}
+
+{{/*
+How alerting.rules.install is set: true, false or auto. Values from before
+auto existed, kept with --reuse-values, keep their true or false; a missing
+key means auto.
+*/}}
+{{- define "themis.rulesInstall" -}}
+{{- $rules := include "themis.rulesValues" . | fromJson -}}
+{{- $install := "auto" -}}
+{{- if hasKey $rules "install" }}{{ $install = toString $rules.install | lower }}{{ end -}}
+{{- if not (has $install (list "true" "false" "auto")) -}}
+{{- fail (printf "alerting.rules.install must be true, false or auto, not %q." $install) -}}
+{{- end -}}
+{{- $install -}}
+{{- end }}
+
+{{/*
+Whether the chart installs the PrometheusRule of the alerting rules: the
+cluster serves PrometheusRule, and alerting.rules.install is true or auto.
+*/}}
+{{- define "themis.rulesInstalled" -}}
+{{- if and (ne (include "themis.rulesInstall" .) "false") (.Capabilities.APIVersions.Has "monitoring.coreos.com/v1/PrometheusRule") }}true{{ end -}}
 {{- end }}
 
 {{/*

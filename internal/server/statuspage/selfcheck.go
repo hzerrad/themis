@@ -108,6 +108,9 @@ type Checker struct {
 	// Dial reaches the executor; nil dials TCP.
 	Dial func(ctx context.Context, addr string) error
 	Now  func() time.Time
+	// Started is when the core started. An investigator not heard from yet
+	// is starting, rather than failing, until investigatorQuiet after it.
+	Started time.Time
 }
 
 // investigatorQuiet is how long the investigator may go without asking for
@@ -151,6 +154,8 @@ func (c *Checker) investigator(ctx context.Context) Check {
 	}
 	h, err := c.Store.LastHeartbeat(ctx, store.HeartbeatInvestigator)
 	switch {
+	case errors.Is(err, store.ErrNotFound) && c.now().Sub(c.Started) < investigatorQuiet:
+		ch.State, ch.Summary = Waiting, "Starting. No request for work yet."
 	case errors.Is(err, store.ErrNotFound):
 		ch.State, ch.Summary = Problem, "Not connected. No request for work yet."
 		ch.Fix = "Check that the themis-intelligence pod is running, and read its logs."
