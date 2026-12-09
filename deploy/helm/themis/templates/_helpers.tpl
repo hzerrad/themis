@@ -292,19 +292,15 @@ without an address.
 {{- end }}
 
 {{/*
-The Secrets Themis makes for itself at first start, as `themis-core secrets`
-flags, each when the install doesn't provide it: the tokens, the initial
-admin password, the bundled database's and, for the AlertmanagerConfigs, the
-intake token in each enrolled namespace. The chart renders no random values:
-Argo CD and Flux would make new ones at every render.
+The Secrets Themis makes for itself at first start, in its own namespace, as
+`themis-core secrets` flags, each when the install doesn't provide it: the
+tokens, the initial admin password and the bundled database's. The chart
+renders no random values: Argo CD and Flux would make new ones at every
+render.
 */}}
 {{- define "themis.ownSecrets" -}}
 {{- if not (.Values.tokens | default dict).existingSecret }}
 - --tokens={{ include "themis.tokensSecret" . }}
-{{- with include "themis.ownIntakeToken" . }}
-- --intake-token={{ . }}
-- --intake-token-namespaces={{ join "," $.Values.enrolledNamespaces }}
-{{- end }}
 {{- end }}
 {{- if include "themis.ownInitialAdmin" . }}
 - --initial-admin={{ include "themis.initialAdminSecret" . }}
@@ -323,12 +319,6 @@ Argo CD and Flux would make new ones at every render.
 {{- if and .Values.postgres.enabled (not .Values.database.existingSecret) }}true{{ end -}}
 {{- end }}
 
-{{/* The intake token Secret Themis makes in each enrolled namespace, if any. */}}
-{{- define "themis.ownIntakeToken" -}}
-{{- if and (include "themis.alertmanagerConfigs" .) (not (((.Values.alerting | default dict).webhook | default dict).tokenSecret)) -}}
-{{ .Release.Name }}-intake-token
-{{- end -}}
-{{- end }}
 
 {{/*
 A Secret an earlier chart made with Helm, rendered as it is, so helm upgrade

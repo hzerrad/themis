@@ -724,7 +724,7 @@ alerting:
       enabled: true
 ```
 
-It makes an `AlertmanagerConfig` in each enrolled namespace, with a Secret there holding the intake token, when the cluster serves `monitoring.coreos.com/v1alpha1`. The operator adds a matcher on the namespace an AlertmanagerConfig is in to its route, so each sends only its own namespace's alerts: the namespaces Themis watches. That needs no change to your Alertmanager, unlike `alertmanagerConfigMatcherStrategy: None`, which would lift that matcher from every AlertmanagerConfig in the cluster. The operator puts these routes before your own and keeps them `continue: true`, and reads the token only from a Secret in the AlertmanagerConfig's namespace. Anyone who can read Secrets in an enrolled namespace can then send alerts to Themis. kube-prometheus-stack selects AlertmanagerConfigs in every namespace by default. If your Alertmanager selects them by label, set `alerting.webhook.alertmanagerConfig.labels`.
+It makes an `AlertmanagerConfig` in each enrolled namespace, with a Secret there holding the intake token, which the chart copies from the `themis-tokens` Secret, when the cluster serves `monitoring.coreos.com/v1alpha1`. The operator adds a matcher on the namespace an AlertmanagerConfig is in to its route, so each sends only its own namespace's alerts: the namespaces Themis watches. That needs no change to your Alertmanager, unlike `alertmanagerConfigMatcherStrategy: None`, which would lift that matcher from every AlertmanagerConfig in the cluster. The operator puts these routes before your own and keeps them `continue: true`, and reads the token only from a Secret in the AlertmanagerConfig's namespace. Anyone who can read Secrets in an enrolled namespace can then send alerts to Themis. kube-prometheus-stack selects AlertmanagerConfigs in every namespace by default. If your Alertmanager selects them by label, set `alerting.webhook.alertmanagerConfig.labels`.
 
 **With any other Alertmanager**, copy the token into a Secret in Alertmanager's namespace without showing it, mount it, at `/etc/alertmanager/themis` for example, and add a receiver and a route. Put this route first: with `continue: true`, the alerts go on to the routes after it.
 
@@ -751,7 +751,7 @@ route:
       continue: true
 ```
 
-**Under GitOps**, with `tokens.existingSecret`, manage the token where Alertmanager reads it too, with your secrets tool: a Secret with a `token` key holding the same value as the `intake` key, in Alertmanager's namespace, and with `alertmanagerConfig`, in each enrolled namespace. Name it in `alerting.webhook.tokenSecret`. The chart then makes no Secret of its own, and the Setup page's steps use it instead of copying the token.
+**With `tokens.existingSecret`, under Argo CD, or on a first install**, where the chart cannot read the `themis-tokens` Secret Themis makes at its first start, manage the token where Alertmanager reads it too, with your secrets tool: a Secret with a `token` key holding the same value as the `intake` key, in Alertmanager's namespace, and with `alertmanagerConfig`, in each enrolled namespace. Name it in `alerting.webhook.tokenSecret`. The chart then makes no Secret of its own, and the Setup page's steps use it instead of copying the token.
 
 `send_resolved: true` matters: when every alert of an incident resolves before Themis acts, the incident closes as `self_resolved`, unless its checks still find the failure.
 

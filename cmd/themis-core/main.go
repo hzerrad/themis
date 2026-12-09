@@ -14,7 +14,6 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
-	"strings"
 
 	"k8s.io/client-go/kubernetes"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -74,22 +73,14 @@ func fail(log *slog.Logger, err error) {
 func secrets(args []string) {
 	fs := flag.NewFlagSet("secrets", flag.ExitOnError)
 	p := firststart.Plan{Namespace: os.Getenv("POD_NAMESPACE")}
-	var namespaces string
 	fs.StringVar(&p.Namespace, "namespace", p.Namespace, "namespace of the Secrets; POD_NAMESPACE by default")
 	fs.StringVar(&p.Release, "release", "themis", "Helm release the Secrets are labelled with")
 	fs.StringVar(&p.Tokens, "tokens", "", "Secret holding Themis's tokens and settings key; empty makes none")
 	fs.StringVar(&p.InitialAdmin, "initial-admin", "", "Secret holding the initial admin password; empty makes none")
 	fs.StringVar(&p.Database, "database", "", "Secret holding the bundled database's password and DATABASE_URL; empty makes none")
 	fs.StringVar(&p.DatabaseHost, "database-host", "", "host the bundled database is reached at")
-	fs.StringVar(&p.IntakeToken, "intake-token", "", "Secret holding the intake token, made in each of --intake-token-namespaces")
-	fs.StringVar(&namespaces, "intake-token-namespaces", "", "namespaces to make --intake-token in, comma-separated")
 	fs.StringVar(&p.Out, "out", "", "folder to write the tokens and the initial admin password into, for the core")
 	_ = fs.Parse(args)
-	for ns := range strings.SplitSeq(namespaces, ",") {
-		if ns = strings.TrimSpace(ns); ns != "" {
-			p.IntakeNamespaces = append(p.IntakeNamespaces, ns)
-		}
-	}
 
 	log := telemetry.NewLogger(os.Stdout, "core", slog.LevelInfo)
 	kube, err := ctrlconfig.GetConfig()

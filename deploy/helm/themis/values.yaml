@@ -82,12 +82,14 @@ alerting:
     # A Secret you manage, with a token key holding the intake token, in
     # Alertmanager's namespace and, for alertmanagerConfig, in each enrolled
     # namespace. The Setup page's steps then use it instead of copying the
-    # token. Needed with tokens.existingSecret.
+    # token. Needed for alertmanagerConfig with tokens.existingSecret, under
+    # Argo CD, and on a first install.
     tokenSecret: ""
     alertmanagerConfig:
       # With the Prometheus Operator: an AlertmanagerConfig in each enrolled
       # namespace, which the operator limits to that namespace's alerts, and a
-      # Secret there with the intake token, unless tokenSecret names one.
+      # Secret there with the intake token, copied by helm upgrade from the
+      # tokens Secret Themis makes, unless tokenSecret names one.
       # Anyone who can read Secrets there can then send alerts to Themis.
       enabled: false
       # Labels your Alertmanager selects AlertmanagerConfigs by, if any.

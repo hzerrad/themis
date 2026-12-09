@@ -117,6 +117,14 @@ kubectl -n themis annotate secret themis-database themis-tokens themis-initial-a
   argocd.argoproj.io/sync-options=Prune=false argocd.argoproj.io/compare-options=IgnoreExtraneous
 ```
 
+Under Argo CD, the old chart often changed the database password in `themis-database` after PostgreSQL had started, and the core then logs `password authentication failed`. Once on the new chart, give PostgreSQL the password in the Secret, then restart the core:
+
+```bash
+kubectl -n themis get secret themis-database -o jsonpath='{.data.password}' | base64 -d |
+  kubectl -n themis exec -i themis-postgres-0 -- sh -c 'read -r p; psql -U themis -d themis -c "ALTER USER themis PASSWORD '\''$p'\''"'
+kubectl -n themis rollout restart deploy/themis-core
+```
+
 ## Create the admin account at startup
 
 Themis can start with an admin account, and need no initial admin password. Put the password's hash in a Secret. Values are kept in Git and in Helm's release history, so the chart refuses a password there. Use a bcrypt hash, as `htpasswd` makes it, or argon2id in the PHC string format:
@@ -150,7 +158,7 @@ An Alertmanager that needs a token, basic auth or its own CA gets them with its 
 
 The Setup page and the Status page say which of the alerts Themis answers have a rule in Prometheus: the one at `metrics.prometheus.address`, or the one the chart finds at install. kube-prometheus-stack lacks `KubePodOOMKilled`. With the Prometheus Operator, `--set alerting.rules.install=true` installs a PrometheusRule with the rules the usual stacks lack, labelled as the first `Prometheus` resource found selects rules, or with `alerting.rules.labels`. `alerting.rules.standard=true` adds the rest, for a Prometheus without kube-prometheus-stack's rules.
 
-In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis reads nothing. An admin switches modes on the **Setup** page, which then shows the steps for your install. `alerting.mode=push` or `alerting.mode=poll` sets the mode in Helm instead, and the Setup page can't switch it. With the Prometheus Operator, `alerting.webhook.alertmanagerConfig.enabled=true` makes an AlertmanagerConfig in each enrolled namespace, which the operator limits to that namespace's alerts, with a Secret there holding the intake token, which Themis makes. With `tokens.existingSecret`, make that Secret yourself and name it in `alerting.webhook.tokenSecret`. Alertmanager sends to `http://themis-core.<namespace>.svc:8080/v1/intake/alertmanager` with the intake token, the `intake` key of the `themis-tokens` Secret (or of `tokens.existingSecret`). See [Connecting your Alertmanager](../../../docs/configuration.md#connecting-your-alertmanager).
+In push mode, Alertmanager sends alerts to Themis's webhook instead, and Themis reads nothing. An admin switches modes on the **Setup** page, which then shows the steps for your install. `alerting.mode=push` or `alerting.mode=poll` sets the mode in Helm instead, and the Setup page can't switch it. With the Prometheus Operator, `alerting.webhook.alertmanagerConfig.enabled=true` makes an AlertmanagerConfig in each enrolled namespace, which the operator limits to that namespace's alerts, with a Secret there holding the intake token, which the chart copies from the `themis-tokens` Secret Themis makes. It can read that Secret only on a `helm upgrade`, once Themis has started. On a first install, under Argo CD, or with `tokens.existingSecret`, make that Secret yourself and name it in `alerting.webhook.tokenSecret`. Alertmanager sends to `http://themis-core.<namespace>.svc:8080/v1/intake/alertmanager` with the intake token, the `intake` key of the `themis-tokens` Secret (or of `tokens.existingSecret`). See [Connecting your Alertmanager](../../../docs/configuration.md#connecting-your-alertmanager).
 
 ## Open the UI
 
@@ -234,7 +242,7 @@ Every escalation is POSTed as JSON; the format is in [Escalation notices](../../
 | `alerting.rules.standard` | `false` | Also the rules kube-prometheus-stack has, for a Prometheus without them |
 | `alerting.webhook.alertmanagerConfig.enabled` | `false` | With the Prometheus Operator, an AlertmanagerConfig in each enrolled namespace that sends its alerts to Themis's webhook, and a Secret there with the intake token. Anyone who can read Secrets there can then send alerts to Themis |
 | `alerting.webhook.alertmanagerConfig.labels` | `{}` | Labels your Alertmanager selects AlertmanagerConfigs by, if any |
-| `alerting.webhook.tokenSecret` | `""` | A Secret you manage, with a `token` key holding the intake token, in Alertmanager's namespace and each enrolled one. Required for `alertmanagerConfig` with `tokens.existingSecret` |
+| `alerting.webhook.tokenSecret` | `""` | A Secret you manage, with a `token` key holding the intake token, in Alertmanager's namespace and each enrolled one. Required for `alertmanagerConfig` with `tokens.existingSecret`, under Argo CD, and on a first install |
 | `alerting.rules.labels` | `{}` | The PrometheusRule's labels, which your Prometheus selects rules by. Empty: those of the first `Prometheus` resource found at install |
 | `database.existingSecret` | `""` | A Secret with a `DATABASE_URL` key. Empty uses the bundled PostgreSQL, whose password Themis makes at its first start, in `<release>-database` |
 | `postgres.enabled` | `true` | A single PostgreSQL for trying Themis; not for production |

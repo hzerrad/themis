@@ -23,7 +23,6 @@ func plan(out string) firststart.Plan {
 		Namespace: "themis", Release: "themis",
 		Tokens: "themis-tokens", InitialAdmin: "themis-initial-admin",
 		Database: "themis-database", DatabaseHost: "themis-postgres",
-		IntakeToken: "themis-intake-token", IntakeNamespaces: []string{"shop"},
 		Out: out,
 	}
 }
@@ -63,9 +62,6 @@ func TestRunMakesOnceAndKeeps(t *testing.T) {
 		if err != nil || string(file) != string(tokens[key]) {
 			t.Errorf("file tokens/%s = %q, %v; want the Secret's value", key, file, err)
 		}
-	}
-	if got := string(secret(t, c, "shop", "themis-intake-token")["token"]); got != string(tokens["intake"]) {
-		t.Errorf("intake token in shop = %q, want the core's", got)
 	}
 	admin := secret(t, c, "themis", "themis-initial-admin")["password"]
 	file, _ := os.ReadFile(filepath.Join(out, "initial-admin", "password")) //nolint:gosec // a test folder

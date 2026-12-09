@@ -1,6 +1,6 @@
 // Package firststart makes the Secrets Themis keeps for itself, on its first
-// start: its tokens, the initial admin password, the bundled database's
-// password and the intake token Alertmanager sends from enrolled namespaces.
+// start, in its own namespace: its tokens, the initial admin password and the
+// bundled database's password.
 //
 // The chart renders none of them, so Argo CD, Flux and helm upgrade never see
 // them and never change or delete them. A Secret that exists is left as it
@@ -26,7 +26,7 @@ import (
 // core and the executor, and the secret that encrypts secret settings.
 var TokenKeys = []string{"intake", "investigator", "admin", "executor", "settings"}
 
-// Plan names the Secrets to make, in Namespace unless said otherwise. An
+// Plan names the Secrets to make, all in Namespace. An
 // empty name is a Secret Themis doesn't make, such as one the install
 // provides.
 type Plan struct {
@@ -40,10 +40,6 @@ type Plan struct {
 	// DATABASE_URL that reaches it at DatabaseHost.
 	Database     string
 	DatabaseHost string
-	// IntakeToken is a Secret with the intake token, made in each of
-	// IntakeNamespaces, for Alertmanager to send.
-	IntakeToken      string
-	IntakeNamespaces []string
 
 	// Out is a folder the core reads its tokens and the initial admin password
 	// from, as files: tokens/<key> and initial-admin/password. A pod can't
@@ -60,15 +56,15 @@ func Run(ctx context.Context, c corev1client.SecretsGetter, p Plan) error {
 		"app.kubernetes.io/instance":   p.Release,
 		"app.kubernetes.io/managed-by": "themis-core",
 	}
-	ensure := func(namespace, name string, newData func() (map[string][]byte, error)) (map[string][]byte, error) {
-		return Ensure(ctx, c, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: namespace, Name: name, Labels: labels}}, newData)
+	ensure := func(name string, newData func() (map[string][]byte, error)) (map[string][]byte, error) {
+		return Ensure(ctx, c, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: p.Namespace, Name: name, Labels: labels}}, newData)
 	}
 
 	if p.Database != "" {
 		if p.DatabaseHost == "" {
 			return errors.New("the database Secret needs the database host")
 		}
-		if _, err := ensure(p.Namespace, p.Database, func() (map[string][]byte, error) {
+		if _, err := ensure(p.Database, func() (map[string][]byte, error) {
 			password := random(32)
 			return map[string][]byte{
 				"password":     []byte(password),
@@ -80,7 +76,7 @@ func Run(ctx context.Context, c corev1client.SecretsGetter, p Plan) error {
 	}
 
 	if p.Tokens != "" {
-		tokens, err := ensure(p.Namespace, p.Tokens, func() (map[string][]byte, error) {
+		tokens, err := ensure(p.Tokens, func() (map[string][]byte, error) {
 			data := map[string][]byte{}
 			for _, key := range TokenKeys {
 				data[key] = []byte(random(48))
@@ -93,23 +89,10 @@ func Run(ctx context.Context, c corev1client.SecretsGetter, p Plan) error {
 		if err := write(p.Out, "tokens", tokens); err != nil {
 			return err
 		}
-		if p.IntakeToken != "" {
-			intake := tokens["intake"]
-			if len(intake) == 0 {
-				return fmt.Errorf("secret %s has no intake key", p.Tokens)
-			}
-			for _, ns := range p.IntakeNamespaces {
-				if _, err := ensure(ns, p.IntakeToken, func() (map[string][]byte, error) {
-					return map[string][]byte{"token": intake}, nil
-				}); err != nil {
-					return err
-				}
-			}
-		}
 	}
 
 	if p.InitialAdmin != "" {
-		admin, err := ensure(p.Namespace, p.InitialAdmin, func() (map[string][]byte, error) {
+		admin, err := ensure(p.InitialAdmin, func() (map[string][]byte, error) {
 			return map[string][]byte{"password": []byte(random(32))}, nil
 		})
 		if err != nil {
