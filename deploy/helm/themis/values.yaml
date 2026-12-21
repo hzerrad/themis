@@ -105,7 +105,7 @@ database:
 # A single PostgreSQL for trying Themis; not for production.
 postgres:
   enabled: true
-  image: postgres:17-alpine@sha256:3540c0362c809df084ffac0ae69fe794515f9de92692f02178bcdce0ef0302ac
+  image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
   storage: 1Gi
 
 # Themis's own investigator, themis-intelligence, which asks a model for a
